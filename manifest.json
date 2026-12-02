@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-02T11:49:59.831Z",
+    "generatedAt": "2026-12-02T12:48:02.789Z",
     "counts": {
         "game": 17
     },
@@ -58,7 +58,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "4a16b313eee589c69b38e9ea7e53ca2c9f3cd19f",
+                "commit": "0cc5d85ae5c84e4f57248b61fc89fc8a1e8bb61a",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -102,7 +102,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "7eef3cc0522fbd0f981ab6c8f4205ecb7d014dc8",
+                "commit": "bc006a007dc8d0a5d88e0c049e6f094e9519e147",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -124,7 +124,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "15dd319e1667b39027769943066ccfb9d2574d99",
+                "commit": "b14ed172e2294b2f185542320a60667a8aa0d48b",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -190,7 +190,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "8418fa4e305e18130cb0927b34b827cc19c7ad2e",
+                "commit": "0a75f338061ad87e998fafc94fabb3fc9e8098d7",
                 "path": "games/0x800",
                 "submodule": true
             },
