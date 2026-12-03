@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="It&#39;s 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win." />
+    <title>0x800 — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/0x800/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="0x800 — Cognotik Games" />
+    <meta property="og:description" content="It&#39;s 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/0x800/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="0x800 — Cognotik Games" />
+    <meta name="twitter:description" content="It&#39;s 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"0x800","headline":"0x800","description":"It's 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win.","url":"https://games.cognotik.com/companion/0x800/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/0x800/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/0x800/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"0x800","item":"https://games.cognotik.com/companion/0x800/index.html"}]},{"@type":"VideoObject","name":"0x800 — demonstration","description":"It's 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_0x800.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>0x800</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="0x800"
+           data-entry-title="0x800"
+           data-entry-href="../../games/0x800/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">800</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">0x800</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/0x800/index.html"
+             aria-label="Play 0x800">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="0x800"
+                  aria-label="Share 0x800" title="Share 0x800">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/0x800" target="_blank" rel="noopener">
+           Simiacryptus/0x800 @ 0a75f33 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="0x800 demonstration video">
+             <source src="../../videos/demo_0x800.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">It's 2048, except the board is a hexagon made of hexagons, tiles slide in six directions, and every value is written in base 16. No build step, no dependencies, works offline — build 0x800 (2048) to win.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/0x800/index.html"
+          aria-label="Play 0x800">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="0x800">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="0x800">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-0x800-panel-overview"
+                  aria-labelledby="pv-0x800-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/0x800/README.md"><h1>0x800</h1>
+<p>It&#39;s 2048, except the board is a hexagon made of hexagons, tiles slide in
+<strong>six</strong> directions, and every value is written in base 16. Build <code>0x800</code>
+(2048) to win.
+Pure vanilla HTML/CSS/JS — no build step, no dependencies, no network,
+no accounts. A single-page game you can open straight from disk.</p>
+<h2>Play</h2>
+<p>Open <code>index.html</code> — no build step, no dependencies, works from <code>file://</code>
+and offline.</p>
+<ul>
+<li><strong>Keys:</strong> <code>W E / A D / Z C</code> form a hexagon around <code>S</code> (physical keys, any
+layout). Arrows and numpad work too. <code>U</code> undo · <code>R</code> new game · <code>?</code> help.</li>
+<li><strong>Touch:</strong> swipe the board in any of six directions, or tap the hex pad.</li>
+<li>Click <strong>SCORE</strong> to toggle HEX / DEC. The help overlay has a board-size
+selector (7 / 19 / 37 / 61 cells) and themes (auto / light / dark / high
+contrast).</li>
+</ul>
+<h2>Develop</h2>
+<pre><code>node test/run.js      # zero-dependency tests for hex.js, game.js, palette
+</code></pre>
+<p><code>src/hex.js</code> and <code>src/game.js</code> are pure (no DOM); <code>move()</code> returns a new
+state plus an <code>events</code> array which <code>render.js</code> turns into the animation
+timeline. See <code>idea.md</code> for the design document.</p>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

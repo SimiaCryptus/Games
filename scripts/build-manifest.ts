@@ -37,6 +37,7 @@ import {promisify} from 'node:util';
 import {
     type Category,
     compareEntries,
+    DEFAULT_DEMO_SERIES_PATH,
     ENTRY_FILENAME,
     ENTRY_KEY_ORDER,
     type EntryFile,
@@ -330,10 +331,19 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
             repoForDir(dir, gitContext, source, warnings, warnedRepos),
         );
 
+        // Autodiscover demo/series/index.html if present inside the entry directory.
+        let demoSeries = file.demoSeries;
+        if (demoSeries === undefined) {
+            const candidate = joinPosix(dir, DEFAULT_DEMO_SERIES_PATH);
+            if (await exists(candidate)) {
+                demoSeries = DEFAULT_DEMO_SERIES_PATH;
+            }
+        }
 
         const entry: ManifestEntry = orderKeys(
             {
                 ...file,
+                ...(demoSeries ? {demoSeries} : {}),
                 section: file.section ?? legacy?.defaultSection ?? category,
                 order: file.order ?? Number.MAX_SAFE_INTEGER,
                 repo,
@@ -348,6 +358,8 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
             for (const [field, value] of Object.entries({
                 href: resolved.href,
                 readme: resolved.readme,
+                paper: resolved.paper,
+                demoSeries: resolved.demoSeries,
                 video: resolved.video,
             })) {
                 if (!value || isExternal(value)) continue;

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!" />
+    <title>Troggle — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/troggle/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Troggle — Cognotik Games" />
+    <meta property="og:description" content="Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!" />
+    <meta property="og:url" content="https://games.cognotik.com/companion/troggle/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Troggle — Cognotik Games" />
+    <meta name="twitter:description" content="Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!" />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Troggle","headline":"Troggle","description":"Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!","url":"https://games.cognotik.com/companion/troggle/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/troggle/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/troggle/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Troggle","item":"https://games.cognotik.com/companion/troggle/index.html"}]},{"@type":"VideoObject","name":"Troggle — demonstration","description":"Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_troggle.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Troggle</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="troggle"
+           data-entry-title="Troggle"
+           data-entry-href="../../games/troggle/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">TT</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Troggle</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/troggle/index.html"
+             aria-label="Open Troggle">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="troggle"
+                  aria-label="Share Troggle" title="Share Troggle">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/troggle" target="_blank" rel="noopener">
+           Simiacryptus/troggle @ 4cadb74 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Troggle demonstration video">
+             <source src="../../videos/demo_troggle.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Tridimensional Boggle: Find words in a 3D grid of letters. The longer the word, the more points you score!</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/troggle/index.html"
+          aria-label="Open Troggle">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="troggle">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="troggle">
+      <div class="pv-tablist" role="tablist" aria-label="Troggle sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-troggle-tab-overview"
+                        aria-controls="pv-troggle-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-troggle-tab-demo-series"
+                        aria-controls="pv-troggle-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-troggle-panel-overview"
+                  aria-labelledby="pv-troggle-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/troggle/README.md"><h1>Troggle — Boggle in a Cube</h1>
+<h2>What is this?</h2>
+<p>You know Boggle: a tray of sixteen lettered dice, shaken and dropped into a
+4×4 grid, and a couple of minutes to find as many words as you can by tracing
+a path from letter to letter. Troggle takes that same idea and lifts it into
+the third dimension. Instead of a flat grid, you&#39;re looking at a cube — a
+block of letters stacked in layers, 4×4×4 up to 6×6×6 — floating in space.
+Words are still found by walking from one letter to a neighbouring one, but
+now &quot;neighbouring&quot; can mean up, down, forward, back, or even diagonally
+through the middle of the block. Half the word you&#39;re hunting for might be
+hiding on the far side of the cube, behind letters you can currently see.</p>
+<p>There&#39;s no build step, no account, nothing to install — you open a page and
+a glowing cube of letters appears, ready to be spun around, peered into, and
+picked apart.</p>
+<h2>The idea in a bit more depth</h2>
+<p>Ordinary Boggle is a solved problem for your eyes: you can see the whole
+board at once. The entire design challenge of Troggle is that you <em>can&#39;t</em> —
+a 6-cube-wide block hides a 4-cube-wide block inside it, and that inner block
+hides its own words just as well as the outer shell does. So the game is
+really two puzzles layered on top of each other:</p>
+<ol>
+<li>The word puzzle — the same one you already know from Boggle.</li>
+<li>The <em>seeing</em> puzzle — how do you even perceive a word path that curls
+through the inside of a solid block of letters?</li>
+</ol>
+<p>Troggle&#39;s answer to the second puzzle is a handful of simple tools rather
+than one clever trick: you can rotate the cube freely with a drag of the
+mouse or finger, you can &quot;peel&quot; it apart with a slider so the outer layers
+slide away from the centre, and once you start spelling a word, every letter
+that isn&#39;t a legal next step quietly dims out of your way, leaving a trail
+of bright candidates to follow. None of these are complicated to use, but
+together they make an otherwise-impossible 3D word search feel manageable —
+sometimes even meditative, in the way that untangling a knot is.</p>
+<p>You can play by tapping or clicking letters in sequence, by simply typing
+the word you&#39;ve spotted (the cube will light up a path for it as you type,
+which doubles as a little tutorial in how the game reads adjacency), or, on
+supported browsers, by speaking words aloud and letting speech recognition
+transcribe them. All three methods score identically — use whichever fits
+how you think.</p>
+<p>Scoring rewards exactly the thing that makes this game different from its
+flat ancestor: longer words score more, as in classic Boggle, but there are
+extra points for paths that genuinely use the depth of the cube — crossing
+several layers, spanning all three axes, or staying entirely within the
+hidden interior letters that are hardest to spot in the first place. Finding
+&quot;CAT&quot; is fine. Finding a seven-letter word that snakes from one corner of
+the cube through its dead centre and out the other side is the whole point.</p>
+<h2>Why it&#39;s interesting</h2>
+<p>Word games are usually a test of vocabulary layered on a very simple visual
+task — glancing across a flat grid costs you almost nothing. Troggle removes
+that assumption. It asks: what happens to a familiar puzzle when the easy
+part (seeing the board) suddenly becomes hard, and the game has to grow new
+tools just to stay playable? The peel slider, the dimming trail, the
+live-typed path preview — none of these exist in ordinary Boggle because
+they don&#39;t need to. Here they&#39;re the actual heart of the design.</p>
+<p>It&#39;s also a small case study in taking a well-understood game and asking
+&quot;what if this had one more dimension?&quot; — a question that tends to be more
+interesting than it sounds, because it doesn&#39;t just add difficulty, it
+changes what &quot;adjacent&quot; even means, how you generate a fair board, and how
+you reward a player for using the extra space well rather than ignoring it.</p>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Anyone who likes Boggle, Scrabble, or word-search puzzles and wants
+something with a genuinely different shape to it, not just a harder grid.</li>
+<li>People who enjoy fiddly spatial puzzles — rotating, slicing, and peeling
+something apart to understand its structure — even outside of word games.</li>
+<li>Players who like a bit of everything: this is one of the few word games
+where you can plausibly play with your voice, your fingers, or a keyboard
+cursor, and it works reasonably well however you approach it.</li>
+<li>Anyone curious about game design as an exercise in translation — taking a
+classic mechanic and rebuilding just enough new furniture around it (here,
+mostly ways of <em>seeing</em>) to let it survive the jump to three dimensions.</li>
+<li>Casual players looking for a quick, timed, no-stakes brain-warmer: round
+lengths run from a minute and a half to ten minutes, and a shareable
+&quot;Daily Cube&quot; seed means everyone can compare notes on the same board.</li>
+</ul>
+<p>No prior 3D-game experience is needed — the controls are deliberately kept
+to &quot;drag to look around, tap or type to play.&quot; If you&#39;ve ever shaken a box
+of letter dice, you already know what to do here; the cube just asks you to
+look a little harder before you start finding words.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-troggle-panel-demo-series"
+                  aria-labelledby="pv-troggle-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/troggle/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="Troggle — Narrated Demo Series"
+              data-src="../../games/troggle/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

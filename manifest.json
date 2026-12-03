@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-02T12:48:02.789Z",
+    "generatedAt": "2026-12-03T22:39:32.718Z",
     "counts": {
         "game": 17
     },
@@ -11,6 +11,7 @@
             "category": "game",
             "href": "https://aol.cognotik.com",
             "readme": "INTRO.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/arcade-of-life.mp4",
             "order": 0,
             "repo": {
@@ -53,6 +54,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_mineminer.mp4",
             "order": 2,
             "repo": {
@@ -75,6 +77,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/wordsearch.mp4",
             "order": 2,
             "repo": {
@@ -97,6 +100,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_checkers.mp4",
             "order": 3,
             "repo": {
@@ -207,6 +211,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_troggle.mp4",
             "order": 8,
             "repo": {
@@ -295,6 +300,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_stereo_arcade.mp4",
             "order": 12,
             "repo": {

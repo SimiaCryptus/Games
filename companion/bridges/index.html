@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces." />
+    <title>Bridges — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/bridges/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Bridges — Cognotik Games" />
+    <meta property="og:description" content="A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/bridges/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bridges — Cognotik Games" />
+    <meta name="twitter:description" content="A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Bridges","headline":"Bridges","description":"A generalized version of the classic game 'Hex' using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces.","url":"https://games.cognotik.com/companion/bridges/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/bridges/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/bridges/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Bridges","item":"https://games.cognotik.com/companion/bridges/index.html"}]},{"@type":"VideoObject","name":"Bridges — demonstration","description":"A generalized version of the classic game 'Hex' using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/Demo_Bridges.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Bridges</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="bridges"
+           data-entry-title="Bridges"
+           data-entry-href="../../games/bridges/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">BR</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Bridges</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/bridges/index.html"
+             aria-label="Play bridges">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="bridges"
+                  aria-label="Share Bridges" title="Share Bridges">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/bridges" target="_blank" rel="noopener">
+           Simiacryptus/bridges @ b14ed17 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Bridges demonstration video">
+             <source src="../../videos/Demo_Bridges.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A generalized version of the classic game 'Hex' using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/bridges/index.html"
+          aria-label="Play bridges">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="bridges">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="bridges">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-bridges-panel-overview"
+                  aria-labelledby="pv-bridges-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/bridges/README.md"><h1>Bridges</h1>
+<h2>What is this?</h2>
+<p>Bridges is a connection game — the same family as the classic game <em>Hex</em> —
+but played on a board you get to choose. Instead of one fixed grid of
+hexagons, you can play on squares, triangles, kagome lattices, pentagons,
+organic hand-drawn-looking cells, and more, with two or three players,
+all rendered as a lit, tactile 3D board you can rotate and zoom.</p>
+<p>The rule you already half-know if you&#39;ve played Hex: claim cells one at a
+time, try to build an unbroken chain between your two sides of the board,
+and stop your opponent from doing the same first. Nobody captures anything.
+Nobody ever takes a piece back. It&#39;s a race to connect, not a fight to
+survive.</p>
+<h2>A little background</h2>
+<p>Hex was invented independently by Piet Hein in 1942 and by John Nash (yes,
+<em>that</em> Nash) in 1948. It&#39;s one of the most elegant games ever designed:
+the rules fit in two sentences, there are no draws — the board always ends
+up connected for exactly one player — and yet it takes a lifetime to play
+well.</p>
+<p>Hex is normally locked to one specific board shape: a rhombus of hexagonal
+cells. Bridges asks a simple question — what actually <em>makes</em> Hex work, and
+does it require hexagons? It turns out the honest answer is &quot;no.&quot; Hex is
+really a game about a network of cells and a boundary split into sides
+belonging to each player. Hexagons are just one convenient way to build
+that network. Bridges keeps the underlying idea and lets you swap out the
+tiling and the shape of the board.</p>
+<p>Along the way, changing the tiling introduces a wrinkle: on some patterns
+(like plain squares), two diagonal connections can cross at a single point,
+which never happens on a hexagon grid. Bridges solves this the way Gale&#39;s
+old game <em>Bridg-It</em> did — literally, with a bridge. When two claims would
+cross, the earlier one arches gracefully over the later one, which is
+severed at that point. This isn&#39;t just a rule footnote — it&#39;s rendered as
+an actual little arched overpass on the board, with the cut-off path
+visibly broken underneath it. It&#39;s the single most satisfying visual
+moment in the game, and it&#39;s a direct, honest translation of the rule
+into something you can see happen.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Same soul, endless variety.</strong> Every tiling changes the character of
+play — hexagons feel classical and clean, squares feel sharp and full of
+ambushes, kagome and pentagonal boards feel genuinely alien even after
+you know the rules. It&#39;s one game engine producing dozens of distinct
+strategic experiences.</li>
+<li><strong>Two and three player modes.</strong> A four-sided board splits naturally
+between two players; a six-sided board splits between three, each
+owning a pair of opposite edges. Three-player games introduce their own
+drama — including the possibility that the player who&#39;s clearly losing
+gets to decide who wins, which the game has several optional rules to
+soften.</li>
+<li><strong>It&#39;s genuinely pretty.</strong> The board is real 3D geometry — cells rise
+and settle with a little bounce when claimed, a ripple runs outward
+across neighbours, claimed cells get a glossy enamel finish, and a
+winning chain lights up end to end while the camera slowly orbits. None
+of this is decoration bolted on afterward — it grows directly out of
+the rules themselves.</li>
+<li><strong>It plays fair, on purpose.</strong> Like Hex, there&#39;s a &quot;pie rule&quot; option
+letting the second player swap sides after the first move, which removes
+the first-player&#39;s inherent advantage without changing the game itself.</li>
+<li><strong>Accessible by design.</strong> Colour is never the only way to tell players
+apart (there are patterns too), the whole board can be played by keyboard
+or announced aloud for screen readers, and there&#39;s a plain-text mode for
+playing without any graphics at all.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Fans of Hex, Bridg-It, Y, or Havannah looking for new territory built on
+familiar, elegant foundations.</li>
+<li>Board game and abstract strategy enthusiasts curious about tiling theory,
+who&#39;d enjoy seeing how mathematical ideas about tessellations translate
+directly into playable, competitive games.</li>
+<li>People who want a two-player tabletop-style game to play casually online
+with a friend, with a low barrier to learning but real strategic depth.</li>
+<li>Anyone who appreciates elegant, well-crafted web-based 3D — the entire
+game runs in a browser with no installation, and a full match can be
+shared and replayed from a single link.</li>
+<li>Teachers or hobbyists interested in geometry and graph theory, since the
+game makes ideas like planar graphs, tiling duality, and vertex degree
+visible and tangible instead of abstract.</li>
+</ul>
+<h2>Playing a game</h2>
+<p>Open the game in a browser, pick a tiling and board shape from the setup
+panel (with live previews so you can see what you&#39;re choosing), pick your
+number of players, and start claiming cells. There&#39;s no installation, no
+account, and no build step — it&#39;s a single web page. When the game ends,
+you get a link that replays the exact match from the first move, which is
+also how you&#39;d share an interesting position with a friend.
+Any seat can be handed to a bot (easy, medium or hard — the difference is
+how long it is allowed to think, not a handicap), and games can be played
+on a Fischer clock (main time plus an increment per move; untimed by
+default). Drag to orbit the board, right‑drag or shift‑drag to pan, and
+scroll or pinch to zoom; <code>R</code> resets the view and <code>T</code> looks straight down.</p>
+<h2>Go on any tiling</h2>
+<p>Set the <strong>goal</strong> to <code>go</code> in the settings and the same board becomes a Go
+board: place stones, capture groups that run out of liberties (liberties run
+along shared edges, so the crossing rule doesn&#39;t apply), no suicide, simple
+ko. Pass with the <code>Pass</code> button (or <code>P</code>); once everyone has passed in turn
+the board is scored by area — your stones plus the empty cells only you
+surround — and the largest area wins. Dead stones aren&#39;t removed, so play
+them out. It works with two or three colours, with the pie rule for balance,
+with clocks, and every bot level knows how to play it.</p>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../marching-orders/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MO</span>
+              <h3>Marching Orders</h3>
+            </div>
+            <p>A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives.…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language." />
+    <title>Predictive Markov Wordsearch — Video Demonstration · Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/wordsearch/video.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Predictive Markov Wordsearch — Video Demonstration · Cognotik Games" />
+    <meta property="og:description" content="A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/wordsearch/video.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Predictive Markov Wordsearch — Video Demonstration · Cognotik Games" />
+    <meta name="twitter:description" content="A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Predictive Markov Wordsearch — Demonstration","description":"A wordsearch generator where the filler letters aren't random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language.","thumbnailUrl":["https://games.cognotik.com/og-image.png"],"uploadDate":"2026-12-03","contentUrl":"https://games.cognotik.com/videos/wordsearch.mp4","embedUrl":"https://games.cognotik.com/companion/wordsearch/video.html","publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Predictive Markov Wordsearch","item":"https://games.cognotik.com/companion/wordsearch/index.html"},{"@type":"ListItem","position":3,"name":"Video","item":"https://games.cognotik.com/companion/wordsearch/video.html"}]}]}</script>
+    <meta property="og:video" content="https://games.cognotik.com/videos/wordsearch.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta name="twitter:player" content="https://games.cognotik.com/companion/wordsearch/video.html" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="./index.html">Predictive Markov Wordsearch</a>
+      <span aria-hidden="true">›</span>
+      <span>Video</span>
+    </nav>
+    <div class="pv-page-card">
+      <div class="modal-header pv-page-header">
+        <div class="modal-icon" aria-hidden="true">WS</div>
+        <div class="modal-heads">
+          <h1 class="modal-title">Predictive Markov Wordsearch — Video</h1>
+          <p class="modal-subtitle">Gameplay &amp; interactive demonstration</p>
+        </div>
+        <a class="modal-launch" href="../../games/wordsearch/index.html">
+          <span class="play-glyph" aria-hidden="true">▶</span> Play
+        </a>
+      </div>
+      <div class="modal-media pv-page-media">
+        <video controls preload="metadata" playsinline autoplay muted loop
+               aria-label="Predictive Markov Wordsearch demonstration video">
+          <source src="../../videos/wordsearch.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="modal-body">
+        <div class="modal-pitch">A wordsearch generator where the filler letters aren't random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language.</div>
+        <div class="modal-actions">
+          <a class="entry-play is-large" href="../../games/wordsearch/index.html">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play now
+          </a>
+          <a class="pv-action-link" href="./index.html">
+            Full project page <span aria-hidden="true">→</span>
+          </a>
+          <a class="pv-action-link" href="./index.html?tab=demo-series">
+                   Demo Series <span aria-hidden="true">→</span>
+                 </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/themes.js"></script>
+</body>
+</html>

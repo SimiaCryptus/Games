@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level&#39;s rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles…" />
+    <title>Number Crush — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/number-crush/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Number Crush — Cognotik Games" />
+    <meta property="og:description" content="A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level&#39;s rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles…" />
+    <meta property="og:url" content="https://games.cognotik.com/companion/number-crush/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Number Crush — Cognotik Games" />
+    <meta name="twitter:description" content="A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level&#39;s rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles…" />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Number Crush","headline":"Number Crush","description":"A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level's rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles…","url":"https://games.cognotik.com/companion/number-crush/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/number-crush/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/number-crush/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Number Crush","item":"https://games.cognotik.com/companion/number-crush/index.html"}]},{"@type":"VideoObject","name":"Number Crush — demonstration","description":"A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level's rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles…","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_number_crush.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Number Crush</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="number-crush"
+           data-entry-title="Number Crush"
+           data-entry-href="../../games/number-crush/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">NC</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Number Crush</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/number-crush/index.html"
+             aria-label="Open Number Crush">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="number-crush"
+                  aria-label="Share Number Crush" title="Share Number Crush">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/number-crush" target="_blank" rel="noopener">
+           Simiacryptus/number-crush @ 6c20f41 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Number Crush demonstration video">
+             <source src="../../videos/demo_number_crush.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level's rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles rather than deadlocking, and it's colorblind-friendly by design since the information lives in the digits.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/number-crush/index.html"
+          aria-label="Open Number Crush">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="number-crush">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="number-crush">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-number-crush-panel-overview"
+                  aria-labelledby="pv-number-crush-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/number-crush/README.md"><h1>Number Crush</h1>
+<p>I recently started building <strong>Number Crush</strong>, a match-and-clear puzzle
+game that swaps the usual color-matching for something a little more
+cerebral: arithmetic. Where the &quot;candy-crush&quot; genre asks you to line up
+three of the same color, Number Crush asks you to find short lines of
+tiles that satisfy a mathematical relationship — a sum, a shared factor,
+a run of consecutive values — and rewards you for spotting them quickly.
+It is, in a nutshell, the satisfying loop of a matching game wearing the
+quiet costume of a math tutor.</p>
+<hr>
+<h2>What It Is</h2>
+<p>The board is a grid of tiles, each showing a single integer, arranged in
+a <strong>hexagonal packing</strong> so that every interior tile touches up to six
+neighbors. You play by drawing a connected line across adjacent tiles —
+two to four of them — and if that line satisfies the level&#39;s active rule,
+the tiles clear, you score, and the tiles above fall down to fill the
+gaps (with fresh tiles spawning from the top). It is the familiar rhythm
+of select, clear, cascade; the twist is that <em>what counts as a match</em> is
+a piece of arithmetic rather than a color.</p>
+<p>A few rules give you a sense of the range:</p>
+<ul>
+<li><strong>Sum equals a target</strong> — the values you select must add up to, say, 10.</li>
+<li><strong>Sum is a multiple</strong> — the total must be divisible by some number.</li>
+<li><strong>Shared factor</strong> — every selected tile shares a common factor greater
+than one.</li>
+<li><strong>Consecutive run</strong> — the values form a sequence like 4-5-6.</li>
+<li><strong>Same value</strong> — the simplest case, all tiles matching.</li>
+</ul>
+<p>Each level leans on one primary rule, stated in plain language before you
+start, so you always know what you are hunting for.</p>
+<hr>
+<h2>The Experience</h2>
+<p>The interface is deliberately calm and uncluttered. Tiles are clean and
+readable; the current selection is highlighted as a path, and a <strong>running
+indicator</strong> (for example, the sum so far) helps you reason mid-drag rather
+than counting in your head. Get it right and the tiles animate away with a
+satisfying clear; get it wrong and the selection gives a gentle shake and
+releases — no harsh penalty, just a nudge to try again.</p>
+<p>Because the tiles fall and refill after every clear, quick consecutive
+matches build into <strong>cascades and combos</strong>, and combos raise your score
+multiplier. There is a real pleasure in setting up a board so that one
+clever line topples into several more.</p>
+<p>Crucially, the game keeps itself playable: after every change to the
+board it checks that <strong>at least one valid move still exists</strong>, and if the
+board ever deadlocks, it reshuffles rather than stranding you. You should
+never find yourself staring at an unsolvable grid.</p>
+<p>Planned modes cover the usual comfortable spread — a relaxed <strong>Zen</strong> mode
+with no timer, a <strong>Timed</strong> mode for score-chasing, <strong>Puzzle</strong> levels with
+targets and move limits, and a seeded <strong>Daily Challenge</strong> where everyone
+plays the same board.</p>
+<hr>
+<h2>A Little Background</h2>
+<p>Matching puzzles earned their popularity honestly: they are simple to
+learn, endlessly re-playable, and immediately legible. Number Crush keeps
+those virtues but asks a slightly different question of the player. Instead
+of <em>&quot;which colors line up?&quot;</em> it asks <em>&quot;which numbers relate?&quot;</em> — and that
+small substitution turns idle pattern-matching into light, genuine mental
+arithmetic. It turns out the two impulses fit together rather naturally;
+the eye scans for candidates, and the mind confirms them.</p>
+<p>Because the game relies on numbers rather than color, it is also, almost
+incidentally, <strong>colorblind-friendly</strong> — the information you need lives in
+the digits, not the palette.</p>
+<hr>
+<h2>Why It&#39;s Interesting</h2>
+<ul>
+<li><strong>It sneaks in practice.</strong> Every clear reinforces a numeric relationship
+— a sum, a multiple, a factor — without ever feeling like a worksheet.
+The math is the fun, not a tax on it.</li>
+<li><strong>The hex grid adds depth.</strong> Six neighbors per tile (rather than four)
+means more possible lines and richer board states; there is more to see
+and more to plan.</li>
+<li><strong>Rule variety keeps it fresh.</strong> One core action — draw a line — supports
+a whole family of rules, from simple sums to consecutive runs, so the
+game can grow in difficulty and flavor without adding new controls to
+learn.</li>
+<li><strong>It is honest about difficulty.</strong> Levels ramp gradually — wider value
+ranges, tighter targets, smaller budgets, the occasional obstacle tile —
+and telegraph new mechanics before leaning on them.</li>
+</ul>
+<hr>
+<h2>Who Might Find It Useful</h2>
+<ul>
+<li><strong>Casual puzzle players</strong> who enjoy the match-and-cascade loop but want
+a little more to chew on than color-matching.</li>
+<li><strong>Learners and parents/teachers</strong> looking for arithmetic practice that
+feels like play; mental addition, multiples, and factors all get a
+workout, and the plain-language rules make each level self-explanatory.</li>
+<li><strong>The mathematically curious</strong>, who will appreciate that the challenge
+scales from friendly sums to trickier factor and sequence relationships.</li>
+</ul>
+<p>In short, if you like puzzles and don&#39;t mind (or actively enjoy) a bit of
+arithmetic, Number Crush is aimed squarely at you. It is still early, and
+there is plenty ahead — more rules, more modes, special tiles, and polish —
+but the core idea is simple and, I think, quite satisfying. More soon!</p>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

@@ -43,6 +43,8 @@ export const ENTRY_KEY_ORDER = [
     'category',
     'href',
     'readme',
+    'paper',
+    'demoSeries',
     'video',
     'thumbnail',
     'author',
@@ -52,6 +54,9 @@ export const ENTRY_KEY_ORDER = [
     'repo',
     'seo',
 ] as const;
+
+/** Default relative path checked inside each entry directory for an autodiscovered demo series. */
+export const DEFAULT_DEMO_SERIES_PATH = 'demo/series/index.html';
 export const MANIFEST_VERSION = 1;
 /**
   * Categories recognised by the legacy per-section JSON exports. Entries may
@@ -102,6 +107,9 @@ export interface EntryFile {
     category?: string;
     href?: string;
     readme?: string;
+    paper?: string;
+    /** Autodiscovered from `<dir>/demo/series/index.html` on build if not explicitly set. */
+    demoSeries?: string;
     video?: string;
     thumbnail?: string;
     author?: string;
@@ -189,13 +197,13 @@ export function isExternal(ref: string): boolean {
      return /^[a-z][a-z0-9+.-]*:/i.test(ref) || ref.startsWith('//');
 }
 /**
-  * Resolve an entry's `href`/`readme`/`video` fields (as found in a sidecar or
+  * Resolve an entry's `href`/`readme`/`paper`/`demoSeries`/`video` fields (as found in a sidecar or
   * manifest entry) against `dir`, leaving external URLs untouched.
   */
 export function resolveEntryPaths(
-     entry: Pick<EntryFile, 'href' | 'readme' | 'video'>,
+     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'demoSeries' | 'video'>,
      dir: string,
-): {href?: string; readme?: string; video?: string} {
+): {href?: string; readme?: string; paper?: string; demoSeries?: string; video?: string} {
      const resolve = (ref?: string): string | undefined => {
          if (!ref) return undefined;
          return isExternal(ref) ? ref : resolvePathRef(dir, ref);
@@ -203,6 +211,8 @@ export function resolveEntryPaths(
      return {
          href: resolve(entry.href),
          readme: resolve(entry.readme),
+         paper: resolve(entry.paper),
+         demoSeries: resolve(entry.demoSeries),
          video: resolve(entry.video),
      };
 }
@@ -411,7 +421,7 @@ export function validateEntryFile(entry: unknown, target: string): string[] {
     if (e.order !== undefined && typeof e.order !== 'number') {
         problems.push(`${target}: "order" must be a number`);
     }
-    for (const field of ['href', 'readme', 'video'] as const) {
+    for (const field of ['href', 'readme', 'paper', 'demoSeries', 'video'] as const) {
         if (e[field] !== undefined && typeof e[field] !== 'string') {
             problems.push(`${target}: "${field}" must be a string`);
         }

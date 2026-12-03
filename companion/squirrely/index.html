@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A game about crossing the highway and filling tree hollows, with reactive personality-based traffic." />
+    <title>Squirrely — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/squirrely/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Squirrely — Cognotik Games" />
+    <meta property="og:description" content="A game about crossing the highway and filling tree hollows, with reactive personality-based traffic." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/squirrely/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Squirrely — Cognotik Games" />
+    <meta name="twitter:description" content="A game about crossing the highway and filling tree hollows, with reactive personality-based traffic." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Squirrely","headline":"Squirrely","description":"A game about crossing the highway and filling tree hollows, with reactive personality-based traffic.","url":"https://games.cognotik.com/companion/squirrely/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/squirrely/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/squirrely/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Squirrely","item":"https://games.cognotik.com/companion/squirrely/index.html"}]},{"@type":"VideoObject","name":"Squirrely — demonstration","description":"A game about crossing the highway and filling tree hollows, with reactive personality-based traffic.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_squirrely.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Squirrely</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="squirrely"
+           data-entry-title="Squirrely"
+           data-entry-href="../../games/squirrely/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">SQ</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Squirrely</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/squirrely/index.html"
+             aria-label="Open Squirrely">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="squirrely"
+                  aria-label="Share Squirrely" title="Share Squirrely">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/squirrely" target="_blank" rel="noopener">
+           Simiacryptus/squirrely @ 644c631 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Squirrely demonstration video">
+             <source src="../../videos/demo_squirrely.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A game about crossing the highway and filling tree hollows, with reactive personality-based traffic.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/squirrely/index.html"
+          aria-label="Open Squirrely">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="squirrely">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="squirrely">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-squirrely-panel-overview"
+                  aria-labelledby="pv-squirrely-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/squirrely/README.md"><h1>Squirrely</h1>
+<h2>What is this?</h2>
+<p>Squirrely is a browser-based arcade game about a squirrel trying to survive a highway crossing. You&#39;re not just dodging generic traffic — every car on the road is a &quot;driver&quot; with its own personality and behavior. Your job is simple to state and hard to master: get acorns off the road and stash them safely in one of four tree hollows on the far side, without getting flattened.</p>
+<h2>The idea behind it</h2>
+<p>Classic road-crossing games (think Frogger) treat traffic as a rhythm puzzle — cars move in predictable lanes and you time your hops. Squirrely keeps that hopping, timing-based core, but adds a layer of &quot;reading&quot; the road. Instead of anonymous obstacles, each vehicle color represents a distinct temperament:</p>
+<ul>
+<li><strong>Red</strong> actively hunts you down.</li>
+<li><strong>Yellow</strong> panics and drives erratically.</li>
+<li><strong>Blue</strong> swerves out of its way to avoid you.</li>
+<li><strong>Green</strong> gets aggressive and rages when traffic jams up.</li>
+<li><strong>Purple</strong> simply doesn&#39;t notice you at all.</li>
+<li><strong>White</strong> just drives steady, no surprises.</li>
+</ul>
+<p>This turns the traffic into something you have to psychologically anticipate rather than purely mechanically time. You start reading the road the way you might read personalities in real traffic — &quot;that one&#39;s going to swerve at me,&quot; &quot;that one won&#39;t even see me coming.&quot;</p>
+<p>On top of survival, there&#39;s a light risk/reward foraging loop: acorns are scattered on the road, you can carry up to two in your mouth at once, and you need to ferry them safely to tree hollows to fill them all and complete the level. Smoke bombs are mixed in among the acorns — you can&#39;t bank those for points, but you can drop them as a roadside distraction to throw off pursuing traffic, adding a small tactical option to an otherwise fast, reflexive game.</p>
+<h2>The controls and feel</h2>
+<p>Movement is grid-based hopping (arrow keys or WASD), with a dash move that covers two rows at once for emergency escapes, and a crouch to stay low and cautious. There&#39;s even a taunt button, for players who like living dangerously or just enjoy the flavor. On touchscreens, the same vocabulary of moves maps to swipes, taps, and holds, so it plays naturally on mobile as well as desktop.</p>
+<p>The whole experience is rendered in a lightweight 3D style, giving the road, trees, and vehicles some depth and dimension beyond a flat top-down grid, while keeping the core gameplay simple enough to pick up in seconds.</p>
+<h2>Why it&#39;s interesting</h2>
+<p>Squirrely is a good example of how a small change to a well-worn genre — giving obstacles &quot;personality&quot; instead of pure predictability — can meaningfully change how a game feels to play. It rewards pattern recognition and quick decision-making, but the patterns are dressed up as behavior rather than raw math, which makes the game feel more alive and a bit more mischievous.</p>
+<p>It&#39;s also a nice showcase of squeezing a lot of expressiveness (six distinct traffic behaviors, a carrying/banking mechanic, environmental tools like smoke bombs, multi-input support) out of a compact, browser-playable arcade game — no installs, no accounts, just open a page and start dodging traffic.</p>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Fans of classic arcade road-crossing games looking for a modern twist.</li>
+<li>Casual players who want a quick, replayable browser game with some depth to master.</li>
+<li>Anyone curious about how simple &quot;personality&quot; rules can make simple AI feel more dynamic and readable.</li>
+<li>People who enjoy speedrunning or optimizing risk/reward loops — deciding when to grab a second acorn, when to dash, and when to just get out of the road alive.</li>
+</ul>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ import process from 'node:process';
 import {fileURLToPath} from 'node:url';
 
 import {
+    DEFAULT_DEMO_SERIES_PATH,
     ENTRY_FILENAME,
     ENTRY_KEY_ORDER,
     type EntryFile,
@@ -122,12 +123,15 @@ function toSidecar(entry: ManifestEntry): EntryFile {
         ...entry,
         href: rebase(entry.href),
         readme: rebase(entry.readme),
+        paper: rebase(entry.paper),
+        demoSeries: rebase(entry.demoSeries),
         video: rebase(entry.video),
     };
     // Derived on every build — never persisted unless explicitly asked for.
     delete out.dir;
     delete out.source;
     if (!KEEP_REPO) delete out.repo;
+    if (out.demoSeries === DEFAULT_DEMO_SERIES_PATH) delete out.demoSeries;
     // `order` defaults to MAX_SAFE_INTEGER in the manifest; that is a
     // sentinel for "unset", not a real value worth writing back.
     if (out.order === Number.MAX_SAFE_INTEGER) delete out.order;

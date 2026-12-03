@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory." />
+    <title>Marching Orders — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/marching-orders/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Marching Orders — Cognotik Games" />
+    <meta property="og:description" content="A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/marching-orders/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marching Orders — Cognotik Games" />
+    <meta name="twitter:description" content="A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Marching Orders","headline":"Marching Orders","description":"A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory.","url":"https://games.cognotik.com/companion/marching-orders/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/marching-orders/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/marching-orders/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Marching Orders","item":"https://games.cognotik.com/companion/marching-orders/index.html"}]},{"@type":"VideoObject","name":"Marching Orders — demonstration","description":"A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_marching_orders.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Marching Orders</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="marching-orders"
+           data-entry-title="Marching Orders"
+           data-entry-href="../../games/marching-orders/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">MO</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Marching Orders</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/marching-orders/index.html"
+             aria-label="Open Marching Orders">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="marching-orders"
+                  aria-label="Share Marching Orders" title="Share Marching Orders">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/marching-orders" target="_blank" rel="noopener">
+           Simiacryptus/marching-orders @ e74b2cf ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Marching Orders demonstration video">
+             <source src="../../videos/demo_marching_orders.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives. Plan your strategy with signs, crates, and various troop types to overcome obstacles and achieve victory.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/marching-orders/index.html"
+          aria-label="Open Marching Orders">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="marching-orders">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="marching-orders">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-marching-orders-panel-overview"
+                  aria-labelledby="pv-marching-orders-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/marching-orders/README.md"><h1>Marching Orders</h1>
+<p><em>A siege you don&#39;t fight — you steer.</em></p>
+<h2>What is this?</h2>
+<p>Marching Orders is a browser-based puzzle game about commanding a column of
+alien soldiers as they march, blindly and relentlessly, into a fortified
+tower. You never take direct control of a single trooper. Instead, you shape
+the environment around them — planting signs, dropping equipment crates,
+digging through walls, assigning special jobs to individuals — and watch the
+consequences ripple through the whole marching mass.</p>
+<p>If you&#39;ve ever played <em>Lemmings</em>, the idea will feel familiar: a stream of
+simple-minded creatures pours into the level and does exactly one thing
+(march forward, turn at walls, fall off ledges) until you intervene. Your job
+is to turn that mindless stampede into a coordinated assault, using a small
+toolkit and a limited number of troops, before your reinforcements run out or
+the clock does.</p>
+<h2>A quick tour of the screen</h2>
+<ul>
+<li><strong>The diorama.</strong> The game world is a chunky, blocky landscape — think
+voxels, like a stripped-down Minecraft — rendered in 3D. You can orbit the
+camera around it, pan, and zoom, or snap to a clean isometric view for a
+more puzzle-board feel.</li>
+<li><strong>The drop pod.</strong> This is where your troops enter the level. They spawn at
+a steady rate and immediately start marching in whatever direction the pod
+faces.</li>
+<li><strong>The column.</strong> Your soldiers walk forward automatically, turn around when
+they hit something too tall to climb, step over small ledges, and fall
+(sometimes fatally) off high edges. They&#39;ll fight anything hostile they
+bump into. Left alone, this behavior alone often isn&#39;t enough to win.</li>
+<li><strong>Crates.</strong> Equipment left on the ground that the first troops to walk over</li>
+<li><strong>Signs.</strong> Small planted markers that redirect the flow of the column.
+An <strong>arrow</strong> sign sends every troop that steps on it the way it points; a
+<strong>fan</strong> sign spreads the column over three lanes (and funnels it back onto
+one lane when approached from the other side); a <strong>forward</strong> sign
+straightens out troops that cross it sideways; a <strong>blocker</strong> turns them
+back. Every sign is a single rotatable placement (Q, the mouse wheel or the
+rotate button), and while you aim it a ghost of the sign with a ground
+arrow — or a funnel, for the fan — shows exactly which way the troops will
+go. This is your main lever for &quot;programming&quot; the crowd&#39;s path without
+controlling anyone individually.</li>
+<li><strong>Enemy columns.</strong> Levels can also field enemy drop pods whose troops march
+just like yours — following their own signs and crates — and fight your
+column wherever the two meet.
+it will automatically pick up — rifles, pickaxes, ladders. Equipping troops
+this way permanently changes what they can do (dig through walls, climb
+vertical faces, fight at range). A <strong>bridge</strong> kit lays planks over trenches
+and pits instead of dropping in. Support kits round the toolbox out: a
+<strong>medic</strong> kit heals wounded comrades in range automatically, <strong>grenades</strong>
+are lobbed at anything hostile in a band ahead, <strong>armor</strong> soaks up half of
+every hit until it is spent, and a <strong>parachute</strong> turns a fatal drop into a
+soft landing. Most kits take a troop&#39;s single equipment slot, but armor and
+parachutes stack on top of whatever it already carries — and every number
+behind them (charges, ranges, mitigation, which kits stack) is a per-level
+rule.</li>
+<li><strong>Roles.</strong> A handful of troops can be pulled aside and given a special job —
+such as becoming a builder who constructs stairways, changing how the whole</li>
+<li><strong>Guards.</strong> The tower isn&#39;t empty. Sentries, turrets, and grenadiers defend
+it, and your column will need to fight, avoid, or route around them.</li>
+<li><strong>The objective.</strong> Most levels simply ask you to get a certain number of
+troops to a marked room. Win, and the siege is over. Run out of troops
+first, and it isn&#39;t.</li>
+</ul>
+<p>There&#39;s also a built-in <strong>level designer</strong> — a mode where you can build your
+own towers, place guards, enemy pods, signs and crates for either side (a
+Player / Enemy team selector works like a paint), tune the difficulty, and
+share the result as a link others can open and play immediately, with no
+installation or file-sharing required.
+The designer also hosts a <strong>parametric level builder</strong>: pick a seed, a
+difficulty (0–10), how many obstacle segments the approach should have and
+how wide the corridor is — and, if you like, how many troops you get, how
+many enemy pods cross the yard and how big their columns are, how many
+guards hold the keep and how many rifle crates the enemy finds (anything
+left on <em>auto</em> follows the difficulty) — press <em>Generate</em>, and a complete
+level appears — walls to dig or ladder over, trenches, spike fields that
+force you to steer the column, enemy patrols, turret pillars and a
+garrisoned stone keep with the vault — with a toolkit budget sized to what
+was placed. Every level also carries a set of tunable <strong>rules</strong> — troop and
+guard hit points, pickaxe and ladder charges, rifle range, crate capacity —
+that the designer exposes next to the fall and time limits. Generation is
+deterministic, and the same builder produces the game&#39;s <strong>campaign</strong>: a
+standard progression of twelve levels that ramps up in length and
+difficulty. Press <strong>C</strong> (or open <code>?campaign=N</code>) to play it; after a win the
+end card offers the next level (<strong>N</strong>). Any campaign level can be loaded
+into the designer, tweaked and shared like a hand-made one.
+Generators are pluggable: besides the siege corridor there is an open
+<strong>arena</strong> and a <strong>maze</strong> — a labyrinth with trapped dead ends, mud on the
+route and enemy patrols marching up and down its straights on their own
+signs — and <code>docs/generators.md</code> explains how to add another.
+For hand-authored or machine-generated levels there is also a <strong>command-line
+level tool</strong> (<code>node scripts/level-tool.mjs levels/</code>, Node 18+, no dependencies):
+it validates level JSON strictly against the documented schema, checks that
+every entity stands somewhere sensible and that the vault is reachable with the
+tools the level hands out, and prerenders isometric and top-down PNG thumbnails
+of every level (and of the campaign with <code>--campaign</code>).</p>
+<h2>Where this idea comes from</h2>
+<p>The design draws directly on the classic &quot;indirect control&quot; puzzle genre
+popularized by <em>Lemmings</em> in the early 1990s, crossed with the terrain-driven
+problem solving of tower-defense and siege games. The twist here is doing it
+in a fully 3D, editable voxel world rather than a fixed 2D side-view — so
+walls can be dug through, ladders built, and the battlefield reshaped in ways
+that change the puzzle as you play it.</p>
+<p>It&#39;s a small, self-contained hobby project: a single web page, no installs,
+no accounts, playable directly in a browser.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Puzzles about crowds, not individuals.</strong> Instead of &quot;move this one
+character to that spot,&quot; the challenge is &quot;shape the rules so that <em>this
+whole group</em> ends up in the right place.&quot; It rewards thinking in terms of
+flow, chokepoints, and cascading consequences rather than direct
+manipulation — a different kind of problem-solving than most action or
+strategy games ask for.</li>
+<li><strong>A destructible, buildable battlefield.</strong> Because the world is made of
+voxels, walls can be tunneled through, ladders erected, and terrain
+permanently altered mid-level. The environment is not just a backdrop; it&#39;s
+part of the puzzle, and part of the toolkit.</li>
+<li><strong>Build your own siege.</strong> The included level editor means the game isn&#39;t
+just something to play — it&#39;s something to design with. You can build a
+tower, defend it however you like, and hand a single link to a friend to
+see if they can crack it.</li>
+<li><strong>Small and approachable.</strong> There&#39;s no large campaign or grind — it&#39;s a
+compact, readable slice of a larger idea, closer in spirit to a tightly
+scoped puzzle toy than a AAA production.</li>
+</ul>
+<h2>Who might enjoy it</h2>
+<ul>
+<li>Fans of <em>Lemmings</em>, tower-defense games, or other &quot;indirect control&quot; puzzle
+genres who want to see the idea reimagined in 3D.</li>
+<li>People who enjoy level editors and homemade puzzle design as much as
+playing the puzzles themselves.</li>
+<li>Anyone curious about voxel-based games and terrain destruction, but who
+wants something bite-sized rather than an open-world survival game.</li>
+<li>Puzzle enthusiasts looking for something that rewards planning and
+systems-thinking over reflexes.</li>
+<li>Developers and hobbyists interested in browser-based 3D games as a genre
+of small, shareable, link-based experiences — no downloads, no installs,
+just a URL.
+group can move through the level. Right-click a builder to pause it and keep
+its planks for later; right-click again to resume.</li>
+<li><strong>Terrain.</strong> Dirt can be dug, stone cannot, spikes kill, and <strong>mud</strong> slows
+every troop that wades through it — both yours and the enemy&#39;s.</li>
+</ul>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

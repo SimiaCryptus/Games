@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. Visit the sister site ↗ ." />
+    <title>The Arcade of Life — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/arcade-of-life/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="The Arcade of Life — Cognotik Games" />
+    <meta property="og:description" content="A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. Visit the sister site ↗ ." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/arcade-of-life/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Arcade of Life — Cognotik Games" />
+    <meta name="twitter:description" content="A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. Visit the sister site ↗ ." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"The Arcade of Life","headline":"The Arcade of Life","description":"A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. Visit the sister site ↗ .","url":"https://games.cognotik.com/companion/arcade-of-life/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/arcade-of-life/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://aol.cognotik.com"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"The Arcade of Life","item":"https://games.cognotik.com/companion/arcade-of-life/index.html"}]},{"@type":"VideoObject","name":"The Arcade of Life — demonstration","description":"A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. Visit the sister site ↗ .","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/arcade-of-life.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>The Arcade of Life</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="arcade-of-life"
+           data-entry-title="The Arcade of Life"
+           data-entry-href="https://aol.cognotik.com">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">AL</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">The Arcade of Life</h1>
+            
+          </div>
+          <a class="modal-launch" href="https://aol.cognotik.com" target="_blank" rel="noopener"
+             aria-label="Open The Arcade of Life">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="arcade-of-life"
+                  aria-label="Share The Arcade of Life" title="Share The Arcade of Life">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/SimiaCryptus/Arcade_of_Life" target="_blank" rel="noopener">
+           SimiaCryptus/Arcade_of_Life @ b6ca16c ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="The Arcade of Life demonstration video">
+             <source src="../../videos/arcade-of-life.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. <a href="https://aol.cognotik.com/" target="_blank" rel="noopener">Visit the sister site ↗</a>.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="https://aol.cognotik.com" target="_blank" rel="noopener"
+          aria-label="Open The Arcade of Life">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="arcade-of-life">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="arcade-of-life">
+      <div class="pv-tablist" role="tablist" aria-label="The Arcade of Life sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-arcade-of-life-tab-overview"
+                        aria-controls="pv-arcade-of-life-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-arcade-of-life-tab-demo-series"
+                        aria-controls="pv-arcade-of-life-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-arcade-of-life-panel-overview"
+                  aria-labelledby="pv-arcade-of-life-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/aol/INTRO.md"><h1><img src="../../games/aol/og-image.png" alt="🕹️ The Arcade of Life"></h1>
+<blockquote>
+<p><strong>A browser-based arcade where Conway&#39;s Game of Life stops being a screensaver and starts fighting back.</strong></p>
+</blockquote>
+<p>A small arcade of games built entirely on
+cellular automata — Conway&#39;s Game of Life and many other rulesets. The premise is simple to
+state and surprisingly deep to play: you draw living patterns, they evolve according to a handful of
+neighbor-counting rules, and those evolving structures become your defenses against waves of incoming
+&quot;missiles&quot; that are themselves nothing more than gliders.</p>
+<hr>
+<h2>What It Is</h2>
+<p>At its heart, the Arcade of Life is a collection of games that share one unusual engine. Instead of scripted
+enemies and hand-authored physics, everything on screen — your defenses, the enemy missiles, the chaos in
+between — obeys the same simple, deterministic rules of a cellular automaton. You don&#39;t so much <em>command</em>
+your defenses as <em>plant</em> them, then watch what grows.</p>
+<p>There are a few ways to play:</p>
+<ul>
+<li><strong>Missile Defender</strong> — Enemy gliders descend on your cities; you draw cells of life to intercept them. A
+simple horizontal line, it turns out, evolves into a spreading wave that can knock down several missiles
+at once.</li>
+<li><strong>Space Invaders</strong> — The classic, reimagined. Your cursor is pre-loaded with a glider; fire it upward,
+and glider and invader annihilate on contact.</li>
+<li><strong>Tower Defense</strong> — A slower, puzzle-flavored mode where placement matters more than reflexes. You lay
+down barriers and fire tiles, commit, and then watch your plan hold or crumble.</li>
+<li><strong>Fire Line</strong> — Not really a game at all, but a spectacle: two banks of glider guns firing across a line
+of fire tiles, evolving into a battlefield you can simply sit back and watch.</li>
+</ul>
+<p><img src="../../games/aol/screenshot/missile_defense.png" alt="Missile Defense"></p>
+<hr>
+<h2>A Little Background</h2>
+<p>For the unfamiliar: <strong>Conway&#39;s Game of Life</strong> is not a game in the usual sense — it has no players and no
+goals. It&#39;s a grid of cells, each alive or dead, that updates in lockstep according to three rules:</p>
+<ul>
+<li>A dead cell with exactly <strong>three</strong> living neighbors comes to life.</li>
+<li>A living cell with <strong>two or three</strong> neighbors survives.</li>
+<li>Everything else dies, of loneliness or overcrowding.</li>
+</ul>
+<p>From those three rules emerges an astonishing menagerie: stable blocks that sit still forever, oscillators
+that blink in place, and — most famously — <strong>gliders</strong>, small arrangements of cells that march diagonally
+across the grid indefinitely. Mathematician John Conway devised this in 1970; it has fascinated people ever
+since precisely because so much complexity falls out of so little.</p>
+<p>What this project does is take that &quot;screensaver&quot; and give it stakes. The gliders that hobbyists have
+admired for fifty years become the missiles you&#39;re trying to shoot down. The patterns you&#39;d normally place
+just to see what happens become your artillery.</p>
+<pre><code>. ■ .        . . ■        . . .        . . .
+. . ■   →    ■ . ■   →    . ■ ■   →    ■ . ■   → (and on it travels, shifted)
+■ ■ ■        . ■ ■        ■ ■ .        . . ■
+                   The glider — your missile.
+</code></pre>
+<hr>
+<h2>Why It&#39;s Interesting</h2>
+<p>A few reasons this turned out to be more rewarding to build — and, I hope, to play — than I first expected:</p>
+<ol>
+<li><p><strong>Emergence you can steer.</strong> In ordinary games you fight the designer&#39;s intentions. Here you&#39;re
+negotiating with a mathematical system that doesn&#39;t know you exist. A defense that looks solid can
+collapse into noise a few generations later; a careless scribble can bloom into exactly the wave you
+needed. Learning to <em>aim</em> an emergent process is a genuinely different skill.</p>
+</li>
+<li><p><strong>Fifty-plus rulesets, one interface.</strong> Conway&#39;s B3/S23 is only the default. Switch to <strong>HighLife</strong> and
+patterns start self-replicating; switch to <strong>Seeds</strong> and everything detonates into explosive growth;
+switch to <strong>Life Without Death</strong> and your defenses become permanent fortifications. Each ruleset is,
+in effect, a different physics — and the same drawing you make behaves like a different weapon under
+each one.</p>
+</li>
+<li><p><strong>It&#39;s a playground as much as a game.</strong> Beyond the arcade modes there&#39;s a <strong>Pattern Zoo</strong> — a
+searchable library of hundreds of documented Life patterns, from humble blinkers to Gosper&#39;s famous
+glider gun — and a <strong>Level Designer</strong> for building and sharing your own scenarios. You can just as
+easily use the whole thing as a sandbox for watching cellular automata do their thing.</p>
+</li>
+</ol>
+<p><img src="../../games/aol/screenshot/pattern_zoo.png" alt="Pattern Zoo"></p>
+<ol start="4">
+<li><strong>No install, no accounts, no friction.</strong> It runs in a browser, works offline once loaded, and asks
+nothing of you. Open it and play.</li>
+</ol>
+<hr>
+<h2>The Interface, Briefly</h2>
+<p>You interact with the world mostly by drawing. A small toolbox lets you lay down cells freehand, in lines,
+as rectangles and ellipses, as flood-fills, or by stamping a ready-made pattern from the library. Different
+&quot;inks&quot; behave differently:</p>
+<ul>
+<li><strong>Defense</strong> and <strong>Enemy</strong> ink are living cells that evolve under the active rules.</li>
+<li><strong>Barrier</strong> ink is inert — a static wall that never changes and blocks the spread of life.</li>
+<li><strong>Fire</strong> ink is a permanently-alive cell that acts as a persistent hazard.</li>
+</ul>
+<p>You pause, step generation-by-generation to study what&#39;s unfolding, speed the simulation up or slow it to
+a cinematic crawl, zoom, pan, and (on a phone) pinch and drag. The controls are conventional enough that
+you&#39;ll rarely need to think about them; the interesting decisions all happen in <em>what you draw</em> and <em>which
+rules you draw it under</em>.</p>
+<p><img src="../../games/aol/screenshot/level_designer.png" alt="Level Designer"></p>
+<hr>
+<h2>Who Might Find This Useful</h2>
+<p>I built this for the joy of it, but a few audiences may get more than idle fun out of it:</p>
+<ul>
+<li><strong>The simply curious</strong> — anyone who has ever watched a Game of Life animation and wondered what it would
+feel like to <em>use</em> those patterns will find an approachable way in.</li>
+<li><strong>Students and educators</strong> — it&#39;s a hands-on introduction to emergence, determinism, and cellular
+automata that rewards experimentation over lecture. Comparing the same pattern across Conway, HighLife,
+and Seeds teaches more about rulesets than any table could.</li>
+<li><strong>Life enthusiasts</strong> — the Pattern Zoo draws on the community-documented LifeWiki dataset, so the
+spaceships, oscillators, guns, and methuselahs you already know are all here to deploy.</li>
+<li><strong>Tinkerers</strong> — the level designer and exotic rulesets (hexagonal and triangular grids, history-aware
+and probabilistic engines) offer a lot of room to explore well past the arcade premise.</li>
+</ul>
+<hr>
+<h2>A Candid Note</h2>
+<p>This began as a personal investigation into whether cellular automata could carry a real game loop, and
+grew into something more substantial along the way. Some rulesets make for elegant, readable play; others
+devolve into beautiful mush that&#39;s more fun to watch than to win. That variance is, I think, part of the
+charm — you&#39;re never entirely in control, and that&#39;s rather the point. Your mileage may vary, and I&#39;d
+genuinely like to hear where it takes you.</p>
+<hr>
+<h2>Getting Started</h2>
+<p>Open the game in any modern browser — visit <strong><a href="https://aol.cognotik.com">https://aol.cognotik.com</a></strong> — and
+start drawing. On desktop you can install it as an app; on mobile, add it to your home screen. It works
+fully offline once loaded.</p>
+<p>Enjoy — and remember, every defense pattern you draw is, in a small way, alive. Treat it well. 🌱</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-arcade-of-life-panel-demo-series"
+                  aria-labelledby="pv-arcade-of-life-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/aol/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="The Arcade of Life — Narrated Demo Series"
+              data-src="../../games/aol/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../marching-orders/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MO</span>
+              <h3>Marching Orders</h3>
+            </div>
+            <p>A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives.…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

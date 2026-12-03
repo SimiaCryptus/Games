@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A Minecraft-inspired implementation of Minesweeper extended into 3D." />
+    <title>MineMiner — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/mineminer/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="MineMiner — Cognotik Games" />
+    <meta property="og:description" content="A Minecraft-inspired implementation of Minesweeper extended into 3D." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/mineminer/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MineMiner — Cognotik Games" />
+    <meta name="twitter:description" content="A Minecraft-inspired implementation of Minesweeper extended into 3D." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"MineMiner","headline":"MineMiner","description":"A Minecraft-inspired implementation of Minesweeper extended into 3D.","url":"https://games.cognotik.com/companion/mineminer/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/mineminer/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/mineminer/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"MineMiner","item":"https://games.cognotik.com/companion/mineminer/index.html"}]},{"@type":"VideoObject","name":"MineMiner — demonstration","description":"A Minecraft-inspired implementation of Minesweeper extended into 3D.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_mineminer.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>MineMiner</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="mineminer"
+           data-entry-title="MineMiner"
+           data-entry-href="../../games/mineminer/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">MM</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">MineMiner</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/mineminer/index.html"
+             aria-label="Open MineMiner">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="mineminer"
+                  aria-label="Share MineMiner" title="Share MineMiner">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/mineminer" target="_blank" rel="noopener">
+           Simiacryptus/mineminer @ 0cc5d85 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="MineMiner demonstration video">
+             <source src="../../videos/demo_mineminer.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A Minecraft-inspired implementation of Minesweeper extended into 3D.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/mineminer/index.html"
+          aria-label="Open MineMiner">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="mineminer">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="mineminer">
+      <div class="pv-tablist" role="tablist" aria-label="MineMiner sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-mineminer-tab-overview"
+                        aria-controls="pv-mineminer-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-mineminer-tab-demo-series"
+                        aria-controls="pv-mineminer-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-mineminer-panel-overview"
+                  aria-labelledby="pv-mineminer-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/mineminer/README.md"><h1>MineMiner</h1>
+<p><strong>Minesweeper, but you can walk around inside it.</strong></p>
+<h2>What is this?</h2>
+<p>MineMiner takes the classic tile-flipping puzzle everyone has played at least once — the
+grey grid, the numbers, the mines, the satisfying cascade when you clear a big empty patch —
+and turns it into a physical, three-dimensional vault you explore in your browser. Instead of
+flipping flat tiles, you&#39;re a miner striking real stone blocks with a pickaxe. Instead of a
+number simply appearing, the block shatters, dust flies, and a glowing translucent digit is
+left hovering in the empty space where the block used to be — a permanent ghost you can read
+from any angle as you orbit or walk through the vault you&#39;ve carved out.</p>
+<p>The board can be one layer deep (which plays exactly like traditional Minesweeper), or many
+layers stacked on top of each other — the default vault is an 8×8×8 cube with 30 mines. In the
+deeper vaults, a single number can be warning you about mines above you, below you, or
+diagonally through the block corner — up to 26 neighbouring cells instead of the familiar 8.
+Reading those numbers well is the whole game.</p>
+<p>The blocks need not even be cubes. The vault can be tiled with hexagonal prisms, rhombic
+dodecahedra or truncated octahedra instead — space-filling shapes with 20, 18 or 14
+neighbours and their own mix of face-, edge- and corner-touching cells. Every shape, size and
+mine count is set from the settings panel; there is no fixed level list.</p>
+<h2>The idea in brief</h2>
+<p>Minesweeper survives because it&#39;s really a logic puzzle wearing a minimal, almost incidental
+skin. MineMiner asks: what happens if you take that same logic puzzle and give it a <em>body</em> —
+a floor, a ceiling, dust, sound, gravity, a camera you can spin and walk with? The numbers
+don&#39;t disappear once solved; they stay behind as glowing markers, so a cleared vault becomes
+a kind of readable hologram of its own solution, something you can look back at and admire or
+double-check.</p>
+<p>Marking a suspected mine also does something new here: it makes that block <em>safe to strike</em>.
+A correctly marked mine gets defused rather than detonated when you hit it, and an incorrectly
+marked block just gets cleared with a small penalty. This turns flagging from a passive note
+into an active decision with real stakes — commit to your read of the board, and you get a
+safety net; commit wrongly too often and it costs you.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Familiar rules, new geometry.</strong> If you already know Minesweeper, you already know how to
+play — but the third dimension changes the texture of the puzzle completely. Numbers become
+denser, ambiguous, and genuinely difficult to parse at first, then click into place once
+you learn to think in shells and layers instead of rows and columns.<ul>
+<li><strong>Familiar rules, new tilings.</strong> Swap the cubes for hexagonal prisms, rhombic dodecahedra
+or truncated octahedra and the same numbers describe a different neighbourhood: fewer
+cells, differently arranged, some touching only along an edge or at a single vertex — and
+you decide how much those count for (1, ½ or nothing).</li>
+</ul>
+</li>
+<li><strong>The board remembers itself.</strong> Every number you&#39;ve ever uncovered stays visible as a soft
+glowing marker. You&#39;re not solving a puzzle that vanishes as you go — you&#39;re excavating a
+structure that keeps a visual record of your reasoning, layer by layer.</li>
+<li><strong>Two ways to look at the same problem.</strong> You can hover above the vault in an orbiting
+&quot;diorama&quot; view to read the whole board like a puzzle on paper, or drop down to a first-person
+walking view once you&#39;ve tunnelled out a pocket, and inspect the same information as if you
+were standing inside it. Neither view is strictly better — they&#39;re different lenses on the
+same logic.</li>
+<li><strong>Cascades become spectacle.</strong> Clearing a big empty pocket in classic Minesweeper is a nice
+little flood-fill animation. In three dimensions, that same cascade ripples outward as an
+actual chain reaction tunnelling through the rock, shell by shell, with sound and dust — a
+small, satisfying payoff for good deduction.</li>
+<li><strong>No coin flips.</strong> When the numbers genuinely can&#39;t tell you whether a block is a mine, your
+action <em>decides</em>: mark it and the vault collapses into a valid world where that block is the
+mine; strike it and the vault collapses into a valid world where it is safe (&quot;quantum grace&quot;).
+Anything the numbers prove stays exactly as proven; blind digging is covered too, as long as
+some block no number has seen yet can take the mine instead. How much of this you get is up to
+you: <em>quantum lives</em> are a budget of collapses (0 … ∞) that is spent before your ordinary lives,
+so you can play with a safety net, with exactly two miracles, or with none at all. Every collapse
+is counted — a flawless, fully deduced clear is still the thing to aim for.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Anyone who already likes Minesweeper and wants to see how far the underlying puzzle can be
+stretched without changing its core rules.</li>
+<li>Puzzle players who enjoy spatial reasoning — the kind of person who likes block-based logic
+games, 3D chess variants, or voxel puzzles.</li>
+<li>People who enjoy &quot;diorama&quot; games — small self-contained worlds you can orbit, inspect, and
+slowly take apart, rather than large open worlds to run around in.</li>
+<li>Casual players looking for something with the same short-session, pick-up-and-play appeal
+as classic Minesweeper, but with more visual and tactile feedback to enjoy along the way.</li>
+<li>Anyone curious about accessible ways of taking a two-dimensional idea and asking &quot;what
+would this feel like with one more axis?&quot;</li>
+</ul>
+<p>You don&#39;t need any special hardware or account to play — it runs directly in a modern web
+browser. Just open it, start striking blocks, and see how far into the vault you can dig
+before your judgement (or your luck) runs out.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-mineminer-panel-demo-series"
+                  aria-labelledby="pv-mineminer-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/mineminer/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="MineMiner — Narrated Demo Series"
+              data-src="../../games/mineminer/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../marching-orders/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MO</span>
+              <h3>Marching Orders</h3>
+            </div>
+            <p>A Lemmings-inspired voxel siege game where you control troops that march, turn, step, and fall to reach objectives.…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

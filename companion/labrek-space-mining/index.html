@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart." />
+    <title>Labrek Space Mining — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/labrek-space-mining/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Labrek Space Mining — Cognotik Games" />
+    <meta property="og:description" content="A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/labrek-space-mining/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Labrek Space Mining — Cognotik Games" />
+    <meta name="twitter:description" content="A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Labrek Space Mining","headline":"Labrek Space Mining","description":"A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart.","url":"https://games.cognotik.com/companion/labrek-space-mining/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/labrek-space-mining/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/labrek-space-mining/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Labrek Space Mining","item":"https://games.cognotik.com/companion/labrek-space-mining/index.html"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Labrek Space Mining</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="labrek-space-mining"
+           data-entry-title="Labrek Space Mining"
+           data-entry-href="../../games/labrek-space-mining/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">LS</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Labrek Space Mining</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/labrek-space-mining/index.html"
+             aria-label="Play Labrek Space Mining">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="labrek-space-mining"
+                  aria-label="Share Labrek Space Mining" title="Share Labrek Space Mining">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/labrek-space-mining" target="_blank" rel="noopener">
+           Simiacryptus/labrek-space-mining @ d703561 ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/labrek-space-mining/index.html"
+          aria-label="Play Labrek Space Mining">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="labrek-space-mining">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="labrek-space-mining">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-labrek-space-mining-panel-overview"
+                  aria-labelledby="pv-labrek-space-mining-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/labrek-space-mining/README.md"><h1>Labrek Space Mining</h1>
+<p><em>&quot;The asteroid is a ship you didn&#39;t build — and it doesn&#39;t want to be one.&quot;</em></p>
+<p>Labrek is a browser-based engineering sandbox about working on a small, spinning asteroid. You land a handful of robots on a real-feeling rock, anchor yourself to it, dig into it, process what you find, and eventually try to turn the rock itself into a spacecraft and steer it onto a new orbit.</p>
+<p>There is nothing to install and no account to make. It runs in a current desktop browser.</p>
+<hr>
+<h2>The Idea</h2>
+<p>Most space games treat asteroids as scenery or as piles of ore. Labrek treats them as what they are: loose, fragile, weakly bound heaps of rubble in near-weightlessness.</p>
+<p>The central rule is that <strong>physics is the game</strong>. Nothing happens because a script says so. If something happens, it is because of mass, gravity, force, friction or heat.</p>
+<ul>
+<li>Every chunk of rock has mass, and every chunk pulls on every other chunk.</li>
+<li>Every push has an equal push back. Drilling shoves the drill and the robot. Firing an engine shoves the rock it is bolted to.</li>
+<li>Rock is held together by cohesion and friction, and each connection has a limit. Exceed it and the connection fails.</li>
+</ul>
+<p>The famous example is the game&#39;s core lesson. Bolt a big chemical rocket onto a rubble pile and fire it, and the pile comes apart around the engine. Build a strong frame, anchor it with drilled pitons, wrap the body in a cable net to spread the load, and the same engine can push the whole asteroid.</p>
+<hr>
+<h2>Background</h2>
+<p>Asteroids are real engineering targets. Many are &quot;rubble piles&quot;: loose collections of boulders and dust held together mostly by their own faint gravity and by friction. Their gravity is tiny. On a body about 100 metres across, escape speed is only a few centimetres per second. A robot that hops too hard simply leaves forever.</p>
+<p>Many asteroids also spin, and some tumble. A spinning body can shed material from its equator if it turns too fast. Lopsided, wobbling, reshaped bodies are normal, not special cases.</p>
+<p>Labrek stays in the realistic energy range of roughly the year 2080: chemical rockets, ion engines, solar power, small reactors, robots and mass drivers (electric rail guns that throw rock pellets). It deliberately avoids made-up physics, so what you learn about microgravity, spin and structure carries over to the real thing.</p>
+<hr>
+<h2>How It Plays</h2>
+<ol>
+<li><strong>Survey.</strong> Read the report on your asteroid: mass, size, spin period, how close it is to flying apart, and what it is made of.</li>
+<li><strong>Land and anchor.</strong> Touch down gently, then fix yourself to the surface with pitons, nets and clamps.</li>
+<li><strong>Power up.</strong> Deploy solar wings and later a reactor with radiators.</li>
+<li><strong>Extract.</strong> Drill and scoop. Dust is a hazard, and digging can trigger landslides or collapse.</li>
+<li><strong>Process.</strong> Sinter regolith into solid blocks, pull volatiles from ice, refine metal.</li>
+<li><strong>Build.</strong> Print frames, mounts and more robots.</li>
+<li><strong>Push.</strong> Apply thrust with mass drivers, ion engines or rockets, without exceeding what the structure can carry.</li>
+<li><strong>Steer.</strong> Hit the mission&#39;s target orbit, spin rate or structural goal.</li>
+</ol>
+<p>Time warp lets slow, months-long pushes finish in minutes of real play.</p>
+<h3>Missions</h3>
+<p>Eight short missions teach one idea each, plus a free sandbox.</p>
+<table>
+<thead>
+<tr>
+<th>Mission</th>
+<th>What it teaches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First Touch</td>
+<td>Microgravity and escape speed</td>
+</tr>
+<tr>
+<td>Dust Bowl</td>
+<td>Reaction forces and avalanches</td>
+</tr>
+<tr>
+<td>Big Rocket</td>
+<td>Spreading load across a structure</td>
+</tr>
+<tr>
+<td>Slow Push</td>
+<td>Mass drivers and patience</td>
+</tr>
+<tr>
+<td>Despin</td>
+<td>Spin, inertia and where to apply torque</td>
+</tr>
+<tr>
+<td>Wake the Comet</td>
+<td>Heat, ice and outgassing jets</td>
+</tr>
+<tr>
+<td>Split Decision</td>
+<td>Using fracture deliberately</td>
+</tr>
+<tr>
+<td>Iron Ship</td>
+<td>The full construction stack</td>
+</tr>
+</tbody></table>
+<p>There is no grind. Unlocks exist to introduce concepts in a sensible order, and the sandbox has everything available.</p>
+<hr>
+<h2>The Interface</h2>
+<p>The layout is clean and minimal, and keyboard friendly.</p>
+<ul>
+<li><strong>Centre:</strong> the 3D view. Orbit around a selected object, follow it, or fly freely. The direction of the Sun is always marked.</li>
+<li><strong>Left panel:</strong> the build palette of modules, bonds and robots, with tooltips showing mass, power and strength limits. (The current prototype shows a small set of test actions: mount an engine, spin the body up, throw a boulder, make a dust burst.)</li>
+<li><strong>Right panel:</strong> an inspector for whatever you select. It shows mass, spin versus breakup spin, escape speed, stock, and power and heat.</li>
+<li><strong>Top bar:</strong> mission objective, a small diagram of your orbit against the target, and the time and warp level. A seed, asteroid class, size and a gravity multiplier let you generate your own rock.</li>
+<li><strong>Bottom bar:</strong> an event log of fractures, jets and lost robots. Click an entry to jump to it.</li>
+</ul>
+<h3>Seeing why things break</h3>
+<p>Overlays make the physics readable:</p>
+<ul>
+<li><strong>1</strong> material</li>
+<li><strong>2</strong> stress on every connection, from green to red</li>
+<li><strong>3</strong> which way &quot;downhill&quot; really points once gravity and spin are combined</li>
+<li><strong>4</strong> velocities</li>
+<li><strong>5</strong> temperature</li>
+<li><strong>6</strong> the body&#39;s rotation axes</li>
+</ul>
+<p>Before committing to a burn, a &quot;will it hold?&quot; preview predicts which connections would fail. A burn planner shows expected velocity change, torque and safety margin.</p>
+<p>Other controls: <strong>Space</strong> pause, <strong>,</strong> and <strong>.</strong> slow down or speed up time, <strong>F</strong> focus the selection, <strong>B</strong> build mode, <strong>WASD</strong> drive a selected robot.</p>
+<p>Accessibility options include a colourblind-safe stress palette, adjustable UI size and reduced camera shake.</p>
+<hr>
+<h2>Why It Is Interesting</h2>
+<ul>
+<li><strong>Failure is content.</strong> Fragmentation, spin-up, avalanches, outgassing jets and robots flung into space are the main drama, and you can always inspect the cause.</li>
+<li><strong>Real numbers, real feel.</strong> Gravity is a thousandth of a thousandth of Earth&#39;s. Things drift, tumble and precess. Spinning bodies wobble and flip the way real ones do.</li>
+<li><strong>Everything is connected.</strong> Mining changes mass and balance, which changes spin, which changes loads on your anchors.</li>
+<li><strong>Hands-on engineering.</strong> You place, anchor, fire and fix. Robots handle local chores but do not plan your base for you.</li>
+<li><strong>Repeatable.</strong> Asteroids are generated from a seed, and the simulation is deterministic, so the same seed and inputs give the same outcome. That makes challenges shareable.</li>
+</ul>
+<p>Under the hood, the rock is made of 2-metre blocks, each with mass and material. Blocks lock together into rigid clusters until forces exceed friction or cohesion limits. Then they slide, break away, and may later settle and re-join. Energy lost to friction becomes heat. The simulation is a custom one, built because no off-the-shelf engine handles mutual gravity, fracture and splitting bodies together.</p>
+<hr>
+<h2>Who Might Enjoy It</h2>
+<ul>
+<li>Fans of orbital-mechanics and ship-building games who like understanding why a design worked or failed.</li>
+<li>Students and teachers looking for an intuitive feel for microgravity, angular momentum, friction, structural load and delta-v.</li>
+<li>Space enthusiasts curious about asteroid mining and planetary-defence style deflection.</li>
+<li>Puzzle and sandbox players who enjoy experimenting and watching emergent results.</li>
+</ul>
+<p>It is not a relaxing logistics or idle game, and it does not include colonies, crew life support or elaborate story campaigns.</p>
+<hr>
+<h2>At a Glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Genre</td>
+<td>Physics sandbox, engineering, simulation</td>
+</tr>
+<tr>
+<td>Setting</td>
+<td>Near-future (~2080), realistic technology</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Modern desktop browser (WebGL2)</td>
+</tr>
+<tr>
+<td>Cost / setup</td>
+<td>Free, no install, no account, no network needed once loaded</td>
+</tr>
+<tr>
+<td>Part of</td>
+<td>The Cognotik games catalog (games.cognotik.com)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Land on a tumbling rubble pile with a handful of robots and turn it into a spacecraft. Every block has mass, every body pulls on every other, and every push pushes back.</p>
+</blockquote>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

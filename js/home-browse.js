@@ -12,6 +12,8 @@
   'use strict';
 
   const MANIFEST_URL = 'manifest.json';
+  /** Shared project-view renderer (js/project-view.js). */
+  const PV = window.ProjectView;
   /** Site-level overrides declared inline in index.html. */
   const SITE = window.SITE_CONFIG || {};
   /** Cards shown per group before the "show all" affordance appears. */
@@ -98,16 +100,6 @@
     return normalizePosix(`${dir}/${pathPart}`) + suffix;
   }
 
-  /** Mirror of schema.ts `repoBrowseUrl`. */
-  function repoBrowseUrl(repo, subpath) {
-    if (!repo || !repo.url) return '';
-    const rel = normalizePosix(subpath || repo.subpath || '');
-    if (!rel) return repo.url;
-    const ref = repo.commit || repo.branch || 'HEAD';
-    const verb = /bitbucket/i.test(repo.host || '') ? 'src' : 'tree';
-    return `${repo.url}/${verb}/${ref}/${rel}`;
-  }
-
   const debounce = (fn, ms) => {
     let t;
     return (...args) => {
@@ -163,7 +155,10 @@
       launchLabel: raw.launchLabel || `Open ${raw.title || raw.id}`,
       href: resolveRef(dir, raw.href),
       readme: raw.readme ? resolveRef(dir, raw.readme) : '',
+      paper: raw.paper ? resolveRef(dir, raw.paper) : '',
+      demoSeries: raw.demoSeries ? resolveRef(dir, raw.demoSeries) : '',
       video: raw.video ? resolveRef(dir, raw.video) : '',
+      landingHref: PV ? PV.landingPagePath({ id: raw.id }, SITE.companionDir) : `companion/${raw.id}/index.html`,
       dir,
       tags,
       repo: raw.repo || null,
@@ -349,6 +344,8 @@
       badges.push(`<span class="entry-badge">${escapeHtml(sectionLabel)}</span>`);
     }
     if (entry.video) badges.push('<span class="entry-badge is-media">▶ demo</span>');
+    if (entry.demoSeries) badges.push('<span class="entry-badge is-series">▤ series</span>');
+    if (entry.paper) badges.push('<span class="entry-badge is-paper">§ paper</span>');
     if (entry.external) badges.push('<span class="entry-badge">external ↗</span>');
 
     const subtitle = entry.subtitle
@@ -373,6 +370,15 @@
         <div class="entry-foot">
            <div class="entry-badges">${badges.join('')}</div>
            <div class="entry-actions">
+             ${
+               entry.landingHref
+                 ? `<a class="entry-page-link" href="${escapeHtml(entry.landingHref)}"
+                       title="Open ${escapeHtml(entry.title)} page"
+                       aria-label="Open ${escapeHtml(entry.title)} landing page">
+                      <span aria-hidden="true">↗</span>
+                    </a>`
+                 : ''
+             }
              <button type="button" class="entry-share" data-share="${escapeHtml(entry.id)}"
                      title="Share ${escapeHtml(entry.title)}"
                      aria-label="Share ${escapeHtml(entry.title)}">
@@ -733,29 +739,13 @@
       el.modalLaunch.removeAttribute('rel');
     }
 
-    // Meta strip: badges + repository provenance.
-    const meta = [
-      `<span class="entry-badge is-cat-${entry.category}">${escapeHtml(
-        CATEGORY_META[entry.category].label
-      )}</span>`,
-    ];
-    for (const tag of entry.tags) meta.push(`<span class="entry-badge">${escapeHtml(tag)}</span>`);
-    const src = repoBrowseUrl(entry.repo, entry.repo && entry.repo.subpath);
-    if (src) {
-      const ref = entry.repo.commit ? entry.repo.commit.slice(0, 7) : entry.repo.branch || '';
-      meta.push(
-        `<a class="modal-source" href="${escapeHtml(src)}" target="_blank" rel="noopener">
-           ${escapeHtml(entry.repo.slug || 'source')}${ref ? ` @ ${escapeHtml(ref)}` : ''} ↗
-         </a>`
-      );
-    }
-    el.modalMeta.innerHTML = meta.join('');
+    // Meta strip: badges + repository provenance (shared with standalone pages).
+    el.modalMeta.innerHTML = PV
+      ? PV.renderMeta(entry)
+      : `<span class="entry-badge is-cat-${entry.category}">${escapeHtml(
+          CATEGORY_META[entry.category].label
+        )}</span>`;
 
-    el.modalMedia.innerHTML = entry.video
-      ? `<div class="entry-media" data-video="${escapeHtml(entry.video)}" style="all:unset">
-           <button type="button" class="featured-card-play" aria-label="Play demo"></button>
-         </div>`
-      : '';
     if (entry.video) {
       el.modalMedia.dataset.video = entry.video;
       el.modalMedia.innerHTML = `<button type="button" class="featured-card-play" aria-label="Play demo"></button>`;
@@ -767,50 +757,36 @@
       el.modalMedia.innerHTML = '';
     }
 
-    el.modalBody.innerHTML = `
-       ${entry.pitch ? `<div class="modal-pitch">${entry.pitch}</div>` : ''}
-       <div class="modal-actions">
-         <a class="entry-play is-large" data-entry-launch href="${escapeHtml(entry.href)}"
-            ${entry.external ? 'target="_blank" rel="noopener"' : ''}
-            aria-label="${escapeHtml(entry.launchLabel)}">
-           <span class="play-glyph" aria-hidden="true">▶</span> Play now
-         </a>
-         <button type="button" class="entry-share is-wide" data-share="${escapeHtml(entry.id)}">
-           <span aria-hidden="true">⇪</span> Share
-         </button>
-       </div>
-       ${
-         entry.readme
-           ? `<details class="modal-notes">
-                <summary>Notes, rules &amp; how it works</summary>
-                <div class="modal-notes-body">
-                  <p class="readme-loading">Loading notes…</p>
-                </div>
-              </details>`
-           : ''
-       }`;
+    el.modalBody.innerHTML = PV
+      ? PV.renderBody(entry, {
+          mode: 'modal',
+          companionDir: SITE.companionDir,
+          landingHref: entry.landingHref,
+        })
+      : '';
 
     const modalShareBtn = el.modalBody.querySelector('.entry-share');
     if (modalShareBtn) {
       modalShareBtn.addEventListener('click', () => shareEntry(entry, modalShareBtn));
     }
 
-    // The README is secondary now: only fetch it when the reader asks.
-    const notes = el.modalBody.querySelector('.modal-notes');
-    if (notes) {
-      notes.addEventListener('toggle', async () => {
-        if (!notes.open || notes.dataset.loaded) return;
-        notes.dataset.loaded = '1';
-        const body = notes.querySelector('.modal-notes-body');
-        const md = await fetchReadme(entry.readme);
-        if (md == null) {
-          body.innerHTML = `<p class="readme-loading">Notes unavailable — <a href="${escapeHtml(
-            entry.readme
-          )}">open the raw file</a>.</p>`;
-          return;
-        }
-        body.innerHTML = renderMarkdown(md, entry);
-        typesetModal();
+    if (PV) {
+      PV.wireTabs(el.modalBody, {
+        onActivate: async (tabId, panel) => {
+          const prose = panel.querySelector('.pv-prose[data-src]');
+          if (!prose || prose.dataset.loaded) return;
+          prose.dataset.loaded = '1';
+          const src = prose.dataset.src;
+          const md = await fetchReadme(src);
+          if (md == null) {
+            prose.innerHTML = `<p class="readme-loading">Content unavailable — <a href="${escapeHtml(
+              src
+            )}">open the raw file</a>.</p>`;
+            return;
+          }
+          prose.innerHTML = renderMarkdown(md, entry);
+          typesetModal();
+        },
       });
     }
 

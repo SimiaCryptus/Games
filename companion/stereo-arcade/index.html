@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram" />
+    <title>Stereo Arcade — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/stereo-arcade/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Stereo Arcade — Cognotik Games" />
+    <meta property="og:description" content="A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram" />
+    <meta property="og:url" content="https://games.cognotik.com/companion/stereo-arcade/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stereo Arcade — Cognotik Games" />
+    <meta name="twitter:description" content="A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram" />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Stereo Arcade","headline":"Stereo Arcade","description":"A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram","url":"https://games.cognotik.com/companion/stereo-arcade/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/stereo-arcade/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/stereo-arcade/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Stereo Arcade","item":"https://games.cognotik.com/companion/stereo-arcade/index.html"}]},{"@type":"VideoObject","name":"Stereo Arcade — demonstration","description":"A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_stereo_arcade.mp4","uploadDate":"2026-12-03"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Stereo Arcade</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="stereo-arcade"
+           data-entry-title="Stereo Arcade"
+           data-entry-href="../../games/stereo-arcade/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">ST</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Stereo Arcade</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/stereo-arcade/index.html"
+             aria-label="Open Stereo Arcade">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="stereo-arcade"
+                  aria-label="Share Stereo Arcade" title="Share Stereo Arcade">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/stereo-tac-toe" target="_blank" rel="noopener">
+           Simiacryptus/stereo-tac-toe @ 8cc5fbb ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Stereo Arcade demonstration video">
+             <source src="../../videos/demo_stereo_arcade.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/stereo-arcade/index.html"
+          aria-label="Open Stereo Arcade">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="stereo-arcade">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="stereo-arcade">
+      <div class="pv-tablist" role="tablist" aria-label="Stereo Arcade sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-stereo-arcade-tab-overview"
+                        aria-controls="pv-stereo-arcade-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-stereo-arcade-tab-demo-series"
+                        aria-controls="pv-stereo-arcade-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-stereo-arcade-panel-overview"
+                  aria-labelledby="pv-stereo-arcade-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/stereo-arcade/README.md"><h1>Stereo-Tac-Toe</h1>
+<p><strong>A game of tic-tac-toe hidden inside a Magic Eye picture.</strong></p>
+<p>I recently built a small but genuinely strange experiment: a fully playable
+game of tic-tac-toe whose entire interface lives inside an autostereogram —
+one of those &quot;Magic Eye&quot; images that dissolves into 3D shapes once you relax
+your eyes and let it fuse. There is no visible board, no visible X&#39;s and O&#39;s,
+no visible cursor. Everything you need to play is encoded in the depth of a
+field of shimmering noise; you simply have to <em>see</em> it.</p>
+<hr>
+<h2>What it is</h2>
+<p>Open the page and you are greeted by what looks like a rectangle of colored
+static. Nothing obviously game-like about it. But if you soften your gaze the
+way you would for any Magic Eye poster, the noise resolves into layers at
+different depths: a tic-tac-toe grid floats up out of the background, a bright
+block hovers over whichever cell your mouse is near, and the marks that have
+been played stand at their own distinct depth. Click a cell, and a new shape
+quietly rises into the scene.</p>
+<p>In short, the interface <em>is</em> the point. The game underneath is deliberately
+trivial — familiar, solved, universally understood — precisely so that all
+your attention goes to the perception-bending way you interact with it.</p>
+<hr>
+<h2>A little background</h2>
+<p>Autostereograms became a pop-culture phenomenon in the 1990s, but the idea is
+older and rather elegant: a single image can carry depth information if you
+repeat a pattern horizontally and subtly shift that repetition based on how
+&quot;near&quot; or &quot;far&quot; each point is meant to appear. Each of your eyes locks onto a
+slightly different copy of the pattern, your brain reconciles the mismatch as
+distance, and a hidden 3D surface emerges from what looks like flat noise.</p>
+<p>Stereo-Tac-Toe treats that hidden surface as a <em>depth map</em> — a grayscale
+height-field where the background sits far away, the grid sits a little
+closer, the played marks closer still, and the cursor nearest of all. The
+game never draws pixels you can see directly; it draws <em>depth</em>, and the
+stereogram translates that depth into the fusible image in front of you. (If
+you ever want to peek behind the curtain, pressing <kbd>D</kbd> shows the raw
+depth map in plain grayscale — a nice way to confirm that yes, there really
+was a board in there all along.)</p>
+<hr>
+<h2>Why it is interesting</h2>
+<p>A few things make this more than a novelty, at least to me:</p>
+<ul>
+<li><strong>The medium is the interface.</strong> Most games render a picture and ask you to
+look at it. This one renders a <em>perceptual puzzle</em> and asks you to look
+<em>into</em> it. Playing becomes a small act of seeing differently.</li>
+<li><strong>Everything derives from one source of truth.</strong> The board, the cursor, the
+marks, and even the winning line are all just values in a single depth
+buffer. That constraint is oddly satisfying: there is exactly one
+description of the scene, viewed two ways (the stereogram, and the
+diagnostic grayscale).</li>
+<li><strong>Stability matters in a way it usually doesn&#39;t.</strong> For a fused Magic Eye
+image to stay comfortable, the background noise has to hold still while only
+the meaningful parts shift. Getting that &quot;steadiness&quot; right — so that moving
+your cursor ripples the image locally instead of scrambling the whole thing
+— turned out to be the most interesting design problem, and the most
+rewarding to solve.</li>
+<li><strong>It is endlessly tweakable.</strong> A panel of controls lets you play with eye
+separation, pattern width, noise style and texture, depth contrast, and
+more. Autostereograms are famously personal — everyone&#39;s eyes fuse a little
+differently — so being able to dial the image to your own comfort turns the
+whole thing into a small instrument as much as a game.</li>
+</ul>
+<hr>
+<h2>Who might find it useful</h2>
+<p>This is, honestly, a curiosity first — but a few audiences may get real value
+from it:</p>
+<ul>
+<li><strong>The perceptually curious</strong>, who enjoy optical illusions, Magic Eye images,
+and the general delight of watching their own visual system do something
+surprising.</li>
+<li><strong>Educators and students</strong> looking for a hands-on, interactive way to
+explain how autostereograms encode depth; the live controls and the depth-map
+peek make an abstract idea tangible.</li>
+<li><strong>Designers and interaction tinkerers</strong> interested in unconventional
+interfaces — cases where the <em>way</em> you perceive a system is the experience,
+rather than an afterthought.</li>
+<li><strong>Anyone who just wants to play a weird, quiet game of tic-tac-toe</strong> and see
+it float out of the noise.</li>
+</ul>
+<hr>
+<h2>How to view it</h2>
+<p>If Magic Eye images are new to you: let your eyes relax as though you are
+looking <em>through</em> the screen at something far behind it, rather than focusing
+on the surface. Give it a few seconds; the grid will drift forward and settle.
+Once it clicks, hover over a cell to see the cursor rise, and click to play.
+Your mileage may vary — fusing takes a little practice — but the moment the
+board first snaps into depth is a genuinely lovely one.</p>
+<p>Enjoy, and I&#39;d love to hear how it fuses for you.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-stereo-arcade-panel-demo-series"
+                  aria-labelledby="pv-stereo-arcade-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/stereo-arcade/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="Stereo Arcade — Narrated Demo Series"
+              data-src="../../games/stereo-arcade/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>
