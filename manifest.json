@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-03T22:39:32.718Z",
+    "generatedAt": "2026-12-04T01:16:33.478Z",
     "counts": {
         "game": 17
     },
@@ -16,7 +16,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "b6ca16cdc9665621c97dc7c7fb23c5c4ae2adb27",
+                "commit": "e44b11b8ce9d118dbeed6354463726cd134aee00",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -37,7 +37,7 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "1b6af377695d663a6ddaa0624b5500c5d7858223",
+                "commit": "5119df1ed70212de2c55624132cda5f9f1151536",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -60,7 +60,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "0cc5d85ae5c84e4f57248b61fc89fc8a1e8bb61a",
+                "commit": "4ba9133cb3c0e28a33217281073031eb8deffb9c",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -83,7 +83,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "86c316daf0b1e38fc54eea076e76a5a54227b0c7",
+                "commit": "28d316cb5b9404c094446eca83cb64d470337b6d",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -106,7 +106,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "bc006a007dc8d0a5d88e0c049e6f094e9519e147",
+                "commit": "e0325e768288f94ad64714817f08383797088622",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -194,7 +194,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "0a75f338061ad87e998fafc94fabb3fc9e8098d7",
+                "commit": "31e61e4eee8e11f07a90aaf337d713a6994f8d1f",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -217,7 +217,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "4cadb744102b3c460a9ba11fd17fc384369026e1",
+                "commit": "a1c7783ca5e2d7940d6a71bf0d0592812e7780a8",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -306,7 +306,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "8cc5fbbb313b9c1481aa543aaaa61f2f0b85b9a3",
+                "commit": "04c09563d92135b0fd86b0e1113f586ef205c9bd",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
