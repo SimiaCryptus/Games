@@ -1,95 +1,3 @@
-[submodule "essays/NAM"]
-	path = numbers/NAM
-	url = https://github.com/Simiacryptus/nam.git
-	branch = main
-[submodule "essays/PI_RCC"]
-	path = numbers/PI_RCC
-	url = https://github.com/Simiacryptus/pi-rcc.git
-	branch = main
-[submodule "essays/QQN"]
-	path = optimization/QQN
-	url = https://github.com/Simiacryptus/qqn.git
-	branch = main
-[submodule "essays/QQN-Visuals"]
-	path = optimization/QQN-Visuals
-	url = https://github.com/Simiacryptus/qqn-visuals.git
-	branch = main
-[submodule "essays/RCC"]
-	path = numbers/RCC
-	url = https://github.com/Simiacryptus/rcc.git
-	branch = main
-[submodule "essays/TEL"]
-	path = numbers/TEL
-	url = https://github.com/Simiacryptus/tel.git
-	branch = main
-[submodule "experiments/3inline"]
-	path = experiments/3inline
-	url = https://github.com/Simiacryptus/3inline.git
-	branch = main
-[submodule "experiments/chromatic"]
-	path = tools/chromatic
-	url = https://github.com/Simiacryptus/chromatic.git
-	branch = main
-[submodule "experiments/fractal_learning"]
-	path = experiments/fractal_learning
-	url = https://github.com/Simiacryptus/fractal-learning.git
-	branch = main
-[submodule "experiments/geometric-entropy"]
-	path = physics/geometric-entropy
-	url = https://github.com/Simiacryptus/geometric-entropy.git
-	branch = main
-[submodule "experiments/gravity"]
-	path = physics/gravity
-	url = https://github.com/Simiacryptus/gravity.git
-	branch = main
-[submodule "experiments/irrational_lattice"]
-	path = quadratics/irrational_lattice
-	url = https://github.com/Simiacryptus/irrational-lattice.git
-	branch = main
-[submodule "experiments/layered_ca"]
-	path = ca/layered_ca
-	url = https://github.com/Simiacryptus/layered-ca.git
-	branch = main
-[submodule "experiments/markov-analysis"]
-	path = ca/markov-analysis
-	url = https://github.com/Simiacryptus/markov-analysis.git
-	branch = main
-[submodule "experiments/mesh"]
-	path = physics/mesh
-	url = https://github.com/Simiacryptus/mesh.git
-	branch = main
-[submodule "experiments/nam-calculator"]
-	path = numbers/nam-calculator
-	url = https://github.com/Simiacryptus/nam-calculator.git
-	branch = main
-[submodule "experiments/no3sieve"]
-	path = experiments/no3sieve
-	url = https://github.com/Simiacryptus/no3sieve.git
-	branch = main
-[submodule "experiments/optimization-mechanics"]
-	path = optimization/optimization-mechanics
-	url = https://github.com/Simiacryptus/optimization-mechanics.git
-	branch = main
-[submodule "experiments/pid-ca"]
-	path = ca/pid-ca
-	url = https://github.com/Simiacryptus/pid-ca.git
-	branch = main
-[submodule "experiments/primegen"]
-	path = numbers/primegen
-	url = https://github.com/Simiacryptus/primegen.git
-	branch = main
-[submodule "experiments/spacelike-knots"]
-	path = physics/spacelike-knots
-	url = https://github.com/Simiacryptus/spacelike-knots.git
-	branch = main
-[submodule "experiments/static-secrets"]
-	path = tools/static-secrets
-	url = https://github.com/Simiacryptus/static-secrets.git
-	branch = main
-[submodule "experiments/symmetry_simple"]
-	path = physics/symmetry_simple
-	url = https://github.com/Simiacryptus/symmetry-simple.git
-	branch = main
 [submodule "games/arithmatic-dynamics"]
 	path = games/arithmatic-dynamics
 	url = https://github.com/Simiacryptus/arithmatic-dynamics.git
@@ -115,10 +23,6 @@
 [submodule "games/vocal_parkour"]
 	path = games/vocal_parkour
 	url = git@github.com:SimiaCryptus/SonicParkour.git
-[submodule "experiments/fractal-mosaic"]
-	path = experiments/fractal-mosaic
-	url = https://github.com/Simiacryptus/fractal-mosaic.git
-	branch = main
 [submodule "games/0x800"]
 	path = games/0x800
 	url = https://github.com/Simiacryptus/0x800.git
@@ -150,10 +54,6 @@
 [submodule "games/marching-orders"]
 	path = games/marching-orders
 	url = https://github.com/Simiacryptus/marching-orders.git
-	branch = main
-[submodule "physics/chaos-garden"]
-	path = physics/chaos-garden
-	url = https://github.com/Simiacryptus/chaos-garden.git
 	branch = main
 [submodule "games/3d-checkers"]
 	path = games/3d-checkers
