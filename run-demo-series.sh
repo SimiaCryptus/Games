@@ -42,6 +42,11 @@ if (( DRY_RUN )); then
   exit 0
 fi
 
+if [[ -f "$ROOT/packages/e2e-demo-kit/tsconfig.json" ]]; then
+  echo "Building shared @cognotik/e2e-demo-kit..."
+  (cd "$ROOT" && npm run demo-kit:build)
+fi
+
 PASSED=()
 FAILED=()
 

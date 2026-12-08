@@ -17,7 +17,6 @@
   window.__COGNOTIK_GAME_BAR_INIT__ = true;
 
   const THEME_KEY = 'cognotik:theme';
-  const COLLAPSE_KEY = 'cognotik:bar-collapsed';
   const RECENT_KEY = 'cognotik:recent-games';
   const INSTALL_DISMISS_KEY = 'pwa:install-dismissed';
 
@@ -207,11 +206,7 @@
     }
 
     connectedCallback() {
-      try {
-        this._collapsed = localStorage.getItem(COLLAPSE_KEY) !== '0';
-      } catch {
-        this._collapsed = true;
-      }
+      this._collapsed = true;
 
       this._render();
       this._applyTheme();
@@ -236,7 +231,7 @@
       const root = document.createElement('div');
       root.className = 'cg-root';
       root.innerHTML = `
-        <header class="cg-bar" role="banner" aria-label="Cognotik Games navigation">
+        <header class="cg-bar" role="banner" aria-label="Cognotik Games navigation" hidden>
           <div class="cg-left">
             <a class="cg-brand" href="/" title="Back to Cognotik Games">
               <span class="cg-brand-glyph" aria-hidden="true">⚄</span>
@@ -335,7 +330,6 @@
           id="cgExpand"
           aria-label="Show Cognotik Games bar"
           title="Show Cognotik Games bar (Alt+G for games)"
-          hidden
         >
           <span class="cg-brand-glyph" aria-hidden="true">⚄</span>
           <span>Games</span>
@@ -567,11 +561,7 @@
 
     _setCollapsed(val) {
       this._collapsed = Boolean(val);
-      try {
-        localStorage.setItem(COLLAPSE_KEY, this._collapsed ? '1' : '0');
-      } catch {
-        /* ignore */
-      }
+      if (this._collapsed) this._closeThemeMenu(false);
       this._syncBarState();
     }
 
@@ -900,10 +890,6 @@
 
       window.addEventListener('storage', (ev) => {
         if (ev.key === THEME_KEY) this._scheduleThemeSync();
-        if (ev.key === COLLAPSE_KEY) {
-          this._collapsed = ev.newValue !== '0';
-          this._syncBarState();
-        }
       });
       if (darkQuery) {
         const onScheme = () => this._scheduleThemeSync();

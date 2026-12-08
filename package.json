@@ -45,6 +45,8 @@
     "validate": "npm run typecheck && npm run lint:all && npm run format:check && npm run manifest:sync:check && npm run seo:check && npm run test",
     "prebuild": "npm run format",
     "build": "npm run manifest:build && npm run seo:apply && npm run game-bar:apply && npm run assets",
+    "demo-kit:build": "tsc -p packages/e2e-demo-kit/tsconfig.json",
+    "demo-kit:test": "npm run demo-kit:build && node --test packages/e2e-demo-kit/dist/test/*.test.js",
     "build:seo": "node scripts/generate-seo-pages.cjs",
     "build:seo:prod": "node scripts/generate-seo-pages.cjs --out companion --base https://games.cognotik.com"
   },

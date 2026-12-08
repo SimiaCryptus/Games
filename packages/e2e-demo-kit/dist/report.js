@@ -1,0 +1,307 @@
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync, } from "node:fs";
+import path from "node:path";
+export const SHARED_DEMO_CSS_PATH = path.resolve(import.meta.dirname, "..", "assets", "demo.css");
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+function formatInlineCode(text) {
+    return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+function toPosixRelPath(fromDir, targetFile) {
+    return path.relative(fromDir, targetFile).split(path.sep).join("/");
+}
+export function syncDemoThemesCss(demoRoot, tokensCssPath) {
+    if (!tokensCssPath || !existsSync(tokensCssPath))
+        return;
+    mkdirSync(demoRoot, { recursive: true });
+    copyFileSync(tokensCssPath, path.join(demoRoot, "themes.css"));
+}
+export function syncDemoCss(demoRoot, options) {
+    if (!existsSync(SHARED_DEMO_CSS_PATH))
+        return;
+    const target = path.join(demoRoot, "demo.css");
+    if (options?.preserveExisting && existsSync(target))
+        return;
+    mkdirSync(demoRoot, { recursive: true });
+    copyFileSync(SHARED_DEMO_CSS_PATH, target);
+}
+export class DemoReport {
+    demoDir;
+    demoRoot;
+    slug;
+    screenshotsDir;
+    reportPath;
+    manifestPath;
+    themesCssHref;
+    cssHref;
+    themeJsHref;
+    title;
+    projectName;
+    commandLabel;
+    tokensCssPath;
+    preserveDemoCss;
+    sections = [];
+    activeSection = null;
+    screenshotIndex = 0;
+    video = null;
+    theme = undefined;
+    constructor(options) {
+        this.demoDir = path.resolve(options.demoDir);
+        this.demoRoot = path.resolve(options.demoRoot ?? options.demoDir);
+        this.slug = options.slug ?? path.basename(this.demoDir);
+        this.screenshotsDir = path.join(this.demoDir, "screenshots");
+        this.reportPath = path.join(this.demoDir, "index.html");
+        this.manifestPath = path.join(this.demoDir, "episode.json");
+        this.themesCssHref = toPosixRelPath(this.demoDir, path.join(this.demoRoot, "themes.css"));
+        this.cssHref = toPosixRelPath(this.demoDir, path.join(this.demoRoot, "demo.css"));
+        this.themeJsHref = toPosixRelPath(this.demoDir, path.join(this.demoRoot, "theme.js"));
+        this.title = options.title;
+        this.projectName = options.projectName ?? "Playwright Demo";
+        this.commandLabel = options.commandLabel ?? "Executed command:";
+        this.tokensCssPath = options.tokensCssPath;
+        this.preserveDemoCss = options.preserveDemoCss ?? false;
+    }
+    init() {
+        rmSync(this.screenshotsDir, { recursive: true, force: true });
+        mkdirSync(this.screenshotsDir, { recursive: true });
+        this.video = null;
+    }
+    setTheme(theme) {
+        this.theme = theme && theme !== "system" ? theme : undefined;
+    }
+    setVideo(video) {
+        this.video = video;
+    }
+    startSection(title) {
+        const section = {
+            title,
+            status: "running",
+            entries: [],
+        };
+        this.sections.push(section);
+        this.activeSection = section;
+        return section;
+    }
+    endSection(status, durationMs) {
+        if (!this.activeSection)
+            return;
+        this.activeSection.status = status;
+        this.activeSection.durationMs = durationMs;
+        this.activeSection = null;
+    }
+    log(text) {
+        if (!this.activeSection) {
+            this.startSection("General");
+        }
+        this.activeSection.entries.push({ kind: "note", text });
+    }
+    logCommand(command, output) {
+        if (!this.activeSection) {
+            this.startSection("General");
+        }
+        this.activeSection.entries.push({
+            kind: "command",
+            text: command,
+            output: output?.trim(),
+        });
+    }
+    async capture(page, slug, narrative, options) {
+        if (!this.activeSection) {
+            this.startSection("General");
+        }
+        this.screenshotIndex += 1;
+        const prefix = String(this.screenshotIndex).padStart(2, "0");
+        const safeSlug = slug
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-|-$/g, "");
+        const filename = `${prefix}-${safeSlug}.png`;
+        const absPath = path.join(this.screenshotsDir, filename);
+        const relPath = `screenshots/${filename}`;
+        // Hide the demo cursor overlay during static screenshots so captures stay clean
+        await page
+            .evaluate(() => {
+            const el = document.getElementById("demo-cursor-layer");
+            if (el)
+                el.style.display = "none";
+        })
+            .catch(() => { });
+        try {
+            await page.screenshot({
+                path: absPath,
+                fullPage: options?.fullPage ?? true,
+            });
+        }
+        finally {
+            await page
+                .evaluate(() => {
+                const el = document.getElementById("demo-cursor-layer");
+                if (el)
+                    el.style.display = "";
+            })
+                .catch(() => { });
+        }
+        this.activeSection.entries.push({
+            kind: "screenshot",
+            text: narrative,
+            imageRelPath: relPath,
+            alt: narrative,
+        });
+        return absPath;
+    }
+    write() {
+        mkdirSync(this.demoDir, { recursive: true });
+        syncDemoCss(this.demoRoot, { preserveExisting: this.preserveDemoCss });
+        syncDemoThemesCss(this.demoRoot, this.tokensCssPath);
+        const hasThemesCss = existsSync(path.join(this.demoRoot, "themes.css"));
+        const hasThemeJs = existsSync(path.join(this.demoRoot, "theme.js"));
+        const now = new Date().toISOString();
+        const total = this.sections.length;
+        const passed = this.sections.filter((s) => s.status === "passed").length;
+        const failed = this.sections.filter((s) => s.status === "failed").length;
+        const manifest = {
+            schemaVersion: 1,
+            slug: this.slug,
+            title: this.title,
+            projectName: this.projectName,
+            generatedAt: now,
+            theme: this.theme,
+            stats: {
+                sectionsTotal: total,
+                sectionsPassed: passed,
+                sectionsFailed: failed,
+                screenshots: this.screenshotIndex,
+            },
+            video: this.video,
+            sections: this.sections,
+        };
+        writeFileSync(this.manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+        const isSeriesEpisode = this.demoDir.startsWith(path.join(this.demoRoot, "series") + path.sep);
+        const navHtml = isSeriesEpisode
+            ? `<nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>`
+            : `<nav class="breadcrumbs"><a href="series/index.html">Demo Video Series</a></nav>`;
+        const metaTags = [];
+        if (this.video) {
+            metaTags.push(`  <meta name="demo-duration" content="${this.video.durationSec.toFixed(1)}s" />`);
+            metaTags.push(`  <meta name="demo-tts-provider" content="${escapeHtml(this.video.ttsProvider)}" />`);
+            metaTags.push(`  <meta name="demo-cue-count" content="${this.video.cueCount}" />`);
+        }
+        const metaItems = [
+            `<li><strong>Generated:</strong> ${escapeHtml(now)}</li>`,
+            `<li><strong>Tests:</strong> ${passed}/${total} passed${failed > 0 ? `, ${failed} failed` : ""}</li>`,
+            `<li><strong>Screenshots:</strong> ${this.screenshotIndex}</li>`,
+        ];
+        if (this.video) {
+            metaItems.push(`<li><strong>Video:</strong> <a href="${escapeHtml(this.video.videoRelPath)}">${escapeHtml(this.video.videoRelPath)}</a> (${this.video.durationSec.toFixed(1)}s, ${this.video.cueCount} cues via <code>${escapeHtml(this.video.ttsProvider)}</code>)</li>`);
+            metaItems.push(`<li><strong>Subtitles:</strong> <a href="${escapeHtml(this.video.srtRelPath)}">SRT</a> / <a href="${escapeHtml(this.video.vttRelPath)}">VTT</a></li>`);
+        }
+        const videoSection = this.video
+            ? [
+                `    <section class="video-section">`,
+                `      <h2>Narrated Video</h2>`,
+                `      <video class="video-player" controls preload="metadata" src="${escapeHtml(this.video.videoRelPath)}">`,
+                `        <track kind="subtitles" srclang="en" label="English" src="${escapeHtml(this.video.vttRelPath)}" />`,
+                `      </video>`,
+                `      <p class="video-links">Download: <a href="${escapeHtml(this.video.videoRelPath)}">${escapeHtml(this.video.videoRelPath)}</a> · Subtitles: <a href="${escapeHtml(this.video.srtRelPath)}">${escapeHtml(this.video.srtRelPath)}</a> / <a href="${escapeHtml(this.video.vttRelPath)}">${escapeHtml(this.video.vttRelPath)}</a></p>`,
+                `    </section>`,
+            ].join("\n")
+            : "";
+        const sectionBlocks = this.sections.map((section, idx) => {
+            const badge = section.status === "passed"
+                ? "PASS"
+                : section.status === "failed"
+                    ? "FAIL"
+                    : "RUNNING";
+            const duration = section.durationMs !== undefined
+                ? ` (${(section.durationMs / 1000).toFixed(1)}s)`
+                : "";
+            const entryHtml = section.entries.map((entry) => {
+                if (entry.kind === "note") {
+                    return `        <p class="report-note">${formatInlineCode(entry.text)}</p>`;
+                }
+                if (entry.kind === "command") {
+                    const snippet = entry.output
+                        ? entry.output.split("\n").slice(0, 16).join("\n")
+                        : "";
+                    return [
+                        `        <div class="command-block">`,
+                        `          <div class="command-label">${escapeHtml(this.commandLabel)} <code>${escapeHtml(entry.text)}</code></div>`,
+                        snippet
+                            ? `          <pre><code>${escapeHtml(snippet)}</code></pre>`
+                            : "",
+                        `        </div>`,
+                    ]
+                        .filter(Boolean)
+                        .join("\n");
+                }
+                if (entry.kind === "screenshot" && entry.imageRelPath) {
+                    return [
+                        `        <figure class="screenshot-card">`,
+                        `          <figcaption>${formatInlineCode(entry.text)}</figcaption>`,
+                        `          <img src="${escapeHtml(entry.imageRelPath)}" alt="${escapeHtml(entry.alt ?? entry.text)}" loading="lazy" />`,
+                        `        </figure>`,
+                    ].join("\n");
+                }
+                return "";
+            });
+            return [
+                `    <section class="report-section">`,
+                `      <h2>${idx + 1}. ${escapeHtml(section.title)} <span class="status-badge ${section.status}">${badge}${escapeHtml(duration)}</span></h2>`,
+                entryHtml.filter(Boolean).join("\n"),
+                `    </section>`,
+            ].join("\n");
+        });
+        const themeAttr = this.theme
+            ? ` data-theme="${escapeHtml(this.theme)}" data-default-theme="${escapeHtml(this.theme)}"`
+            : ` data-default-theme="system"`;
+        const themePickerHtml = hasThemeJs
+            ? `<label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>`
+            : "";
+        const html = [
+            `<!DOCTYPE html>`,
+            `<html lang="en"${themeAttr}>`,
+            `<head>`,
+            `  <meta charset="utf-8" />`,
+            `  <meta name="viewport" content="width=device-width, initial-scale=1" />`,
+            `  <title>${escapeHtml(this.title)}</title>`,
+            ...metaTags,
+            hasThemesCss
+                ? `  <link rel="stylesheet" href="${escapeHtml(this.themesCssHref)}" />`
+                : "",
+            `  <link rel="stylesheet" href="${escapeHtml(this.cssHref)}" />`,
+            hasThemeJs
+                ? `  <script src="${escapeHtml(this.themeJsHref)}"></script>`
+                : "",
+            `</head>`,
+            `<body>`,
+            `  <header class="site-header">`,
+            `    <div class="site-header-inner">`,
+            `      <div class="site-header-top">`,
+            `        ${navHtml}`,
+            `        ${themePickerHtml}`,
+            `      </div>`,
+            `      <h1>${escapeHtml(this.title)}</h1>`,
+            `      <ul class="meta-list">`,
+            ...metaItems.map((item) => `        ${item}`),
+            `      </ul>`,
+            `    </div>`,
+            `  </header>`,
+            `  <main>`,
+            videoSection,
+            ...sectionBlocks,
+            `  </main>`,
+            `  <footer class="site-footer">Generated by <code>${escapeHtml(this.projectName)}</code> Playwright demo suite.</footer>`,
+            `</body>`,
+            `</html>`,
+            ``,
+        ]
+            .filter((line) => line !== "")
+            .join("\n");
+        writeFileSync(this.reportPath, html + "\n", "utf8");
+        return this.reportPath;
+    }
+}
+//# sourceMappingURL=report.js.map

@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-08T11:56:00.445Z",
+    "generatedAt": "2026-12-08T13:51:27.447Z",
     "counts": {
-        "game": 18
+        "game": 19
     },
     "entries": [
         {
@@ -60,7 +60,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "266da8340bdf229562189f9e4140100a21aa16e6",
+                "commit": "23f056931d5b977bdb74943c1a0aa979905c57be",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -83,7 +83,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "4fc8394fabc80abc594b2155f73be18c9263c21d",
+                "commit": "ee91064b54390857344bc2cf6d9d60c1c9f7a6da",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -128,7 +128,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "ba40bfbf97462bc171e28fb51b0871b5aa8b8736",
+                "commit": "a3862d6e6a1f2be5aed5a9aa7e3848b376b21a4a",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -151,7 +151,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "1d1f26d8ec232fd79bde0104b9daff965f97d2a7",
+                "commit": "c26def437c29616f6fd51a7062e2fa886fe1e058",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -174,7 +174,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "fb3ff23c384d9857716b4636c748eddf8df0b7a7",
+                "commit": "769cc4dacaff0eeda630bd63862466fac7710713",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -196,7 +196,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "6614ad78b47babec98abeba1d5a6137c89af85b6",
+                "commit": "35e39c7850ca981bf31bc488b5d0fd83ff5019ca",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -219,7 +219,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "eed9e2d3e4e02042cd6a925baa45cb00dd4bd298",
+                "commit": "23f83b6035f693f77870fc4bc9fed924aa473aad",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -241,7 +241,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/squirrely.git",
                 "branch": "main",
-                "commit": "44504c616026edd293cd17fcfe50d177e3a2164e",
+                "commit": "a36cfd631205a3d0297a8d6c49ace5ccb619f322",
                 "path": "games/squirrely",
                 "submodule": true
             },
@@ -263,7 +263,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "122c41fbf01b66e341f2f31a4969bc94b8f7192c",
+                "commit": "4efac7d98873868133af0dc49b36047d0cb47f42",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -286,7 +286,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "c452df4367eb4aa9eb3295cb77abc1e9ad5c6796",
+                "commit": "c6a393363e0baab38378c63cb4d240d0c337b1f8",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -307,7 +307,7 @@
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
-                "commit": "40899513977adaf160d32b7f5a84eac87da0c0fc",
+                "commit": "7c00feddbbefcd6837b9e279ab0b141fe046c02c",
                 "path": "games/chromatic-breakout",
                 "submodule": true
             },
@@ -326,8 +326,11 @@
             "readme": "README.md",
             "order": 16,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-dash"
+                "url": "https://github.com/Simiacryptus/chromatic-dash.git",
+                "branch": "main",
+                "commit": "831813f3ca58101fd4f338348ef23ba1f84d1fbb",
+                "path": "games/chromatic-dash",
+                "submodule": true
             },
             "dir": "games/chromatic-dash",
             "source": "games/chromatic-dash/entry.json",
@@ -344,8 +347,11 @@
             "readme": "README.md",
             "order": 16,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-tetris"
+                "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
+                "branch": "main",
+                "commit": "fec1929d5be1a7bf13be24f0ca9f54f1ac66b89a",
+                "path": "games/chromatic-tetris",
+                "submodule": true
             },
             "dir": "games/chromatic-tetris",
             "source": "games/chromatic-tetris/entry.json",
@@ -353,6 +359,24 @@
             "icon": "CT",
             "launchLabel": "Play Chromatic Tetris",
             "pitch": "A Tetris remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with line clears, combos, stack danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, cylindrical wrap walls, cascade chain gravity, and rising chromatic garbage."
+        },
+        {
+            "id": "angry-cannons",
+            "title": "Angry Cannons",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/angry-cannons"
+            },
+            "dir": "games/angry-cannons",
+            "source": "games/angry-cannons/entry.json",
+            "section": "games",
+            "icon": "AC",
+            "launchLabel": "Play Angry Cannons",
+            "pitch": "A Looney-Tunes 3D voxel artillery destruction game where nothing is invincible. Blast sand berms, timber trusses, concrete bunkers, and steel towers with cartoon ordnance, watch realistic structural collapses crush bullseye targets, and build or share custom voxel worlds via URL."
         },
         {
             "id": "labrek-space-mining",
@@ -364,7 +388,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
                 "branch": "main",
-                "commit": "244412d1c9e0f14c15a15f8a8f0c5b663b5c8bee",
+                "commit": "725b6be6107299d9339846c3243448f911e85d1d",
                 "path": "games/labrek-space-mining",
                 "submodule": true
             },
@@ -383,8 +407,11 @@
             "readme": "README.md",
             "order": 9007199254740991,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/tic-tac-mole"
+                "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
+                "branch": "main",
+                "commit": "0cb034f97388b7bae5dad3a78ed20a97b6b32121",
+                "path": "games/tic-tac-mole",
+                "submodule": true
             },
             "dir": "games/tic-tac-mole",
             "source": "games/tic-tac-mole/entry.json",
