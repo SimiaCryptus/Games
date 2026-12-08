@@ -12,7 +12,7 @@
    Bump CACHE_VERSION to invalidate every cache on the next deploy.
    ───────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const STATIC_CACHE = `cognotik-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cognotik-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = `cognotik-fonts-${CACHE_VERSION}`;
@@ -41,6 +41,7 @@ const PRECACHE_URLS = [
   '/js/index.js',
   '/js/theme-registry.js',
   '/js/themes.js',
+  '/js/site-settings.js',
   '/js/home-browse.js',
   '/js/pwa.js',
   '/js/game-bar.js',

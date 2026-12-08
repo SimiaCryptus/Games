@@ -3,10 +3,21 @@
    Minimal host-page integration rules for <cognotik-game-bar>.
    Loaded automatically by /js/game-bar.js (never affects games
    when hosted standalone outside Cognotik Games).
+
+   Exposes clearance custom properties on <html> so games can
+   keep top-left HUD controls clear of both the collapsed pill
+   (top: 8px; left: 8px; ~96×30px) and the expanded 38px bar:
+     --cognotik-bar-height  38px when expanded, 0px otherwise
+     --cognotik-pill-width  measured pill width (default 96px)
+     --cognotik-pill-height measured pill height (default 30px)
+     --cognotik-safe-top    safe top offset below active chrome
+     --cognotik-safe-left   safe left offset past collapsed pill
    ============================================================ */
 
 html[data-cognotik-bar='expanded'] {
   --cognotik-bar-height: 38px;
+  --cognotik-safe-top: calc(38px + env(safe-area-inset-top, 0px));
+  --cognotik-safe-left: env(safe-area-inset-left, 0px);
 }
 
 html[data-cognotik-bar='expanded'] body {
@@ -14,13 +25,25 @@ html[data-cognotik-bar='expanded'] body {
   box-sizing: border-box;
 }
 
-html[data-cognotik-bar='collapsed'],
+html[data-cognotik-bar='collapsed'] {
+  --cognotik-bar-height: 0px;
+  --cognotik-safe-top: calc(
+    var(--cognotik-pill-height, 30px) + 16px + env(safe-area-inset-top, 0px)
+  );
+  --cognotik-safe-left: calc(
+    var(--cognotik-pill-width, 96px) + 16px + env(safe-area-inset-left, 0px)
+  );
+}
+
 html[data-cognotik-bar='hidden'] {
   --cognotik-bar-height: 0px;
+  --cognotik-safe-top: env(safe-area-inset-top, 0px);
+  --cognotik-safe-left: env(safe-area-inset-left, 0px);
 }
 
 /* Avoid duplicate home links when the unified game bar is mounted */
 html[data-cognotik-bar] a#home-link[href='/'],
-html[data-cognotik-bar] a.home-link[href='/'] {
+html[data-cognotik-bar] a.home-link[href='/'],
+html[data-cognotik-bar] a.home-link[href$='index.html'] {
   display: none !important;
 }

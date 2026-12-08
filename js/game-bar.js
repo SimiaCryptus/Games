@@ -17,8 +17,59 @@
   window.__COGNOTIK_GAME_BAR_INIT__ = true;
 
   const THEME_KEY = 'cognotik:theme';
+  const AUDIO_KEY = 'cognotik:audio';
   const RECENT_KEY = 'cognotik:recent-games';
   const INSTALL_DISMISS_KEY = 'pwa:install-dismissed';
+
+  const DEFAULT_AUDIO = { muted: false, musicMuted: false, sfxMuted: false, volume: 1 };
+
+  function readAudioPrefs() {
+    const api = window.CognotikSettings;
+    if (api && api.audio && typeof api.audio.get === 'function') {
+      return api.audio.get();
+    }
+    try {
+      const raw = localStorage.getItem(AUDIO_KEY);
+      if (!raw) return { ...DEFAULT_AUDIO };
+      const parsed = JSON.parse(raw);
+      return {
+        muted: Boolean(parsed && parsed.muted),
+        musicMuted: Boolean(parsed && parsed.musicMuted),
+        sfxMuted: Boolean(parsed && parsed.sfxMuted),
+        volume:
+          parsed && Number.isFinite(Number(parsed.volume))
+            ? Math.min(1, Math.max(0, Number(parsed.volume)))
+            : 1,
+      };
+    } catch {
+      return { ...DEFAULT_AUDIO };
+    }
+  }
+
+  function writeAudioPrefs(next, source = 'bar') {
+    const api = window.CognotikSettings;
+    if (api && api.audio && typeof api.audio.set === 'function') {
+      return api.audio.set(next, source);
+    }
+    const merged = { ...readAudioPrefs(), ...(next || {}) };
+    try {
+      localStorage.setItem(AUDIO_KEY, JSON.stringify(merged));
+    } catch {
+      /* storage unavailable */
+    }
+    document.documentElement.dataset.cognotikMuted = merged.muted ? '1' : '0';
+    document.dispatchEvent(
+      new CustomEvent('cognotik:audiochange', {
+        detail: { ...merged, source },
+      })
+    );
+    document.dispatchEvent(
+      new CustomEvent('cognotik:settingschange', {
+        detail: { section: 'audio', value: merged, source },
+      })
+    );
+    return merged;
+  }
 
   const FALLBACK_THEMES = [
     { id: 'mainMenu', label: 'Main Menu', scheme: 'dark', tier: 'core' },
@@ -91,17 +142,24 @@
   }
 
   function decorateExternalHref(href) {
+    const settings = window.CognotikSettings;
+    if (settings && typeof settings.decorateExternalHref === 'function') {
+      return settings.decorateExternalHref(href);
+    }
     const reg = window.CognotikThemeRegistry;
     const active = resolveTheme();
-    if (reg && reg.decorateExternalHref) return reg.decorateExternalHref(href, active);
+    const muted = readAudioPrefs().muted;
+    let out = reg && reg.decorateExternalHref ? reg.decorateExternalHref(href, active) : href;
     try {
-      const url = new URL(href, window.location.href);
-      if (url.origin === window.location.origin) return href;
-      if (!/(^|\.)cognotik\.com$/i.test(url.hostname)) return href;
+      const url = new URL(out, window.location.href);
+      if (url.origin === window.location.origin) return out;
+      if (!/(^|\.)cognotik\.com$/i.test(url.hostname)) return out;
       url.searchParams.set('theme', active);
+      if (muted) url.searchParams.set('mute', '1');
+      else url.searchParams.delete('mute');
       return url.toString();
     } catch {
-      return href;
+      return out;
     }
   }
 
@@ -210,6 +268,7 @@
 
       this._render();
       this._applyTheme();
+      this._syncAudioBtn();
       this._syncBarState();
       this._bindEvents();
       this._loadManifest();
@@ -254,6 +313,16 @@
           </div>
 
           <div class="cg-right">
+            <button
+              type="button"
+              class="cg-btn cg-btn-muted cg-audio-btn"
+              id="cgAudioBtn"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="cg-audio-icon" id="cgAudioIcon" aria-hidden="true">🔊</span>
+              <span class="cg-btn-label" id="cgAudioLabel">Sound</span>
+            </button>
             <div class="cg-theme-wrap">
               <button
                 type="button"
@@ -392,6 +461,9 @@
         badge: q('cgBadge'),
         title: q('cgTitle'),
         offline: q('cgOffline'),
+        audioBtn: q('cgAudioBtn'),
+        audioIcon: q('cgAudioIcon'),
+        audioLabel: q('cgAudioLabel'),
         themeBtn: q('cgThemeBtn'),
         themeMenu: q('cgThemeMenu'),
         random: q('cgRandom'),
@@ -548,6 +620,43 @@
       this._markThemeChecked();
     }
 
+    _syncAudioBtn() {
+      const prefs = readAudioPrefs();
+      const muted = Boolean(prefs.muted);
+      document.documentElement.dataset.cognotikMuted = muted ? '1' : '0';
+      if (!this._els.audioBtn) return;
+      this._els.audioBtn.setAttribute('aria-pressed', String(muted));
+      this._els.audioBtn.title = muted
+        ? 'Sound muted site-wide (click to unmute)'
+        : 'Mute site-wide game audio';
+      if (this._els.audioIcon) this._els.audioIcon.textContent = muted ? '🔇' : '🔊';
+      if (this._els.audioLabel) this._els.audioLabel.textContent = muted ? 'Muted' : 'Sound';
+    }
+
+    _toggleAudioMute() {
+      const cur = readAudioPrefs();
+      writeAudioPrefs({ muted: !cur.muted }, 'bar');
+      this._syncAudioBtn();
+    }
+
+    _measurePill() {
+      if (this._els.expand.hidden) return;
+      requestAnimationFrame(() => {
+        if (this._els.expand.hidden) return;
+        const rect = this._els.expand.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          document.documentElement.style.setProperty(
+            '--cognotik-pill-width',
+            `${Math.ceil(rect.width)}px`
+          );
+          document.documentElement.style.setProperty(
+            '--cognotik-pill-height',
+            `${Math.ceil(rect.height)}px`
+          );
+        }
+      });
+    }
+
     _syncBarState() {
       const hiddenAll = this._pointerLocked;
       const collapsed = this._collapsed || Boolean(document.fullscreenElement);
@@ -557,6 +666,7 @@
 
       const mode = hiddenAll ? 'hidden' : collapsed ? 'collapsed' : 'expanded';
       document.documentElement.setAttribute('data-cognotik-bar', mode);
+      if (mode === 'collapsed') this._measurePill();
     }
 
     _setCollapsed(val) {
@@ -797,6 +907,10 @@
         this._drawerOpen ? this._closeDrawer(true) : this._openDrawer();
       });
 
+      e.audioBtn.addEventListener('click', () => {
+        this._toggleAudioMute();
+      });
+
       e.themeBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         this._closeDrawer(false);
@@ -874,9 +988,10 @@
         this._syncBarState();
       });
 
-      // Sync theme across host mutations, events, tabs & OS preference changes.
+      // Sync theme & audio across host mutations, events, tabs & OS preference changes.
       document.addEventListener('cognotik:themechange', () => this._scheduleThemeSync());
       document.addEventListener('themechange', () => this._scheduleThemeSync());
+      document.addEventListener('cognotik:audiochange', () => this._syncAudioBtn());
 
       if (typeof MutationObserver !== 'undefined') {
         this._hostObserver = new MutationObserver(() => this._scheduleThemeSync());
@@ -886,10 +1001,18 @@
         });
       }
 
-      window.addEventListener('load', () => this._scheduleThemeSync(), { once: true });
+      window.addEventListener(
+        'load',
+        () => {
+          this._scheduleThemeSync();
+          this._measurePill();
+        },
+        { once: true }
+      );
 
       window.addEventListener('storage', (ev) => {
         if (ev.key === THEME_KEY) this._scheduleThemeSync();
+        if (ev.key === AUDIO_KEY) this._syncAudioBtn();
       });
       if (darkQuery) {
         const onScheme = () => this._scheduleThemeSync();

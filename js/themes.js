@@ -267,7 +267,7 @@
     if (ev.key === STORAGE_KEY && ev.newValue) apply(ev.newValue, false, 'storage');
   });
 
-  // Pass the active theme to external *.cognotik.com subdomain games on click.
+  // Pass active theme (and mute pref via CognotikSettings) to external *.cognotik.com games on click.
   if (reg && reg.decorateExternalHref) {
     document.addEventListener(
       'click',
@@ -276,7 +276,11 @@
         if (!a) return;
         const href = a.getAttribute('href');
         if (!href || !/^https?:/i.test(href)) return;
-        const decorated = reg.decorateExternalHref(href, resolve(choice));
+        const settings = window.CognotikSettings;
+        const decorated =
+          settings && typeof settings.decorateExternalHref === 'function'
+            ? settings.decorateExternalHref(href)
+            : reg.decorateExternalHref(href, resolve(choice));
         if (decorated && decorated !== href) {
           a.setAttribute('href', decorated);
         }

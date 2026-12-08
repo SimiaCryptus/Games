@@ -41,19 +41,19 @@ export function createHud(root, app, handlers) {
   };
 
   section('Scene');
-  select('Preset', Object.keys(handlers.presets), app.presetName, handlers.onPreset);
-   select('Field source (viz)', ['runtime', 'reference'], app.fieldSource, handlers.onFieldSource);
+  const presetSel = select('Preset', Object.keys(handlers.presets), app.presetName, handlers.onPreset);
+  const sourceSel = select('Field source (viz)', ['runtime', 'reference'], app.fieldSource, handlers.onFieldSource);
 
-   section('Field terms');
-   checkbox('Physical CF (tabulated)', app.terms.disks, (v) => handlers.onTerms({ disks: v }));
-  checkbox('Gap (0-g) term', app.terms.gap, (v) => handlers.onTerms({ gap: v }));
+  section('Field terms');
+  const disksCb = checkbox('Physical CF (tabulated)', app.terms.disks, (v) => handlers.onTerms({ disks: v }));
+  const gapCb = checkbox('Gap (0-g) term', app.terms.gap, (v) => handlers.onTerms({ gap: v }));
 
   section('Visualization');
-  checkbox('Arrow grid |E_CF|', app.viz.arrows, (v) => handlers.onViz({ arrows: v }));
-  checkbox('Slice plane', app.viz.slice, (v) => handlers.onViz({ slice: v }));
-  select('Slice shows', ['geff', 'ecf', 'phi'], app.viz.sliceMode, (v) => handlers.onViz({ sliceMode: v }));
-  slider('Slice z offset', -3, 3, 0.05, app.viz.sliceOffset, (v) => handlers.onViz({ sliceOffset: v }));
-  checkbox('Rim streamlines', app.viz.streams, (v) => handlers.onViz({ streams: v }));
+  const arrowsCb = checkbox('Arrow grid |E_CF|', app.viz.arrows, (v) => handlers.onViz({ arrows: v }));
+  const sliceCb = checkbox('Slice plane', app.viz.slice, (v) => handlers.onViz({ slice: v }));
+  const sliceModeSel = select('Slice shows', ['geff', 'ecf', 'phi'], app.viz.sliceMode, (v) => handlers.onViz({ sliceMode: v }));
+  const sliceOffsetSlider = slider('Slice z offset', -3, 3, 0.05, app.viz.sliceOffset, (v) => handlers.onViz({ sliceOffset: v }));
+  const streamsCb = checkbox('Rim streamlines', app.viz.streams, (v) => handlers.onViz({ streams: v }));
 
   section('Portal');
   let current = null;
@@ -119,6 +119,17 @@ export function createHud(root, app, handlers) {
   }
 
   return {
+    syncControls(state) {
+      presetSel.value = state.presetName;
+      sourceSel.value = state.fieldSource;
+      disksCb.checked = state.terms.disks;
+      gapCb.checked = state.terms.gap;
+      arrowsCb.checked = state.viz.arrows;
+      sliceCb.checked = state.viz.slice;
+      sliceModeSel.value = state.viz.sliceMode;
+      sliceOffsetSlider.set(state.viz.sliceOffset);
+      streamsCb.checked = state.viz.streams;
+    },
     setTheme(id) {
       for (const [chipId, btn] of themeChips) {
         btn.setAttribute('aria-pressed', String(chipId === id));

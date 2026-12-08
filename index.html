@@ -189,6 +189,16 @@
       <button type="button" class="nav-link nav-random" id="shareSite" title="Share this arcade">
         Share <span class="arrow">⇪</span>
       </button>
+      <button
+        type="button"
+        class="nav-link"
+        id="audioToggle"
+        aria-pressed="false"
+        title="Mute site-wide game audio"
+      >
+        <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+        <span class="audio-toggle-label">Sound</span>
+      </button>
       <!-- Colour-theme picker (populated by js/themes.js) -->
       <div class="theme-picker">
         <button
@@ -392,9 +402,10 @@
 
     <script src="js/project-view.js"></script>
     <script src="js/home-browse.js"></script>
-    <!-- Theme registry + picker behaviour -->
+    <!-- Theme registry + picker behaviour + site-wide settings -->
     <script src="js/theme-registry.js"></script>
     <script src="js/themes.js"></script>
+    <script src="js/site-settings.js"></script>
     <script>
       // "Surprise me" — jump to a random game card rendered from the manifest.
       // Also reachable as a PWA app shortcut via /?random=1, in which case we

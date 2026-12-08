@@ -3,7 +3,8 @@ import * as V from '../core/vec3.js';
 import { PRESETS } from '../core/presets.js';
 import { createWorldFromLevel } from '../core/level.js';
 import { normalFromYawPitch, defaultUp } from '../core/portal.js';
-import { createEmitter } from '../core/sim/emitter.js';
+import { createEmitter, EMITTER_MODES } from '../core/sim/emitter.js';
+import { createUrlSettings, parsers } from '../urlSettings.js';
 import { solveReferencePairs } from '../core/field/reference.js';
 import { decodeTable } from '../core/field/table.js';
 import { PortalMeshes } from '../render/portalMesh.js';
@@ -47,20 +48,74 @@ const portalMeshes = new PortalMeshes(scene, initialPalette);
 const fieldViz = new FieldViz(scene, initialPalette);
 const particlesView = new ParticlesView(scene, initialPalette);
 
+const presetNames = Object.keys(PRESETS);
+const boolSerializer = (v) => (v ? '1' : '0');
+
+const urlSettings = createUrlSettings({
+  schema: {
+    preset: { default: 'floor-ceiling', parse: parsers.enumOf(presetNames, 'floor-ceiling') },
+    source: { default: 'runtime', parse: parsers.enumOf(['runtime', 'reference'], 'runtime') },
+    disks: { default: true, parse: parsers.bool, serialize: boolSerializer },
+    gap: { default: true, parse: parsers.bool, serialize: boolSerializer },
+    arrows: { default: true, parse: parsers.bool, serialize: boolSerializer },
+    slice: { default: true, parse: parsers.bool, serialize: boolSerializer },
+    sliceMode: { default: 'geff', parse: parsers.enumOf(['geff', 'ecf', 'phi'], 'geff') },
+    sliceOffset: {
+      default: 0,
+      parse: parsers.float(-3, 3, 0),
+      serialize: (v) => Number(v).toFixed(2).replace(/\.?0+$/, '') || '0',
+      equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+    },
+    streams: { default: true, parse: parsers.bool, serialize: boolSerializer },
+    emitter: { default: '', parse: parsers.enumOf(EMITTER_MODES, '') },
+    paused: { default: false, parse: parsers.bool, serialize: boolSerializer },
+  },
+});
+
+const initialUrl = urlSettings.read();
+
 const app = {
-  presetName: 'floor-ceiling',
+  presetName: initialUrl.preset,
   world: null,
   emitter: null,
-  paused: false,
-   fieldSource: 'runtime',
-   table: null,
+  paused: initialUrl.paused,
+  fieldSource: initialUrl.source,
+  table: null,
   reference: null,
   referenceVersion: -1,
   vizVersion: -1,
   vizDirty: true,
-  viz: { arrows: true, slice: true, sliceMode: 'geff', sliceOffset: 0, streams: true },
-   terms: { disks: true, gap: true },
+  viz: {
+    arrows: initialUrl.arrows,
+    slice: initialUrl.slice,
+    sliceMode: initialUrl.sliceMode,
+    sliceOffset: initialUrl.sliceOffset,
+    streams: initialUrl.streams,
+  },
+  terms: { disks: initialUrl.disks, gap: initialUrl.gap },
 };
+
+function defaultEmitterModeFor(presetName) {
+  return PRESETS[presetName]?.emitter?.mode || 'fountain';
+}
+
+function syncUrl(opts) {
+  const mode = app.emitter?.mode || defaultEmitterModeFor(app.presetName);
+  const emitterOverride = mode === defaultEmitterModeFor(app.presetName) ? '' : mode;
+  urlSettings.write({
+    preset: app.presetName,
+    source: app.fieldSource,
+    disks: app.terms.disks,
+    gap: app.terms.gap,
+    arrows: app.viz.arrows,
+    slice: app.viz.slice,
+    sliceMode: app.viz.sliceMode,
+    sliceOffset: app.viz.sliceOffset,
+    streams: app.viz.streams,
+    emitter: emitterOverride,
+    paused: app.paused,
+  }, opts);
+}
 
 function loadPreset(name) {
   app.presetName = name;
@@ -101,18 +156,18 @@ const hud = createHud(document.getElementById('hud'), app, {
   themes,
   themeId: getCurrentThemeId(),
   onTheme: (id) => themeSync.select(id),
-  onPreset: (name) => loadPreset(name),
-  onFieldSource: (s) => { app.fieldSource = s; app.vizDirty = true; },
-  onTerms: (t) => { Object.assign(app.terms, t); app.world.fieldSystem.setTerms(t); },
-  onViz: (v) => { Object.assign(app.viz, v); app.vizDirty = true; },
+  onPreset: (name) => { loadPreset(name); syncUrl({ push: true }); },
+  onFieldSource: (s) => { app.fieldSource = s; app.vizDirty = true; syncUrl(); },
+  onTerms: (t) => { Object.assign(app.terms, t); app.world.fieldSystem.setTerms(t); syncUrl(); },
+  onViz: (v) => { Object.assign(app.viz, v); app.vizDirty = true; syncUrl(); },
   onPortalEdit: (id, e) => {
     const normal = normalFromYawPitch(e.yaw, e.pitch);
     app.world.fieldSystem.updatePortal(id, { center: e.center, normal, up: defaultUp(normal), radius: e.radius });
   },
-   onEmitterMode: (m) => { app.emitter.setMode(m); hud.setEmitter(app.emitter); },
-   onBurst: () => app.emitter.burst(app.world, 100),
+  onEmitterMode: (m) => { app.emitter.setMode(m); hud.setEmitter(app.emitter); syncUrl(); },
+  onBurst: () => app.emitter.burst(app.world, 100),
   onClear: () => app.world.clearParticles(),
-  onTogglePause: () => { app.paused = !app.paused; },
+  onTogglePause: () => { app.paused = !app.paused; syncUrl(); },
 });
 
 onPaletteChange((palette, entry) => {
@@ -132,6 +187,37 @@ onPaletteChange((palette, entry) => {
 });
 
 loadPreset(app.presetName);
+if (initialUrl.emitter && app.emitter.mode !== initialUrl.emitter) {
+  app.emitter.setMode(initialUrl.emitter);
+  hud.setEmitter(app.emitter);
+}
+
+urlSettings.onNavigate((next) => {
+  app.fieldSource = next.source;
+  app.paused = next.paused;
+  app.terms.disks = next.disks;
+  app.terms.gap = next.gap;
+  app.viz.arrows = next.arrows;
+  app.viz.slice = next.slice;
+  app.viz.sliceMode = next.sliceMode;
+  app.viz.sliceOffset = next.sliceOffset;
+  app.viz.streams = next.streams;
+
+  if (next.preset !== app.presetName) {
+    loadPreset(next.preset);
+  } else {
+    app.world.fieldSystem.setTerms(app.terms);
+  }
+
+  const targetMode = next.emitter || defaultEmitterModeFor(app.presetName);
+  if (app.emitter.mode !== targetMode) {
+    app.emitter.setMode(targetMode);
+    hud.setEmitter(app.emitter);
+  }
+
+  hud.syncControls(app);
+  app.vizDirty = true;
+});
 // Batch-generated field table (npm run tabulate). Without it, pairs are solved directly.
 fetch('./assets/field-table.bin')
    .then((r) => (r.ok ? r.arrayBuffer() : null))

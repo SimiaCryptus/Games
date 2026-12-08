@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories." />
+    <title>Gravitic Portals — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/gravitic-portals/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Gravitic Portals — Cognotik Games" />
+    <meta property="og:description" content="Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/gravitic-portals/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gravitic Portals — Cognotik Games" />
+    <meta name="twitter:description" content="Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Gravitic Portals","headline":"Gravitic Portals","description":"Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories.","url":"https://games.cognotik.com/companion/gravitic-portals/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/gravitic-portals/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/gravitic-portals/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Gravitic Portals","item":"https://games.cognotik.com/companion/gravitic-portals/index.html"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Gravitic Portals</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="gravitic-portals"
+           data-entry-title="Gravitic Portals"
+           data-entry-href="../../games/gravitic-portals/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">GP</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Gravitic Portals</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/gravitic-portals/index.html"
+             aria-label="Open Gravitic Portals">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="gravitic-portals"
+                  aria-label="Share Gravitic Portals" title="Share Gravitic Portals">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/SimiaCryptus/Games/tree/HEAD/games/gravitic-portals" target="_blank" rel="noopener">
+           SimiaCryptus/Games ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/gravitic-portals/index.html"
+          aria-label="Open Gravitic Portals">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="gravitic-portals">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="gravitic-portals">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-gravitic-portals-panel-overview"
+                  aria-labelledby="pv-gravitic-portals-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/gravitic-portals/README.md"><h1>Gravitic Portals</h1>
+<p><strong>What happens to gravity when a floor portal connects to a ceiling portal without breaking conservation of energy?</strong></p>
+<h2>What is this?</h2>
+<p>Gravitic Portals is an interactive 3D physics sandbox where you experiment with pairs of circular portals embedded in a uniform gravitational field. Instead of letting falling particles gain free energy in an infinite loop, every portal pair generates a real-time <strong>Correcting Field (CF)</strong> that keeps the gravitational potential consistent across the seam.</p>
+<p>You can orbit freely around the 3D scene, watch hundreds of particles stream through portals and surf near their rims, and inspect the live field with 3D arrow grids, color-mapped slice planes, and rim streamlines. Every portal in the scene can be moved, tilted, or resized in real time while the field and particle trajectories respond immediately.</p>
+<p>A live telemetry readout at the bottom of the controls tracks frame rate, particle count, portal crossings, effective gravity (<code>|g_eff|</code>) at the pair midpoint, the potential difference (<code>ΔΦ</code>), and maximum energy drift (<code>max ΔE</code>) across sampled particles — letting you verify conservation of energy with your own eyes.</p>
+<h2>The idea in brief</h2>
+<p>In most portal games, placing one portal on the floor and another on the ceiling creates a perpetual-motion machine: an object falls forever and gains speed on every pass. Gravitic Portals solves that paradox by treating gravity as a single-valued scalar potential rather than an unconstrained force vector.</p>
+<p>Declaring that two portal disks must share the same gravitational potential turns the problem into a classic boundary-value problem identical to two conducting disks in electrostatics. Because the total field is the gradient of a single-valued potential, the resulting Correcting Field automatically cancels gravity between opposing portals, concentrates sharp gradients around each portal&#39;s rim, and guarantees that no closed loop through any number of portals can ever create net energy.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><p><strong>Zero-gravity pockets emerge naturally.</strong>
+Place a floor portal directly beneath a ceiling portal and the counter-field between them nearly cancels background gravity, creating a suspended zero-g column where particles hover, drift, and oscillate instead of accelerating forever.</p>
+</li>
+<li><p><strong>Sharp rim forces and asymmetric lenses.</strong>
+Near a portal&#39;s edge, the correcting field spikes sharply, bending trajectories around the rim. Giving paired portals unequal radii or tilting them at 45 degrees produces lopsided fields, curved streams, and surprising deflections.</p>
+</li>
+<li><p><strong>Inspect the invisible physics live.</strong>
+Toggle the 3D arrow grid, sweep a cross-section slice plane through effective gravity (<code>geff</code>), the correcting field (<code>ecf</code>), or scalar potential (<code>phi</code>), and switch between the fast tabulated <code>runtime</code> solver and the high-resolution <code>reference</code> solver to compare them directly.</p>
+</li>
+<li><p><strong>Toggle individual physical terms.</strong>
+Turn the tabulated <code>Physical CF</code> or the <code>Gap (0-g)</code> term on and off independently to see how each contribution shapes the surrounding vector field and particle motion.</p>
+</li>
+<li><p><strong>Five built-in presets to explore:</strong></p>
+<ul>
+<li><code>floor-ceiling</code> — the classic vertical pair creating a suspended zero-gravity column between floor and ceiling.</li>
+<li><code>wall-wall</code> — opposing vertical portals on parallel walls with lateral particle trajectories.</li>
+<li><code>tilt-45</code> — a floor portal paired with a 45-degree angled portal that redirects falling streams sideways.</li>
+<li><code>unequal-radii</code> — a wide floor portal linked to a smaller ceiling portal, producing asymmetric rim lensing.</li>
+<li><code>rain</code> — a wide shower of up to 1,500 particles falling over a vertical pair so you can watch the full flow field at once.</li>
+</ul>
+</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Curious players who have always wondered what real physics would do to a floor-and-ceiling portal loop.</li>
+<li>Fans of interactive physics sandboxes, vector-field visualizers, and spatial experimentation.</li>
+<li>Puzzle-minded explorers who enjoy tweaking live simulation parameters and watching emergent trajectories unfold in 3D.</li>
+<li>Anyone fascinated by electrostatics, potential theory, or seeing textbook equations come alive as an interactive toy.</li>
+</ul>
+<h2>Playing a game</h2>
+<h3>Camera controls</h3>
+<ul>
+<li><strong>Left-drag</strong> anywhere on the 3D viewport to orbit around the portals.</li>
+<li><strong>Scroll wheel / pinch</strong> to zoom in on a portal rim or pull back to inspect the far field.</li>
+<li><strong>Right-drag</strong> (or two-finger drag) to pan the camera target.</li>
+</ul>
+<h3>Sandbox controls</h3>
+<ul>
+<li><strong>Scene &amp; Field terms</strong> — pick a preset, switch between <code>runtime</code> and <code>reference</code> field solvers, and toggle <code>Physical CF</code> or <code>Gap (0-g)</code>.</li>
+<li><strong>Visualization</strong> — toggle the arrow grid, slice plane, slice metric (<code>geff</code>, <code>ecf</code>, <code>phi</code>), slice <code>z</code> offset, and rim streamlines.</li>
+<li><strong>Portal</strong> — select any portal to move its 3D center, adjust yaw and pitch, or resize its radius in real time.</li>
+<li><strong>Particles</strong> — switch emitter modes (<code>fountain</code>, <code>rain</code>, <code>jet</code>, <code>shell</code>), tune spawn rate, lifetime, and spread, or trigger <strong>Burst ×100</strong>, <strong>Clear</strong>, and <strong>Pause / Run</strong>.</li>
+<li><strong>Themes</strong> — switch color palettes at any time from the HUD or the top game bar.</li>
+</ul>
+<p>Every scene preset, field option, visualization setting, and emitter mode is synced to the page URL, so you can bookmark or share any exact experiment with a link. Gravitic Portals runs directly in your browser with no installs required.</p>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Draw living defenses,…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch where the filler letters aren&#39;t random — a character-level Markov model trained on reference text…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Play classic checkers across a multi-level 3D lattice with exploded, slice, and X-ray views, multi-axis capture…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AD</span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>A touch-first math puzzle game where you split, swap, group, combine, and cancel numbers until an expression collapses…</p>
+            <div class="hub-card-badges">
+              
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

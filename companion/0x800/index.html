@@ -141,28 +141,60 @@
                   data-pv-panel="overview"
                   >
                   <div class="pv-prose" data-pv-prose="overview" data-src="../../games/0x800/README.md"><h1>0x800</h1>
-<p>It&#39;s 2048, except the board is a hexagon made of hexagons, tiles slide in
-<strong>six</strong> directions, and every value is written in base 16. Build <code>0x800</code>
-(2048) to win.
-Pure vanilla HTML/CSS/JS — no build step, no dependencies, no network,
-no accounts. A single-page game you can open straight from disk.</p>
-<h2>Play</h2>
-<p>Open <code>index.html</code> — no build step, no dependencies, works from <code>file://</code>
-and offline.</p>
+<p><strong>2048 on a hexagonal board, with six slide directions and every tile written in hexadecimal.</strong></p>
+<h2>What is this?</h2>
+<p>0x800 is a sliding-tile puzzle played on a hexagon made of hexagons. Each turn, you slide every tile on the board in one of six directions—east, west, or any of the four diagonals. Whenever two matching tiles collide along the slide, they merge into a single tile worth twice as much, and a fresh <code>1</code> (90% of the time) or <code>2</code> (10% of the time) spawns on an empty cell.</p>
+<p>Instead of decimal numbers, every tile counts up in base 16: <code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>10</code>, <code>20</code>, <code>40</code>, <code>80</code>, <code>100</code>, <code>200</code>, <code>400</code>, and finally the shimmering gold <code>800</code> (<code>0x800</code>, which is 2048 in decimal). Reaching <code>0x800</code> wins the run, though you are free to keep going past it toward <code>0x1000</code>, <code>0x2000</code>, <code>0x4000</code>, and <code>0x8000</code> until the board fills with no legal merges left.</p>
+<p>If you ever want to see the numbers in familiar decimal, click the <strong>SCORE</strong> panel at the top of the screen to flip the score, best, move count, and undo counter between HEX and DEC without interrupting your game.</p>
+<h2>The idea in brief</h2>
+<p>Classic 2048 lives on a square grid with four orthogonal directions, so most strategies revolve around pinning your largest tile in one of four corners and building a snake along an edge. Moving the game onto a hexagonal lattice changes the geometry completely: each interior cell now has six neighbors instead of four, and parallel lines across the board grow longer toward the center and shorter near the edges.</p>
+<p>Paired with hexadecimal notation, powers of two become compact, rhythmic patterns—<code>1, 2, 4, 8</code> repeating cleanly across each hex digit rather than sprawling into four- or five-digit decimal numbers. Each tile tier also gets its own contrast-verified color step, so you can read the state of the board at a glance even during a fast sequence of moves.</p>
+<h2>Why it&#39;s interesting</h2>
 <ul>
-<li><strong>Keys:</strong> <code>W E / A D / Z C</code> form a hexagon around <code>S</code> (physical keys, any
-layout). Arrows and numpad work too. <code>U</code> undo · <code>R</code> new game · <code>?</code> help.</li>
-<li><strong>Touch:</strong> swipe the board in any of six directions, or tap the hex pad.</li>
-<li>Click <strong>SCORE</strong> to toggle HEX / DEC. The help overlay has a board-size
-selector (7 / 19 / 37 / 61 cells) and themes (auto / light / dark / high
-contrast).</li>
+<li><p><strong>Six directions reshape every tactic.</strong>
+With six ways to slide, tiles can slip around bottlenecks that would immediately lock up a square grid. At the same time, anchoring your highest tile in one of the six corners requires careful attention to all three axes, because a careless diagonal slide can pull your anchor into the middle of the board.</p>
+</li>
+<li><p><strong>Four board sizes to master.</strong>
+The default radius-2 board has 19 cells—tight, tactical, and brisk. Open the help menu (<code>?</code>) to switch between radius 1 (7 cells, a brutal micro-puzzle), radius 2 (19 cells), radius 3 (37 cells), and radius 4 (61 cells) for longer marathons. Each board size tracks its own saved game and personal best score separately.</p>
+</li>
+<li><p><strong>Forgiving undo with a purity star.</strong>
+Up to ten moves of undo are always at hand (<code>U</code>, <code>Ctrl+Z</code>, or the center button on the hex pad), so you can test a risky line or recover from a misclick. Undos are counted right on the status bar, and any run kept at zero undos earns a ★ badge.</p>
+</li>
+<li><p><strong>Deterministic seeds and live telemetry.</strong>
+Every run uses a deterministic hex seed shown in the status bar, paired with a compact terminal-style move log and an active timer that pauses whenever you step away or open an overlay. Because the game saves automatically after every move, you can close the tab and pick up right where you left off.</p>
+</li>
 </ul>
-<h2>Develop</h2>
-<pre><code>node test/run.js      # zero-dependency tests for hex.js, game.js, palette
-</code></pre>
-<p><code>src/hex.js</code> and <code>src/game.js</code> are pure (no DOM); <code>move()</code> returns a new
-state plus an <code>events</code> array which <code>render.js</code> turns into the animation
-timeline. See <code>idea.md</code> for the design document.</p>
+<h2>Who might enjoy this</h2>
+<ul>
+<li><p>Fans of 2048 and Threes! looking for a genuinely different spatial twist rather than a cosmetic reskin.</p>
+</li>
+<li><p>Puzzle players who enjoy hexagonal grids, compact tactics, and chasing clean zero-undo high scores.</p>
+</li>
+<li><p>Programmers and math-curious players who get a quiet kick out of seeing <code>0x400 + 0x400 = 0x800</code> light up the board.</p>
+</li>
+<li><p>Anyone wanting a fast, offline-friendly browser puzzle for a five-minute break—or an hour-long radius-4 session.</p>
+</li>
+</ul>
+<h2>Playing a game</h2>
+<p>0x800 runs directly in your browser with zero installs, no accounts, and full offline support.</p>
+<ul>
+<li><p><strong>Keyboard:</strong> Use <code>W E / A D / Z C</code> (a physical hexagon around <code>S</code>, mapped by key position so it works on any keyboard layout), the numpad (<code>7 9 / 4 6 / 1 3</code>), or arrow keys (<code>← → ↑ ↓</code>, with <code>Shift+↑</code> for NE and <code>Shift+↓</code> for SW). Press <code>U</code> (or <code>Ctrl+Z</code>) to undo, <code>R</code> for a new game, <code>?</code> (or <code>F1</code>) for help and board sizes, and <code>Esc</code> to close any overlay.</p>
+</li>
+<li><p><strong>Touch &amp; Mouse:</strong> Swipe anywhere on the board in any of the six directions, or tap the hexagonal control pad below the board (with undo in the center).</p>
+</li>
+<li><p><strong>Display &amp; Themes:</strong> Click the <strong>SCORE</strong> panel to toggle between HEX and DEC counters, and use the theme picker (or the top Games bar) to switch between light, dark, and high-contrast palettes.</p>
+</li>
+<li><p><strong>Shareable URLs:</strong> Your board size, score base, and game seed are synced to the page URL, so you can bookmark a favorite setup or share an exact seeded run with a friend.</p>
+</li>
+</ul>
+<h3>A few quick tips</h3>
+<ul>
+<li>Pick one of the six corners as your home base and favor the three directions that push tiles toward it.</li>
+<li>Keep your second- and third-largest tiles adjacent to your corner tile so chains of merges cascade cleanly in a single slide.</li>
+<li>Watch the status log if you want to track exactly where each new <code>0x1</code> or <code>0x2</code> spawned on the axial <code>(q, r)</code> grid.</li>
+<li>Try radius 1 (<code>7</code> cells) for a quick, intense warm-up, or radius 3 (<code>37</code> cells) if you want room to explore high hex powers like <code>0x1000</code> and <code>0x2000</code>.</li>
+<li>Remember that clicking <strong>SCORE</strong> toggles HEX and DEC on the fly, so you can check your decimal score whenever you want to compare against classic 2048 runs.</li>
+</ul>
 </div>
                 </div></div>
     </section>
@@ -176,7 +208,7 @@ timeline. See <code>idea.md</code> for the design document.</p>
               <span class="entry-icon" aria-hidden="true">AL</span>
               <h3>The Arcade of Life</h3>
             </div>
-            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Draw living defenses,…</p>
             <div class="hub-card-badges">
               <span class="entry-badge is-media">▶ demo</span>
               <span class="entry-badge is-series">▤ series</span>
@@ -212,7 +244,7 @@ timeline. See <code>idea.md</code> for the design document.</p>
               <span class="entry-icon" aria-hidden="true">WS</span>
               <h3>Predictive Markov Wordsearch</h3>
             </div>
-            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <p>A wordsearch where the filler letters aren&#39;t random — a character-level Markov model trained on reference text…</p>
             <div class="hub-card-badges">
               <span class="entry-badge is-media">▶ demo</span>
               <span class="entry-badge is-series">▤ series</span>
@@ -224,21 +256,21 @@ timeline. See <code>idea.md</code> for the design document.</p>
               <span class="entry-icon" aria-hidden="true">3D</span>
               <h3>3D Checkers</h3>
             </div>
-            <p>A 3D implementation of the classic game of Checkers.</p>
+            <p>Play classic checkers across a multi-level 3D lattice with exploded, slice, and X-ray views, multi-axis capture…</p>
             <div class="hub-card-badges">
               <span class="entry-badge is-media">▶ demo</span>
               <span class="entry-badge is-series">▤ series</span>
               
             </div>
           </a>
-<a class="hub-card" href="../bridges/index.html">
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
             <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">BR</span>
-              <h3>Bridges</h3>
+              <span class="entry-icon" aria-hidden="true">AD</span>
+              <h3>Arithmetic Dynamics</h3>
             </div>
-            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <p>A touch-first math puzzle game where you split, swap, group, combine, and cancel numbers until an expression collapses…</p>
             <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
+              
               
               
             </div>

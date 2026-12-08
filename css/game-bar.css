@@ -179,6 +179,12 @@
   color: var(--cg-muted);
 }
 
+.cg-audio-btn[aria-pressed='true'] {
+  color: var(--cg-warning);
+  border-color: color-mix(in oklab, var(--cg-warning) 36%, transparent);
+  background: color-mix(in oklab, var(--cg-warning) 10%, transparent);
+}
+
 .cg-btn-install {
   background: linear-gradient(135deg, var(--cg-brand), var(--cg-accent));
   color: var(--cg-on-accent);

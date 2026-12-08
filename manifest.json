@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-08T13:51:27.447Z",
+    "generatedAt": "2026-12-08T17:57:16.888Z",
     "counts": {
-        "game": 19
+        "game": 21
     },
     "entries": [
         {
@@ -16,7 +16,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "bdc4699612698c5fea5f69a250e7528e356dc0cd",
+                "commit": "ecde13d88d8385ec092d87d0a9ad6d1223759aa6",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -25,7 +25,7 @@
             "section": "games",
             "icon": "AL",
             "launchLabel": "Open The Arcade of Life",
-            "pitch": "A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore emergent behavior across a wide catalog of rules. <a href=\"https://aol.cognotik.com/\" target=\"_blank\" rel=\"noopener\">Visit the sister site ↗</a>."
+            "pitch": "A browser-based arcade built on Conway's Game of Life and 50+ cellular automaton rulesets. Draw living defenses, deflect incoming glider missiles, and explore emergent behavior across multiple modes."
         },
         {
             "id": "vocal-parkour",
@@ -60,7 +60,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "23f056931d5b977bdb74943c1a0aa979905c57be",
+                "commit": "d455b18867d5bac853072c0feed0005316957f3f",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -83,7 +83,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "ee91064b54390857344bc2cf6d9d60c1c9f7a6da",
+                "commit": "d2ac2eee14fe28209f532200005662f7f06408e5",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -92,7 +92,7 @@
             "section": "games",
             "icon": "WS",
             "launchLabel": "Open the Predictive Markov Wordsearch",
-            "pitch": "A wordsearch generator where the filler letters aren't random — a character-level Markov model trained on reference text predicts plausible language fragments in all eight reading directions, camouflaging hidden words by matching the statistical texture of natural language."
+            "pitch": "A wordsearch where the filler letters aren't random — a character-level Markov model trained on reference text camouflages hidden words in plausible language fragments across every reading direction."
         },
         {
             "id": "3d-checkers",
@@ -106,7 +106,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "1bb22a48030640626c70aabf7a5deb56b3acaf86",
+                "commit": "4acf53d29f5428299d0afdbcf8c5fd8260bba566",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -115,7 +115,28 @@
             "section": "games",
             "icon": "3D",
             "launchLabel": "Open 3D Checkers",
-            "pitch": "A 3D implementation of the classic game of Checkers."
+            "pitch": "Play classic checkers across a multi-level 3D lattice with exploded, slice, and X-ray views, multi-axis capture chains, and a Web Worker AI opponent."
+        },
+        {
+            "id": "arithmatic-dynamics",
+            "title": "Arithmetic Dynamics",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 4,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
+                "branch": "main",
+                "commit": "3ca812279b2cd9977af2c5719fd01577c61f7ddd",
+                "path": "games/arithmatic-dynamics",
+                "submodule": true
+            },
+            "dir": "games/arithmatic-dynamics",
+            "source": "games/arithmatic-dynamics/entry.json",
+            "section": "games",
+            "icon": "AD",
+            "launchLabel": "Open Arithmetic Dynamics",
+            "pitch": "A touch-first math puzzle game where you split, swap, group, combine, and cancel numbers until an expression collapses to its answer. Every move preserves value, so players experiment freely and build intuition through play."
         },
         {
             "id": "bridges",
@@ -151,7 +172,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "c26def437c29616f6fd51a7062e2fa886fe1e058",
+                "commit": "81dc1d0aa2a8c726ed03a606da6f986fe8a2b5b6",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -174,7 +195,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "769cc4dacaff0eeda630bd63862466fac7710713",
+                "commit": "57eff041d0e66ed7f66793b170ab79c758e0d2b2",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -183,7 +204,7 @@
             "section": "games",
             "icon": "NC",
             "launchLabel": "Open Number Crush",
-            "pitch": "A match-and-clear puzzle game that swaps color-matching for arithmetic. Draw connected lines across a hexagonal grid of numbered tiles to satisfy the level's rule — a target sum, a shared factor, a consecutive run, or matching values. Tiles clear and cascade into combos, the board reshuffles rather than deadlocking, and it's colorblind-friendly by design since the information lives in the digits."
+            "pitch": "A hex-grid match-and-clear puzzle where arithmetic replaces color-matching. Drag connected paths that hit a target sum, shared factor, or sequence to trigger cascading combos."
         },
         {
             "id": "0x800",
@@ -219,7 +240,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "23f83b6035f693f77870fc4bc9fed924aa473aad",
+                "commit": "48d24fd6d42f2e45c2433b292663b299e0a4480e",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -270,9 +291,9 @@
             "dir": "games/tomb-crawler",
             "source": "games/tomb-crawler/entry.json",
             "section": "games",
-            "icon": "VR",
+            "icon": "TC",
             "launchLabel": "Open Tomb Crawler",
-            "pitch": "Tomb Crawler: An endless descent through a sunken hexagonal tomb!"
+            "pitch": "Explore an endless, procedurally generated hexagonal tomb—sweep up gold, evade roaming guardians, and blast through cracked walls with tactical explosives."
         },
         {
             "id": "stereo-arcade",
@@ -286,7 +307,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "c6a393363e0baab38378c63cb4d240d0c337b1f8",
+                "commit": "7d1d87e1768c30467cbbeed065d0b343ed937223",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -304,10 +325,11 @@
             "href": "index.html",
             "readme": "README.md",
             "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
-                "commit": "7c00feddbbefcd6837b9e279ab0b141fe046c02c",
+                "commit": "a1aa3b66c3c2d3ba3eb90a0a7309dc9e7b653c91",
                 "path": "games/chromatic-breakout",
                 "submodule": true
             },
@@ -316,7 +338,7 @@
             "section": "games",
             "icon": "CB",
             "launchLabel": "Play Chromatic Breakout",
-            "pitch": "A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick formations."
+            "pitch": "A Breakout remix where OKLab color graphs and an adaptive Tartlet synth soundtrack react live to combos, danger, dynamic gravity fields, wrap portals, and advancing brick formations."
         },
         {
             "id": "chromatic-dash",
@@ -337,7 +359,7 @@
             "section": "games",
             "icon": "CD",
             "launchLabel": "Play Chromatic Dash",
-            "pitch": "A rhythm-action Geometry Dash clone powered by ThemeCAD's live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints."
+            "pitch": "A one-button rhythm platformer where color and music react to every portal. Switch between Cube, Ship, Ball, and Wave across six levels with gravity flips, jump orbs, and Practice Mode."
         },
         {
             "id": "chromatic-tetris",
@@ -358,7 +380,7 @@
             "section": "games",
             "icon": "CT",
             "launchLabel": "Play Chromatic Tetris",
-            "pitch": "A Tetris remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with line clears, combos, stack danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, cylindrical wrap walls, cascade chain gravity, and rising chromatic garbage."
+            "pitch": "A Tetris remix where perceptual OKLab color spectrums and an adaptive Tartlet synth soundtrack react live to every move, paired with cylindrical wrap walls, cascade gravity, prism cells, and rising garbage."
         },
         {
             "id": "angry-cannons",
@@ -366,6 +388,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Games.git",
@@ -376,7 +399,25 @@
             "section": "games",
             "icon": "AC",
             "launchLabel": "Play Angry Cannons",
-            "pitch": "A Looney-Tunes 3D voxel artillery destruction game where nothing is invincible. Blast sand berms, timber trusses, concrete bunkers, and steel towers with cartoon ordnance, watch realistic structural collapses crush bullseye targets, and build or share custom voxel worlds via URL."
+            "pitch": "A 3D voxel artillery game where nothing is invincible. Blast sand berms, timber trusses, concrete bunkers, and steel towers with cartoon ordnance, collapse fortresses onto bullseye targets, and share custom worlds via URL."
+        },
+        {
+            "id": "gravitic-portals",
+            "title": "Gravitic Portals",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/gravitic-portals"
+            },
+            "dir": "games/gravitic-portals",
+            "source": "games/gravitic-portals/entry.json",
+            "icon": "GP",
+            "launchLabel": "Open Gravitic Portals",
+            "pitch": "Explore a 3D physics sandbox where portals enforce gravitational potential equilibrium, creating zero-g chambers, rim singularities, and conservative particle trajectories.",
+            "section": "game"
         },
         {
             "id": "labrek-space-mining",
@@ -397,7 +438,7 @@
             "section": "games",
             "icon": "LS",
             "launchLabel": "Play Labrek Space Mining",
-            "pitch": "A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart."
+            "pitch": "A microgravity physics sandbox where you generate tumbling, self-gravitating asteroids and test thrust, spin, and fracture. Every voxel has mass, every push pushes back, and firing a bare rocket on loose rubble tears it apart."
         },
         {
             "id": "tic-tac-mole",
@@ -405,6 +446,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
@@ -418,7 +460,7 @@
             "section": "games",
             "icon": "TM",
             "launchLabel": "Play Tic-Tac-Mole",
-            "pitch": "A high-speed mashup of Tic-Tac-Toe, Whack-a-Mole, and Speed Chess. Defend 4, 9, or 16 parallel boards simultaneously against a perfect minimax AI that pops up randomly across the grid—respond before the clock runs out or suffer a random auto-move, all driven by live ThemeCAD OKLab color shifts and adaptive Tartlet synth audio."
+            "pitch": "Defend 4, 9, or 16 parallel Tic-Tac-Toe boards against a perfect minimax AI that pops up like Whack-a-Mole. Beat the countdown clock on each highlighted board or suffer a random auto-move."
         }
     ]
 }

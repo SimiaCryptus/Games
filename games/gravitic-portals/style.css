@@ -33,10 +33,11 @@ a {
 
 #hud {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: max(12px, var(--cognotik-safe-top, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
   width: 296px;
-  max-height: calc(100vh - 16px);
+  max-height: calc(100vh - max(12px, var(--cognotik-safe-top, 0px)) - 12px);
+  max-height: calc(100dvh - max(12px, var(--cognotik-safe-top, 0px)) - 12px);
   overflow: auto;
   background: color-mix(in oklab, var(--color-surface-1) 90%, transparent);
   color: var(--color-text);
@@ -108,6 +109,13 @@ a {
 #hud button:hover {
   border-color: var(--color-brand);
   color: var(--color-brand-hover);
+}
+
+#hud button:focus-visible,
+#hud select:focus-visible,
+#hud input:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 #hud .theme-picker {
