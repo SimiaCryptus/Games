@@ -71,3 +71,7 @@
 [submodule "games/chromatic-breakout"]
 	path = games/chromatic-breakout
 	url = https://github.com/acharneski/chromatic-breakout.git
+[submodule "games/chromatic-dash"]
+	path = games/chromatic-dash
+	url = https://github.com/Simiacryptus/chromatic-dash.git
+	branch = main
