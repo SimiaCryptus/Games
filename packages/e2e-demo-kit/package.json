@@ -43,6 +43,10 @@
       "types": "./dist/playwrightConfig.d.ts",
       "import": "./dist/playwrightConfig.js"
     },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "import": "./dist/timeline.js"
+    },
     "./assets/demo.css": "./assets/demo.css"
   },
   "files": [

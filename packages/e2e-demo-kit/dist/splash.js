@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { getTimelineForPage } from "./timeline.js";
 const FALLBACK_TOKENS_CSS = `
 :root {
   --color-canvas: #0f1219;
@@ -253,8 +254,31 @@ export function createSplashHelpers(branding) {
   </div>
 </body>
 </html>`;
+            const timeline = getTimelineForPage(page);
+            const startMs = timeline?.nowMs() ?? 0;
             await page.setContent(html, { waitUntil: "load" });
+            await timeline?.syncViewport(page);
+            const cardBox = timeline
+                ? await page.locator(".card").boundingBox().catch(() => null)
+                : null;
             await narrator.pause(page, options.durationMs ?? 2400);
+            if (timeline) {
+                const endMs = timeline.nowMs();
+                timeline.recordEvent({
+                    kind: "splash_intro",
+                    label: options.title,
+                    startMs,
+                    endMs,
+                    box: cardBox ? timeline.toRect(cardBox) : undefined,
+                    data: {
+                        badge: options.badge,
+                        title: options.title,
+                        subtitle: options.subtitle,
+                        commands: options.commands,
+                        theme: theme ?? "system",
+                    },
+                });
+            }
         },
         async showOutroSplash(page, narrator, options) {
             if (!narrator.enabled)
@@ -301,8 +325,35 @@ export function createSplashHelpers(branding) {
   </div>
 </body>
 </html>`;
+            const timeline = getTimelineForPage(page);
+            const startMs = timeline?.nowMs() ?? 0;
             await page.setContent(html, { waitUntil: "load" });
+            await timeline?.syncViewport(page);
+            const cardBox = timeline
+                ? await page.locator(".card").boundingBox().catch(() => null)
+                : null;
+            const qrBox = timeline
+                ? await page.locator(".qr-box").boundingBox().catch(() => null)
+                : null;
             await narrator.pause(page, options?.durationMs ?? 3800);
+            if (timeline) {
+                const endMs = timeline.nowMs();
+                timeline.recordEvent({
+                    kind: "splash_outro",
+                    label: options?.heading ?? `Explore ${branding.brandLabel}`,
+                    startMs,
+                    endMs,
+                    box: cardBox ? timeline.toRect(cardBox) : undefined,
+                    data: {
+                        heading: options?.heading ?? `Explore ${branding.brandLabel}`,
+                        subtitle: options?.subtitle,
+                        repoUrl,
+                        installCmd,
+                        theme: theme ?? "system",
+                        qrBox: qrBox ? timeline.toRect(qrBox) : undefined,
+                    },
+                });
+            }
         },
     };
 }

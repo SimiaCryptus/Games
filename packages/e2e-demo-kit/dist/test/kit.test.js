@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { DemoReport, buildSeriesIndex, buildSrt, buildVtt, computeTtsCacheKey, createPlaywrightConfig, startStaticServer, } from "../index.js";
+import { DemoReport, DemoTimeline, buildSeriesIndex, buildSrt, buildVtt, computeTtsCacheKey, createPlaywrightConfig, startStaticServer, } from "../index.js";
 describe("@cognotik/e2e-demo-kit", () => {
     it("preserves legacy v:1 TTS cache key format when no extra voice overrides are set", () => {
         const legacyPayload = JSON.stringify({
@@ -191,6 +191,81 @@ describe("@cognotik/e2e-demo-kit", () => {
         assert.equal(plain.use?.launchOptions, undefined);
         const webgl = createPlaywrightConfig({ webgl: true });
         assert.ok(webgl.use?.launchOptions?.args?.includes("--use-angle=swiftshader"));
+    });
+    it("emits timeline.json with intro/gameplay/outro cut segments and normalized element positions", () => {
+        const tmp = mkdtempSync(path.join(os.tmpdir(), "demo-kit-timeline-"));
+        try {
+            const timeline = new DemoTimeline({
+                slug: "01-intro",
+                title: "Episode 1 — Intro",
+                projectName: "Test Game",
+                viewport: { width: 1440, height: 1000 },
+            });
+            timeline.start(1000);
+            timeline.recordEvent({
+                kind: "splash_intro",
+                label: "Episode 1",
+                startMs: 0,
+                endMs: 2400,
+                box: timeline.toRect({ x: 160, y: 200, width: 1120, height: 600 }),
+            });
+            timeline.recordEvent({
+                kind: "click",
+                label: "btn-primary",
+                startMs: 3200,
+                endMs: 3550,
+                point: timeline.toPoint(720, 500),
+                box: timeline.toRect({ x: 640, y: 475, width: 160, height: 50 }),
+                target: { tag: "button", id: "btn-primary", text: "Play" },
+            });
+            timeline.recordEvent({
+                kind: "splash_outro",
+                label: "Explore Test Game",
+                startMs: 12000,
+                endMs: 15800,
+            });
+            timeline.setVideoInfo({
+                videoRelPath: "video.mp4",
+                srtRelPath: "video.srt",
+                vttRelPath: "video.vtt",
+                durationMs: 16000,
+                rawVideoDurationMs: 15500,
+            });
+            const outPath = timeline.write(tmp);
+            assert.ok(existsSync(outPath));
+            const parsed = JSON.parse(readFileSync(outPath, "utf8"));
+            assert.equal(parsed.schemaVersion, 1);
+            assert.deepEqual(parsed.viewport, { width: 1440, height: 1000 });
+            assert.equal(parsed.video.durationMs, 16000);
+            assert.equal(parsed.video.rawVideoDurationMs, 15500);
+            // Cut segments cleanly isolate intro poster, gameplay, and outro poster
+            assert.deepEqual(parsed.segments.introSplash, {
+                startMs: 0,
+                endMs: 2400,
+                durationMs: 2400,
+                label: "Episode 1",
+            });
+            assert.deepEqual(parsed.segments.gameplay, {
+                startMs: 2400,
+                endMs: 12000,
+                durationMs: 9600,
+                label: "gameplay",
+            });
+            assert.deepEqual(parsed.segments.outroSplash, {
+                startMs: 12000,
+                endMs: 15800,
+                durationMs: 3800,
+                label: "Explore Test Game",
+            });
+            const clickEv = parsed.events.find((e) => e.kind === "click");
+            assert.ok(clickEv);
+            assert.equal(clickEv.point?.normX, 0.5);
+            assert.equal(clickEv.point?.normY, 0.5);
+            assert.equal(clickEv.target?.id, "btn-primary");
+        }
+        finally {
+            rmSync(tmp, { recursive: true, force: true });
+        }
     });
 });
 //# sourceMappingURL=kit.test.js.map

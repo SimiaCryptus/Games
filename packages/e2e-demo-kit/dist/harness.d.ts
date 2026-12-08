@@ -3,6 +3,7 @@ import { DemoNarrator, type NarratorOptions } from "./narrator.js";
 import { DemoReport } from "./report.js";
 import { type StaticServer, type StaticServerOptions } from "./server.js";
 import { type IntroSplashOptions, type OutroSplashOptions } from "./splash.js";
+import { DemoTimeline } from "./timeline.js";
 export interface DemoHarnessConfig {
     /** Human-readable game/project name (used in reports, series index, splash cards) */
     projectName: string;
@@ -45,6 +46,7 @@ export interface EpisodeContext {
     appUrl: string;
     demo: DemoReport;
     narrator: DemoNarrator;
+    timeline: DemoTimeline;
     paced: boolean;
     stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
 }

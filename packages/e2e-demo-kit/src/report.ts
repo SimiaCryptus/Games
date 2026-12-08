@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import { getTimelineForPage, type DemoTimeline } from "./timeline.js";
 
 export interface ReportEntry {
   kind: "note" | "command" | "screenshot";
@@ -48,6 +49,7 @@ export interface EpisodeManifest {
     screenshots: number;
   };
   video: VideoMetadata | null;
+  timelineRelPath?: string;
   sections: ReportSection[];
 }
 
@@ -68,6 +70,8 @@ export interface DemoReportOptions {
   tokensCssPath?: string;
   /** If true, do not overwrite an existing `<demoRoot>/demo.css` with the package default. */
   preserveDemoCss?: boolean;
+  /** Optional episode timeline for recording screenshot timestamps & emitting timeline.json links. */
+  timeline?: DemoTimeline;
 }
 
 export const SHARED_DEMO_CSS_PATH = path.resolve(
@@ -134,8 +138,11 @@ export class DemoReport {
   private screenshotIndex = 0;
   private video: VideoMetadata | null = null;
   private theme: string | undefined = undefined;
+  private timelineRelPath: string | undefined = undefined;
+  private timeline: DemoTimeline | null = null;
 
   constructor(options: DemoReportOptions) {
+    this.timeline = options.timeline ?? null;
     this.demoDir = path.resolve(options.demoDir);
     this.demoRoot = path.resolve(options.demoRoot ?? options.demoDir);
     this.slug = options.slug ?? path.basename(this.demoDir);
@@ -175,6 +182,14 @@ export class DemoReport {
     this.video = video;
   }
 
+  setTimeline(timeline: DemoTimeline | null): void {
+    this.timeline = timeline;
+  }
+
+  setTimelineFile(relPath?: string): void {
+    this.timelineRelPath = relPath;
+  }
+
   startSection(title: string): ReportSection {
     const section: ReportSection = {
       title,
@@ -183,6 +198,7 @@ export class DemoReport {
     };
     this.sections.push(section);
     this.activeSection = section;
+    this.timeline?.startSection(title);
     return section;
   }
 
@@ -191,6 +207,7 @@ export class DemoReport {
     this.activeSection.status = status;
     this.activeSection.durationMs = durationMs;
     this.activeSection = null;
+    this.timeline?.endSection(status, durationMs);
   }
 
   log(text: string): void {
@@ -237,6 +254,10 @@ export class DemoReport {
       })
       .catch(() => {});
 
+    const tl = this.timeline ?? getTimelineForPage(page);
+    const captureMs = tl?.nowMs() ?? 0;
+    await tl?.syncViewport(page);
+
     try {
       await page.screenshot({
         path: absPath,
@@ -250,6 +271,19 @@ export class DemoReport {
         })
         .catch(() => {});
     }
+
+    tl?.recordEvent({
+      kind: "screenshot",
+      label: safeSlug,
+      startMs: captureMs,
+      endMs: tl.nowMs(),
+      data: {
+        slug: safeSlug,
+        narrative,
+        imageRelPath: relPath,
+        index: this.screenshotIndex,
+      },
+    });
 
     this.activeSection!.entries.push({
       kind: "screenshot",
@@ -287,6 +321,7 @@ export class DemoReport {
         screenshots: this.screenshotIndex,
       },
       video: this.video,
+      ...(this.timelineRelPath ? { timelineRelPath: this.timelineRelPath } : {}),
       sections: this.sections,
     };
     writeFileSync(
@@ -314,12 +349,22 @@ export class DemoReport {
         `  <meta name="demo-cue-count" content="${this.video.cueCount}" />`,
       );
     }
+    if (this.timelineRelPath) {
+      metaTags.push(
+        `  <meta name="demo-timeline" content="${escapeHtml(this.timelineRelPath)}" />`,
+      );
+    }
 
     const metaItems: string[] = [
       `<li><strong>Generated:</strong> ${escapeHtml(now)}</li>`,
       `<li><strong>Tests:</strong> ${passed}/${total} passed${failed > 0 ? `, ${failed} failed` : ""}</li>`,
       `<li><strong>Screenshots:</strong> ${this.screenshotIndex}</li>`,
     ];
+    if (this.timelineRelPath) {
+      metaItems.push(
+        `<li><strong>Timeline Metadata:</strong> <a href="${escapeHtml(this.timelineRelPath)}">${escapeHtml(this.timelineRelPath)}</a></li>`,
+      );
+    }
     if (this.video) {
       metaItems.push(
         `<li><strong>Video:</strong> <a href="${escapeHtml(this.video.videoRelPath)}">${escapeHtml(this.video.videoRelPath)}</a> (${this.video.durationSec.toFixed(1)}s, ${this.video.cueCount} cues via <code>${escapeHtml(this.video.ttsProvider)}</code>)</li>`,

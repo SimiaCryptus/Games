@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync, } from "node:fs";
 import path from "node:path";
+import { getTimelineForPage } from "./timeline.js";
 export const SHARED_DEMO_CSS_PATH = path.resolve(import.meta.dirname, "..", "assets", "demo.css");
 function escapeHtml(text) {
     return text
@@ -49,7 +50,10 @@ export class DemoReport {
     screenshotIndex = 0;
     video = null;
     theme = undefined;
+    timelineRelPath = undefined;
+    timeline = null;
     constructor(options) {
+        this.timeline = options.timeline ?? null;
         this.demoDir = path.resolve(options.demoDir);
         this.demoRoot = path.resolve(options.demoRoot ?? options.demoDir);
         this.slug = options.slug ?? path.basename(this.demoDir);
@@ -76,6 +80,12 @@ export class DemoReport {
     setVideo(video) {
         this.video = video;
     }
+    setTimeline(timeline) {
+        this.timeline = timeline;
+    }
+    setTimelineFile(relPath) {
+        this.timelineRelPath = relPath;
+    }
     startSection(title) {
         const section = {
             title,
@@ -84,6 +94,7 @@ export class DemoReport {
         };
         this.sections.push(section);
         this.activeSection = section;
+        this.timeline?.startSection(title);
         return section;
     }
     endSection(status, durationMs) {
@@ -92,6 +103,7 @@ export class DemoReport {
         this.activeSection.status = status;
         this.activeSection.durationMs = durationMs;
         this.activeSection = null;
+        this.timeline?.endSection(status, durationMs);
     }
     log(text) {
         if (!this.activeSection) {
@@ -129,6 +141,9 @@ export class DemoReport {
                 el.style.display = "none";
         })
             .catch(() => { });
+        const tl = this.timeline ?? getTimelineForPage(page);
+        const captureMs = tl?.nowMs() ?? 0;
+        await tl?.syncViewport(page);
         try {
             await page.screenshot({
                 path: absPath,
@@ -144,6 +159,18 @@ export class DemoReport {
             })
                 .catch(() => { });
         }
+        tl?.recordEvent({
+            kind: "screenshot",
+            label: safeSlug,
+            startMs: captureMs,
+            endMs: tl.nowMs(),
+            data: {
+                slug: safeSlug,
+                narrative,
+                imageRelPath: relPath,
+                index: this.screenshotIndex,
+            },
+        });
         this.activeSection.entries.push({
             kind: "screenshot",
             text: narrative,
@@ -176,6 +203,7 @@ export class DemoReport {
                 screenshots: this.screenshotIndex,
             },
             video: this.video,
+            ...(this.timelineRelPath ? { timelineRelPath: this.timelineRelPath } : {}),
             sections: this.sections,
         };
         writeFileSync(this.manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
@@ -189,11 +217,17 @@ export class DemoReport {
             metaTags.push(`  <meta name="demo-tts-provider" content="${escapeHtml(this.video.ttsProvider)}" />`);
             metaTags.push(`  <meta name="demo-cue-count" content="${this.video.cueCount}" />`);
         }
+        if (this.timelineRelPath) {
+            metaTags.push(`  <meta name="demo-timeline" content="${escapeHtml(this.timelineRelPath)}" />`);
+        }
         const metaItems = [
             `<li><strong>Generated:</strong> ${escapeHtml(now)}</li>`,
             `<li><strong>Tests:</strong> ${passed}/${total} passed${failed > 0 ? `, ${failed} failed` : ""}</li>`,
             `<li><strong>Screenshots:</strong> ${this.screenshotIndex}</li>`,
         ];
+        if (this.timelineRelPath) {
+            metaItems.push(`<li><strong>Timeline Metadata:</strong> <a href="${escapeHtml(this.timelineRelPath)}">${escapeHtml(this.timelineRelPath)}</a></li>`);
+        }
         if (this.video) {
             metaItems.push(`<li><strong>Video:</strong> <a href="${escapeHtml(this.video.videoRelPath)}">${escapeHtml(this.video.videoRelPath)}</a> (${this.video.durationSec.toFixed(1)}s, ${this.video.cueCount} cues via <code>${escapeHtml(this.video.ttsProvider)}</code>)</li>`);
             metaItems.push(`<li><strong>Subtitles:</strong> <a href="${escapeHtml(this.video.srtRelPath)}">SRT</a> / <a href="${escapeHtml(this.video.vttRelPath)}">VTT</a></li>`);

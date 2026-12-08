@@ -1,4 +1,5 @@
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import { type DemoTimeline } from "./timeline.js";
 export interface ReportEntry {
     kind: "note" | "command" | "screenshot";
     text: string;
@@ -36,6 +37,7 @@ export interface EpisodeManifest {
         screenshots: number;
     };
     video: VideoMetadata | null;
+    timelineRelPath?: string;
     sections: ReportSection[];
 }
 export interface DemoReportOptions {
@@ -55,6 +57,8 @@ export interface DemoReportOptions {
     tokensCssPath?: string;
     /** If true, do not overwrite an existing `<demoRoot>/demo.css` with the package default. */
     preserveDemoCss?: boolean;
+    /** Optional episode timeline for recording screenshot timestamps & emitting timeline.json links. */
+    timeline?: DemoTimeline;
 }
 export declare const SHARED_DEMO_CSS_PATH: string;
 export declare function syncDemoThemesCss(demoRoot: string, tokensCssPath?: string): void;
@@ -81,10 +85,14 @@ export declare class DemoReport {
     private screenshotIndex;
     private video;
     private theme;
+    private timelineRelPath;
+    private timeline;
     constructor(options: DemoReportOptions);
     init(): void;
     setTheme(theme?: string): void;
     setVideo(video: VideoMetadata): void;
+    setTimeline(timeline: DemoTimeline | null): void;
+    setTimelineFile(relPath?: string): void;
     startSection(title: string): ReportSection;
     endSection(status: "passed" | "failed", durationMs?: number): void;
     log(text: string): void;

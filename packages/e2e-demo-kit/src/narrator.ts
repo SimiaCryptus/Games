@@ -13,6 +13,7 @@ import {
 import os from "node:os";
 import path from "node:path";
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import { getTimelineForPage, type DemoTimeline } from "./timeline.js";
 
 export type TtsProvider =
   | "elevenlabs"
@@ -58,6 +59,8 @@ export interface NarratorOptions extends VoiceConfig {
   burnSubtitles?: boolean;
   padAfterCueMs?: number;
   minGapBetweenCuesMs?: number;
+  /** Optional episode timeline for recording narration cue timestamps. */
+  timeline?: DemoTimeline;
 }
 
 export interface PrerenderSummary {
@@ -78,6 +81,7 @@ export interface ComposedVideoResult {
   voice: string;
   model: string;
   durationSec: number;
+  rawVideoDurationMs: number;
   cueCount: number;
 }
 
@@ -530,8 +534,10 @@ export class DemoNarrator {
   private lastCueEndMs = 0;
   private cues: NarrationCue[] = [];
   private prerendered = new Map<string, CachedClip>();
+  private timeline: DemoTimeline | null = null;
 
   constructor(options?: NarratorOptions) {
+    this.timeline = options?.timeline ?? null;
     this.enabled = options?.enabled ?? process.env.DEMO_VIDEO !== "0";
     const envProvider = (process.env.DEMO_TTS_PROVIDER || "auto") as
       | TtsProvider
@@ -749,10 +755,17 @@ export class DemoNarrator {
     return summary;
   }
 
+  setTimeline(timeline: DemoTimeline | null): void {
+    this.timeline = timeline;
+  }
+
   start(): void {
+    const now = Date.now();
+    const tl = this.timeline ?? getTimelineForPage();
+    tl?.start(now);
     if (!this.enabled) return;
     this.ensureTempDir();
-    this.startEpochMs = Date.now();
+    this.startEpochMs = now;
     this.lastCueEndMs = 0;
     this.cues = [];
   }
@@ -794,6 +807,21 @@ export class DemoNarrator {
     });
     this.lastCueEndMs = endMs;
 
+    const tl = this.timeline ?? getTimelineForPage(page);
+    tl?.recordEvent({
+      kind: "narration",
+      label: `cue-${cueIndex}`,
+      startMs,
+      endMs,
+      durationMs,
+      data: {
+        cueIndex,
+        text,
+        mode: "say",
+        provider: this.provider,
+      },
+    });
+
     await page.waitForTimeout(durationMs + this.padAfterCueMs + extraHoldMs);
   }
 
@@ -831,6 +859,21 @@ export class DemoNarrator {
       endMs,
     });
     this.lastCueEndMs = endMs;
+
+    const tl = this.timeline ?? getTimelineForPage(page);
+    tl?.recordEvent({
+      kind: "narration",
+      label: `cue-${cueIndex}`,
+      startMs,
+      endMs,
+      durationMs,
+      data: {
+        cueIndex,
+        text,
+        mode: "speakDuring",
+        provider: this.provider,
+      },
+    });
 
     const result = await action();
 
@@ -995,6 +1038,7 @@ export class DemoNarrator {
       voice: this.effectiveVoice,
       model: this.effectiveModel,
       durationSec: finalDurationSec,
+      rawVideoDurationMs,
       cueCount: this.cues.length,
     };
   }

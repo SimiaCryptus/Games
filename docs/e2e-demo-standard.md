@@ -112,6 +112,7 @@ demo/
     └── 01-episode-slug/
         ├── index.html        # Episode walkthrough report (with <meta name="demo-*"> tags)
         ├── episode.json      # Machine-readable EpisodeManifest (schemaVersion: 1)
+        ├── timeline.json     # Post-processing timing & element positioning metadata (schemaVersion: 1)
         ├── video.mp4         # H.264/AAC narrated MP4 with embedded mov_text subtitle track
         ├── video.srt         # SubRip subtitles
         ├── video.vtt         # WebVTT subtitles (linked via <track> in HTML)
@@ -120,10 +121,15 @@ demo/
             └── ...
 ```
 
-### Structured Manifests (`episode.json` & `series.json`)
+### Structured Manifests (`episode.json`, `timeline.json`, & `series.json`)
 
-- `DemoReport.write()` emits `episode.json` (`schemaVersion: 1`) containing `slug`, `title`, `projectName`, `generatedAt`, `theme`, `stats` (`sectionsTotal`, `sectionsPassed`, `sectionsFailed`, `screenshots`), `video` (`durationSec`, `cueCount`, `ttsProvider`, `ttsVoice`, `ttsModel`, relative paths), and `sections`.
-- `buildSeriesIndex()` reads `episode.json` first and falls back to legacy `<meta name="demo-*">` HTML parsing if an episode hasn't been regenerated yet, then emits both `series/index.html` and `series/series.json`.
+- `DemoReport.write()` emits `episode.json` (`schemaVersion: 1`) containing `slug`, `title`, `projectName`, `generatedAt`, `theme`, `timelineRelPath`, `stats` (`sectionsTotal`, `sectionsPassed`, `sectionsFailed`, `screenshots`), `video` (`durationSec`, `cueCount`, `ttsProvider`, `ttsVoice`, `ttsModel`, relative paths), and `sections`.
+- `DemoTimeline.write()` emits `timeline.json` (`schemaVersion: 1`) automatically for every episode, capturing exact millisecond timing (aligned to `narrator.start()` `t = 0`) and both pixel and normalized (`0..1`) video coordinates for post-processing pipelines (trimming intro/outro posters, zooming/spotlighting clicks, adding transitions or VFX):
+  - `viewport`: `{ width, height }` coordinate space of the recorded video
+  - `video`: `{ videoRelPath, srtRelPath, vttRelPath, durationMs, rawVideoDurationMs }`
+  - `segments`: pre-computed cut ranges `{ introSplash, gameplay, outroSplash, sections }` so trimming out title/exit posters is a direct lookup of `segments.gameplay.startMs` / `segments.gameplay.endMs`
+  - `events`: chronological list of `splash_intro`, `splash_outro` (including `.card` and `.qr-box` rects), `narration`, `screenshot`, `click`, `hover`, `type`, `select`, `range`, `key`, `drag` (with `from` → `to` coordinates), `element`, and custom `marker` events (`ep.timeline.mark(...)`, `ep.timeline.span(...)`, `ep.timeline.trackElement(...)`), each with `startMs`, `endMs`, `durationMs`, `point` (`{ x, y, normX, normY }`), `box` (`{ x, y, width, height, normX, normY, normWidth, normHeight }`), and DOM `target` metadata (`tag`, `id`, `className`, `role`, `ariaLabel`, `text`).
+- `buildSeriesIndex()` reads `episode.json` first and falls back to legacy `<meta name="demo-*">` HTML parsing if an episode hasn't been regenerated yet, then emits both `series/index.html` (linking `Timeline JSON`) and `series/series.json` (`hasTimeline`).
 
 ---
 

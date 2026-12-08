@@ -5,5 +5,6 @@ export { createSplashHelpers, generateQrSvg, loadTokensCss, readLivePageTheme, r
 export { demoClick, demoClickCanvas, demoClickPoint, demoDragCanvas, demoHoverPoint, demoPressKey, demoSelect, demoSetRange, demoType, installDemoCursor, } from "./uiMotion.js";
 export { createThreeVendorConfig, DEFAULT_MIME_TYPES, startStaticServer, } from "./server.js";
 export { createDemoHarness, } from "./harness.js";
+export { DemoTimeline, bindPageTimeline, describeLocator, getTimelineForPage, setActiveTimeline, } from "./timeline.js";
 export { createPlaywrightConfig, } from "./playwrightConfig.js";
 //# sourceMappingURL=index.js.map

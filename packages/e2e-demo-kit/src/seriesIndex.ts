@@ -32,6 +32,7 @@ export interface EpisodeRow {
   hasVtt: boolean;
   hasReport: boolean;
   hasManifest: boolean;
+  hasTimeline: boolean;
 }
 
 export interface SeriesManifest {
@@ -86,6 +87,7 @@ function readEpisodeRow(seriesDir: string, slug: string): EpisodeRow {
   const hasVtt = existsSync(path.join(epDir, "video.vtt"));
   const hasReport = existsSync(reportPath);
   const hasManifest = existsSync(manifestPath);
+  const hasTimeline = existsSync(path.join(epDir, "timeline.json"));
 
   if (hasManifest) {
     try {
@@ -108,6 +110,7 @@ function readEpisodeRow(seriesDir: string, slug: string): EpisodeRow {
         hasVtt,
         hasReport,
         hasManifest: true,
+        hasTimeline,
       };
     } catch {
       // Fall back to HTML parsing below
@@ -132,6 +135,7 @@ function readEpisodeRow(seriesDir: string, slug: string): EpisodeRow {
     hasVtt,
     hasReport,
     hasManifest: false,
+    hasTimeline,
   };
 }
 
@@ -230,6 +234,11 @@ export function buildSeriesIndex(options: SeriesIndexOptions): string {
     }
     if (row.hasVtt) {
       footerLinks.push(`<a href="${escapeHtml(row.slug)}/video.vtt">VTT</a>`);
+    }
+    if (row.hasTimeline) {
+      footerLinks.push(
+        `<a href="${escapeHtml(row.slug)}/timeline.json">Timeline JSON</a>`,
+      );
     }
 
     return [

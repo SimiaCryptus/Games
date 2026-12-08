@@ -40,6 +40,7 @@ function readEpisodeRow(seriesDir, slug) {
     const hasVtt = existsSync(path.join(epDir, "video.vtt"));
     const hasReport = existsSync(reportPath);
     const hasManifest = existsSync(manifestPath);
+    const hasTimeline = existsSync(path.join(epDir, "timeline.json"));
     if (hasManifest) {
         try {
             const parsed = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -58,6 +59,7 @@ function readEpisodeRow(seriesDir, slug) {
                 hasVtt,
                 hasReport,
                 hasManifest: true,
+                hasTimeline,
             };
         }
         catch {
@@ -81,6 +83,7 @@ function readEpisodeRow(seriesDir, slug) {
         hasVtt,
         hasReport,
         hasManifest: false,
+        hasTimeline,
     };
 }
 export function buildSeriesIndex(options) {
@@ -155,6 +158,9 @@ export function buildSeriesIndex(options) {
         }
         if (row.hasVtt) {
             footerLinks.push(`<a href="${escapeHtml(row.slug)}/video.vtt">VTT</a>`);
+        }
+        if (row.hasTimeline) {
+            footerLinks.push(`<a href="${escapeHtml(row.slug)}/timeline.json">Timeline JSON</a>`);
         }
         return [
             `    <article class="episode-card" id="${escapeHtml(row.slug)}">`,

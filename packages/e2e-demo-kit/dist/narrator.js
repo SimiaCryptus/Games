@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { getTimelineForPage } from "./timeline.js";
 function commandExists(cmd) {
     try {
         execFileSync("which", [cmd], { stdio: "ignore" });
@@ -311,7 +312,9 @@ export class DemoNarrator {
     lastCueEndMs = 0;
     cues = [];
     prerendered = new Map();
+    timeline = null;
     constructor(options) {
+        this.timeline = options?.timeline ?? null;
         this.enabled = options?.enabled ?? process.env.DEMO_VIDEO !== "0";
         const envProvider = (process.env.DEMO_TTS_PROVIDER || "auto");
         this.provider = this.enabled
@@ -480,11 +483,17 @@ export class DemoNarrator {
         console.log(`[narrator] Prerendered ${summary.total} cue(s) via ${summary.provider} (${summary.cached} cached, ${summary.synthesized} synthesized)`);
         return summary;
     }
+    setTimeline(timeline) {
+        this.timeline = timeline;
+    }
     start() {
+        const now = Date.now();
+        const tl = this.timeline ?? getTimelineForPage();
+        tl?.start(now);
         if (!this.enabled)
             return;
         this.ensureTempDir();
-        this.startEpochMs = Date.now();
+        this.startEpochMs = now;
         this.lastCueEndMs = 0;
         this.cues = [];
     }
@@ -521,6 +530,20 @@ export class DemoNarrator {
             endMs,
         });
         this.lastCueEndMs = endMs;
+        const tl = this.timeline ?? getTimelineForPage(page);
+        tl?.recordEvent({
+            kind: "narration",
+            label: `cue-${cueIndex}`,
+            startMs,
+            endMs,
+            durationMs,
+            data: {
+                cueIndex,
+                text,
+                mode: "say",
+                provider: this.provider,
+            },
+        });
         await page.waitForTimeout(durationMs + this.padAfterCueMs + extraHoldMs);
     }
     /**
@@ -550,6 +573,20 @@ export class DemoNarrator {
             endMs,
         });
         this.lastCueEndMs = endMs;
+        const tl = this.timeline ?? getTimelineForPage(page);
+        tl?.recordEvent({
+            kind: "narration",
+            label: `cue-${cueIndex}`,
+            startMs,
+            endMs,
+            durationMs,
+            data: {
+                cueIndex,
+                text,
+                mode: "speakDuring",
+                provider: this.provider,
+            },
+        });
         const result = await action();
         const remainingMs = endMs + this.padAfterCueMs - this.elapsedMs();
         if (remainingMs > 0) {
@@ -640,6 +677,7 @@ export class DemoNarrator {
             voice: this.effectiveVoice,
             model: this.effectiveModel,
             durationSec: finalDurationSec,
+            rawVideoDurationMs,
             cueCount: this.cues.length,
         };
     }

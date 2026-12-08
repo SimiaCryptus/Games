@@ -4,6 +4,7 @@ import { DemoReport } from "./report.js";
 import { buildSeriesIndex } from "./seriesIndex.js";
 import { startStaticServer, } from "./server.js";
 import { createSplashHelpers, } from "./splash.js";
+import { bindPageTimeline, DemoTimeline, setActiveTimeline, } from "./timeline.js";
 import { installDemoCursor } from "./uiMotion.js";
 export function createDemoHarness(config) {
     const repoRoot = path.resolve(config.repoRoot);
@@ -17,6 +18,11 @@ export function createDemoHarness(config) {
     });
     async function setupEpisode(options) {
         const episodeDir = path.join(SERIES_DIR, options.slug);
+        const timeline = new DemoTimeline({
+            slug: options.slug,
+            title: options.title,
+            projectName: config.projectName,
+        });
         const demo = new DemoReport({
             demoDir: episodeDir,
             demoRoot: DEMO_ROOT,
@@ -26,12 +32,15 @@ export function createDemoHarness(config) {
             commandLabel: options.commandLabel,
             tokensCssPath: config.tokensCssPath,
             preserveDemoCss: config.preserveDemoCss,
+            timeline,
         });
         const narrator = new DemoNarrator({
             ...config.narrator,
             ...options.narrator,
+            timeline,
         });
         demo.init();
+        setActiveTimeline(timeline);
         // Prerender all TTS clips BEFORE Playwright starts recording video
         await narrator.prerender(options.narrationLines);
         const resolvedTheme = options.theme ??
@@ -52,6 +61,7 @@ export function createDemoHarness(config) {
             appUrl: server.url,
             demo,
             narrator,
+            timeline,
             paced: narrator.enabled,
             stopAll: async (passed, rawVideoPath) => {
                 try {
@@ -67,9 +77,19 @@ export function createDemoHarness(config) {
                             durationSec: composed.durationSec,
                             cueCount: composed.cueCount,
                         });
+                        timeline.setVideoInfo({
+                            videoRelPath: path.basename(composed.videoPath),
+                            srtRelPath: path.basename(composed.srtPath),
+                            vttRelPath: path.basename(composed.vttPath),
+                            durationMs: Math.round(composed.durationSec * 1000),
+                            rawVideoDurationMs: composed.rawVideoDurationMs,
+                        });
                     }
                 }
                 finally {
+                    const timelinePath = timeline.write(demo.demoDir, "timeline.json");
+                    demo.setTimelineFile(path.basename(timelinePath));
+                    setActiveTimeline(null);
                     narrator.cleanup();
                     demo.write();
                     await server.stop();
@@ -101,6 +121,7 @@ export function createDemoHarness(config) {
         test(options.testTitle ?? options.title, async ({ page }) => {
             if (!ep)
                 throw new Error("Episode context not initialized");
+            bindPageTimeline(page, ep.timeline);
             if (options.autoStartNarrator !== false) {
                 ep.narrator.start();
             }

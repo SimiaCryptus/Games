@@ -82,6 +82,23 @@ export {
 } from "./harness.js";
 
 export {
+  DemoTimeline,
+  bindPageTimeline,
+  describeLocator,
+  getTimelineForPage,
+  setActiveTimeline,
+  type DemoTimelineOptions,
+  type ElementDescriptor,
+  type EpisodeTimelineManifest,
+  type TimelineEvent,
+  type TimelineEventKind,
+  type TimelinePoint,
+  type TimelineRect,
+  type TimelineSectionSegment,
+  type TimelineSegment,
+} from "./timeline.js";
+
+export {
   createPlaywrightConfig,
   type DemoPlaywrightConfigOptions,
 } from "./playwrightConfig.js";

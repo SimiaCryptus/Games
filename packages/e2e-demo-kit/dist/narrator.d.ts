@@ -1,4 +1,5 @@
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import { type DemoTimeline } from "./timeline.js";
 export type TtsProvider = "elevenlabs" | "openai" | "edge-tts" | "piper" | "say" | "espeak-ng" | "espeak" | "ffmpeg-flite";
 export interface ElevenLabsVoiceSettings {
     stability?: number;
@@ -31,6 +32,8 @@ export interface NarratorOptions extends VoiceConfig {
     burnSubtitles?: boolean;
     padAfterCueMs?: number;
     minGapBetweenCuesMs?: number;
+    /** Optional episode timeline for recording narration cue timestamps. */
+    timeline?: DemoTimeline;
 }
 export interface PrerenderSummary {
     provider: TtsProvider;
@@ -49,6 +52,7 @@ export interface ComposedVideoResult {
     voice: string;
     model: string;
     durationSec: number;
+    rawVideoDurationMs: number;
     cueCount: number;
 }
 export declare function hasElevenLabsConfig(): boolean;
@@ -84,6 +88,7 @@ export declare class DemoNarrator {
     private lastCueEndMs;
     private cues;
     private prerendered;
+    private timeline;
     constructor(options?: NarratorOptions);
     get effectiveVoice(): string;
     get effectiveModel(): string;
@@ -97,6 +102,7 @@ export declare class DemoNarrator {
      * stall recording or re-bill unchanged lines.
      */
     prerender(texts: readonly string[]): Promise<PrerenderSummary | null>;
+    setTimeline(timeline: DemoTimeline | null): void;
     start(): void;
     private elapsedMs;
     pause(page: Page, ms: number): Promise<void>;

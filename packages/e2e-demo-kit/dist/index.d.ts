@@ -5,6 +5,7 @@ export { createSplashHelpers, generateQrSvg, loadTokensCss, readLivePageTheme, r
 export { demoClick, demoClickCanvas, demoClickPoint, demoDragCanvas, demoHoverPoint, demoPressKey, demoSelect, demoSetRange, demoType, installDemoCursor, } from "./uiMotion.js";
 export { createThreeVendorConfig, DEFAULT_MIME_TYPES, startStaticServer, type HtmlRewrite, type StaticServer, type StaticServerOptions, type VendorMount, } from "./server.js";
 export { createDemoHarness, type DefineEpisodeOptions, type DemoHarness, type DemoHarnessConfig, type EpisodeContext, type SetupEpisodeOptions, } from "./harness.js";
+export { DemoTimeline, bindPageTimeline, describeLocator, getTimelineForPage, setActiveTimeline, type DemoTimelineOptions, type ElementDescriptor, type EpisodeTimelineManifest, type TimelineEvent, type TimelineEventKind, type TimelinePoint, type TimelineRect, type TimelineSectionSegment, type TimelineSegment, } from "./timeline.js";
 export { createPlaywrightConfig, type DemoPlaywrightConfigOptions, } from "./playwrightConfig.js";
 export type { DemoKeyboard, DemoLocator, DemoMouse, DemoPage, DemoPlaywrightConfig, DemoTestInfo, DemoTestRunner, DemoVideo, } from "./playwrightTypes.js";
 //# sourceMappingURL=index.d.ts.map

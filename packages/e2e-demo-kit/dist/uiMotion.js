@@ -1,3 +1,4 @@
+import { describeLocator, getTimelineForPage } from "./timeline.js";
 /**
  * Installs a visible pointer cursor and click-ripple overlay in the page
  * (surviving navigations & reloads via addInitScript) so viewers of recorded
@@ -120,12 +121,34 @@ async function glideToLocator(page, locator) {
  * clicks the element, and holds briefly so viewers can follow the action.
  */
 export async function demoClick(page, locator, enabled, postPauseMs = 340) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
+    const rawBox = timeline
+        ? await locator.boundingBox().catch(() => null)
+        : null;
+    const target = timeline ? await describeLocator(locator) : undefined;
     if (!enabled) {
         await locator.click();
+        if (timeline) {
+            const endMs = timeline.nowMs();
+            timeline.recordEvent({
+                kind: "click",
+                label: target?.id ?? target?.ariaLabel ?? target?.text ?? "click",
+                startMs,
+                endMs,
+                point: rawBox
+                    ? timeline.toPoint(rawBox.x + rawBox.width / 2, rawBox.y + rawBox.height / 2)
+                    : undefined,
+                box: rawBox ? timeline.toRect(rawBox) : undefined,
+                target,
+                data: { button: "left" },
+            });
+        }
         return;
     }
     const pt = await glideToLocator(page, locator);
     await page.waitForTimeout(140);
+    const clickMs = timeline?.nowMs() ?? startMs;
     if (pt) {
         await rippleCursorOverlay(page, pt.x, pt.y);
     }
@@ -133,46 +156,131 @@ export async function demoClick(page, locator, enabled, postPauseMs = 340) {
     if (postPauseMs > 0) {
         await page.waitForTimeout(postPauseMs);
     }
+    if (timeline) {
+        const endMs = timeline.nowMs();
+        const box = rawBox ?? (await locator.boundingBox().catch(() => null));
+        timeline.recordEvent({
+            kind: "click",
+            label: target?.id ?? target?.ariaLabel ?? target?.text ?? "click",
+            startMs: clickMs,
+            endMs,
+            point: pt
+                ? timeline.toPoint(pt.x, pt.y)
+                : box
+                    ? timeline.toPoint(box.x + box.width / 2, box.y + box.height / 2)
+                    : undefined,
+            box: box ? timeline.toRect(box) : undefined,
+            target,
+            data: { button: "left", glideStartMs: startMs },
+        });
+    }
 }
 /**
  * Glides to an input, focuses it, and types character-by-character so viewers
  * can read commands and form values as they are entered.
  */
 export async function demoType(page, locator, text, enabled, postPauseMs = 300) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
+    const rawBox = timeline
+        ? await locator.boundingBox().catch(() => null)
+        : null;
+    const target = timeline ? await describeLocator(locator) : undefined;
     if (!enabled) {
         await locator.fill(text);
+        if (timeline) {
+            timeline.recordEvent({
+                kind: "type",
+                label: target?.id ?? target?.ariaLabel ?? "type",
+                startMs,
+                endMs: timeline.nowMs(),
+                point: rawBox
+                    ? timeline.toPoint(rawBox.x + rawBox.width / 2, rawBox.y + rawBox.height / 2)
+                    : undefined,
+                box: rawBox ? timeline.toRect(rawBox) : undefined,
+                target,
+                data: { text },
+            });
+        }
         return;
     }
     await demoClick(page, locator, true, 120);
+    const typeStartMs = timeline?.nowMs() ?? startMs;
     await locator.fill("");
     const delay = Math.max(12, Math.min(32, Math.floor(2200 / Math.max(1, text.length))));
     await locator.pressSequentially(text, { delay });
     if (postPauseMs > 0) {
         await page.waitForTimeout(postPauseMs);
     }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "type",
+            label: target?.id ?? target?.ariaLabel ?? "type",
+            startMs: typeStartMs,
+            endMs: timeline.nowMs(),
+            point: rawBox
+                ? timeline.toPoint(rawBox.x + rawBox.width / 2, rawBox.y + rawBox.height / 2)
+                : undefined,
+            box: rawBox ? timeline.toRect(rawBox) : undefined,
+            target,
+            data: { text },
+        });
+    }
 }
 /**
  * Glides to a `<select>` element, selects the option, and pauses briefly.
  */
 export async function demoSelect(page, locator, value, enabled, postPauseMs = 380) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
+    const rawBox = timeline
+        ? await locator.boundingBox().catch(() => null)
+        : null;
+    const target = timeline ? await describeLocator(locator) : undefined;
     if (!enabled) {
         await locator.selectOption(value);
-        return;
     }
-    await glideToLocator(page, locator);
-    await page.waitForTimeout(140);
-    await locator.selectOption(value);
-    if (postPauseMs > 0) {
-        await page.waitForTimeout(postPauseMs);
+    else {
+        await glideToLocator(page, locator);
+        await page.waitForTimeout(140);
+        await locator.selectOption(value);
+        if (postPauseMs > 0) {
+            await page.waitForTimeout(postPauseMs);
+        }
+    }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "select",
+            label: target?.id ?? target?.ariaLabel ?? "select",
+            startMs,
+            endMs: timeline.nowMs(),
+            point: rawBox
+                ? timeline.toPoint(rawBox.x + rawBox.width / 2, rawBox.y + rawBox.height / 2)
+                : undefined,
+            box: rawBox ? timeline.toRect(rawBox) : undefined,
+            target,
+            data: { value },
+        });
     }
 }
 /**
  * Presses a keyboard key with an optional post-key pause when paced.
  */
 export async function demoPressKey(page, key, enabled, postPauseMs = 280) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
     await page.keyboard.press(key);
     if (enabled && postPauseMs > 0) {
         await page.waitForTimeout(postPauseMs);
+    }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "key",
+            label: key,
+            startMs,
+            endMs: timeline.nowMs(),
+            data: { key },
+        });
     }
 }
 /**
@@ -180,6 +288,12 @@ export async function demoPressKey(page, key, enabled, postPauseMs = 280) {
  * its value, and dispatches `input` and `change` events.
  */
 export async function demoSetRange(page, locator, value, enabled, postPauseMs = 300) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
+    const rawBox = timeline
+        ? await locator.boundingBox().catch(() => null)
+        : null;
+    const target = timeline ? await describeLocator(locator) : undefined;
     if (enabled) {
         await glideToLocator(page, locator);
         await page.waitForTimeout(120);
@@ -193,19 +307,45 @@ export async function demoSetRange(page, locator, value, enabled, postPauseMs = 
     if (enabled && postPauseMs > 0) {
         await page.waitForTimeout(postPauseMs);
     }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "range",
+            label: target?.id ?? target?.ariaLabel ?? "range",
+            startMs,
+            endMs: timeline.nowMs(),
+            point: rawBox
+                ? timeline.toPoint(rawBox.x + rawBox.width / 2, rawBox.y + rawBox.height / 2)
+                : undefined,
+            box: rawBox ? timeline.toRect(rawBox) : undefined,
+            target,
+            data: { value },
+        });
+    }
 }
 /**
  * Smoothly glides the visible cursor to viewport coordinates (x, y).
  */
 export async function demoHoverPoint(page, x, y, enabled, postPauseMs = 240) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
     if (!enabled) {
         await page.mouse.move(x, y);
-        return;
     }
-    await moveCursorOverlay(page, x, y);
-    await page.mouse.move(x, y, { steps: 10 });
-    if (postPauseMs > 0) {
-        await page.waitForTimeout(postPauseMs);
+    else {
+        await moveCursorOverlay(page, x, y);
+        await page.mouse.move(x, y, { steps: 10 });
+        if (postPauseMs > 0) {
+            await page.waitForTimeout(postPauseMs);
+        }
+    }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "hover",
+            label: "hover",
+            startMs,
+            endMs: timeline.nowMs(),
+            point: timeline.toPoint(x, y),
+        });
     }
 }
 /**
@@ -213,20 +353,35 @@ export async function demoHoverPoint(page, x, y, enabled, postPauseMs = 240) {
  * click ripple, and clicks.
  */
 export async function demoClickPoint(page, x, y, enabled, options) {
+    const timeline = getTimelineForPage(page);
+    const startMs = timeline?.nowMs() ?? 0;
     const button = options?.button ?? "left";
     const postPauseMs = options?.postPauseMs ?? 300;
+    let clickMs = startMs;
     if (!enabled) {
         await page.mouse.move(x, y);
         await page.mouse.click(x, y, { button });
-        return;
     }
-    await moveCursorOverlay(page, x, y);
-    await page.mouse.move(x, y, { steps: 10 });
-    await page.waitForTimeout(220);
-    await rippleCursorOverlay(page, x, y);
-    await page.mouse.click(x, y, { button });
-    if (postPauseMs > 0) {
-        await page.waitForTimeout(postPauseMs);
+    else {
+        await moveCursorOverlay(page, x, y);
+        await page.mouse.move(x, y, { steps: 10 });
+        await page.waitForTimeout(220);
+        clickMs = timeline?.nowMs() ?? startMs;
+        await rippleCursorOverlay(page, x, y);
+        await page.mouse.click(x, y, { button });
+        if (postPauseMs > 0) {
+            await page.waitForTimeout(postPauseMs);
+        }
+    }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "click",
+            label: "point-click",
+            startMs: clickMs,
+            endMs: timeline.nowMs(),
+            point: timeline.toPoint(x, y),
+            data: { button, glideStartMs: startMs },
+        });
     }
 }
 /**
@@ -247,6 +402,7 @@ export async function demoClickCanvas(page, canvasSelector, norm, enabled, postP
  * and canvas drawing).
  */
 export async function demoDragCanvas(page, canvasSelector, fromNorm, toNorm, enabled, options) {
+    const timeline = getTimelineForPage(page);
     const box = await page.locator(canvasSelector).boundingBox();
     if (!box)
         throw new Error(`Canvas not visible: ${canvasSelector}`);
@@ -254,6 +410,7 @@ export async function demoDragCanvas(page, canvasSelector, fromNorm, toNorm, ena
     const y0 = box.y + box.height * fromNorm[1];
     const x1 = box.x + box.width * toNorm[0];
     const y1 = box.y + box.height * toNorm[1];
+    const glideStartMs = timeline?.nowMs() ?? 0;
     if (enabled) {
         await moveCursorOverlay(page, x0, y0);
         await page.mouse.move(x0, y0, { steps: 8 });
@@ -263,6 +420,7 @@ export async function demoDragCanvas(page, canvasSelector, fromNorm, toNorm, ena
     else {
         await page.mouse.move(x0, y0);
     }
+    const dragStartMs = timeline?.nowMs() ?? glideStartMs;
     await page.mouse.down();
     const steps = options?.steps ?? (enabled ? 16 : 6);
     const stepDelayMs = options?.stepDelayMs ?? 22;
@@ -278,9 +436,23 @@ export async function demoDragCanvas(page, canvasSelector, fromNorm, toNorm, ena
         }
     }
     await page.mouse.up();
+    const dragEndMs = timeline?.nowMs() ?? dragStartMs;
     const postPauseMs = options?.postPauseMs ?? 260;
     if (enabled && postPauseMs > 0) {
         await page.waitForTimeout(postPauseMs);
+    }
+    if (timeline) {
+        timeline.recordEvent({
+            kind: "drag",
+            label: canvasSelector,
+            startMs: dragStartMs,
+            endMs: dragEndMs,
+            from: timeline.toPoint(x0, y0),
+            to: timeline.toPoint(x1, y1),
+            box: timeline.toRect(box),
+            target: { selector: canvasSelector, tag: "canvas" },
+            data: { fromNorm, toNorm, glideStartMs },
+        });
     }
 }
 //# sourceMappingURL=uiMotion.js.map

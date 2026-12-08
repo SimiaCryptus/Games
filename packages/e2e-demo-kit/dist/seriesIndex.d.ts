@@ -18,6 +18,7 @@ export interface EpisodeRow {
     hasVtt: boolean;
     hasReport: boolean;
     hasManifest: boolean;
+    hasTimeline: boolean;
 }
 export interface SeriesManifest {
     schemaVersion: 1;
