@@ -79,3 +79,7 @@
 	path = games/chromatic-tetris
 	url = https://github.com/Simiacryptus/chromatic-tetris.git
 	branch = main
+[submodule "games/tic-tac-mole"]
+	path = games/tic-tac-mole
+	url = https://github.com/Simiacryptus/tic-tac-mole.git
+	branch = main
