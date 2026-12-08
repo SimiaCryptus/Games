@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-04T01:16:33.478Z",
+    "generatedAt": "2026-12-07T22:16:57.779Z",
     "counts": {
-        "game": 17
+        "game": 18
     },
     "entries": [
         {
@@ -16,7 +16,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "e44b11b8ce9d118dbeed6354463726cd134aee00",
+                "commit": "228191fa82f17d15f0e8125911b8e39a573ea584",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -37,7 +37,7 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "5119df1ed70212de2c55624132cda5f9f1151536",
+                "commit": "993e2f9804a255df513789fc59bab886e79e400c",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -60,7 +60,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "4ba9133cb3c0e28a33217281073031eb8deffb9c",
+                "commit": "3cae21f4846a0c15687afabb129dc398feef31b7",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -83,7 +83,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "28d316cb5b9404c094446eca83cb64d470337b6d",
+                "commit": "d69b47f2d265162bb6c14ee8e4fc407b722dea21",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -106,7 +106,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "e0325e768288f94ad64714817f08383797088622",
+                "commit": "0c7bc03bce3be70920f63347f662d81408819e5c",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -145,12 +145,13 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_marching_orders.mp4",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "e74b2cf02ebc4d03859c669ff946166e2f842783",
+                "commit": "d890d5d75eaa7ac89601c0a7bd53ab5395a8843d",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -167,6 +168,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_number_crush.mp4",
             "order": 5,
             "repo": {
@@ -217,7 +219,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "a1c7783ca5e2d7940d6a71bf0d0592812e7780a8",
+                "commit": "48a2555899ed8181195a4742b57f192628458efc",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -273,28 +275,6 @@
             "pitch": "Tomb Crawler: An endless descent through a sunken hexagonal tomb!"
         },
         {
-            "id": "velocity-racer",
-            "title": "Velocity Racer",
-            "category": "game",
-            "href": "index.html",
-            "readme": "README.md",
-            "video": "/videos/demo_racer.mp4",
-            "order": 11,
-            "repo": {
-                "url": "https://github.com/Simiacryptus/velocity-racer.git",
-                "branch": "main",
-                "commit": "4429b04020cd0e97219f39f8a122ff954736318f",
-                "path": "games/velocity-racer",
-                "submodule": true
-            },
-            "dir": "games/velocity-racer",
-            "source": "games/velocity-racer/entry.json",
-            "section": "games",
-            "icon": "VR",
-            "launchLabel": "Open Velocity Racer",
-            "pitch": "Velocity Racer: Race at the speed of light!"
-        },
-        {
             "id": "stereo-arcade",
             "title": "Stereo Arcade",
             "category": "game",
@@ -306,7 +286,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "04c09563d92135b0fd86b0e1113f586ef205c9bd",
+                "commit": "f840f2cb9924e433c12979d4ea132e7ad3403c45",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -318,48 +298,61 @@
             "pitch": "A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram"
         },
         {
-            "id": "physical-visualizer",
-            "title": "Physical Visualizer",
+            "id": "chromatic-breakout",
+            "title": "Chromatic Breakout",
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
-            "video": "/videos/demo_viz.mp4",
-            "order": 13,
+            "demoSeries": "demo/series/index.html",
+            "order": 15,
             "repo": {
-                "url": "https://github.com/Simiacryptus/physical-visualizer.git",
-                "branch": "main",
-                "commit": "6c6b400a3ee900908b7e19a887a95a104aa2e88a",
-                "path": "games/physical-visualizer",
+                "url": "https://github.com/acharneski/chromatic-breakout.git",
+                "commit": "c3111425ce78788c6c56b67ec9bc8b4e4281ab87",
+                "path": "games/chromatic-breakout",
                 "submodule": true
             },
-            "dir": "games/physical-visualizer",
-            "source": "games/physical-visualizer/entry.json",
+            "dir": "games/chromatic-breakout",
+            "source": "games/chromatic-breakout/entry.json",
             "section": "games",
-            "icon": "PV",
-            "launchLabel": "Open Physical Visualizer",
-            "pitch": "A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable homage to a late-1990s desktop music player, complete with spectrum display, equalizer, and playlist, running entirely offline in your browser."
+            "icon": "CB",
+            "launchLabel": "Play Chromatic Breakout",
+            "pitch": "A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick formations."
         },
         {
-            "id": "madame-claude",
-            "title": "Madame Claude",
+            "id": "chromatic-dash",
+            "title": "Chromatic Dash",
             "category": "game",
             "href": "index.html",
             "readme": "README.md",
-            "video": "/videos/demo_Madame_Claude.mp4",
-            "order": 14,
+            "order": 16,
             "repo": {
-                "url": "https://github.com/Simiacryptus/madame-claude.git",
-                "branch": "main",
-                "commit": "1a8a7063d4065aa3ec5fbaa62751d3facca544f0",
-                "path": "games/madame-claude",
-                "submodule": true
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-dash"
             },
-            "dir": "games/madame-claude",
-            "source": "games/madame-claude/entry.json",
+            "dir": "games/chromatic-dash",
+            "source": "games/chromatic-dash/entry.json",
             "section": "games",
-            "icon": "MC",
-            "launchLabel": "Open Madame Claude",
-            "pitch": "An agentic fortune teller (bring your own Anthropic API Key)"
+            "icon": "CD",
+            "launchLabel": "Play Chromatic Dash",
+            "pitch": "A rhythm-action Geometry Dash clone powered by ThemeCAD's live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints."
+        },
+        {
+            "id": "chromatic-tetris",
+            "title": "Chromatic Tetris",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 16,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-tetris"
+            },
+            "dir": "games/chromatic-tetris",
+            "source": "games/chromatic-tetris/entry.json",
+            "section": "games",
+            "icon": "CT",
+            "launchLabel": "Play Chromatic Tetris",
+            "pitch": "A Tetris remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with line clears, combos, stack danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, cylindrical wrap walls, cascade chain gravity, and rising chromatic garbage."
         },
         {
             "id": "labrek-space-mining",
@@ -381,6 +374,24 @@
             "icon": "LS",
             "launchLabel": "Play Labrek Space Mining",
             "pitch": "A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart."
+        },
+        {
+            "id": "tic-tac-mole",
+            "title": "Tic-Tac-Mole",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/tic-tac-mole"
+            },
+            "dir": "games/tic-tac-mole",
+            "source": "games/tic-tac-mole/entry.json",
+            "section": "games",
+            "icon": "TM",
+            "launchLabel": "Play Tic-Tac-Mole",
+            "pitch": "A high-speed mashup of Tic-Tac-Toe, Whack-a-Mole, and Speed Chess. Defend 4, 9, or 16 parallel boards simultaneously against a perfect minimax AI that pops up randomly across the grid—respond before the clock runs out or suffer a random auto-move, all driven by live ThemeCAD OKLab color shifts and adaptive Tartlet synth audio."
         }
     ]
 }

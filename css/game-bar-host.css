@@ -1,0 +1,26 @@
+/* ============================================================
+   css/game-bar-host.css
+   Minimal host-page integration rules for <cognotik-game-bar>.
+   Loaded automatically by /js/game-bar.js (never affects games
+   when hosted standalone outside Cognotik Games).
+   ============================================================ */
+
+html[data-cognotik-bar='expanded'] {
+  --cognotik-bar-height: 38px;
+}
+
+html[data-cognotik-bar='expanded'] body {
+  padding-top: calc(var(--cognotik-bar-height, 38px) + env(safe-area-inset-top, 0px));
+  box-sizing: border-box;
+}
+
+html[data-cognotik-bar='collapsed'],
+html[data-cognotik-bar='hidden'] {
+  --cognotik-bar-height: 0px;
+}
+
+/* Avoid duplicate home links when the unified game bar is mounted */
+html[data-cognotik-bar] a#home-link[href='/'],
+html[data-cognotik-bar] a.home-link[href='/'] {
+  display: none !important;
+}

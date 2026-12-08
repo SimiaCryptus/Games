@@ -52,7 +52,7 @@ for pkg in "${PACKAGES[@]}"; do
   echo "========================================"
   echo "Running 'npm run demo:series' in $rel"
   echo "========================================"
-  if (cd "$dir" && npm run demo:series); then
+  if (cd "$dir" && npm install && npm run demo:series); then
     PASSED+=("$rel")
   else
     echo "FAILED: $rel" >&2

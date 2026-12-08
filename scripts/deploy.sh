@@ -5,6 +5,7 @@ cd ..
 #npm run build
 #npm run validate
 npm run manifest:build
+npm run game-bar:apply
 npm run build:seo:prod
 
 node scripts/s3-sync.cjs --prune

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A rhythm-action Geometry Dash clone powered by ThemeCAD&#39;s live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints." />
+    <title>Chromatic Dash — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/chromatic-dash/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Chromatic Dash — Cognotik Games" />
+    <meta property="og:description" content="A rhythm-action Geometry Dash clone powered by ThemeCAD&#39;s live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/chromatic-dash/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chromatic Dash — Cognotik Games" />
+    <meta name="twitter:description" content="A rhythm-action Geometry Dash clone powered by ThemeCAD&#39;s live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Dash","headline":"Chromatic Dash","description":"A rhythm-action Geometry Dash clone powered by ThemeCAD's live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints.","url":"https://games.cognotik.com/companion/chromatic-dash/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/chromatic-dash/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/chromatic-dash/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Chromatic Dash","item":"https://games.cognotik.com/companion/chromatic-dash/index.html"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Chromatic Dash</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="chromatic-dash"
+           data-entry-title="Chromatic Dash"
+           data-entry-href="../../games/chromatic-dash/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">CD</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Chromatic Dash</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/chromatic-dash/index.html"
+             aria-label="Play Chromatic Dash">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="chromatic-dash"
+                  aria-label="Share Chromatic Dash" title="Share Chromatic Dash">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/SimiaCryptus/Games/tree/HEAD/games/chromatic-dash" target="_blank" rel="noopener">
+           SimiaCryptus/Games ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A rhythm-action Geometry Dash clone powered by ThemeCAD's live OKLab color graph and an adaptive Tartlet synth soundtrack. Switch seamlessly between Cube, Ship, Ball, and Wave modes across 6 hand-crafted levels with gravity flips, jump orbs, speed portals, and Practice Mode checkpoints.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/chromatic-dash/index.html"
+          aria-label="Play Chromatic Dash">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="chromatic-dash">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="chromatic-dash">
+      <div class="pv-section-label">Overview</div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-chromatic-dash-panel-overview"
+                  aria-labelledby="pv-chromatic-dash-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/chromatic-dash/README.md"><h1>Chromatic Dash</h1>
+<p>A rhythm-action Geometry Dash clone built with <strong>ThemeCAD</strong> perceptual OKLab color graphs and <strong>Tartlet</strong> adaptive procedural audio.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>4 Classic Vehicle Modes</strong>: Switch seamlessly via portals between <strong>Cube</strong> (rotational jump), <strong>Ship</strong> (hold-to-thrust flight), <strong>Ball</strong> (instant floor/ceiling gravity flip), and <strong>Wave</strong> (45° diagonal laser zig-zag).</li>
+<li><strong>Interactive Rhythm Obstacles</strong>: Solid beveled platforms, spikes, spinning sawblades, Yellow/Pink Jump Pads, Yellow/Pink/Blue Gravity Jump Orbs, Gravity &amp; Speed Portals (<code>0.8×</code>–<code>1.5×</code>), and 3 optional Prism Coins per level.</li>
+<li><strong>6 Hand-Crafted Levels</strong>: <em>Stereo Prism</em>, <em>Chromatic Pulse</em>, <em>Gravity Flux</em>, <em>Hyper Wave</em>, <em>Polychrome Core</em>, and <em>Spectrum Finale</em>.</li>
+<li><strong>Practice Mode</strong>: Toggle Practice Mode for automatic checkpoints (plus <code>Z</code> to drop / <code>X</code> to remove manual checkpoints).</li>
+<li><strong>ThemeCAD Live Color Graph</strong>: 9 constraint-solved OKLab/OKLCH themes (<code>tokens.css</code> + <code>themes.js</code> + <code>theme-paths.js</code>) that morph smoothly across portals and speed changes while preserving WCAG contrast, with a <strong>Lock Theme</strong> accessibility toggle.</li>
+<li><strong>Tartlet Adaptive Soundtrack &amp; Zero-Asset SFX</strong>: 128 BPM electro-house Tartlet composition (<code>audio/soundtrack.tartlet</code>) whose foreground lead voice switches live with Cube/Ship/Ball/Wave modes, paired with procedural Web Audio SFX.</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><strong>Jump / Fly / Flip</strong>: <code>Space</code>, <code>↑</code>, <code>W</code>, or Click/Touch (hold for continuous jumps, Ship thrust, or Wave ascent)</li>
+<li><strong>Pause</strong>: <code>P</code> or <code>Escape</code></li>
+<li><strong>Restart Attempt</strong>: <code>R</code></li>
+<li><strong>Practice Checkpoints</strong>: <code>Z</code> (place) / <code>X</code> (remove)</li>
+<li><strong>Mute</strong>: <code>M</code></li>
+</ul>
+<h2>Development &amp; Verification</h2>
+<pre><code class="language-bash">npm run solve:theme   # Re-solve ThemeCAD palettes -&gt; tokens.css &amp; themes.js
+npm run solve:paths   # Re-generate ThemeCAD interpolation paths -&gt; theme-paths.js
+npm run check:audio   # Validate audio/soundtrack.tartlet (check + sanity)
+npm test              # Run Playwright E2E test suite
+</code></pre>
+</div>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

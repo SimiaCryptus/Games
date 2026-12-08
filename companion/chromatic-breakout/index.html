@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick…" />
+    <title>Chromatic Breakout — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/chromatic-breakout/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Chromatic Breakout — Cognotik Games" />
+    <meta property="og:description" content="A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick…" />
+    <meta property="og:url" content="https://games.cognotik.com/companion/chromatic-breakout/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chromatic Breakout — Cognotik Games" />
+    <meta name="twitter:description" content="A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick…" />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Breakout","headline":"Chromatic Breakout","description":"A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick…","url":"https://games.cognotik.com/companion/chromatic-breakout/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/chromatic-breakout/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/chromatic-breakout/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Chromatic Breakout","item":"https://games.cognotik.com/companion/chromatic-breakout/index.html"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Chromatic Breakout</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="chromatic-breakout"
+           data-entry-title="Chromatic Breakout"
+           data-entry-href="../../games/chromatic-breakout/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">CB</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Chromatic Breakout</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/chromatic-breakout/index.html"
+             aria-label="Play Chromatic Breakout">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="chromatic-breakout"
+                  aria-label="Share Chromatic Breakout" title="Share Chromatic Breakout">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/acharneski/chromatic-breakout" target="_blank" rel="noopener">
+           acharneski/chromatic-breakout @ c311142 ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick formations.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/chromatic-breakout/index.html"
+          aria-label="Play Chromatic Breakout">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="chromatic-breakout">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="chromatic-breakout">
+      <div class="pv-tablist" role="tablist" aria-label="Chromatic Breakout sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-chromatic-breakout-tab-overview"
+                        aria-controls="pv-chromatic-breakout-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-chromatic-breakout-tab-demo-series"
+                        aria-controls="pv-chromatic-breakout-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-chromatic-breakout-panel-overview"
+                  aria-labelledby="pv-chromatic-breakout-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/chromatic-breakout/README.md"><h1>Chromatic Breakout</h1>
+<p>Breakout, reimagined with live perceptual color graphs, adaptive synth audio, creative gravity fields, wrap-around portals, and advancing block formations.</p>
+<h2>What is this?</h2>
+<p>Classic Breakout is a clean loop — bounce a ball, clear a wall of bricks, catch powerups — which makes it an ideal canvas for twisting the rules of physics, color, and sound all at once. <strong>Chromatic Breakout</strong> pairs a 10-level curated campaign (followed by an escalating Endless Chromatic Loop) with two live reactive systems:</p>
+<ul>
+<li><strong>A dynamic color-spectrum graph</strong> built from <a href="https://pcad.cognotik.com/onboarding.html">ThemeCAD</a> palettes interpolated in perceptual OKLab space, where the entire arena and UI shift continuously in response to your play.</li>
+<li><strong>An adaptive soundtrack and procedural SFX engine</strong> powered by <a href="https://tartlet.cognotik.com/onboarding.html">Tartlet</a>, whose synth filter cutoff, energy, stereo space, and harmonic tension morph in real time with your combo, ball speed, gravity influence, and danger level.</li>
+</ul>
+<h2>Color as gameplay feedback</h2>
+<p>Rather than picking a single static palette, Chromatic Breakout treats nine ThemeCAD-solved themes — <strong>Synthwave</strong>, <strong>Blueprint</strong>, <strong>Forest</strong>, <strong>Rosewood</strong>, <strong>Amber CRT</strong>, <strong>Solstice</strong>, <strong>Terracotta</strong>, <strong>Matcha</strong>, and <strong>High Contrast</strong> — as vertices in a connected color graph.</p>
+<p>As you play, the renderer and HUD continuously interpolate along graph edges in OKLab space so contrast stays legible even mid-transition:</p>
+<ul>
+<li><strong>Level biomes</strong> anchor each stage in its own pair or triad of palettes that drift over time, with a 6-color hexagonal brick chord solved per theme.</li>
+<li><strong>Paddle bounces</strong> smoothly transition to a neighboring palette (left/right edge hits steer direction around the graph) with a subtle chromatic ripple.</li>
+<li><strong>Combo momentum &amp; surges</strong> accelerate traversal, pull toward higher-energy vertices, and trigger a chromatic surge every 5× combo.</li>
+<li><strong>Danger proximity</strong> smoothly warms the arena toward Rosewood (or Terracotta in light themes) as advancing blocks approach the paddle line.</li>
+<li><strong>Prism bricks, Nova blasts &amp; wrap portals</strong> trigger immediate smooth chromatic glides and color-wave pulses across the arena.</li>
+</ul>
+<p>Open the <strong>Spectrum</strong> menu in the top bar at any time to jump to a specific theme or enable <strong>Lock Theme</strong> to disable dynamic drift (including a dedicated High Contrast preset). For constraint rules, OKLCH interpolation, and graph details, see <a href="../../games/chromatic-breakout/./docs/tartlet-and-themecad.md#part-1-themecad--constraint-solved-perceptual-color">ThemeCAD &amp; Tartlet Architecture</a>.</p>
+<h2>Adaptive Tartlet audio</h2>
+<p>Audio unlocks on your first click or keypress and runs entirely in the browser:</p>
+<ul>
+<li>The background soundtrack is driven by a live <code>&lt;tartlet-player&gt;</code> instance whose <code>cutoff</code>, <code>energy</code>, <code>space</code>, and <code>tension</code> parameters update continuously from gameplay state — opening up as combos climb, darkening during Time Dilation, widening through wrap portals, and building tension as blocks close in.</li>
+<li>A procedural Web Audio SFX layer adds pitch-scaled combo hits, prism chimes, nova blasts, portal warps, and a continuous hum that tracks gravity-well pull.</li>
+<li>Click <strong>Synth</strong> in the header to open the live Tartlet drawer and watch (or tweak) the adaptive soundtrack while you play, or press <code>M</code> to toggle sound. For parameter formulas, procedural SFX synthesis, and the ThemeCAD ↔ Tartlet styling bridge, see <a href="../../games/chromatic-breakout/./docs/tartlet-and-themecad.md#part-2-tartlet--adaptive-soundtrack--procedural-sfx">ThemeCAD &amp; Tartlet Architecture</a>.</li>
+</ul>
+<h2>Special rules &amp; mechanics</h2>
+<p>Each level layers new physical and tactical twists onto the classic formula:</p>
+<ul>
+<li><strong>Dynamic Gravity Fields</strong>: Beyond classic Zero-G, arenas introduce uniform planetary gravity, point-mass attractors and repulsors (including orbiting twin wells), swirling vortices, rotating tidal fields, and reactive gravity whose polarity flips whenever you break a Prism brick.</li>
+<li><strong>Bounce, Wrap &amp; Phased Walls</strong>: Side walls can behave as standard reflectors, toroidal portals that wrap the ball cleanly to the opposite edge, or phased barriers that cycle between solid and portal states.</li>
+<li><strong>Advancing Formations</strong>: Inspired by Space Invaders, later formations march down in rhythmic steps or creep steadily toward the danger line while swaying side to side.</li>
+<li><strong>Special Bricks</strong>: Standard multi-slot bricks are joined by 2-HP and 3-HP <strong>Armored</strong> bricks, <strong>Prism</strong> bricks (spectrum leap + reactive gravity flip), <strong>Nova</strong> bricks (3×3 chain explosions), and indestructible <strong>Bumpers</strong>.</li>
+<li><strong>Powerups</strong>: Destroyed bricks drop capsules for <strong>Multi-Ball (<code>×3</code>)</strong>, <strong>Wide Paddle (<code>⇔</code>)</strong>, <strong>Prism Pierce (<code>◆</code>)</strong>, <strong>Phase Shield (<code>═</code>)</strong>, <strong>Zero-G Dampener (<code>◎</code>)</strong>, and <strong>Time Dilation (<code>◷</code>)</strong>.</li>
+</ul>
+<h2>Campaign &amp; Endless Loop</h2>
+<p>The campaign introduces each rule in sequence across ten handcrafted stages:</p>
+<ol>
+<li><strong>First Light</strong> — Classic Zero-G arena; build combos to shift the spectrum.</li>
+<li><strong>Wrap Horizon</strong> — Toroidal side portals for cross-arena bank shots.</li>
+<li><strong>Heavy Arc</strong> — Planetary downward gravity bends every shot into a parabola.</li>
+<li><strong>March of Prisms</strong> — Stepped, swaying invader formation advancing toward the danger line.</li>
+<li><strong>Singularity</strong> — Central gravity well paired with wrap-around walls.</li>
+<li><strong>Tidal Shift</strong> — Rotating gravity tide, phased walls, and creeping blocks.</li>
+<li><strong>Twin Orbit</strong> — Orbiting attractor and repulsor wells with marching rows.</li>
+<li><strong>Chromatic Vortex</strong> — Swirling vortex currents, phased portals, and bumper-guarded armor.</li>
+<li><strong>Invasion Cascade</strong> — Prism breaks invert gravity polarity while the swarm marches.</li>
+<li><strong>Spectrum Core</strong> — Orbiting well, tidal pull, phased walls, and armored core combined.</li>
+</ol>
+<p>Clearing Level 10 transitions seamlessly into the <strong>Endless Chromatic Loop</strong>, cycling through all ten arenas with faster descent speeds and reinforced pressure.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>Move Paddle</strong>: Mouse, touch drag, <code>A</code> / <code>D</code>, or <code>←</code> / <code>→</code></li>
+<li><strong>Launch Ball / Start</strong>: Click, tap, <code>Space</code>, or <code>Enter</code></li>
+<li><strong>Pause / Resume</strong>: <code>P</code> or <code>Esc</code></li>
+<li><strong>Mute / Unmute</strong>: <code>M</code></li>
+</ul>
+<h2>Architecture &amp; Technical Docs</h2>
+<p>For a deep dive into how Chromatic Breakout integrates <strong>ThemeCAD</strong> (constraint-solved OKLab palettes, <code>theme-paths.js</code>, and live <code>ChromaticGraph</code> interpolation) and <strong>Tartlet</strong> (adaptive <code>soundtrack.tartlet</code> parameter steering, headless procedural SFX, and CSS token bridging), plus CLI commands (<code>solve:theme</code>, <code>solve:paths</code>, <code>check:audio</code>), read:</p>
+<ul>
+<li><strong><a href="../../games/chromatic-breakout/./docs/tartlet-and-themecad.md">ThemeCAD &amp; Tartlet Architecture (Markdown)</a></strong></li>
+<li><strong><a href="../../games/chromatic-breakout/./docs/tartlet-and-themecad.html">Interactive ThemeCAD-Styled Guide (HTML)</a></strong> — also linked directly from the <strong>Docs</strong> button, <strong>Spectrum</strong> menu, and <strong>Synth</strong> drawer in the game UI.</li>
+</ul>
+<p>No build step or external backend is required — Chromatic Breakout runs entirely client-side in any modern web browser.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-chromatic-breakout-panel-demo-series"
+                  aria-labelledby="pv-chromatic-breakout-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/chromatic-breakout/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="Chromatic Breakout — Narrated Demo Series"
+              data-src="../../games/chromatic-breakout/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

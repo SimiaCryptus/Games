@@ -12,7 +12,7 @@
    Bump CACHE_VERSION to invalidate every cache on the next deploy.
    ───────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const STATIC_CACHE = `cognotik-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cognotik-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = `cognotik-fonts-${CACHE_VERSION}`;
@@ -28,14 +28,18 @@ const PRECACHE_URLS = [
   OFFLINE_URL,
   '/app.webmanifest',
   '/manifest.json',
+  '/css/themes.css',
   '/css/style.css',
   '/css/home.css',
   '/css/videos.css',
   '/css/browse.css',
   '/css/pwa.css',
+  '/css/game-bar.css',
+  '/css/game-bar-host.css',
   '/js/index.js',
   '/js/home-browse.js',
   '/js/pwa.js',
+  '/js/game-bar.js',
   '/lib/marked.min.js',
   '/icon.png',
   '/icons/icon-192.png',

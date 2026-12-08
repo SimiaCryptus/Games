@@ -68,3 +68,6 @@
 	path = games/labrek-space-mining
 	url = https://github.com/Simiacryptus/labrek-space-mining.git
 	branch = main
+[submodule "games/chromatic-breakout"]
+	path = games/chromatic-breakout
+	url = https://github.com/acharneski/chromatic-breakout.git
