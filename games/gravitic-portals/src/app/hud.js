@@ -94,7 +94,36 @@ export function createHud(root, app, handlers) {
   section('Stats');
   const stats = el('div', { id: 'stats' }, root);
 
+  const themeChips = new Map();
+  if (handlers.themes && handlers.themes.length) {
+    section('Theme');
+    const picker = el('div', { className: 'theme-picker' }, root);
+    for (const t of handlers.themes) {
+      const btn = el('button', {
+        type: 'button',
+        className: 'theme-chip',
+        title: t.label,
+        onclick: () => handlers.onTheme?.(t.id),
+      }, picker);
+      btn.dataset.themeId = t.id;
+      btn.setAttribute('aria-pressed', String(t.id === handlers.themeId));
+      const dots = el('span', { className: 'theme-swatches' }, btn);
+      for (const hex of [t.swatches?.canvas, t.swatches?.brand, t.swatches?.accent]) {
+        if (!hex) continue;
+        const dot = el('span', { className: 'theme-dot' }, dots);
+        dot.style.background = hex;
+      }
+      el('span', { textContent: t.label }, btn);
+      themeChips.set(t.id, btn);
+    }
+  }
+
   return {
+    setTheme(id) {
+      for (const [chipId, btn] of themeChips) {
+        btn.setAttribute('aria-pressed', String(chipId === id));
+      }
+    },
     setPortals(list) {
       portals = list;
       portalSelect.innerHTML = '';

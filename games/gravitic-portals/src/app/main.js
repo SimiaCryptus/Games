@@ -11,6 +11,15 @@ import { FieldViz } from '../render/fieldViz.js';
 import { ParticlesView } from '../render/particlesView.js';
 import { createOrbitControls } from './controls.js';
 import { createHud } from './hud.js';
+import {
+  themeSync,
+  themes,
+  getScenePalette,
+  getCurrentThemeId,
+  onPaletteChange,
+} from './themeController.js';
+
+const initialPalette = getScenePalette();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(window.devicePixelRatio);
@@ -18,18 +27,25 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0b0e14);
+scene.background = new THREE.Color().setRGB(...initialPalette.canvas.lin);
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.05, 500);
 camera.position.set(6, 4, 8);
 const controls = createOrbitControls(camera, renderer.domElement);
 
-const grid = new THREE.GridHelper(20, 20, 0x334455, 0x1d2633);
-grid.position.y = -0.001;
+function buildGrid(palette) {
+  const major = new THREE.Color().setRGB(...palette.gridMajor.lin);
+  const minor = new THREE.Color().setRGB(...palette.gridMinor.lin);
+  const g = new THREE.GridHelper(20, 20, major, minor);
+  g.position.y = -0.001;
+  return g;
+}
+
+let grid = buildGrid(initialPalette);
 scene.add(grid, new THREE.AxesHelper(0.5));
 
-const portalMeshes = new PortalMeshes(scene);
-const fieldViz = new FieldViz(scene);
-const particlesView = new ParticlesView(scene);
+const portalMeshes = new PortalMeshes(scene, initialPalette);
+const fieldViz = new FieldViz(scene, initialPalette);
+const particlesView = new ParticlesView(scene, initialPalette);
 
 const app = {
   presetName: 'floor-ceiling',
@@ -82,6 +98,9 @@ function currentSampler() {
 
 const hud = createHud(document.getElementById('hud'), app, {
   presets: PRESETS,
+  themes,
+  themeId: getCurrentThemeId(),
+  onTheme: (id) => themeSync.select(id),
   onPreset: (name) => loadPreset(name),
   onFieldSource: (s) => { app.fieldSource = s; app.vizDirty = true; },
   onTerms: (t) => { Object.assign(app.terms, t); app.world.fieldSystem.setTerms(t); },
@@ -94,6 +113,22 @@ const hud = createHud(document.getElementById('hud'), app, {
    onBurst: () => app.emitter.burst(app.world, 100),
   onClear: () => app.world.clearParticles(),
   onTogglePause: () => { app.paused = !app.paused; },
+});
+
+onPaletteChange((palette, entry) => {
+  scene.background.setRGB(...palette.canvas.lin);
+  scene.remove(grid);
+  grid.geometry.dispose();
+  if (Array.isArray(grid.material)) grid.material.forEach((m) => m.dispose());
+  else grid.material.dispose();
+  grid = buildGrid(palette);
+  scene.add(grid);
+
+  portalMeshes.setPalette(palette);
+  fieldViz.setPalette(palette);
+  particlesView.setPalette(palette);
+  app.vizDirty = true;
+  hud.setTheme(entry.id);
 });
 
 loadPreset(app.presetName);
