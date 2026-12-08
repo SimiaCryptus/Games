@@ -75,3 +75,7 @@
 	path = games/chromatic-dash
 	url = https://github.com/Simiacryptus/chromatic-dash.git
 	branch = main
+[submodule "games/chromatic-tetris"]
+	path = games/chromatic-tetris
+	url = https://github.com/Simiacryptus/chromatic-tetris.git
+	branch = main
