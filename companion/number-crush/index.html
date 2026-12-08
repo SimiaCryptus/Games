@@ -31,14 +31,15 @@
         try {
           const choice = localStorage.getItem('cognotik:theme') || 'auto';
           const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
           const root = document.documentElement;
-          root.setAttribute(
-            'data-theme',
-            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
-          );
+          root.setAttribute('data-theme', resolved);
           root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
         } catch (_) {
           document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
         }
       })();
     </script>
@@ -113,7 +114,7 @@
           </button>
         </div>
         <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/number-crush" target="_blank" rel="noopener">
-           Simiacryptus/number-crush @ 6c20f41 ↗
+           Simiacryptus/number-crush @ fb3ff23 ↗
          </a></div>
         <div class="modal-media pv-page-media">
            <video controls preload="metadata" playsinline
@@ -355,6 +356,7 @@ but the core idea is simple and, I think, quite satisfying. More soon!</p>
       <p class="footer-mark">⚄</p>
     </footer>
   <script src="../../js/project-view.js"></script>
+    <script src="../../js/theme-registry.js"></script>
     <script src="../../js/themes.js"></script>
 </body>
 </html>

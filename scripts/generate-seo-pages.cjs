@@ -184,14 +184,15 @@ const THEME_INIT_SCRIPT = `<script>
         try {
           const choice = localStorage.getItem('cognotik:theme') || 'auto';
           const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
           const root = document.documentElement;
-          root.setAttribute(
-            'data-theme',
-            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
-          );
+          root.setAttribute('data-theme', resolved);
           root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
         } catch (_) {
           document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
         }
       })();
     </script>`;
@@ -299,7 +300,7 @@ function footerBlock(rootPrefix, ctx) {
 function scriptsBlock(rootPrefix, includeProjectView) {
   return `${
     includeProjectView ? `<script src="${esc(rootPrefix)}js/project-view.js"></script>\n    ` : ''
-  }<script src="${esc(rootPrefix)}js/themes.js"></script>`;
+  }<script src="${esc(rootPrefix)}js/theme-registry.js"></script>\n    <script src="${esc(rootPrefix)}js/themes.js"></script>`;
 }
 
 /* ── Page builders ─────────────────────────────────────────── */

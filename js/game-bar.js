@@ -20,37 +20,108 @@
   const COLLAPSE_KEY = 'cognotik:bar-collapsed';
   const RECENT_KEY = 'cognotik:recent-games';
   const INSTALL_DISMISS_KEY = 'pwa:install-dismissed';
-  const VALID_THEMES = new Set([
-    'mainMenu',
+
+  const FALLBACK_THEMES = [
+    { id: 'mainMenu', label: 'Main Menu', scheme: 'dark', tier: 'core' },
+    { id: 'newGame', label: 'New Game', scheme: 'light', tier: 'core' },
+    { id: 'hardcoreMode', label: 'Hardcore Mode', scheme: 'dark', tier: 'core' },
+    { id: 'synthwave', label: 'Synthwave', scheme: 'dark', tier: 'core' },
+    { id: 'hydroZone', label: 'Hydro Zone', scheme: 'dark', tier: 'core' },
+    { id: 'jungleBiome', label: 'Jungle Biome', scheme: 'dark', tier: 'core' },
+    { id: 'questLog', label: 'Quest Log', scheme: 'light', tier: 'core' },
+    { id: 'powerUp', label: 'Power Up', scheme: 'light', tier: 'core' },
+    { id: 'saveRoom', label: 'Save Room', scheme: 'dark', tier: 'extended' },
+    { id: 'voidRunner', label: 'Void Runner', scheme: 'dark', tier: 'extended' },
+    { id: 'finalBoss', label: 'Final Boss', scheme: 'dark', tier: 'extended' },
+    { id: 'lavaLevel', label: 'Lava Level', scheme: 'dark', tier: 'extended' },
+    { id: 'rainbowRoad', label: 'Rainbow Road', scheme: 'light', tier: 'extended' },
+  ];
+
+  const LIGHT_HINT_IDS = new Set([
     'newGame',
-    'saveRoom',
-    'voidRunner',
-    'hardcoreMode',
     'questLog',
-    'finalBoss',
-    'hydroZone',
-    'synthwave',
-    'jungleBiome',
-    'rainbowRoad',
-    'lavaLevel',
     'powerUp',
+    'rainbowRoad',
+    'light',
+    'paper',
+    'ivory',
+    'classic',
+    'terracotta',
+    'ochrePaper',
+    'matcha',
+    'solarpunk',
+    'sakura',
   ]);
 
   const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  function resolveTheme() {
-    let choice = 'auto';
+  function getThemes() {
+    const reg = window.CognotikThemeRegistry;
+    return reg && Array.isArray(reg.THEMES) ? reg.THEMES : FALLBACK_THEMES;
+  }
+
+  function getValidThemeSet() {
+    return new Set(getThemes().map((t) => t.id));
+  }
+
+  function readThemeChoice() {
+    const reg = window.CognotikThemeRegistry;
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'auto' || VALID_THEMES.has(saved)) choice = saved;
+      if (reg && reg.normalizeChoice) return reg.normalizeChoice(saved);
+      return saved === 'auto' || getValidThemeSet().has(saved) ? saved : 'auto';
     } catch {
-      /* storage unavailable */
+      return 'auto';
     }
-    if (choice === 'auto') {
-      const dark = darkQuery ? darkQuery.matches : true;
-      return dark ? 'mainMenu' : 'newGame';
+  }
+
+  function resolveTheme(choice = readThemeChoice()) {
+    const reg = window.CognotikThemeRegistry;
+    const dark = darkQuery ? darkQuery.matches : true;
+    if (reg && reg.resolveChoice) return reg.resolveChoice(choice, dark);
+    if (choice === 'auto') return dark ? 'mainMenu' : 'newGame';
+    return getValidThemeSet().has(choice) ? choice : 'mainMenu';
+  }
+
+  function getSchemeForId(themeId) {
+    const reg = window.CognotikThemeRegistry;
+    if (reg && reg.getScheme) return reg.getScheme(themeId);
+    const hit = getThemes().find((t) => t.id === themeId);
+    if (hit) return hit.scheme;
+    return LIGHT_HINT_IDS.has(themeId) ? 'light' : 'dark';
+  }
+
+  function decorateExternalHref(href) {
+    const reg = window.CognotikThemeRegistry;
+    const active = resolveTheme();
+    if (reg && reg.decorateExternalHref) return reg.decorateExternalHref(href, active);
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin === window.location.origin) return href;
+      if (!/(^|\.)cognotik\.com$/i.test(url.hostname)) return href;
+      url.searchParams.set('theme', active);
+      return url.toString();
+    } catch {
+      return href;
     }
-    return choice;
+  }
+
+  function detectHostTheme() {
+    const html = document.documentElement;
+    const style = getComputedStyle(html);
+    const hasHostTokens = Boolean(style.getPropertyValue('--color-canvas').trim());
+    if (!hasHostTokens) return { themed: false, scheme: getSchemeForId(resolveTheme()) };
+
+    const explicitScheme = html.dataset.themeScheme;
+    if (explicitScheme === 'light' || explicitScheme === 'dark') {
+      return { themed: true, scheme: explicitScheme };
+    }
+    const cs = (style.colorScheme || '').toLowerCase();
+    if (cs.includes('light') && !cs.includes('dark')) {
+      return { themed: true, scheme: 'light' };
+    }
+    const hostAttr = html.getAttribute('data-theme') || '';
+    return { themed: true, scheme: LIGHT_HINT_IDS.has(hostAttr) ? 'light' : 'dark' };
   }
 
   function isExternal(url) {
@@ -123,12 +194,15 @@
       this._games = [];
       this._currentGame = null;
       this._drawerOpen = false;
+      this._themeMenuOpen = false;
       this._collapsed = true;
       this._pointerLocked = false;
       this._deferredInstall = null;
       this._waitingWorker = null;
       this._reloading = false;
       this._shareTimer = null;
+      this._themeSyncRaf = 0;
+      this._hostObserver = null;
       this._els = {};
     }
 
@@ -185,6 +259,27 @@
           </div>
 
           <div class="cg-right">
+            <div class="cg-theme-wrap">
+              <button
+                type="button"
+                class="cg-btn cg-btn-muted"
+                id="cgThemeBtn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="cgThemeMenu"
+                title="Change colour theme"
+              >
+                <span class="cg-theme-swatch" aria-hidden="true"></span>
+                <span class="cg-btn-label">Theme</span>
+              </button>
+              <div
+                class="cg-theme-menu"
+                id="cgThemeMenu"
+                role="menu"
+                aria-label="Colour theme"
+                hidden
+              ></div>
+            </div>
             <button
               type="button"
               class="cg-btn cg-btn-muted"
@@ -303,6 +398,8 @@
         badge: q('cgBadge'),
         title: q('cgTitle'),
         offline: q('cgOffline'),
+        themeBtn: q('cgThemeBtn'),
+        themeMenu: q('cgThemeMenu'),
         random: q('cgRandom'),
         share: q('cgShare'),
         fullscreen: q('cgFullscreen'),
@@ -330,10 +427,131 @@
       if (document.fullscreenEnabled) {
         this._els.fullscreen.hidden = false;
       }
+
+      this._buildThemeMenu();
+    }
+
+    _buildThemeMenu() {
+      const menu = this._els.themeMenu;
+      if (!menu) return;
+      menu.innerHTML = '';
+
+      const title = document.createElement('p');
+      title.className = 'cg-theme-menu-title';
+      title.textContent = 'Colour theme';
+      menu.appendChild(title);
+
+      const makeOpt = (t) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cg-theme-opt${t.id === 'auto' ? ' is-auto' : ''}`;
+        btn.setAttribute('role', 'menuitemradio');
+        btn.setAttribute('aria-checked', 'false');
+        btn.dataset.choice = t.id;
+        if (t.id !== 'auto') btn.setAttribute('data-theme', t.id);
+
+        const name = document.createElement('span');
+        name.className = 'cg-theme-opt-name';
+        name.textContent = t.label;
+        btn.appendChild(name);
+
+        if (t.id === 'auto') {
+          const note = document.createElement('span');
+          note.className = 'cg-theme-opt-note';
+          note.textContent = 'follows device';
+          btn.appendChild(note);
+        } else {
+          const dots = document.createElement('span');
+          dots.className = 'cg-theme-dots';
+          dots.setAttribute('aria-hidden', 'true');
+          for (let n = 1; n <= 4; n++) {
+            const d = document.createElement('span');
+            d.className = `cg-theme-dot cg-theme-dot-${n}`;
+            dots.appendChild(d);
+          }
+          btn.appendChild(dots);
+        }
+        return btn;
+      };
+
+      menu.appendChild(makeOpt({ id: 'auto', label: 'Auto' }));
+      for (const t of getThemes()) {
+        menu.appendChild(makeOpt(t));
+      }
+      this._markThemeChecked();
+    }
+
+    _markThemeChecked() {
+      const menu = this._els.themeMenu;
+      if (!menu) return;
+      const choice = readThemeChoice();
+      for (const btn of menu.querySelectorAll('.cg-theme-opt')) {
+        btn.setAttribute('aria-checked', String(btn.dataset.choice === choice));
+      }
+    }
+
+    _openThemeMenu() {
+      this._themeMenuOpen = true;
+      this._markThemeChecked();
+      this._els.themeMenu.hidden = false;
+      this._els.themeBtn.setAttribute('aria-expanded', 'true');
+      const checked = this._els.themeMenu.querySelector('.cg-theme-opt[aria-checked="true"]');
+      (checked || this._els.themeMenu.querySelector('.cg-theme-opt'))?.focus();
+    }
+
+    _closeThemeMenu(refocus) {
+      if (!this._themeMenuOpen) return;
+      this._themeMenuOpen = false;
+      this._els.themeMenu.hidden = true;
+      this._els.themeBtn.setAttribute('aria-expanded', 'false');
+      if (refocus) this._els.themeBtn.focus();
+    }
+
+    _selectTheme(nextChoice) {
+      const choice = nextChoice || 'auto';
+      const theme = resolveTheme(choice);
+      const scheme = getSchemeForId(theme);
+      try {
+        localStorage.setItem(THEME_KEY, choice);
+        if (this._currentGame && this._currentGame.id) {
+          localStorage.removeItem(`cognotik:theme:game:${this._currentGame.id}`);
+        }
+      } catch {
+        /* storage unavailable */
+      }
+
+      document.dispatchEvent(
+        new CustomEvent('cognotik:themechange', {
+          detail: { choice, theme, scheme, source: 'bar' },
+        })
+      );
+      document.dispatchEvent(new CustomEvent('themechange', { detail: { choice, theme, scheme } }));
+
+      this._markThemeChecked();
+      this._scheduleThemeSync();
+      this._closeThemeMenu(true);
+    }
+
+    _scheduleThemeSync() {
+      if (this._themeSyncRaf) return;
+      this._themeSyncRaf = requestAnimationFrame(() => {
+        this._themeSyncRaf = 0;
+        this._applyTheme();
+      });
     }
 
     _applyTheme() {
-      this._els.root.setAttribute('data-theme', resolveTheme());
+      const host = detectHostTheme();
+      if (host.themed) {
+        // Host-first inheritance: let the host game's live --color-* tokens flow into Shadow DOM.
+        this._els.root.removeAttribute('data-theme');
+        this._els.root.setAttribute('data-theme-scheme', host.scheme);
+      } else {
+        const theme = resolveTheme();
+        this._els.root.setAttribute('data-theme', theme);
+        this._els.root.setAttribute('data-theme-scheme', getSchemeForId(theme));
+      }
+      this._markThemeChecked();
     }
 
     _syncBarState() {
@@ -383,11 +601,11 @@
         return;
       }
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      const href = resolveEntryHref(pick);
-      if (isExternal(href)) {
-        window.open(href, '_blank', 'noopener');
+      const rawHref = resolveEntryHref(pick);
+      if (isExternal(rawHref)) {
+        window.open(decorateExternalHref(rawHref), '_blank', 'noopener');
       } else {
-        window.location.href = href;
+        window.location.href = rawHref;
       }
     }
 
@@ -484,11 +702,11 @@
         this._els.recent.appendChild(lbl);
 
         for (const g of recentGames) {
-          const href = resolveEntryHref(g);
+          const rawHref = resolveEntryHref(g);
           const a = document.createElement('a');
           a.className = 'cg-recent-chip';
-          a.href = href;
-          if (isExternal(href)) {
+          a.href = isExternal(rawHref) ? decorateExternalHref(rawHref) : rawHref;
+          if (isExternal(rawHref)) {
             a.target = '_blank';
             a.rel = 'noopener';
           }
@@ -522,8 +740,9 @@
 
       for (const g of filtered) {
         const isCurrent = Boolean(this._currentGame && g.id === this._currentGame.id);
-        const href = resolveEntryHref(g);
-        const ext = isExternal(href);
+        const rawHref = resolveEntryHref(g);
+        const ext = isExternal(rawHref);
+        const href = ext ? decorateExternalHref(rawHref) : rawHref;
 
         const item = document.createElement('a');
         item.className = `cg-item${isCurrent ? ' is-current' : ''}`;
@@ -584,7 +803,40 @@
       const e = this._els;
 
       e.switcher.addEventListener('click', () => {
+        this._closeThemeMenu(false);
         this._drawerOpen ? this._closeDrawer(true) : this._openDrawer();
+      });
+
+      e.themeBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this._closeDrawer(false);
+        this._themeMenuOpen ? this._closeThemeMenu(false) : this._openThemeMenu();
+      });
+
+      e.themeMenu.addEventListener('click', (ev) => {
+        const opt = ev.target.closest('.cg-theme-opt');
+        if (!opt) return;
+        this._selectTheme(opt.dataset.choice);
+      });
+
+      const stopIfThemeMenuOpen = (ev) => {
+        if (!this._themeMenuOpen) return;
+        ev.stopPropagation();
+        if (ev.type === 'keydown' && ev.key === 'Escape') {
+          ev.preventDefault();
+          this._closeThemeMenu(true);
+        }
+      };
+      e.themeMenu.addEventListener('keydown', stopIfThemeMenuOpen);
+      e.themeMenu.addEventListener('keyup', stopIfThemeMenuOpen);
+      e.themeMenu.addEventListener('keypress', stopIfThemeMenuOpen);
+
+      document.addEventListener('click', (ev) => {
+        if (!this._themeMenuOpen) return;
+        const path = ev.composedPath ? ev.composedPath() : [];
+        if (!path.includes(e.themeMenu) && !path.includes(e.themeBtn)) {
+          this._closeThemeMenu(false);
+        }
       });
 
       e.close.addEventListener('click', () => this._closeDrawer(true));
@@ -632,16 +884,29 @@
         this._syncBarState();
       });
 
-      // Sync theme across tabs & OS preference changes.
+      // Sync theme across host mutations, events, tabs & OS preference changes.
+      document.addEventListener('cognotik:themechange', () => this._scheduleThemeSync());
+      document.addEventListener('themechange', () => this._scheduleThemeSync());
+
+      if (typeof MutationObserver !== 'undefined') {
+        this._hostObserver = new MutationObserver(() => this._scheduleThemeSync());
+        this._hostObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme', 'data-theme-scheme', 'class', 'style'],
+        });
+      }
+
+      window.addEventListener('load', () => this._scheduleThemeSync(), { once: true });
+
       window.addEventListener('storage', (ev) => {
-        if (ev.key === THEME_KEY) this._applyTheme();
+        if (ev.key === THEME_KEY) this._scheduleThemeSync();
         if (ev.key === COLLAPSE_KEY) {
           this._collapsed = ev.newValue !== '0';
           this._syncBarState();
         }
       });
       if (darkQuery) {
-        const onScheme = () => this._applyTheme();
+        const onScheme = () => this._scheduleThemeSync();
         if (darkQuery.addEventListener) darkQuery.addEventListener('change', onScheme);
         else if (darkQuery.addListener) darkQuery.addListener(onScheme);
       }

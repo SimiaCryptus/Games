@@ -35,23 +35,38 @@
 }
 
 .cg-root {
+  color-scheme: dark;
+
   --cg-h: 38px;
   --cg-bg: color-mix(in oklab, var(--color-surface-1, #131622) 86%, transparent);
   --cg-bg-strong: color-mix(in oklab, var(--color-surface-1, #131622) 96%, transparent);
   --cg-surface: var(--color-surface-2, #1c2033);
-  --cg-border: color-mix(in oklab, var(--color-border, #5a6380) 32%, transparent);
+  --cg-border: color-mix(in oklab, var(--color-border, #5a6380) 36%, transparent);
   --cg-text: var(--color-text, #eef1fa);
   --cg-muted: var(--color-text-muted, #9aa4bf);
   --cg-brand: var(--color-brand, #7aa2ff);
-  --cg-brand-hover: var(--color-brand-hover, #9bb9ff);
-  --cg-accent: var(--color-accent-2, #b78aff);
-  --cg-on-accent: var(--color-on-accent, #0a0a14);
+  --cg-brand-hover: var(
+    --color-brand-hover,
+    color-mix(in oklab, var(--cg-brand) 85%, var(--cg-text))
+  );
+  --cg-accent: var(--color-accent, var(--color-accent-2, #b78aff));
+  --cg-on-accent: var(--color-on-accent, var(--color-canvas, #0a0a14));
   --cg-warning: var(--color-warning, #ffb86c);
   --cg-success: var(--color-success, #7ee787);
   --cg-radius: 9px;
+  --cg-scrim: rgba(0, 0, 0, 0.52);
   --cg-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+  --cg-bar-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
 
   color: var(--cg-text);
+}
+
+.cg-root[data-theme-scheme='light'] {
+  color-scheme: light;
+
+  --cg-scrim: color-mix(in oklab, var(--color-canvas, #f4f6fb) 58%, rgba(15, 23, 42, 0.35));
+  --cg-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  --cg-bar-shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
 }
 
 /* ── Top Bar ─────────────────────────────────────────────────── */
@@ -69,7 +84,7 @@
   background: var(--cg-bg);
   border-bottom: 1px solid var(--cg-border);
   backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--cg-bar-shadow);
   user-select: none;
 }
 
@@ -254,7 +269,7 @@
   font-weight: 600;
   cursor: pointer;
   backdrop-filter: blur(12px) saturate(140%);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--cg-bar-shadow);
   opacity: 0.72;
   transition:
     opacity 0.18s ease,
@@ -270,13 +285,142 @@
   transform: translateY(-1px);
 }
 
+/* ── Theme Picker Popover ────────────────────────────────────── */
+
+.cg-theme-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cg-theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cg-brand), var(--cg-accent));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--cg-text) 28%, transparent);
+  flex-shrink: 0;
+}
+
+.cg-theme-menu {
+  pointer-events: auto;
+  position: fixed;
+  top: calc(var(--cg-h) + 8px + env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  width: min(320px, calc(100vw - 20px));
+  max-height: min(72vh, 460px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  background: var(--cg-bg-strong);
+  border: 1px solid var(--cg-border);
+  border-radius: 14px;
+  box-shadow: var(--cg-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  animation: cg-slide-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cg-theme-menu-title {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cg-muted);
+}
+
+.cg-theme-opt {
+  appearance: none;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text, var(--cg-text));
+  background: var(--color-canvas, var(--cg-surface));
+  border: 1px solid color-mix(in oklab, var(--color-border, var(--cg-border)) 55%, transparent);
+  transition:
+    transform 0.12s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cg-theme-opt:hover,
+.cg-theme-opt:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--color-brand, var(--cg-brand));
+  outline: none;
+}
+
+.cg-theme-opt[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--color-brand, var(--cg-brand));
+}
+
+.cg-theme-opt.is-auto {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--cg-text);
+  background: var(--cg-surface);
+  border-color: var(--cg-border);
+}
+
+.cg-theme-opt-name {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.cg-theme-opt-note {
+  font-size: 10.5px;
+  color: var(--cg-muted);
+}
+
+.cg-theme-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.cg-theme-dot {
+  width: 13px;
+  height: 8px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--color-text, var(--cg-text)) 18%, transparent);
+}
+
+.cg-theme-dot-1 {
+  background: var(--color-brand, var(--cg-brand));
+}
+
+.cg-theme-dot-2 {
+  background: var(--color-accent, var(--color-accent-2, var(--cg-accent)));
+}
+
+.cg-theme-dot-3 {
+  background: var(--color-success, var(--cg-success));
+}
+
+.cg-theme-dot-4 {
+  background: var(--color-surface-2, var(--cg-surface));
+}
+
 /* ── Game Switcher Drawer ────────────────────────────────────── */
 
 .cg-backdrop {
   pointer-events: auto;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.52);
+  background: var(--cg-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;

@@ -8,67 +8,79 @@
    a flash of the wrong theme.
 
    Public API: window.CognotikTheme
-     .list()            → [{ id, label, scheme }, …]
+     .list()            → [{ id, label, scheme, tier }, …]
+     .core()            → Canonical Core themes
      .get()             → stored choice ('auto' | theme id)
      .resolved()        → the theme id actually in effect
+     .scheme()          → 'dark' | 'light'
      .set(id)           → apply + persist ('auto' accepted)
-   Emits a `themechange` CustomEvent on `document` after every
-   change: { detail: { choice, theme } }.
+   Emits `cognotik:themechange` ({ detail: { choice, theme, scheme, source } })
+   and legacy `themechange` ({ detail: { choice, theme } }) on `document`.
    ============================================================ */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'cognotik:theme';
+  const reg = window.CognotikThemeRegistry;
+  const STORAGE_KEY = reg ? reg.STORAGE_KEY : 'cognotik:theme';
 
   /** Which concrete theme "auto" maps to for each system preference. */
-  const AUTO = { dark: 'mainMenu', light: 'newGame' };
+  const AUTO = reg ? reg.AUTO : { dark: 'mainMenu', light: 'newGame' };
 
   /** Must stay in sync with the blocks declared in css/themes.css. */
-  const THEMES = [
-    { id: 'mainMenu', label: 'Main Menu', scheme: 'dark' },
-    { id: 'newGame', label: 'New Game', scheme: 'light' },
-    { id: 'saveRoom', label: 'Save Room', scheme: 'dark' },
-    { id: 'voidRunner', label: 'Void Runner', scheme: 'dark' },
-    { id: 'hardcoreMode', label: 'Hardcore Mode', scheme: 'dark' },
-    { id: 'questLog', label: 'Quest Log', scheme: 'light' },
-    { id: 'finalBoss', label: 'Final Boss', scheme: 'dark' },
-    { id: 'hydroZone', label: 'Hydro Zone', scheme: 'dark' },
-    { id: 'synthwave', label: 'Synthwave', scheme: 'dark' },
-    { id: 'jungleBiome', label: 'Jungle Biome', scheme: 'dark' },
-    { id: 'rainbowRoad', label: 'Rainbow Road', scheme: 'light' },
-    { id: 'lavaLevel', label: 'Lava Level', scheme: 'dark' },
-    { id: 'powerUp', label: 'Power Up', scheme: 'light' },
-  ];
+  const THEMES = reg
+    ? reg.THEMES
+    : [
+        { id: 'mainMenu', label: 'Main Menu', scheme: 'dark', tier: 'core' },
+        { id: 'newGame', label: 'New Game', scheme: 'light', tier: 'core' },
+        { id: 'hardcoreMode', label: 'Hardcore Mode', scheme: 'dark', tier: 'core' },
+        { id: 'synthwave', label: 'Synthwave', scheme: 'dark', tier: 'core' },
+        { id: 'hydroZone', label: 'Hydro Zone', scheme: 'dark', tier: 'core' },
+        { id: 'jungleBiome', label: 'Jungle Biome', scheme: 'dark', tier: 'core' },
+        { id: 'questLog', label: 'Quest Log', scheme: 'light', tier: 'core' },
+        { id: 'powerUp', label: 'Power Up', scheme: 'light', tier: 'core' },
+        { id: 'saveRoom', label: 'Save Room', scheme: 'dark', tier: 'extended' },
+        { id: 'voidRunner', label: 'Void Runner', scheme: 'dark', tier: 'extended' },
+        { id: 'finalBoss', label: 'Final Boss', scheme: 'dark', tier: 'extended' },
+        { id: 'lavaLevel', label: 'Lava Level', scheme: 'dark', tier: 'extended' },
+        { id: 'rainbowRoad', label: 'Rainbow Road', scheme: 'light', tier: 'extended' },
+      ];
 
-  const BY_ID = new Map(THEMES.map((t) => [t.id, t]));
+  const BY_ID = reg ? reg.BY_ID : new Map(THEMES.map((t) => [t.id, t]));
   const root = document.documentElement;
   const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   const prefersDark = () => (darkQuery ? darkQuery.matches : true);
 
-  const resolve = (choice) =>
-    choice === 'auto'
-      ? prefersDark()
-        ? AUTO.dark
-        : AUTO.light
-      : BY_ID.has(choice)
-        ? choice
-        : AUTO.dark;
+  const normalize = (raw) =>
+    reg ? reg.normalizeChoice(raw) : raw === 'auto' || BY_ID.has(raw) ? raw : 'auto';
+
+  const resolve = (c) =>
+    reg
+      ? reg.resolveChoice(c, prefersDark())
+      : c === 'auto'
+        ? prefersDark()
+          ? AUTO.dark
+          : AUTO.light
+        : BY_ID.has(c)
+          ? c
+          : AUTO.dark;
+
+  const getScheme = (themeId) =>
+    reg ? reg.getScheme(themeId) : BY_ID.get(themeId)?.scheme || 'dark';
 
   function readChoice() {
     try {
-      const v = localStorage.getItem(STORAGE_KEY);
-      return v === 'auto' || BY_ID.has(v) ? v : 'auto';
-    } catch (_) {
+      return normalize(localStorage.getItem(STORAGE_KEY));
+    } catch {
       return 'auto';
     }
   }
 
-  function writeChoice(choice) {
+  function writeChoice(nextChoice) {
     try {
-      localStorage.setItem(STORAGE_KEY, choice);
-    } catch (_) {
+      localStorage.setItem(STORAGE_KEY, nextChoice);
+    } catch {
       /* private mode / storage disabled — session-only theming */
     }
   }
@@ -92,15 +104,20 @@
     if (colour) meta.setAttribute('content', colour);
   }
 
-  function apply(next, persist) {
-    choice = next === 'auto' || BY_ID.has(next) ? next : 'auto';
+  function apply(next, persist, source = 'site') {
+    choice = normalize(next);
     const theme = resolve(choice);
+    const scheme = getScheme(theme);
     root.setAttribute('data-theme', theme);
     root.dataset.themeChoice = choice;
+    root.dataset.themeScheme = scheme;
     if (persist) writeChoice(choice);
     syncMetaThemeColor();
     markChecked();
-    document.dispatchEvent(new CustomEvent('themechange', { detail: { choice, theme } }));
+    document.dispatchEvent(
+      new CustomEvent('cognotik:themechange', { detail: { choice, theme, scheme, source } })
+    );
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { choice, theme, scheme } }));
   }
 
   /* ---------------------------------------------------------- *
@@ -247,13 +264,34 @@
 
   // Keep other tabs of the arcade in sync.
   window.addEventListener('storage', (ev) => {
-    if (ev.key === STORAGE_KEY && ev.newValue) apply(ev.newValue, false);
+    if (ev.key === STORAGE_KEY && ev.newValue) apply(ev.newValue, false, 'storage');
   });
+
+  // Pass the active theme to external *.cognotik.com subdomain games on click.
+  if (reg && reg.decorateExternalHref) {
+    document.addEventListener(
+      'click',
+      (ev) => {
+        const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || !/^https?:/i.test(href)) return;
+        const decorated = reg.decorateExternalHref(href, resolve(choice));
+        if (decorated && decorated !== href) {
+          a.setAttribute('href', decorated);
+        }
+      },
+      true
+    );
+  }
 
   window.CognotikTheme = {
     list: () => THEMES.slice(),
+    core: () => THEMES.filter((t) => t.tier === 'core'),
     get: () => choice,
     resolved: () => resolve(choice),
-    set: (id) => apply(id, true),
+    scheme: () => getScheme(resolve(choice)),
+    resolve: (id) => resolve(id),
+    set: (id) => apply(id, true, 'site'),
   };
 })();
