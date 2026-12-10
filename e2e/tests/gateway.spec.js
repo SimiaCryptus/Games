@@ -232,7 +232,7 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     await expect(page.locator('#settingsMenu')).toBeHidden();
 
     await expect(page.locator('#aboutMenu #shareSite')).toBeVisible();
-    await expect(page.locator('#aboutMenu a[href^="https://math.cognotik.com"]')).toBeVisible();
+    await expect(page.locator('#aboutMenu a[href^="https://games.cognotik.com"]')).toBeVisible();
     await expect(page.locator('#aboutMenu a[href^="https://tools.cognotik.com"]')).toBeVisible();
     await expect(
       page.locator('#aboutMenu a[href="https://github.com/SimiaCryptus/Games"]')

@@ -266,7 +266,7 @@ function navBlock(rootPrefix, ctx, hubHref) {
       <span class="spacer"></span>
       <a class="nav-link" href="${esc(rootPrefix)}index.html">Arcade</a>
       <a class="nav-link" href="${esc(hubHref)}">All pages</a>
-      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
       <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
       <div class="theme-picker">
         <button
@@ -293,7 +293,7 @@ function footerBlock(rootPrefix, ctx) {
       <div class="footer-divider" aria-hidden="true"></div>
       <p>
         Part of <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a> — original browser games and mathematical explorations.
-        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
         &middot;
         <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
         &middot;
