@@ -192,14 +192,54 @@ function scanGameMedia(entry, index) {
   }
 
   // Keep a representative cap of up to 16 screenshots per game so media-index.json stays tiny
-  const trimmedShots = screenshots.slice(0, 16);
+  let finalShots = screenshots.slice(0, 16);
+
+  // If entry.json declares explicit screenshots, prefer them (falling back to autodiscovery if none resolve)
+  if (Array.isArray(entry.screenshots) && entry.screenshots.length > 0) {
+    const discoveredBySrc = new Map(screenshots.map((s) => [s.src, s]));
+    const explicitShots = [];
+    const seenExplicit = new Set();
+
+    for (const item of entry.screenshots) {
+      const rawSrc = typeof item === 'string' ? item : item && item.src;
+      if (!rawSrc) continue;
+      const resolvedSrc = resolveRef(dir, rawSrc);
+      const isExt = /^https?:\/\//i.test(resolvedSrc) || resolvedSrc.startsWith('//');
+      if (!resolvedSrc || seenExplicit.has(resolvedSrc) || (!isExt && !fileExists(resolvedSrc))) {
+        continue;
+      }
+      seenExplicit.add(resolvedSrc);
+      const discovered = discoveredBySrc.get(resolvedSrc);
+      const fallbackLabel = path
+        .basename(resolvedSrc)
+        .replace(/\.\w+$/, '')
+        .replace(/^\d+[-_]+/, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+      const caption =
+        (typeof item === 'object' && item.caption) || (discovered && discovered.caption) || fallbackLabel;
+      const episode =
+        (typeof item === 'object' && item.episode) || (discovered && discovered.episode) || 'Gameplay';
+      explicitShots.push({ src: resolvedSrc, caption, episode });
+    }
+
+    if (explicitShots.length > 0) {
+      finalShots = explicitShots;
+    }
+  }
+
+  let display = entry.display ? resolveRef(dir, entry.display) : '';
+  if (display && !/^https?:\/\//i.test(display) && !fileExists(display)) {
+    display = '';
+  }
 
   return {
     color: meta.color,
     genre: meta.genre,
     tagline: meta.tagline,
     video,
-    screenshots: trimmedShots,
+    display,
+    screenshots: finalShots,
     episodes,
   };
 }

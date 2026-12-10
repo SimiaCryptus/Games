@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-10T21:12:43.515Z",
+    "generatedAt": "2026-12-10T21:51:38.389Z",
     "counts": {
         "game": 20
     },
@@ -14,6 +14,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
+                "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
+                "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
+                "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
+                "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
+                "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
+            ],
+            "display": "catalog-display.js",
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
@@ -36,6 +45,33 @@
             "readme": "INTRO.md",
             "video": "/videos/demo_vp.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                {
+                    "src": "web/public/images/hero.png",
+                    "caption": "Vocal Parkour rhythm track and live vocal meter."
+                },
+                {
+                    "src": "web/public/images/playfield-combo.png",
+                    "caption": "Active combo chain on the scrolling vocal track."
+                },
+                {
+                    "src": "web/public/images/combo-bloom.png",
+                    "caption": "Combo bloom burst on synchronized vocal hits."
+                },
+                {
+                    "src": "web/public/images/playfield.png",
+                    "caption": "Live playfield with incoming hiss, pop, hum, and trill targets."
+                },
+                {
+                    "src": "web/public/images/designer.png",
+                    "caption": "Built-in level designer for custom vocal tracks."
+                },
+                {
+                    "src": "web/public/images/quickcal.png",
+                    "caption": "On-device quick voice calibration."
+                }
+            ],
+            "display": "catalog-display.js",
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
@@ -59,6 +95,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
+                "demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
+                "demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
+                "demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
+                "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.png",
+                "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png"
+            ],
+            "display": "catalog-display.js",
             "order": 2,
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
@@ -83,6 +128,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
+                "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
+                "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
+                "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
+                "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
+                "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
+            ],
+            "display": "catalog-display.js",
             "order": 2,
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
@@ -107,6 +161,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
+                "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
+                "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
+                "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
+                "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
+                "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
+            ],
+            "display": "catalog-display.js",
             "order": 3,
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
@@ -130,11 +193,20 @@
             "readme": "README.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-split-and-history/screenshots/03-round-twenty.png",
+                "demo/series/02-split-and-history/screenshots/02-split-chooser.png",
+                "demo/series/03-multiply-and-custom/screenshots/02-distributed.png",
+                "demo/series/03-multiply-and-custom/screenshots/04-factorized.png",
+                "demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
+                "demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.png"
+            ],
+            "display": "catalog-display.js",
             "order": 4,
             "repo": {
                 "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
                 "branch": "main",
-                "commit": "0fad311d15c280539338714c9518172f9f1425d8",
+                "commit": "ecfc46a6f9c2c716ef41556116d2d1a66bf4560e",
                 "path": "games/arithmatic-dynamics",
                 "submodule": true
             },
@@ -154,6 +226,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "/videos/Demo_Bridges.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
+                "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.png",
+                "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
             "order": 4,
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
@@ -178,6 +259,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
+                "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
+                "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
+                "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
+                "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
+                "demo/series/04-level-designer/screenshots/03-generated-maze.png"
+            ],
+            "display": "catalog-display.js",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
@@ -202,6 +292,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
+                "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
+                "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
+                "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
+                "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
+                "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
+            ],
+            "display": "catalog-display.js",
             "order": 5,
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
@@ -226,6 +325,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
+                "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
+                "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
+                "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.png",
+                "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
+                "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png"
+            ],
+            "display": "catalog-display.js",
             "order": 6,
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
@@ -250,6 +358,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
+                "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
+                "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
+                "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
+                "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
+                "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
+            ],
+            "display": "catalog-display.js",
             "order": 8,
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
@@ -274,11 +391,20 @@
             "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_squirrely.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
+                "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
+                "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
+                "demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
+                "demo/series/03-levels-settings-pause/screenshots/02-black-ice.png",
+                "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
             "order": 10,
             "repo": {
                 "url": "https://github.com/Simiacryptus/squirrely.git",
                 "branch": "main",
-                "commit": "18387f6d0f6baec0b9d811d82f3d37532cf8ea50",
+                "commit": "db3fd7525a0b121d52ddcda2e1f6105297cf48f4",
                 "path": "games/squirrely",
                 "submodule": true
             },
@@ -298,11 +424,20 @@
             "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_tomb.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
+                "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
+                "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
+                "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
+                "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
+                "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png"
+            ],
+            "display": "catalog-display.js",
             "order": 11,
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "32588d27a5416e928c18657aa8dc55cff2609967",
+                "commit": "222f615f7289a7e8c774366b297fd7458d195943",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -322,6 +457,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
+                "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
+                "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
+                "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
+                "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
+                "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
+            ],
+            "display": "catalog-display.js",
             "order": 12,
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
@@ -346,6 +490,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-first-light/screenshots/03-live-rally.png",
+                "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
+                "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
+                "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
+                "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
+                "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
+            ],
+            "display": "catalog-display.js",
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
@@ -368,11 +521,20 @@
             "readme": "README.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
+                "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
+                "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
+                "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
+                "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
+                "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
+            ],
+            "display": "catalog-display.js",
             "order": 16,
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-dash.git",
                 "branch": "main",
-                "commit": "47b60048aa2cf790cc0b1dd4dc0d6ddd8adec35a",
+                "commit": "8c26ee3148e3bab957acf3bade3f7f4fb26cc5d1",
                 "path": "games/chromatic-dash",
                 "submodule": true
             },
@@ -391,11 +553,20 @@
             "readme": "README.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
+                "demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png",
+                "demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.png",
+                "demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.png",
+                "demo/series/03-campaign-stages-and-flow/screenshots/03-chromatic-apex-all-rules.png",
+                "demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.png"
+            ],
+            "display": "catalog-display.js",
             "order": 16,
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
                 "branch": "main",
-                "commit": "5953004d5c0af8b96004bd6fd6a3e6976ec730e8",
+                "commit": "aeb9d64ab5a2b0a77ea5d8adb0db89a72a9acb4f",
                 "path": "games/chromatic-tetris",
                 "submodule": true
             },
@@ -415,6 +586,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
+                "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
+                "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
+                "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
+                "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
+                "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
+            ],
+            "display": "catalog-display.js",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Games.git",
@@ -435,6 +615,15 @@
             "readme": "README.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
+                "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
+                "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
+                "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
+                "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
+                "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
@@ -459,6 +648,15 @@
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
+                "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
+                "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
+                "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
+                "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
+                "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
+            ],
+            "display": "catalog-display.js",
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",

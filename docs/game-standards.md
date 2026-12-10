@@ -78,6 +78,9 @@ Write for a curious everyday player who has never studied computer science, high
 Every game under `games/<game>/` must have an `entry.json` sidecar conforming to `scripts/manifest_schema.ts`:
 
 - Required fields: `id`, `title`, `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"README.md"` or `"INTRO.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
+- Optional catalog display fields:
+  - `screenshots`: Array of relative image paths (or `{ "src", "caption"?, "episode"? }` objects) specifying the curated screenshots to showcase in the main catalog. When omitted, `build-media-index.cjs` falls back to autodiscovering screenshots from `demo/series/` and `screenshots/`.
+  - `display`: Relative path to an ES module JS script (e.g. `"catalog-display.js"`) exporting `createCatalogDisplay(ctx)` that renders a custom 3D background decoration in the main arcade catalog when the game is focused.
 - **`pitch` style:** 1–2 crisp, plain-English sentences (60–240 characters), plain text (avoid inline HTML unless linking a sister subdomain), zero jargon, accurately describing what the player actually does and what makes the game fun. No filler ("This is a fun game where..."), no stale features.
 
 ### `README.md` Structure, Tone & GitHub Community Invitation

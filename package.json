@@ -14,6 +14,7 @@
     "manifest:sync": "tsx scripts/sync-entries.ts",
     "manifest:sync:dry": "tsx scripts/sync-entries.ts --dry-run",
     "manifest:sync:check": "tsx scripts/sync-entries.ts --check",
+    "media-index": "node scripts/build-media-index.cjs",
     "seo:apply": "tsx scripts/apply-seo.ts",
     "seo:apply:dry": "tsx scripts/apply-seo.ts --dry-run",
     "seo:check": "tsx scripts/apply-seo.ts --check",

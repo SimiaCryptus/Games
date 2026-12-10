@@ -47,6 +47,8 @@ export const ENTRY_KEY_ORDER = [
     'demoSeries',
     'video',
     'thumbnail',
+    'screenshots',
+    'display',
     'author',
     'license',
     'date',
@@ -98,6 +100,14 @@ export interface RepoInfo {
     [key: string]: unknown;
 }
 
+export interface EntryScreenshotObject {
+    src: string;
+    caption?: string;
+    episode?: string;
+}
+
+export type EntryScreenshot = string | EntryScreenshotObject;
+
 /** Shape of a per-directory `entry.json` sidecar file. */
 export interface EntryFile {
     id: string;
@@ -112,6 +122,10 @@ export interface EntryFile {
     demoSeries?: string;
     video?: string;
     thumbnail?: string;
+    /** Explicit curated screenshots (relative paths or `{ src, caption?, episode? }` objects). Falls back to autodiscovery when omitted. */
+    screenshots?: EntryScreenshot[];
+    /** Optional ES module JS script path providing a custom background decoration in the main catalog. */
+    display?: string;
     author?: string;
     license?: string;
     date?: string;
@@ -197,13 +211,13 @@ export function isExternal(ref: string): boolean {
      return /^[a-z][a-z0-9+.-]*:/i.test(ref) || ref.startsWith('//');
 }
 /**
-  * Resolve an entry's `href`/`readme`/`paper`/`demoSeries`/`video` fields (as found in a sidecar or
+  * Resolve an entry's `href`/`readme`/`paper`/`demoSeries`/`video`/`display` fields (as found in a sidecar or
   * manifest entry) against `dir`, leaving external URLs untouched.
   */
 export function resolveEntryPaths(
-     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'demoSeries' | 'video'>,
+     entry: Pick<EntryFile, 'href' | 'readme' | 'paper' | 'demoSeries' | 'video' | 'display'>,
      dir: string,
-): {href?: string; readme?: string; paper?: string; demoSeries?: string; video?: string} {
+): {href?: string; readme?: string; paper?: string; demoSeries?: string; video?: string; display?: string} {
      const resolve = (ref?: string): string | undefined => {
          if (!ref) return undefined;
          return isExternal(ref) ? ref : resolvePathRef(dir, ref);
@@ -214,6 +228,7 @@ export function resolveEntryPaths(
          paper: resolve(entry.paper),
          demoSeries: resolve(entry.demoSeries),
          video: resolve(entry.video),
+         display: resolve(entry.display),
      };
 }
 /* ----------------------------------------------------------------- repo */
@@ -421,9 +436,36 @@ export function validateEntryFile(entry: unknown, target: string): string[] {
     if (e.order !== undefined && typeof e.order !== 'number') {
         problems.push(`${target}: "order" must be a number`);
     }
-    for (const field of ['href', 'readme', 'paper', 'demoSeries', 'video'] as const) {
+    for (const field of ['href', 'readme', 'paper', 'demoSeries', 'video', 'display'] as const) {
         if (e[field] !== undefined && typeof e[field] !== 'string') {
             problems.push(`${target}: "${field}" must be a string`);
+        }
+    }
+    if (e.screenshots !== undefined) {
+        if (!Array.isArray(e.screenshots)) {
+            problems.push(`${target}: "screenshots" must be an array`);
+        } else {
+            for (let i = 0; i < e.screenshots.length; i++) {
+                const item = e.screenshots[i];
+                if (typeof item === 'string') {
+                    if (item.trim() === '') {
+                        problems.push(`${target}: "screenshots[${i}]" must not be empty`);
+                    }
+                } else if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
+                    const obj = item as Record<string, unknown>;
+                    if (typeof obj.src !== 'string' || obj.src.trim() === '') {
+                        problems.push(`${target}: "screenshots[${i}].src" must be a non-empty string`);
+                    }
+                    if (obj.caption !== undefined && typeof obj.caption !== 'string') {
+                        problems.push(`${target}: "screenshots[${i}].caption" must be a string`);
+                    }
+                    if (obj.episode !== undefined && typeof obj.episode !== 'string') {
+                        problems.push(`${target}: "screenshots[${i}].episode" must be a string`);
+                    }
+                } else {
+                    problems.push(`${target}: "screenshots[${i}]" must be a string or { src, caption?, episode? } object`);
+                }
+            }
         }
     }
     if (e.repo !== undefined && (typeof e.repo !== 'object' || e.repo === null || Array.isArray(e.repo))) {

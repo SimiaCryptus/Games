@@ -185,40 +185,6 @@
 
       <button
         type="button"
-        class="nav-pill"
-        id="audioToggle"
-        aria-pressed="false"
-        title="Mute site-wide game audio"
-      >
-        <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
-        <span class="audio-toggle-label">Sound</span>
-      </button>
-
-      <!-- Colour-theme picker (populated by js/themes.js) -->
-      <div class="theme-picker">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="themeToggle"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
-        >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
-        </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
-      </div>
-
-      <button type="button" class="nav-pill" id="shareSite" title="Share this arcade">
-        <span aria-hidden="true">⇪</span>
-        <span class="hide-mobile">Share</span>
-      </button>
-
-      <button
-        type="button"
         class="nav-pill pwa-install"
         id="pwaInstall"
         title="Install Cognotik Games on this device"
@@ -228,43 +194,157 @@
         <span class="hide-mobile">Install</span>
       </button>
 
-      <a
-        class="nav-pill"
-        href="https://math.cognotik.com/"
-        target="_blank"
-        rel="noopener"
-        aria-label="Visit Mathematical Explorations at math.cognotik.com"
-        title="Mathematical Explorations"
-      >
-        <span aria-hidden="true">∑</span>
-        <span class="hide-mobile">Math</span>
-        <span class="hide-mobile" aria-hidden="true">↗</span>
-      </a>
+      <!-- Settings popout (Sound + Colour Theme) -->
+      <div class="nav-popout" id="settingsPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="settingsToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="settingsMenu"
+          title="Audio &amp; theme settings (T)"
+        >
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
 
-      <a
-        class="nav-pill"
-        href="https://tools.cognotik.com/"
-        target="_blank"
-        rel="noopener"
-        aria-label="Visit Cognotik Tools at tools.cognotik.com"
-        title="Cognotik Tools"
-      >
-        <span aria-hidden="true">🛠</span>
-        <span class="hide-mobile">Tools</span>
-        <span class="hide-mobile" aria-hidden="true">↗</span>
-      </a>
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settingsMenu"
+          role="dialog"
+          aria-label="Arcade settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">Audio</p>
+            <button
+              type="button"
+              class="popout-action-row"
+              id="audioToggle"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="popout-row-left">
+                <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+                <span class="audio-toggle-label">Sound</span>
+              </span>
+              <span class="audio-toggle-status" aria-hidden="true">On</span>
+            </button>
+          </div>
 
-      <a
-        class="nav-pill"
-        href="https://github.com/SimiaCryptus/Fun_With_Math"
-        target="_blank"
-        rel="noopener"
-        aria-label="View source on GitHub"
-        title="View source on GitHub"
-      >
-        <span class="hide-mobile">GitHub</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <div
+              class="theme-menu theme-menu-inline"
+              id="themeMenu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About popout (Share, Math, Tools, GitHub) -->
+      <div class="nav-popout" id="aboutPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="aboutToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="aboutMenu"
+          title="About Cognotik Games &amp; links"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel nav-popout-about"
+          id="aboutMenu"
+          role="dialog"
+          aria-label="About Cognotik Games"
+          hidden
+        >
+          <div class="popout-about-header">
+            <p class="popout-section-title">Cognotik Games</p>
+            <p class="popout-about-blurb">
+              Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+            </p>
+          </div>
+
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="shareSite" title="Share this arcade">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Arcade</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Mathematical Explorations at math.cognotik.com"
+              title="Mathematical Explorations"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Math</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Cognotik Tools at tools.cognotik.com"
+              title="Cognotik Tools"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">🛠</span>
+                <span>
+                  <span class="popout-row-label">Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Fun_With_Math"
+              target="_blank"
+              rel="noopener"
+              aria-label="View source on GitHub"
+              title="View source on GitHub"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub</span>
+                  <span class="popout-row-sub">SimiaCryptus/Fun_With_Math</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- ── Floating Quick Genre Strip ── -->

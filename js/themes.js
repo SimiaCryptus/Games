@@ -126,6 +126,7 @@
 
   const toggle = document.getElementById('themeToggle');
   const menu = document.getElementById('themeMenu');
+  const inlineMenu = Boolean(menu && menu.dataset.inline === 'true');
 
   const esc = (s) =>
     String(s ?? '').replace(
@@ -201,22 +202,20 @@
   }
 
   function bind() {
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener('click', () => (isOpen() ? closeMenu(false) : openMenu()));
+    if (!menu) return;
 
     menu.addEventListener('click', (ev) => {
       const btn = ev.target.closest('.theme-option');
       if (!btn) return;
       apply(btn.dataset.choice, true);
-      closeMenu(true);
+      if (!inlineMenu) closeMenu(true);
     });
 
     // Roving keyboard support inside the popover.
     menu.addEventListener('keydown', (ev) => {
       const items = Array.from(menu.querySelectorAll('.theme-option'));
       const i = items.indexOf(document.activeElement);
-      if (ev.key === 'Escape') {
+      if (ev.key === 'Escape' && !inlineMenu) {
         ev.preventDefault();
         closeMenu(true);
       } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') {
@@ -233,6 +232,10 @@
         items[items.length - 1]?.focus();
       }
     });
+
+    if (!toggle || inlineMenu) return;
+
+    toggle.addEventListener('click', () => (isOpen() ? closeMenu(false) : openMenu()));
 
     // `t` opens the picker, mirroring `/` for search.
     document.addEventListener('keydown', (ev) => {

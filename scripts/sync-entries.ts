@@ -39,6 +39,7 @@ import {
     ENTRY_FILENAME,
     ENTRY_KEY_ORDER,
     type EntryFile,
+    isExternal,
     joinPosix,
     MANIFEST_FILENAME,
     type ManifestEntry,
@@ -117,7 +118,22 @@ async function exists(absolute: string): Promise<boolean> {
 function toSidecar(entry: ManifestEntry): EntryFile {
     const dir = entry.dir ?? '';
     const rebase = (value?: string) =>
-        value === undefined ? undefined : toPathRef(dir, resolvePathRef(dir, value));
+        value === undefined
+            ? undefined
+            : isExternal(value)
+              ? value
+              : toPathRef(dir, resolvePathRef(dir, value));
+
+    const rebaseScreenshots = (shots: EntryFile['screenshots']) => {
+        if (!Array.isArray(shots)) return undefined;
+        return shots.map((item) => {
+            if (typeof item === 'string') return rebase(item) ?? item;
+            return {
+                ...item,
+                src: rebase(item.src) ?? item.src,
+            };
+        });
+    };
 
     const out: Record<string, unknown> = {
         ...entry,
@@ -126,6 +142,8 @@ function toSidecar(entry: ManifestEntry): EntryFile {
         paper: rebase(entry.paper),
         demoSeries: rebase(entry.demoSeries),
         video: rebase(entry.video),
+        display: rebase(entry.display),
+        screenshots: rebaseScreenshots(entry.screenshots),
     };
     // Derived on every build — never persisted unless explicitly asked for.
     delete out.dir;

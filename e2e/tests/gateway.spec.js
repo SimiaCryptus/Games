@@ -169,27 +169,40 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('Theme picker opens, switches themes, and updates html[data-theme]', async ({ page }) => {
+  test('Settings popout opens, switches themes, and persists choice', async ({ page }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await gotoArcade(page, '/');
 
-    await page.locator('#themeToggle').click();
+    await expect(page.locator('#settingsMenu')).toBeHidden();
+    await page.locator('#settingsToggle').click();
+    await expect(page.locator('#settingsMenu')).toBeVisible();
     await expect(page.locator('#themeMenu')).toBeVisible();
 
     // Pick Synthwave theme
-    const synthwaveOpt = page.locator('#themeMenu [data-theme-choice="synthwave"], #themeMenu [data-theme="synthwave"]').first();
+    const synthwaveOpt = page
+      .locator('#themeMenu [data-choice="synthwave"], #themeMenu [data-theme="synthwave"]')
+      .first();
     await synthwaveOpt.click();
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'synthwave');
     const saved = await page.evaluate(() => localStorage.getItem('cognotik:theme'));
     expect(saved).toBe('synthwave');
 
+    // Escape closes the popout
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#settingsMenu')).toBeHidden();
+
     expect(pageErrors).toEqual([]);
   });
 
-  test('Sound toggle flips aria-pressed and persists mute state', async ({ page }) => {
+  test('Sound toggle inside Settings popout flips aria-pressed and persists mute state', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await gotoArcade(page, '/');
+
+    await page.locator('#settingsToggle').click();
+    await expect(page.locator('#settingsMenu')).toBeVisible();
 
     const btn = page.locator('#audioToggle');
     await expect(btn).toBeVisible();
@@ -198,6 +211,36 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     await btn.click();
     const after = await btn.getAttribute('aria-pressed');
     expect(after).not.toBe(initial);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('About popout collects Share, Math, Tools, and GitHub links and is mutually exclusive with Settings', async ({
+    page,
+  }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    await expect(page.locator('#aboutMenu')).toBeHidden();
+
+    // Open Settings first, then open About — Settings should close
+    await page.locator('#settingsToggle').click();
+    await expect(page.locator('#settingsMenu')).toBeVisible();
+
+    await page.locator('#aboutToggle').click();
+    await expect(page.locator('#aboutMenu')).toBeVisible();
+    await expect(page.locator('#settingsMenu')).toBeHidden();
+
+    await expect(page.locator('#aboutMenu #shareSite')).toBeVisible();
+    await expect(page.locator('#aboutMenu a[href^="https://math.cognotik.com"]')).toBeVisible();
+    await expect(page.locator('#aboutMenu a[href^="https://tools.cognotik.com"]')).toBeVisible();
+    await expect(
+      page.locator('#aboutMenu a[href="https://github.com/SimiaCryptus/Fun_With_Math"]')
+    ).toBeVisible();
+
+    // Clicking outside closes About popout
+    await page.locator('#arcadeCanvas').click({ position: { x: 20, y: 500 } });
+    await expect(page.locator('#aboutMenu')).toBeHidden();
 
     expect(pageErrors).toEqual([]);
   });
@@ -334,5 +377,32 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     expect(currentUrl.pathname).not.toContain('/vocal_parkour/');
 
     expect(pageErrors).toEqual([]);
+  });
+
+  test('explicit screenshots and custom catalog-display.js backdrops load cleanly across games', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await gotoArcade(page, '/?game=wordsearch');
+
+    await expect(page.locator('#deckTitle')).toHaveText('Wordsearch');
+    await expect(page.locator('#deckShots .btn-badge')).toHaveText('6');
+    await expect(page.locator('body')).toHaveAttribute('data-active-display', 'wordsearch');
+
+    for (const [id, title] of [
+      ['chromatic-breakout', 'Chromatic Breakout'],
+      ['vocal-parkour', 'Vocal Parkour'],
+      ['angry-cannons', 'Angry Cannons'],
+      ['tic-tac-mole', 'Tic-Tac-Mole'],
+    ]) {
+      await page.locator(`#filmstrip .film-item[data-game-id="${id}"]`).click();
+      await expect(page.locator('#deckTitle')).toHaveText(title);
+      await expect(page.locator('#deckShots .btn-badge')).toHaveText('6');
+      await expect(page.locator('body')).toHaveAttribute('data-active-display', id);
+    }
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 });

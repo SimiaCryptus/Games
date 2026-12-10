@@ -273,8 +273,10 @@
       btn.title = muted ? 'Sound muted (click to unmute)' : 'Mute site-wide game audio';
       const icon = btn.querySelector('.audio-toggle-icon');
       const label = btn.querySelector('.audio-toggle-label');
+      const status = btn.querySelector('.audio-toggle-status');
       if (icon) icon.textContent = muted ? '🔇' : '🔊';
       if (label) label.textContent = muted ? 'Muted' : 'Sound';
+      if (status) status.textContent = muted ? 'Off' : 'On';
     };
     btn.addEventListener('click', () => {
       toggleMute('site');

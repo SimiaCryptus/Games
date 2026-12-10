@@ -709,6 +709,118 @@ export function createArcadeStage(canvas, callbacks = {}) {
   const satelliteGroup = new THREE.Group();
   scene.add(satelliteGroup);
 
+  // Per-game custom background decoration group (anchored to the focused cabinet's z = ringRadius)
+  const customDisplayGroup = new THREE.Group();
+  scene.add(customDisplayGroup);
+
+  const displayModuleCache = new Map();
+  let activeDisplay = null;
+  let activeDisplayGameId = null;
+  let displayLoadToken = 0;
+
+  function disposeGroupChildren(grp) {
+    const visitedGeos = new Set();
+    const visitedMats = new Set();
+    const visitedTex = new Set();
+    grp.traverse((obj) => {
+      if (obj === grp) return;
+      if (obj.geometry && !visitedGeos.has(obj.geometry)) {
+        visitedGeos.add(obj.geometry);
+        obj.geometry.dispose?.();
+      }
+      const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+      for (const m of mats) {
+        if (!m || visitedMats.has(m)) continue;
+        visitedMats.add(m);
+        for (const key of ['map', 'alphaMap', 'emissiveMap', 'roughnessMap', 'metalnessMap']) {
+          if (m[key] && !visitedTex.has(m[key])) {
+            visitedTex.add(m[key]);
+            m[key].dispose?.();
+          }
+        }
+        m.dispose?.();
+      }
+    });
+    while (grp.children.length) {
+      grp.remove(grp.children[0]);
+    }
+  }
+
+  function unmountCustomDisplay() {
+    displayLoadToken++;
+    if (activeDisplay) {
+      try {
+        activeDisplay.dispose?.();
+      } catch (err) {
+        console.warn('[arcade-3d] Custom display dispose error:', err);
+      }
+      activeDisplay = null;
+    }
+    activeDisplayGameId = null;
+    disposeGroupChildren(customDisplayGroup);
+    floatGroup.visible = true;
+    document.body.dataset.activeDisplay = '';
+  }
+
+  async function mountCustomDisplay(game) {
+    if (!game || !game.display || destroyed) {
+      unmountCustomDisplay();
+      return;
+    }
+    if (activeDisplayGameId === game.id && activeDisplay) {
+      customDisplayGroup.position.set(0, 0, ringRadius);
+      return;
+    }
+
+    unmountCustomDisplay();
+    const token = ++displayLoadToken;
+    const moduleUrl = new URL(game.display, window.location.href).href;
+
+    try {
+      let modPromise = displayModuleCache.get(moduleUrl);
+      if (!modPromise) {
+        modPromise = import(moduleUrl);
+        displayModuleCache.set(moduleUrl, modPromise);
+      }
+      const mod = await modPromise;
+      if (destroyed || token !== displayLoadToken) return;
+
+      const factory = mod?.createCatalogDisplay || mod?.default;
+      if (typeof factory !== 'function') {
+        console.warn(`[arcade-3d] Display script "${game.display}" does not export createCatalogDisplay`);
+        return;
+      }
+
+      customDisplayGroup.position.set(0, 0, ringRadius);
+      customDisplayGroup.rotation.set(0, 0, 0);
+      customDisplayGroup.scale.setScalar(1);
+
+      const accentColor = new THREE.Color(game.color || '#00e5ff');
+      const instance = factory({
+        THREE,
+        group: customDisplayGroup,
+        scene,
+        game,
+        accentColor,
+        palette,
+        ringRadius,
+        reducedMotion,
+      });
+
+      activeDisplay =
+        typeof instance === 'function' ? { update: instance } : instance || { update() {} };
+      activeDisplayGameId = game.id;
+      floatGroup.visible = false;
+      document.body.dataset.activeDisplay = game.id;
+    } catch (err) {
+      console.warn(`[arcade-3d] Failed to load display script "${game.display}":`, err);
+      if (token === displayLoadToken) {
+        floatGroup.visible = true;
+        document.body.dataset.activeDisplay = '';
+      }
+    }
+  }
+
   // Shared muted video element for live VideoTexture playback on the focused cabinet
   const videoEl = document.createElement('video');
   videoEl.muted = true;
@@ -810,6 +922,14 @@ export function createArcadeStage(canvas, callbacks = {}) {
       m.material.color.copy(i % 2 === 0 ? palette.brand : palette.accent);
       m.material.opacity = palette.isLight ? 0.26 : 0.34;
     });
+
+    if (activeDisplay?.onThemeChange) {
+      try {
+        activeDisplay.onThemeChange(palette);
+      } catch (err) {
+        console.warn('[arcade-3d] Custom display onThemeChange error:', err);
+      }
+    }
   }
 
   /* ── Stop Active Video & Screenshot Cycling ── */
@@ -939,6 +1059,7 @@ export function createArcadeStage(canvas, callbacks = {}) {
     if (!cab || destroyed) return;
     const game = cab.game;
     rebuildSatellites(game);
+    mountCustomDisplay(game);
 
     if (mediaMode === 'logo') return;
 
@@ -1023,6 +1144,7 @@ export function createArcadeStage(canvas, callbacks = {}) {
 
     if (!games.length) {
       rebuildSatellites(null);
+      unmountCustomDisplay();
       return;
     }
 
@@ -1044,6 +1166,7 @@ export function createArcadeStage(canvas, callbacks = {}) {
     // Position glow pad under front-most slot
     glowPad.position.set(0, -1.64, ringRadius);
     heroLight.position.set(0, 3.2, ringRadius + 4.4);
+    customDisplayGroup.position.set(0, 0, ringRadius);
     updateCameraLayout();
 
     let startIdx = 0;
@@ -1368,13 +1491,22 @@ export function createArcadeStage(canvas, callbacks = {}) {
       }
     });
 
-    // Drift background polyhedra
-    if (!reducedMotion) {
+    // Drift background polyhedra (or update active per-game custom display)
+    if (activeDisplay?.update) {
+      try {
+        activeDisplay.update(reducedMotion ? 0 : dt, t);
+      } catch (err) {
+        console.warn('[arcade-3d] Custom display update error:', err);
+        unmountCustomDisplay();
+      }
+    } else if (!reducedMotion) {
       floaters.forEach((m) => {
         m.rotation.x += m.userData.rx * dt;
         m.rotation.y += m.userData.ry * dt;
         m.position.y = m.userData.baseY + Math.sin(t * m.userData.speed + m.userData.phase) * 0.35;
       });
+    }
+    if (!reducedMotion) {
       stars.rotation.y = t * 0.015;
     }
 
@@ -1401,6 +1533,7 @@ export function createArcadeStage(canvas, callbacks = {}) {
       destroyed = true;
       cancelAnimationFrame(rafId);
       clearFocusedMedia();
+      unmountCustomDisplay();
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);

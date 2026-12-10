@@ -57,6 +57,7 @@ import {
     relativeUnder,
     type RepoInfo,
     resolveEntryPaths,
+    resolvePathRef,
     SCAN_IGNORE,
     SCAN_MAX_DEPTH,
     SCAN_ROOTS,
@@ -361,10 +362,23 @@ async function loadEntries(gitContext: GitContext): Promise<LoadResult> {
                 paper: resolved.paper,
                 demoSeries: resolved.demoSeries,
                 video: resolved.video,
+                display: resolved.display,
             })) {
                 if (!value || isExternal(value)) continue;
                 const [clean] = value.split(/[?#]/);
                 if (!(await exists(clean))) warnings.push(`${source}: ${field} points at missing file "${clean}"`);
+            }
+            if (Array.isArray(entry.screenshots)) {
+                for (let i = 0; i < entry.screenshots.length; i++) {
+                    const item = entry.screenshots[i];
+                    const rawSrc = typeof item === 'string' ? item : item?.src;
+                    if (!rawSrc || isExternal(rawSrc)) continue;
+                    const resolvedSrc = resolvePathRef(dir, rawSrc);
+                    const [clean] = resolvedSrc.split(/[?#]/);
+                    if (!(await exists(clean))) {
+                        warnings.push(`${source}: screenshots[${i}] points at missing file "${clean}"`);
+                    }
+                }
             }
         }
 

@@ -99,6 +99,10 @@ function cacheDom() {
   dom.searchBtn = $('#openLibraryBtn');
   dom.randomBtn = $('#randomGame');
   dom.shareSiteBtn = $('#shareSite');
+  dom.settingsToggle = $('#settingsToggle');
+  dom.settingsMenu = $('#settingsMenu');
+  dom.aboutToggle = $('#aboutToggle');
+  dom.aboutMenu = $('#aboutMenu');
   dom.genreStrip = $('#genreStrip');
   dom.gestureHint = $('#gestureHint');
 
@@ -199,7 +203,23 @@ async function loadCatalog() {
     const thumbnail = raw.thumbnail ? resolveRef(dir, raw.thumbnail) : '';
     const readme = raw.readme ? resolveRef(dir, raw.readme) : '';
     const demoSeries = raw.demoSeries ? resolveRef(dir, raw.demoSeries) : '';
+    const display = raw.display ? resolveRef(dir, raw.display) : extra.display || '';
     const href = resolveRef(dir, raw.href);
+
+    let screenshots = Array.isArray(extra.screenshots) ? extra.screenshots : [];
+    if (!screenshots.length && Array.isArray(raw.screenshots)) {
+      screenshots = raw.screenshots
+        .map((s) => {
+          const rawSrc = typeof s === 'string' ? s : s?.src;
+          if (!rawSrc) return null;
+          return {
+            src: resolveRef(dir, rawSrc),
+            caption: (typeof s === 'object' && s.caption) || '',
+            episode: (typeof s === 'object' && s.episode) || '',
+          };
+        })
+        .filter(Boolean);
+    }
 
     return {
       id: raw.id,
@@ -214,9 +234,10 @@ async function loadCatalog() {
       external: isExternal(href),
       thumbnail,
       video,
+      display,
       readme,
       demoSeries,
-      screenshots: Array.isArray(extra.screenshots) ? extra.screenshots : [],
+      screenshots,
       episodes: Array.isArray(extra.episodes) ? extra.episodes : [],
       repoUrl: raw.repo?.url ? normalizeRepoUrl(raw.repo.url) : '',
       order: Number.isFinite(raw.order) ? raw.order : Number.MAX_SAFE_INTEGER,
@@ -739,6 +760,9 @@ function bindKeyboard() {
       ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
 
     if (e.key === 'Escape') {
+      if (closeActivePopout(true)) {
+        return;
+      }
       if (dom.modal && !dom.modal.hidden) {
         closeShowcaseModal();
         return;
@@ -757,6 +781,21 @@ function bindKeyboard() {
     }
 
     if (inInput) return;
+
+    if (
+      e.key === 't' &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey &&
+      !document.body.classList.contains('modal-open')
+    ) {
+      e.preventDefault();
+      togglePopout('settings', true);
+      return;
+    }
+
+    // Do not hijack Space/Enter/Arrow navigation while a top-nav popout is open
+    if (isAnyPopoutOpen()) return;
 
     if (e.key === '/') {
       e.preventDefault();
@@ -787,6 +826,81 @@ function hideGestureHint() {
   if (dom.gestureHint && !dom.gestureHint.classList.contains('is-hidden')) {
     dom.gestureHint.classList.add('is-hidden');
   }
+}
+
+/* ── Top Nav Popouts (Settings / About) ── */
+function getPopoutPair(name) {
+  if (name === 'settings') return { toggle: dom.settingsToggle, menu: dom.settingsMenu };
+  if (name === 'about') return { toggle: dom.aboutToggle, menu: dom.aboutMenu };
+  return { toggle: null, menu: null };
+}
+
+function closePopout(name, refocus = false) {
+  const { toggle, menu } = getPopoutPair(name);
+  if (!toggle || !menu || menu.hidden) return false;
+  menu.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+  if (refocus) toggle.focus();
+  return true;
+}
+
+function closeActivePopout(refocus = false) {
+  const closedSettings = closePopout('settings', refocus);
+  const closedAbout = closePopout('about', refocus && !closedSettings);
+  return closedSettings || closedAbout;
+}
+
+function isAnyPopoutOpen() {
+  return Boolean(
+    (dom.settingsMenu && !dom.settingsMenu.hidden) ||
+      (dom.aboutMenu && !dom.aboutMenu.hidden)
+  );
+}
+
+function openPopout(name, focusFirst = false) {
+  const other = name === 'settings' ? 'about' : 'settings';
+  closePopout(other, false);
+  const { toggle, menu } = getPopoutPair(name);
+  if (!toggle || !menu) return;
+  menu.hidden = false;
+  toggle.setAttribute('aria-expanded', 'true');
+  if (focusFirst) {
+    const first = menu.querySelector('button:not([hidden]), a[href]');
+    first?.focus();
+  }
+}
+
+function togglePopout(name, focusFirst = false) {
+  const { menu } = getPopoutPair(name);
+  if (!menu) return;
+  if (menu.hidden) openPopout(name, focusFirst);
+  else closePopout(name, focusFirst);
+}
+
+function bindNavPopouts() {
+  dom.settingsToggle?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    togglePopout('settings', false);
+  });
+  dom.aboutToggle?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    togglePopout('about', false);
+  });
+
+  // Outside click closes whichever popout is open
+  document.addEventListener('click', (ev) => {
+    const target = ev.target;
+    if (dom.settingsMenu && !dom.settingsMenu.hidden) {
+      if (!dom.settingsMenu.contains(target) && !dom.settingsToggle?.contains(target)) {
+        closePopout('settings', false);
+      }
+    }
+    if (dom.aboutMenu && !dom.aboutMenu.hidden) {
+      if (!dom.aboutMenu.contains(target) && !dom.aboutToggle?.contains(target)) {
+        closePopout('about', false);
+      }
+    }
+  });
 }
 
 function triggerRandomSpin() {
@@ -880,15 +994,23 @@ async function boot() {
   });
 
   // Top nav buttons
-  dom.searchBtn?.addEventListener('click', () => openLibraryDrawer(false));
-  dom.randomBtn?.addEventListener('click', triggerRandomSpin);
+  dom.searchBtn?.addEventListener('click', () => {
+    closeActivePopout(false);
+    openLibraryDrawer(false);
+  });
+  dom.randomBtn?.addEventListener('click', () => {
+    closeActivePopout(false);
+    triggerRandomSpin();
+  });
   dom.shareSiteBtn?.addEventListener('click', () => {
+    closePopout('about', false);
     shareUrl(
       'Cognotik Games',
       'Original browser games — puzzles, strategy, and arcade toys.',
       window.location.origin + window.location.pathname
     );
   });
+  bindNavPopouts();
 
   // Drawer events
   dom.drawerClose?.addEventListener('click', closeLibraryDrawer);

@@ -1,31 +1,22 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T21:19:53.254Z",
+  "generatedAt": "2026-12-10T21:51:51.919Z",
   "games": {
     "arcade-of-life": {
       "color": "#3ee69a",
       "genre": "Cellular Arcade",
       "tagline": "Living defenses & 50+ CA rulesets",
       "video": "games/aol/demo/demo.mp4",
+      "display": "games/aol/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/aol/demo/series/01-missile-defender/screenshots/01-main-menu.png",
-          "caption": "The Arcade of Life main menu.",
-          "episode": "Episode 1 — Missile Defender & Living Defenses"
-        },
-        {
-          "src": "games/aol/demo/series/01-missile-defender/screenshots/02-missile-defender-start.png",
-          "caption": "Missile Defender battlefield with cities and incoming waves.",
-          "episode": "Episode 1 — Missile Defender & Living Defenses"
+          "src": "games/aol/demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
+          "caption": "Fire Line curated level: opposing glider guns firing across fire tiles.",
+          "episode": "Episode 3 — Rulesets, Space Invaders & Curated Levels"
         },
         {
           "src": "games/aol/demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
           "caption": "Freehand living defenses evolving under Conway's Game of Life.",
-          "episode": "Episode 1 — Missile Defender & Living Defenses"
-        },
-        {
-          "src": "games/aol/demo/series/01-missile-defender/screenshots/04-line-wave.png",
-          "caption": "Horizontal line defense expanding into an intercepting wave.",
           "episode": "Episode 1 — Missile Defender & Living Defenses"
         },
         {
@@ -34,59 +25,19 @@
           "episode": "Episode 1 — Missile Defender & Living Defenses"
         },
         {
-          "src": "games/aol/demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
-          "caption": "Live-animated Pattern Zoo catalog.",
-          "episode": "Episode 2 — Pattern Zoo & Live Previews"
-        },
-        {
-          "src": "games/aol/demo/series/02-pattern-zoo/screenshots/02-pattern-zoo-detail.png",
-          "caption": "Live Pattern Zoo detail inspector with generation and population counters.",
-          "episode": "Episode 2 — Pattern Zoo & Live Previews"
-        },
-        {
-          "src": "games/aol/demo/series/02-pattern-zoo/screenshots/03-pattern-deployed.png",
-          "caption": "Zoo pattern deployed directly onto the Missile Defender battlefield.",
-          "episode": "Episode 2 — Pattern Zoo & Live Previews"
-        },
-        {
-          "src": "games/aol/demo/series/03-rulesets-and-levels/screenshots/01-settings-rulesets.png",
-          "caption": "Settings panel with Game Mode presets and 50+ cellular automaton rulesets.",
-          "episode": "Episode 3 — Rulesets, Space Invaders & Curated Levels"
-        },
-        {
           "src": "games/aol/demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
           "caption": "Space Invaders mode firing gliders upward against descending formations.",
           "episode": "Episode 3 — Rulesets, Space Invaders & Curated Levels"
         },
         {
-          "src": "games/aol/demo/series/03-rulesets-and-levels/screenshots/03-curated-level-catalog.png",
-          "caption": "Library tab showcasing curated scenarios.",
-          "episode": "Episode 3 — Rulesets, Space Invaders & Curated Levels"
-        },
-        {
-          "src": "games/aol/demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
-          "caption": "Fire Line curated level: opposing glider guns firing across fire tiles.",
-          "episode": "Episode 3 — Rulesets, Space Invaders & Curated Levels"
-        },
-        {
-          "src": "games/aol/demo/series/04-level-designer/screenshots/01-designer-map.png",
-          "caption": "Custom Citadel Demo level with barriers, fire line, and cities.",
-          "episode": "Episode 4 — Level Designer & Custom Scenarios"
-        },
-        {
-          "src": "games/aol/demo/series/04-level-designer/screenshots/02-designer-theme.png",
-          "caption": "Level Designer Color Theme tab for per-level visual overrides.",
-          "episode": "Episode 4 — Level Designer & Custom Scenarios"
+          "src": "games/aol/demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
+          "caption": "Live-animated Pattern Zoo catalog.",
+          "episode": "Episode 2 — Pattern Zoo & Live Previews"
         },
         {
           "src": "games/aol/demo/series/04-level-designer/screenshots/03-custom-level-live.png",
           "caption": "Playing the custom Citadel Demo scenario live.",
           "episode": "Episode 4 — Level Designer & Custom Scenarios"
-        },
-        {
-          "src": "games/aol/screenshot/fireline.png",
-          "caption": "Fireline",
-          "episode": "Gameplay"
         }
       ],
       "episodes": [
@@ -129,55 +80,36 @@
       "genre": "Voice Rhythm",
       "tagline": "Navigate levels with your voice",
       "video": "videos/demo_vp.mp4",
+      "display": "games/vocal_parkour/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/vocal_parkour/web/public/images/boot.png",
-          "caption": "Boot",
-          "episode": "Gameplay"
-        },
-        {
-          "src": "games/vocal_parkour/web/public/images/combo-bloom.png",
-          "caption": "Combo Bloom",
-          "episode": "Gameplay"
-        },
-        {
-          "src": "games/vocal_parkour/web/public/images/designer.png",
-          "caption": "Designer",
-          "episode": "Gameplay"
-        },
-        {
-          "src": "games/vocal_parkour/web/public/images/diagnostics.png",
-          "caption": "Diagnostics",
-          "episode": "Gameplay"
-        },
-        {
-          "src": "games/vocal_parkour/web/public/images/error.png",
-          "caption": "Error",
-          "episode": "Gameplay"
-        },
-        {
           "src": "games/vocal_parkour/web/public/images/hero.png",
-          "caption": "Hero",
+          "caption": "Vocal Parkour rhythm track and live vocal meter.",
           "episode": "Gameplay"
         },
         {
           "src": "games/vocal_parkour/web/public/images/playfield-combo.png",
-          "caption": "Playfield Combo",
+          "caption": "Active combo chain on the scrolling vocal track.",
+          "episode": "Gameplay"
+        },
+        {
+          "src": "games/vocal_parkour/web/public/images/combo-bloom.png",
+          "caption": "Combo bloom burst on synchronized vocal hits.",
           "episode": "Gameplay"
         },
         {
           "src": "games/vocal_parkour/web/public/images/playfield.png",
-          "caption": "Playfield",
+          "caption": "Live playfield with incoming hiss, pop, hum, and trill targets.",
+          "episode": "Gameplay"
+        },
+        {
+          "src": "games/vocal_parkour/web/public/images/designer.png",
+          "caption": "Built-in level designer for custom vocal tracks.",
           "episode": "Gameplay"
         },
         {
           "src": "games/vocal_parkour/web/public/images/quickcal.png",
-          "caption": "Quickcal",
-          "episode": "Gameplay"
-        },
-        {
-          "src": "games/vocal_parkour/web/public/images/social-preview.png",
-          "caption": "Social Preview",
+          "caption": "On-device quick voice calibration.",
           "episode": "Gameplay"
         }
       ],
@@ -188,36 +120,12 @@
       "genre": "3D Puzzle",
       "tagline": "Voxel Minesweeper in 3D",
       "video": "games/mineminer/demo/demo.mp4",
+      "display": "games/mineminer/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/mineminer/demo/series/01-vault-basics/screenshots/01-initial-vault.png",
-          "caption": "A fresh 6×6×4 cubic stone vault with 10 hidden mines.",
-          "episode": "Episode 1 — The 3D Vault & First Strikes"
-        },
         {
           "src": "games/mineminer/demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
           "caption": "A 3D cascade carves open a pocket and leaves glowing floating digits.",
           "episode": "Episode 1 — The 3D Vault & First Strikes"
-        },
-        {
-          "src": "games/mineminer/demo/series/01-vault-basics/screenshots/03-mine-marked.png",
-          "caption": "A mine block marked with a caution flag.",
-          "episode": "Episode 1 — The 3D Vault & First Strikes"
-        },
-        {
-          "src": "games/mineminer/demo/series/01-vault-basics/screenshots/04-mine-defused.png",
-          "caption": "Striking the marked mine defuses it safely.",
-          "episode": "Episode 1 — The 3D Vault & First Strikes"
-        },
-        {
-          "src": "games/mineminer/demo/series/02-layers-xray-miner/screenshots/01-carved-pocket.png",
-          "caption": "An excavated pocket ready for multi-lens inspection.",
-          "episode": "Episode 2 — Layers, X-Ray & Miner View"
-        },
-        {
-          "src": "games/mineminer/demo/series/02-layers-xray-miner/screenshots/02-layer-2-isolated.png",
-          "caption": "Layer 2 isolated with the '2' key for 2D slice reading.",
-          "episode": "Episode 2 — Layers, X-Ray & Miner View"
         },
         {
           "src": "games/mineminer/demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
@@ -228,16 +136,6 @@
           "src": "games/mineminer/demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
           "caption": "First-person Miner view standing inside the carved cavern.",
           "episode": "Episode 2 — Layers, X-Ray & Miner View"
-        },
-        {
-          "src": "games/mineminer/demo/series/03-tessellations-rules/screenshots/01-settings-panel.png",
-          "caption": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
-          "episode": "Episode 3 — Tessellations, Weights & Quantum Grace"
-        },
-        {
-          "src": "games/mineminer/demo/series/03-tessellations-rules/screenshots/02-hex-vault.png",
-          "caption": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
-          "episode": "Episode 3 — Tessellations, Weights & Quantum Grace"
         },
         {
           "src": "games/mineminer/demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
@@ -252,16 +150,6 @@
         {
           "src": "games/mineminer/demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png",
           "caption": "Cyberdeck theme — phosphor green vault and HUD.",
-          "episode": "Episode 4 — Themes & Clearing a Vault"
-        },
-        {
-          "src": "games/mineminer/demo/series/04-themes-and-victory/screenshots/02-theme-sakura.png",
-          "caption": "Sakura theme — light washi paper and plum palette.",
-          "episode": "Episode 4 — Themes & Clearing a Vault"
-        },
-        {
-          "src": "games/mineminer/demo/series/04-themes-and-victory/screenshots/03-vault-cleared.png",
-          "caption": "Victory overlay with star rating, timing, collapses, and seed.",
           "episode": "Episode 4 — Themes & Clearing a Vault"
         }
       ],
@@ -305,41 +193,12 @@
       "genre": "Word Puzzle",
       "tagline": "Markov-camouflaged hidden words",
       "video": "games/wordsearch/demo/demo.mp4",
+      "display": "games/wordsearch/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/01-01-fantasy-camouflage.png",
-          "caption": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters.",
-          "episode": "Episode 1 — Design Mode & Markov Camouflage"
-        },
-        {
-          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
-          "caption": "Highlighting placed target words reveals how well they blend into the Markov background.",
-          "episode": "Episode 1 — Design Mode & Markov Camouflage"
-        },
-        {
-          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/03-03-space-preset.png",
-          "caption": "Switching to the Space preset retrains the Markov model on space-themed text.",
-          "episode": "Episode 1 — Design Mode & Markov Camouflage"
-        },
-        {
-          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/04-04-order-and-combiner.png",
-          "caption": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions.",
-          "episode": "Episode 1 — Design Mode & Markov Camouflage"
-        },
-        {
-          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/05-05-seeded-puzzle.png",
-          "caption": "Seeded configuration persisted directly into the shareable URL.",
-          "episode": "Episode 1 — Design Mode & Markov Camouflage"
-        },
-        {
-          "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/01-01-square-baseline.png",
-          "caption": "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
-          "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/02-02-hex-lattice-preview.png",
-          "caption": "Hexagonal 6-direction lattice preview with highlighted placed target words.",
-          "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
+          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
+          "caption": "First target word (JELLYFISH) highlighted in green and crossed off.",
+          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
         },
         {
           "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
@@ -347,44 +206,24 @@
           "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
         },
         {
-          "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
-          "caption": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
-          "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/05-05-tartlet-synth-drawer.png",
-          "caption": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
-          "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/01-01-play-board.png",
-          "caption": "Streamlined Play mode with live timer and target word pills.",
-          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
-        },
-        {
-          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
-          "caption": "First target word (JELLYFISH) highlighted in green and crossed off.",
-          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
-        },
-        {
-          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/03-03-pause-overlay.png",
-          "caption": "Pausing obscures the board to prevent peeking while the timer is stopped.",
-          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
-        },
-        {
-          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/04-04-victory-confetti.png",
-          "caption": "All target words solved with completion time and confetti celebration.",
-          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
-        },
-        {
-          "src": "games/wordsearch/demo/series/04-collapse-mode/screenshots/01-01-custom-typography.png",
-          "caption": "Live font-scale and font-family adjustments applied directly to the grid.",
-          "episode": "Episode 4 — Collapse Mode & Live Typography"
+          "src": "games/wordsearch/demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
+          "caption": "Highlighting placed target words reveals how well they blend into the Markov background.",
+          "episode": "Episode 1 — Design Mode & Markov Camouflage"
         },
         {
           "src": "games/wordsearch/demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
           "caption": "Collapse mode initialized with score tracker, timer, and interactive board.",
           "episode": "Episode 4 — Collapse Mode & Live Typography"
+        },
+        {
+          "src": "games/wordsearch/demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
+          "caption": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
+          "episode": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio"
+        },
+        {
+          "src": "games/wordsearch/demo/series/03-play-mode/screenshots/04-04-victory-confetti.png",
+          "caption": "All target words solved with completion time and confetti celebration.",
+          "episode": "Episode 3 — Play Mode: Hunting Hidden Words"
         }
       ],
       "episodes": [
@@ -427,35 +266,11 @@
       "genre": "3D Strategy",
       "tagline": "Multi-level lattice checkers + AI",
       "video": "games/3d-checkers/demo/demo.mp4",
+      "display": "games/3d-checkers/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/01-new-game-menu.png",
-          "caption": "The New Game modal lets you pick opponent mode, difficulty, army setup, board size, and level count.",
-          "episode": "Episode 1 — The 3D Board & First Moves"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/02-opening-board.png",
-          "caption": "An 8×8×4 skirmish board rendered in exploded view with Red ready to move first.",
-          "episode": "Episode 1 — The 3D Board & First Moves"
-        },
         {
           "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
           "caption": "Selecting a Red piece highlights its legal 3D diagonal destinations across levels with X-ray focus.",
-          "episode": "Episode 1 — The 3D Board & First Moves"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/04-after-cpu-reply.png",
-          "caption": "After Red moves and the CPU replies, both plies appear in the side-panel move list.",
-          "episode": "Episode 1 — The 3D Board & First Moves"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/05-history-preview.png",
-          "caption": "Clicking any move in the history list previews that exact earlier board state.",
-          "episode": "Episode 1 — The 3D Board & First Moves"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/01-cube-basics/screenshots/06-after-undo.png",
-          "caption": "Undo rewinds both the CPU reply and your last move so you can try a different line.",
           "episode": "Episode 1 — The 3D Board & First Moves"
         },
         {
@@ -479,33 +294,8 @@
           "episode": "Episode 2 — Exploded, Slice & X-Ray Views"
         },
         {
-          "src": "games/3d-checkers/demo/series/02-views-and-cameras/screenshots/05-camera-top.png",
-          "caption": "Top-down camera preset aligns all levels vertically.",
-          "episode": "Episode 2 — Exploded, Slice & X-Ray Views"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/02-views-and-cameras/screenshots/06-camera-side.png",
-          "caption": "Side profile preset clearly shows vertical spacing between levels.",
-          "episode": "Episode 2 — Exploded, Slice & X-Ray Views"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/03-modes-and-autoplay/screenshots/01-autoplay-config.png",
-          "caption": "New Game dialog configured for CPU vs CPU autoplay on a 6×6×3 board with the sideways-step variant.",
-          "episode": "Episode 3 — Board Scales, Variants & CPU Autoplay"
-        },
-        {
           "src": "games/3d-checkers/demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png",
           "caption": "CPU vs CPU autoplay running live with animated 3D moves and move notation.",
-          "episode": "Episode 3 — Board Scales, Variants & CPU Autoplay"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/03-modes-and-autoplay/screenshots/03-autoplay-paused.png",
-          "caption": "Pausing autoplay reveals the Step button for single-ply inspection.",
-          "episode": "Episode 3 — Board Scales, Variants & CPU Autoplay"
-        },
-        {
-          "src": "games/3d-checkers/demo/series/03-modes-and-autoplay/screenshots/04-autoplay-stepped.png",
-          "caption": "Board after single-stepping the AI and returning to the live position.",
           "episode": "Episode 3 — Board Scales, Variants & CPU Autoplay"
         }
       ],
@@ -549,30 +339,11 @@
       "genre": "Math Puzzle",
       "tagline": "Split, swap & collapse expressions",
       "video": "games/arithmatic-dynamics/demo/demo.mp4",
+      "display": "games/arithmatic-dynamics/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/01-opening-warmup.png",
-          "caption": "Opening warmup level (25 − 2) with round-number glow on 25 and hint bar above the stage.",
-          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/02-warmup-solved.png",
-          "caption": "Warmup solved in one combine move, displaying the Solved! = 23 banner and earned star.",
-          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/03-swap-solved.png",
-          "caption": "Level add-02-swap solved by swapping 3 + 20 into 20 + 3 and combining for two golden stars.",
-          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/04-cancel-solved.png",
-          "caption": "Ungrouped (7 + 3) − 3 and cancelled the inverse +3 / −3 pair straight to 7.",
-          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/01-plus-19-start.png",
-          "caption": "Level add-03-plus-19 (4 + 19) ready for multi-step decomposition.",
+          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/03-round-twenty.png",
+          "caption": "Terms 4 and 16 combined into a glowing round 20, leaving 20 + 3.",
           "episode": "Episode 2 — Splitting, Grouping & Path History"
         },
         {
@@ -581,33 +352,8 @@
           "episode": "Episode 2 — Splitting, Grouping & Path History"
         },
         {
-          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/03-round-twenty.png",
-          "caption": "Terms 4 and 16 combined into a glowing round 20, leaving 20 + 3.",
-          "episode": "Episode 2 — Splitting, Grouping & Path History"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
-          "caption": "Expression collapsed to 23 with all three stars earned and the full reasoning trail in Your Path.",
-          "episode": "Episode 2 — Splitting, Grouping & Path History"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/05-history-rewind.png",
-          "caption": "Rewound back to 4 + 16 + 3 via the clickable Your Path history ribbon and Undo/Redo toolbar.",
-          "episode": "Episode 2 — Splitting, Grouping & Path History"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/screenshots/01-mul-cancel-solved.png",
-          "caption": "Level mul-02-cancel solved by ungrouping (6 × 5) ÷ 5 and cancelling the ×5 / ÷5 pair to 6.",
-          "episode": "Episode 3 — Multiplication, Factoring & Custom Expressions"
-        },
-        {
           "src": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/screenshots/02-distributed.png",
           "caption": "Custom expression 3 × (10 + 4) distributed into 3 × 10 + 3 × 4.",
-          "episode": "Episode 3 — Multiplication, Factoring & Custom Expressions"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/screenshots/03-distribute-solved.png",
-          "caption": "Distributed products combined into 30 + 12 and solved to 42.",
           "episode": "Episode 3 — Multiplication, Factoring & Custom Expressions"
         },
         {
@@ -616,19 +362,14 @@
           "episode": "Episode 3 — Multiplication, Factoring & Custom Expressions"
         },
         {
+          "src": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
+          "caption": "Expression collapsed to 23 with all three stars earned and the full reasoning trail in Your Path.",
+          "episode": "Episode 2 — Splitting, Grouping & Path History"
+        },
+        {
           "src": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.png",
           "caption": "Fresh procedurally generated puzzle rolled via Random and synced to the expression bar and URL.",
           "episode": "Episode 3 — Multiplication, Factoring & Custom Expressions"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/01-settings-open.png",
-          "caption": "Settings panel open showing multiply toggle, difficulty selector, generator bounds, and ThemeCAD swatches.",
-          "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/02-hard-mode-prompt.png",
-          "caption": "Hard difficulty prompts the player to type the answer when combining tiles.",
-          "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
         }
       ],
       "episodes": [
@@ -671,31 +412,17 @@
       "genre": "Board Strategy",
       "tagline": "Hex & tessellated connection game",
       "video": "videos/Demo_Bridges.mp4",
+      "display": "games/bridges/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/bridges/demo/series/01-core-gameplay/screenshots/01-opening.png",
-          "caption": "Opening 3D board on a 7×7 square tiling with colored rails and live HUD.",
-          "episode": "Episode 1 — Core Gameplay & Bridges"
-        },
-        {
-          "src": "games/bridges/demo/series/01-core-gameplay/screenshots/02-claims-and-links.png",
-          "caption": "Both players claim opening tiles as connection meters update in the HUD.",
-          "episode": "Episode 1 — Core Gameplay & Bridges"
-        },
         {
           "src": "games/bridges/demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
           "caption": "Player 1's earlier diagonal arches over Player 2's severed crossing as a 3D bridge.",
           "episode": "Episode 1 — Core Gameplay & Bridges"
         },
         {
-          "src": "games/bridges/demo/series/01-core-gameplay/screenshots/04-top-down-camera.png",
-          "caption": "Top-down study view (T) after orbiting the 3D board.",
-          "episode": "Episode 1 — Core Gameplay & Bridges"
-        },
-        {
-          "src": "games/bridges/demo/series/02-tessellations-and-sizes/screenshots/01-settings-dialog.png",
-          "caption": "Settings modal showing tiling selector, outline, size slider, and topology readout.",
-          "episode": "Episode 2 — Tessellations & Board Sizes"
+          "src": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
+          "caption": "Player 1 connects both opposite rails, lighting up the winning chain.",
+          "episode": "Episode 4 — Winning Paths & Themes"
         },
         {
           "src": "games/bridges/demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
@@ -713,43 +440,8 @@
           "episode": "Episode 2 — Tessellations & Board Sizes"
         },
         {
-          "src": "games/bridges/demo/series/03-bots-rules-and-controls/screenshots/01-bot-match.png",
-          "caption": "Player 2 easy bot automatically replies in a background Web Worker.",
-          "episode": "Episode 3 — Bots, Rules & Controls"
-        },
-        {
-          "src": "games/bridges/demo/series/03-bots-rules-and-controls/screenshots/02-after-undo.png",
-          "caption": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
-          "episode": "Episode 3 — Bots, Rules & Controls"
-        },
-        {
-          "src": "games/bridges/demo/series/03-bots-rules-and-controls/screenshots/03-pie-rule-swap.png",
-          "caption": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
-          "episode": "Episode 3 — Bots, Rules & Controls"
-        },
-        {
-          "src": "games/bridges/demo/series/03-bots-rules-and-controls/screenshots/04-go-mode.png",
-          "caption": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
-          "episode": "Episode 3 — Bots, Rules & Controls"
-        },
-        {
-          "src": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
-          "caption": "Player 1 connects both opposite rails, lighting up the winning chain.",
-          "episode": "Episode 4 — Winning Paths & Themes"
-        },
-        {
-          "src": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/02-theme-new-game.png",
-          "caption": "New Game light ThemeCAD palette applied live to the completed board.",
-          "episode": "Episode 4 — Winning Paths & Themes"
-        },
-        {
           "src": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png",
           "caption": "Synthwave neon ThemeCAD palette with high-contrast player tiles and rails.",
-          "episode": "Episode 4 — Winning Paths & Themes"
-        },
-        {
-          "src": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/04-theme-jungle-biome.png",
-          "caption": "Jungle Biome ThemeCAD palette with spanning border mode highlighting the winning path.",
           "episode": "Episode 4 — Winning Paths & Themes"
         }
       ],
@@ -793,6 +485,7 @@
       "genre": "Voxel Tactics",
       "tagline": "Lemmings-style voxel siege",
       "video": "games/marching-orders/demo/demo.mp4",
+      "display": "games/marching-orders/catalog-display.js",
       "screenshots": [
         {
           "src": "games/marching-orders/demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
@@ -800,49 +493,14 @@
           "episode": "Episode 1 — Battlefield Overview & Camera"
         },
         {
-          "src": "games/marching-orders/demo/series/01-battlefield-overview/screenshots/02-orbited-angle.png",
-          "caption": "Orbited camera angle highlighting the dirt wall, yard, and stone keep.",
-          "episode": "Episode 1 — Battlefield Overview & Camera"
-        },
-        {
-          "src": "games/marching-orders/demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
-          "caption": "Isometric tactical view enabled for clean sightlines across the siege.",
-          "episode": "Episode 1 — Battlefield Overview & Camera"
-        },
-        {
-          "src": "games/marching-orders/demo/series/01-battlefield-overview/screenshots/04-paused-tactical-plan.png",
-          "caption": "Simulation paused at 4× speed setting while planning placements.",
-          "episode": "Episode 1 — Battlefield Overview & Camera"
-        },
-        {
-          "src": "games/marching-orders/demo/series/02-steering-and-crates/screenshots/01-crates-popout.png",
-          "caption": "Equipment crate popout listing all tactical kits and remaining budgets.",
-          "episode": "Episode 2 — Equipment Crates & Directional Signs"
-        },
-        {
-          "src": "games/marching-orders/demo/series/02-steering-and-crates/screenshots/02-pickaxe-placed.png",
-          "caption": "Pickaxe crate selected and dropped in the path of the advancing column.",
-          "episode": "Episode 2 — Equipment Crates & Directional Signs"
-        },
-        {
-          "src": "games/marching-orders/demo/series/02-steering-and-crates/screenshots/03-arrow-sign-planted.png",
-          "caption": "Rotatable Arrow sign planted on the terrain to steer approaching troops.",
-          "episode": "Episode 2 — Equipment Crates & Directional Signs"
-        },
-        {
           "src": "games/marching-orders/demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
           "caption": "Troops advancing at 2× speed to pick up the crate and follow the planted sign.",
           "episode": "Episode 2 — Equipment Crates & Directional Signs"
         },
         {
-          "src": "games/marching-orders/demo/series/03-campaign-and-levels/screenshots/01-assault-menu.png",
-          "caption": "Auto-pausing Assault Menu with Resume, Restart, Campaign, and Level designer actions.",
-          "episode": "Episode 3 — Campaign Progression & Custom Levels"
-        },
-        {
-          "src": "games/marching-orders/demo/series/03-campaign-and-levels/screenshots/02-campaign-level-1.png",
-          "caption": "Campaign Level 1 generated deterministically with a starter siege layout.",
-          "episode": "Episode 3 — Campaign Progression & Custom Levels"
+          "src": "games/marching-orders/demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
+          "caption": "Isometric tactical view enabled for clean sightlines across the siege.",
+          "episode": "Episode 1 — Battlefield Overview & Camera"
         },
         {
           "src": "games/marching-orders/demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
@@ -855,23 +513,8 @@
           "episode": "Episode 3 — Campaign Progression & Custom Levels"
         },
         {
-          "src": "games/marching-orders/demo/series/04-level-designer/screenshots/01-designer-tools.png",
-          "caption": "Floating Level Designer panel open on the Tools tab with voxel, guard, and team paint controls.",
-          "episode": "Episode 4 — Level Designer, Generators & Sharing"
-        },
-        {
-          "src": "games/marching-orders/demo/series/04-level-designer/screenshots/02-rules-and-budgets.png",
-          "caption": "Rules and budgets tab exposing tunable hit points, kit stats, and crate/sign counts.",
-          "episode": "Episode 4 — Level Designer, Generators & Sharing"
-        },
-        {
           "src": "games/marching-orders/demo/series/04-level-designer/screenshots/03-generated-maze.png",
           "caption": "Procedural Maze level generated live inside the 3D designer viewport.",
-          "episode": "Episode 4 — Level Designer, Generators & Sharing"
-        },
-        {
-          "src": "games/marching-orders/demo/series/04-level-designer/screenshots/04-generated-arena.png",
-          "caption": "Procedural Arena map generated for open opposing-column skirmishes.",
           "episode": "Episode 4 — Level Designer, Generators & Sharing"
         }
       ],
@@ -915,15 +558,11 @@
       "genre": "Hex Puzzle",
       "tagline": "Arithmetic match & cascade combos",
       "video": "games/number-crush/demo/demo.mp4",
+      "display": "games/number-crush/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/number-crush/demo/series/01-basics-and-combos/screenshots/01-setup-menu.png",
-          "caption": "Game Setup screen configured for Sum equals 10.",
-          "episode": "Episode 1 — Hex Board Basics & Combos"
-        },
-        {
-          "src": "games/number-crush/demo/series/01-basics-and-combos/screenshots/02-initial-board.png",
-          "caption": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
+          "src": "games/number-crush/demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
+          "caption": "Stacked combo multiplier active (×3).",
           "episode": "Episode 1 — Hex Board Basics & Combos"
         },
         {
@@ -932,44 +571,9 @@
           "episode": "Episode 1 — Hex Board Basics & Combos"
         },
         {
-          "src": "games/number-crush/demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
-          "caption": "Stacked combo multiplier active (×3).",
-          "episode": "Episode 1 — Hex Board Basics & Combos"
-        },
-        {
-          "src": "games/number-crush/demo/series/01-basics-and-combos/screenshots/05-invalid-reject.png",
-          "caption": "Invalid selection is rejected with red burst particles and shake.",
-          "episode": "Episode 1 — Hex Board Basics & Combos"
-        },
-        {
           "src": "games/number-crush/demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
           "caption": "Product equals 12 rule active with a cleared match.",
           "episode": "Episode 2 — Constraint Rules Explorer"
-        },
-        {
-          "src": "games/number-crush/demo/series/02-arithmetic-rules/screenshots/02-rule-ascending.png",
-          "caption": "Strictly ascending rule with a multi-tile chain cleared.",
-          "episode": "Episode 2 — Constraint Rules Explorer"
-        },
-        {
-          "src": "games/number-crush/demo/series/02-arithmetic-rules/screenshots/03-rule-shared-factor.png",
-          "caption": "Shared common factor rule active and scored.",
-          "episode": "Episode 2 — Constraint Rules Explorer"
-        },
-        {
-          "src": "games/number-crush/demo/series/03-custom-board-and-constraints/screenshots/01-custom-config.png",
-          "caption": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression.",
-          "episode": "Episode 3 — Custom Boards, Straight Lines & Negatives"
-        },
-        {
-          "src": "games/number-crush/demo/series/03-custom-board-and-constraints/screenshots/02-signed-hex-board.png",
-          "caption": "Compact 6×7 hex board with signed non-zero tiles.",
-          "episode": "Episode 3 — Custom Boards, Straight Lines & Negatives"
-        },
-        {
-          "src": "games/number-crush/demo/series/03-custom-board-and-constraints/screenshots/03-negative-clear.png",
-          "caption": "Cleared a signed straight-line sum of 5 (Score: 60).",
-          "episode": "Episode 3 — Custom Boards, Straight Lines & Negatives"
         },
         {
           "src": "games/number-crush/demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
@@ -982,18 +586,8 @@
           "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
         },
         {
-          "src": "games/number-crush/demo/series/04-themes-and-synth-audio/screenshots/02-theme-blueprint.png",
-          "caption": "Live switch to the Hydro Zone dark OKLCH palette.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
-        },
-        {
           "src": "games/number-crush/demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png",
           "caption": "Live switch to the Power Up light OKLCH palette.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
-        },
-        {
-          "src": "games/number-crush/demo/series/04-themes-and-synth-audio/screenshots/04-theme-high-contrast.png",
-          "caption": "High Contrast theme for maximum luminance separation.",
           "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
         }
       ],
@@ -1037,56 +631,17 @@
       "genre": "Hex 2048",
       "tagline": "Six-way hexadecimal tile sliding",
       "video": "games/0x800/demo/demo.mp4",
+      "display": "games/0x800/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/0x800/demo/series/01-hex-basics/screenshots/01-opening.png",
-          "caption": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE.",
-          "episode": "Episode 1 — Hexagonal Basics & Core Loop"
-        },
-        {
-          "src": "games/0x800/demo/series/01-hex-basics/screenshots/02-first-merges.png",
-          "caption": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers.",
-          "episode": "Episode 1 — Hexagonal Basics & Core Loop"
-        },
-        {
-          "src": "games/0x800/demo/series/01-hex-basics/screenshots/03-pad-and-log.png",
-          "caption": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns.",
-          "episode": "Episode 1 — Hexagonal Basics & Core Loop"
-        },
-        {
-          "src": "games/0x800/demo/series/01-hex-basics/screenshots/04-decimal-toggle.png",
-          "caption": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly.",
-          "episode": "Episode 1 — Hexagonal Basics & Core Loop"
-        },
-        {
-          "src": "games/0x800/demo/series/02-six-directions-and-undo/screenshots/01-purity-star-board.png",
-          "caption": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).",
-          "episode": "Episode 2 — Six Directions, Swipes & Undo"
+          "src": "games/0x800/demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
+          "caption": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
+          "episode": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame"
         },
         {
           "src": "games/0x800/demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
           "caption": "Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.",
           "episode": "Episode 2 — Six Directions, Swipes & Undo"
-        },
-        {
-          "src": "games/0x800/demo/series/02-six-directions-and-undo/screenshots/03-after-undo.png",
-          "caption": "Rewinding a risky slide with Undo restores the previous board and updates the undo counter.",
-          "episode": "Episode 2 — Six Directions, Swipes & Undo"
-        },
-        {
-          "src": "games/0x800/demo/series/02-six-directions-and-undo/screenshots/04-confirm-new-game.png",
-          "caption": "New-game confirmation dialog protects active runs from accidental resets.",
-          "episode": "Episode 2 — Six Directions, Swipes & Undo"
-        },
-        {
-          "src": "games/0x800/demo/series/03-board-sizes-and-controls/screenshots/01-help-overlay.png",
-          "caption": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
-          "episode": "Episode 3 — Board Sizes, Help & Linkable Presets"
-        },
-        {
-          "src": "games/0x800/demo/series/03-board-sizes-and-controls/screenshots/02-radius-1-micro.png",
-          "caption": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
-          "episode": "Episode 3 — Board Sizes, Help & Linkable Presets"
         },
         {
           "src": "games/0x800/demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
@@ -1099,23 +654,13 @@
           "episode": "Episode 3 — Board Sizes, Help & Linkable Presets"
         },
         {
-          "src": "games/0x800/demo/series/03-board-sizes-and-controls/screenshots/05-url-preset.png",
-          "caption": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
-          "episode": "Episode 3 — Board Sizes, Help & Linkable Presets"
-        },
-        {
-          "src": "games/0x800/demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
-          "caption": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
+          "src": "games/0x800/demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
+          "caption": "Synthwave dark neon palette with luminous OKLCH accents.",
           "episode": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame"
         },
         {
           "src": "games/0x800/demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png",
           "caption": "New Game light paper theme preserving legibility across every hex power.",
-          "episode": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame"
-        },
-        {
-          "src": "games/0x800/demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
-          "caption": "Synthwave dark neon palette with luminous OKLCH accents.",
           "episode": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame"
         }
       ],
@@ -1159,25 +704,11 @@
       "genre": "3D Word Game",
       "tagline": "Tridimensional Boggle cube",
       "video": "games/troggle/demo/demo.mp4",
+      "display": "games/troggle/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/troggle/demo/series/01-first-cube/screenshots/01-initial-cube.png",
-          "caption": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD.",
-          "episode": "Episode 1 — Welcome to the 3D Cube"
-        },
-        {
-          "src": "games/troggle/demo/series/01-first-cube/screenshots/02-orbited-cube.png",
-          "caption": "Cube orbited freely to inspect letters along the side and rear layers.",
-          "episode": "Episode 1 — Welcome to the 3D Cube"
-        },
         {
           "src": "games/troggle/demo/series/01-first-cube/screenshots/03-live-typed-path.png",
           "caption": "Live 3D path preview illuminated while typing \"EILEEN\".",
-          "episode": "Episode 1 — Welcome to the 3D Cube"
-        },
-        {
-          "src": "games/troggle/demo/series/01-first-cube/screenshots/04-words-found.png",
-          "caption": "Two words scored and recorded in the Found list with live score update.",
           "episode": "Episode 1 — Welcome to the 3D Cube"
         },
         {
@@ -1186,39 +717,9 @@
           "episode": "Episode 2 — Peeling Layers & Clicking Paths"
         },
         {
-          "src": "games/troggle/demo/series/02-peel-and-click/screenshots/02-clicked-word-scored.png",
-          "caption": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted.",
-          "episode": "Episode 2 — Peeling Layers & Clicking Paths"
-        },
-        {
-          "src": "games/troggle/demo/series/02-peel-and-click/screenshots/03-hint-spotlight.png",
-          "caption": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner.",
-          "episode": "Episode 2 — Peeling Layers & Clicking Paths"
-        },
-        {
-          "src": "games/troggle/demo/series/03-scoring-and-results/screenshots/01-volumetric-scoring.png",
-          "caption": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED).",
-          "episode": "Episode 3 — 3D Scoring, Replays & Results"
-        },
-        {
           "src": "games/troggle/demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
           "caption": "Replaying a found word illuminates its 3D pathline and letter chips.",
           "episode": "Episode 3 — 3D Scoring, Replays & Results"
-        },
-        {
-          "src": "games/troggle/demo/series/03-scoring-and-results/screenshots/03-results-summary.png",
-          "caption": "End-of-round Results dialog showing total points, best word, and round stats.",
-          "episode": "Episode 3 — 3D Scoring, Replays & Results"
-        },
-        {
-          "src": "games/troggle/demo/series/03-scoring-and-results/screenshots/04-missed-words.png",
-          "caption": "Expanded Missed Words list revealing top-scoring words left on the cube.",
-          "episode": "Episode 3 — 3D Scoring, Replays & Results"
-        },
-        {
-          "src": "games/troggle/demo/series/04-modes-and-themes/screenshots/01-lobby-settings.png",
-          "caption": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
-          "episode": "Episode 4 — Cube Sizes, Adjacency & Themes"
         },
         {
           "src": "games/troggle/demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
@@ -1276,35 +777,11 @@
       "genre": "Arcade Action",
       "tagline": "Dodge personality-driven traffic",
       "video": "videos/demo_squirrely.mp4",
+      "display": "games/squirrely/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/squirrely/demo/series/01-highway-crossing/screenshots/01-title-screen.png",
-          "caption": "Title screen introducing the six driver personalities, keyboard controls, and game modes.",
-          "episode": "Episode 1 — Crossing the Highway & Tree Hollows"
-        },
-        {
-          "src": "games/squirrely/demo/series/01-highway-crossing/screenshots/02-level-one-start.png",
-          "caption": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators.",
-          "episode": "Episode 1 — Crossing the Highway & Tree Hollows"
-        },
-        {
-          "src": "games/squirrely/demo/series/01-highway-crossing/screenshots/03-median-crossing.png",
-          "caption": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view.",
-          "episode": "Episode 1 — Crossing the Highway & Tree Hollows"
-        },
-        {
-          "src": "games/squirrely/demo/series/01-highway-crossing/screenshots/04-hollow-filled.png",
-          "caption": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points.",
-          "episode": "Episode 1 — Crossing the Highway & Tree Hollows"
-        },
         {
           "src": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
           "caption": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway.",
-          "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
-        },
-        {
-          "src": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/02-taunt-and-legend.png",
-          "caption": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
           "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
         },
         {
@@ -1328,33 +805,8 @@
           "episode": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway"
         },
         {
-          "src": "games/squirrely/demo/series/03-levels-settings-pause/screenshots/03-pause-dossier.png",
-          "caption": "Pause overlay displaying the complete six-driver behavioral dossier and menu controls.",
-          "episode": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway"
-        },
-        {
-          "src": "games/squirrely/demo/series/03-levels-settings-pause/screenshots/04-settings-custom-game.png",
-          "caption": "Settings panel with the Custom Game section expanded and Rain modifier enabled.",
-          "episode": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway"
-        },
-        {
-          "src": "games/squirrely/demo/series/03-levels-settings-pause/screenshots/05-custom-highway-live.png",
-          "caption": "Custom rainy highway running live with URL-synced custom parameters.",
-          "episode": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway"
-        },
-        {
-          "src": "games/squirrely/demo/series/04-themes-and-audio/screenshots/01-theme-new-game.png",
-          "caption": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
-        },
-        {
           "src": "games/squirrely/demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png",
           "caption": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
-        },
-        {
-          "src": "games/squirrely/demo/series/04-themes-and-audio/screenshots/03-theme-jungle-biome.png",
-          "caption": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
           "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
         }
       ],
@@ -1398,21 +850,12 @@
       "genre": "Hex Roguelite",
       "tagline": "Procedural tomb, gold & blasts",
       "video": "videos/demo_tomb.mp4",
+      "display": "games/tomb-crawler/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/tomb-crawler/demo/series/01-hex-tomb-basics/screenshots/01-title-screen.png",
-          "caption": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb.",
-          "episode": "Episode 1 — Hexagonal Tomb & Gold Sweep"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/01-hex-tomb-basics/screenshots/02-origin-chamber.png",
-          "caption": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD.",
-          "episode": "Episode 1 — Hexagonal Tomb & Gold Sweep"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/01-hex-tomb-basics/screenshots/03-gold-sweep.png",
-          "caption": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice.",
-          "episode": "Episode 1 — Hexagonal Tomb & Gold Sweep"
+          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
+          "caption": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
+          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
         },
         {
           "src": "games/tomb-crawler/demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
@@ -1420,34 +863,9 @@
           "episode": "Episode 1 — Hexagonal Tomb & Gold Sweep"
         },
         {
-          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/01-explosives-ready.png",
-          "caption": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
-          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/02-bomb-fuse.png",
-          "caption": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
-          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/03-rubble-breach.png",
-          "caption": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
-          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
-          "caption": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
-          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
-        },
-        {
           "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
           "caption": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
           "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/01-orthographic-camera.png",
-          "caption": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
-          "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
         },
         {
           "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
@@ -1455,24 +873,9 @@
           "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
         },
         {
-          "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/03-settings-panel.png",
-          "caption": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders.",
-          "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
-        },
-        {
           "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
           "caption": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls.",
           "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/05-daily-tomb.png",
-          "caption": "Shared Daily Tomb descent synced to the page URL with ?daily=1.",
-          "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/01-theme-picker-synthwave.png",
-          "caption": "ThemeCAD theme picker in Settings with Synthwave active over the live 3D caverns.",
-          "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
         },
         {
           "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png",
@@ -1520,15 +923,11 @@
       "genre": "Magic-Eye 3D",
       "tagline": "Classic arcade inside stereograms",
       "video": "games/stereo-arcade/demo/demo.mp4",
+      "display": "games/stereo-arcade/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/01-initial-stereogram.png",
-          "caption": "Initial autostereogram view hiding the 3x3 tic-tac-toe board.",
-          "episode": "Episode 1 — Magic Eye Basics & Depth Map"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/02-depth-map-empty.png",
-          "caption": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor.",
+          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
+          "caption": "Back in autostereogram view with four marks encoded in the noise field.",
           "episode": "Episode 1 — Magic Eye Basics & Depth Map"
         },
         {
@@ -1537,58 +936,13 @@
           "episode": "Episode 1 — Magic Eye Basics & Depth Map"
         },
         {
-          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
-          "caption": "Back in autostereogram view with four marks encoded in the noise field.",
-          "episode": "Episode 1 — Magic Eye Basics & Depth Map"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/05-depth-map-victory.png",
-          "caption": "X wins along the main diagonal with the victory line rendered in the depth buffer.",
-          "episode": "Episode 1 — Magic Eye Basics & Depth Map"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/01-magic-eye-basics/screenshots/06-board-reset.png",
-          "caption": "Board cleared and ready for a fresh game.",
-          "episode": "Episode 1 — Magic Eye Basics & Depth Map"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/02-solo-and-auto-modes/screenshots/01-game-menu-solo.png",
-          "caption": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
-          "episode": "Episode 2 — Solo AI & Zero-Player Fusion Trainer"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/02-solo-and-auto-modes/screenshots/02-solo-ai-depth.png",
-          "caption": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
-          "episode": "Episode 2 — Solo AI & Zero-Player Fusion Trainer"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/02-solo-and-auto-modes/screenshots/03-game-menu-auto.png",
-          "caption": "0-player Tic-Tac-Toe selected with its Move delay slider.",
-          "episode": "Episode 2 — Solo AI & Zero-Player Fusion Trainer"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/02-solo-and-auto-modes/screenshots/04-auto-play-stereogram.png",
-          "caption": "0-player auto-play running inside the live stereogram.",
-          "episode": "Episode 2 — Solo AI & Zero-Player Fusion Trainer"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/02-solo-and-auto-modes/screenshots/05-auto-play-paused.png",
-          "caption": "0-player depth view paused via Space with live tally in the status bar.",
-          "episode": "Episode 2 — Solo AI & Zero-Player Fusion Trainer"
-        },
-        {
-          "src": "games/stereo-arcade/demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
-          "caption": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths.",
-          "episode": "Episode 3 — Stereo Pong & Depth Maze"
-        },
-        {
           "src": "games/stereo-arcade/demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
           "caption": "Live Pong rally inside the autostereogram.",
           "episode": "Episode 3 — Stereo Pong & Depth Maze"
         },
         {
-          "src": "games/stereo-arcade/demo/series/03-arcade-action-modes/screenshots/03-maze-depth-initial.png",
-          "caption": "6x6 procedural Maze in depth view with start disc, X hazards, and exit ring.",
+          "src": "games/stereo-arcade/demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
+          "caption": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths.",
           "episode": "Episode 3 — Stereo Pong & Depth Maze"
         },
         {
@@ -1642,51 +996,17 @@
       "genre": "Synth Arcade",
       "tagline": "OKLab color & adaptive synth Breakout",
       "video": "games/chromatic-breakout/demo/demo.mp4",
+      "display": "games/chromatic-breakout/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/chromatic-breakout/demo/series/01-first-light/screenshots/01-title-screen.png",
-          "caption": "Title overlay with live rendered canvas and top HUD bar.",
-          "episode": "Episode 1 — First Light & Core Gameplay"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/01-first-light/screenshots/02-level-1-intro.png",
-          "caption": "Level 1: First Light intro card displaying active physics rules.",
-          "episode": "Episode 1 — First Light & Core Gameplay"
-        },
         {
           "src": "games/chromatic-breakout/demo/series/01-first-light/screenshots/03-live-rally.png",
           "caption": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
           "episode": "Episode 1 — First Light & Core Gameplay"
         },
         {
-          "src": "games/chromatic-breakout/demo/series/01-first-light/screenshots/04-paused-overlay.png",
-          "caption": "Paused overlay showing current level, score, and high score.",
-          "episode": "Episode 1 — First Light & Core Gameplay"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/02-chromatic-spectrum/screenshots/01-spectrum-menu.png",
-          "caption": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
-          "episode": "Episode 2 — ThemeCAD Perceptual Color Graph"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/02-chromatic-spectrum/screenshots/02-matcha-locked.png",
-          "caption": "Locked Matcha light theme preserving crisp contrast across the arena.",
-          "episode": "Episode 2 — ThemeCAD Perceptual Color Graph"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/02-chromatic-spectrum/screenshots/03-high-contrast.png",
-          "caption": "High Contrast accessibility preset locked in the Spectrum menu.",
-          "episode": "Episode 2 — ThemeCAD Perceptual Color Graph"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
-          "caption": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
-          "episode": "Episode 2 — ThemeCAD Perceptual Color Graph"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/03-physics-and-portals/screenshots/01-level-2-wrap-horizon.png",
-          "caption": "Level 2: Wrap Horizon with active toroidal side portals.",
-          "episode": "Episode 3 — Gravity Fields & Wrap Portals"
+          "src": "games/chromatic-breakout/demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
+          "caption": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
+          "episode": "Episode 4 — Advancing Formations & Powerups"
         },
         {
           "src": "games/chromatic-breakout/demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
@@ -1699,29 +1019,14 @@
           "episode": "Episode 3 — Gravity Fields & Wrap Portals"
         },
         {
-          "src": "games/chromatic-breakout/demo/series/04-invaders-and-powerups/screenshots/01-level-4-invader-march.png",
-          "caption": "Level 4: March of Prisms with stepping invader formation and Nova chain blast.",
-          "episode": "Episode 4 — Advancing Formations & Powerups"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
-          "caption": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
-          "episode": "Episode 4 — Advancing Formations & Powerups"
+          "src": "games/chromatic-breakout/demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
+          "caption": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
+          "episode": "Episode 2 — ThemeCAD Perceptual Color Graph"
         },
         {
           "src": "games/chromatic-breakout/demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png",
           "caption": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm.",
           "episode": "Episode 4 — Advancing Formations & Powerups"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/05-adaptive-audio-and-docs/screenshots/01-tartlet-synth-drawer.png",
-          "caption": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
-          "episode": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs"
-        },
-        {
-          "src": "games/chromatic-breakout/demo/series/05-adaptive-audio-and-docs/screenshots/02-architecture-docs.png",
-          "caption": "Interactive ThemeCAD & Tartlet architecture documentation page.",
-          "episode": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs"
         }
       ],
       "episodes": [
@@ -1772,40 +1077,16 @@
       "genre": "Rhythm Runner",
       "tagline": "One-button portal rhythm platformer",
       "video": "games/chromatic-dash/demo/demo.mp4",
+      "display": "games/chromatic-dash/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/01-01-title-screen.png",
-          "caption": "Chromatic Dash title overlay showing the 6-level selector, HUD stats, and live canvas backdrop.",
-          "episode": "Episode 1 — One-Button Rhythm Platforming"
-        },
         {
           "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
           "caption": "Cube mode racing through Stereo Prism, leaping over spikes onto beveled platforms.",
           "episode": "Episode 1 — One-Button Rhythm Platforming"
         },
         {
-          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png",
-          "caption": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
-          "episode": "Episode 1 — One-Button Rhythm Platforming"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/04-04-crash-and-respawn.png",
-          "caption": "Instant respawn after a spike collision, incrementing the Attempt counter.",
-          "episode": "Episode 1 — One-Button Rhythm Platforming"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/05-05-pause-overlay.png",
-          "caption": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
-          "episode": "Episode 1 — One-Button Rhythm Platforming"
-        },
-        {
           "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
           "caption": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal.",
-          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
-          "caption": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
           "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
         },
         {
@@ -1819,39 +1100,14 @@
           "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
         },
         {
-          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/01-01-six-levels.png",
-          "caption": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
-          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
+          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
+          "caption": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
+          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
         },
         {
-          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/02-02-practice-enabled.png",
-          "caption": "Level 5 (Polychrome Core) selected with Practice Mode enabled and synced to the page URL.",
-          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/03-03-checkpoint-placed.png",
-          "caption": "Manual Practice Mode checkpoint placed mid-run in Polychrome Core with Z.",
-          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/04-04-checkpoint-respawn.png",
-          "caption": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
-          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/05-05-level-complete.png",
-          "caption": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
-          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/01-01-theme-quest-log.png",
-          "caption": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/02-02-theme-jungle-biome.png",
-          "caption": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
+          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png",
+          "caption": "Yellow jump pad vaulting the Cube over a three-spike pit with live progress and best-run tracking.",
+          "episode": "Episode 1 — One-Button Rhythm Platforming"
         }
       ],
       "episodes": [
@@ -1894,26 +1150,12 @@
       "genre": "Synth Puzzle",
       "tagline": "Cylindrical wrap & cascade Tetris",
       "video": "games/chromatic-tetris/demo/demo.mp4",
+      "display": "games/chromatic-tetris/catalog-display.js",
       "screenshots": [
         {
-          "src": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/01-title-screen.png",
-          "caption": "Title overlay with Start Stage selector, live canvas well, and top HUD.",
-          "episode": "Episode 1 — First Light & Core Controls"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/02-stage-1-intro.png",
-          "caption": "Stage 1: First Light intro card showing active gravity, wall, and threat rules.",
-          "episode": "Episode 1 — First Light & Core Controls"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/03-hold-and-controls.png",
-          "caption": "Active Stage 1 playfield with T-piece in the Hold slot, Next 4 queue, and ghost landing preview.",
-          "episode": "Episode 1 — First Light & Core Controls"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/04-line-clear-scoring.png",
-          "caption": "Post-clear Stage 1 board with updated Score, Lines counter, and shifted OKLab spectrum.",
-          "episode": "Episode 1 — First Light & Core Controls"
+          "src": "games/chromatic-tetris/demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
+          "caption": "Stage 3: Chromatic Cascade after clearing a row and triggering an automatic cascade chain clear.",
+          "episode": "Episode 2 — Wrap Walls, Cascade Gravity & Prism Cells"
         },
         {
           "src": "games/chromatic-tetris/demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png",
@@ -1921,19 +1163,9 @@
           "episode": "Episode 2 — Wrap Walls, Cascade Gravity & Prism Cells"
         },
         {
-          "src": "games/chromatic-tetris/demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
-          "caption": "Stage 3: Chromatic Cascade after clearing a row and triggering an automatic cascade chain clear.",
-          "episode": "Episode 2 — Wrap Walls, Cascade Gravity & Prism Cells"
-        },
-        {
           "src": "games/chromatic-tetris/demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.png",
           "caption": "Prism cell line clear triggering a chromatic leap across the OKLab spectrum and synth voice rotation.",
           "episode": "Episode 2 — Wrap Walls, Cascade Gravity & Prism Cells"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/screenshots/01-stage-selector.png",
-          "caption": "Start Stage picker set to Stage 4: Rising Tide with URL query persistence (?stage=4).",
-          "episode": "Episode 3 — Campaign Stages, Rising Garbage & Pause"
         },
         {
           "src": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.png",
@@ -1946,28 +1178,8 @@
           "episode": "Episode 3 — Campaign Stages, Rising Garbage & Pause"
         },
         {
-          "src": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/screenshots/04-paused-overlay.png",
-          "caption": "Paused overlay displaying current Stage, Score, Lines, and High Score with Resume button.",
-          "episode": "Episode 3 — Campaign Stages, Rising Garbage & Pause"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/screenshots/01-spectrum-picker-open.png",
-          "caption": "Spectrum dropdown showing all 11 ThemeCAD OKLab palettes and Lock Theme toggle enabled.",
-          "episode": "Episode 4 — ThemeCAD Spectrums & Tartlet Synth"
-        },
-        {
           "src": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.png",
           "caption": "Chromatic Tetris transformed into the high-contrast daylight Quest Log ThemeCAD palette.",
-          "episode": "Episode 4 — ThemeCAD Spectrums & Tartlet Synth"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/screenshots/03-tartlet-synth-drawer.png",
-          "caption": "Live Tartlet Adaptive Soundtrack drawer beneath the active Chromatic Tetris well.",
-          "episode": "Episode 4 — ThemeCAD Spectrums & Tartlet Synth"
-        },
-        {
-          "src": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/screenshots/04-architecture-docs.png",
-          "caption": "Interactive ThemeCAD & Tartlet architecture documentation page previewed in Hydro Zone.",
           "episode": "Episode 4 — ThemeCAD Spectrums & Tartlet Synth"
         }
       ],
@@ -2011,31 +1223,12 @@
       "genre": "3D Artillery",
       "tagline": "Destructible voxel fortress physics",
       "video": "games/angry-cannons/demo/demo.mp4",
+      "display": "games/angry-cannons/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/01-opening.png",
-          "caption": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress.",
-          "episode": "Episode 1 — Cannon Basics & Structural Collapse"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png",
-          "caption": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
-          "episode": "Episode 1 — Cannon Basics & Structural Collapse"
-        },
         {
           "src": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/03-first-impact.png",
           "caption": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball.",
           "episode": "Episode 1 — Cannon Basics & Structural Collapse"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/04-range-cleared.png",
-          "caption": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time.",
-          "episode": "Episode 1 — Cannon Basics & Structural Collapse"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/02-cartoon-ordnance/screenshots/01-timber-trestle.png",
-          "caption": "Level 4 — Timber Trestle with a multi-span wooden bridge and four bullseye targets.",
-          "episode": "Episode 2 — Cartoon Ordnance & Mid-Air Specials"
         },
         {
           "src": "games/angry-cannons/demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
@@ -2048,16 +1241,6 @@
           "episode": "Episode 2 — Cartoon Ordnance & Mid-Air Specials"
         },
         {
-          "src": "games/angry-cannons/demo/series/02-cartoon-ordnance/screenshots/04-bunker-drill.png",
-          "caption": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell.",
-          "episode": "Episode 2 — Cartoon Ordnance & Mid-Air Specials"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/03-campaign-and-physics/screenshots/01-sand-berm-blast.png",
-          "caption": "Level 3 — Sand Berm Bastion after a Powder Keg craters the granular sand barrier.",
-          "episode": "Episode 3 — Campaign Archetypes & Material Physics"
-        },
-        {
           "src": "games/angry-cannons/demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
           "caption": "Level 5 — Twin Concrete Stacks with live stress visualization showing detached slabs toppling.",
           "episode": "Episode 3 — Campaign Archetypes & Material Physics"
@@ -2068,29 +1251,9 @@
           "episode": "Episode 3 — Campaign Archetypes & Material Physics"
         },
         {
-          "src": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/01-worldbuilder-paint.png",
-          "caption": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
-          "episode": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/02-worldbuilder-generate.png",
-          "caption": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
-          "episode": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/03-worldbuilder-share.png",
-          "caption": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
-          "episode": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/04-themecad-palettes.png",
-          "caption": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
-          "episode": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio"
-        },
-        {
-          "src": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/05-tartlet-synth-drawer.png",
-          "caption": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
-          "episode": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio"
+          "src": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png",
+          "caption": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
+          "episode": "Episode 1 — Cannon Basics & Structural Collapse"
         }
       ],
       "episodes": [
@@ -2133,51 +1296,17 @@
       "genre": "Space Physics",
       "tagline": "Self-gravitating voxel asteroids",
       "video": "games/labrek-space-mining/demo/demo.mp4",
+      "display": "games/labrek-space-mining/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/01-01-rubble-default.png",
-          "caption": "Default labrek-1 rubble pile with live Inspector and Survey panels.",
-          "episode": "Episode 1 — Asteroid Generation & Survey"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/02-02-orbit-inspect.png",
-          "caption": "Orbited 3D view showing tumbling voxels and live Survey breakdown.",
-          "episode": "Episode 1 — Asteroid Generation & Survey"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/03-03-monolith-generated.png",
-          "caption": "Thirty-meter solid monolith generated from seed ceres-9.",
-          "episode": "Episode 1 — Asteroid Generation & Survey"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
-          "caption": "Two-lobed contact binary asteroid orbiting in microgravity.",
-          "episode": "Episode 1 — Asteroid Generation & Survey"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/01-01-rubble-ready.png",
-          "caption": "Intact rubble pile before mounting the bare 50 kN engine.",
-          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
-        },
         {
           "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
           "caption": "Bare 50 kN engine firing into the rubble pile and logging fracture events.",
           "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
         },
         {
-          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/03-03-spin-up-breakup.png",
-          "caption": "After cutting thrust and spinning up by ×1.25 per click.",
-          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
-          "caption": "Solid monolith sustaining the 50 kN burn intact under live stress coloring.",
-          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/01-01-boulder-throw.png",
-          "caption": "Silicate boulder projectile thrown at ×10 time warp.",
-          "episode": "Episode 3 — Impacts, Dust & Diagnostic Overlays"
+          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
+          "caption": "Two-lobed contact binary asteroid orbiting in microgravity.",
+          "episode": "Episode 1 — Asteroid Generation & Survey"
         },
         {
           "src": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
@@ -2190,28 +1319,13 @@
           "episode": "Episode 3 — Impacts, Dust & Diagnostic Overlays"
         },
         {
-          "src": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/04-04-paused-material-view.png",
-          "caption": "Returned to material view (1) at ×1 warp and paused with Space.",
-          "episode": "Episode 3 — Impacts, Dust & Diagnostic Overlays"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/01-01-stratified-body.png",
-          "caption": "Stratified asteroid body at realistic 1× microgravity.",
-          "episode": "Episode 4 — Gravity, Asteroid Classes & Themes"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/02-02-cometary-high-g.png",
-          "caption": "Cometary asteroid at 100× gravity with active dust burst and unphysical gravity warning.",
-          "episode": "Episode 4 — Gravity, Asteroid Classes & Themes"
+          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
+          "caption": "Solid monolith sustaining the 50 kN burn intact under live stress coloring.",
+          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
         },
         {
           "src": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png",
           "caption": "Contact binary rendered with the Synthwave ThemeCAD palette.",
-          "episode": "Episode 4 — Gravity, Asteroid Classes & Themes"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/04-04-theme-newgame.png",
-          "caption": "Same contact binary scene restyled live with the light New Game palette.",
           "episode": "Episode 4 — Gravity, Asteroid Classes & Themes"
         }
       ],
@@ -2255,45 +1369,26 @@
       "genre": "Speed Strategy",
       "tagline": "16 parallel boards vs minimax AI",
       "video": "games/tic-tac-mole/demo/demo.mp4",
+      "display": "games/tic-tac-mole/catalog-display.js",
       "screenshots": [
-        {
-          "src": "games/tic-tac-mole/demo/series/01-core-gameplay/screenshots/01-title-screen.png",
-          "caption": "Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid.",
-          "episode": "Episode 1 — First Whack & Core Gameplay"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/01-core-gameplay/screenshots/02-opening-mole.png",
-          "caption": "Nine parallel boards initialized with automatic opening X marks and the first active AI mole.",
-          "episode": "Episode 1 — First Whack & Core Gameplay"
-        },
         {
           "src": "games/tic-tac-mole/demo/series/01-core-gameplay/screenshots/03-live-streak.png",
           "caption": "Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD.",
           "episode": "Episode 1 — First Whack & Core Gameplay"
         },
         {
-          "src": "games/tic-tac-mole/demo/series/01-core-gameplay/screenshots/04-paused-overlay.png",
-          "caption": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen.",
-          "episode": "Episode 1 — First Whack & Core Gameplay"
+          "src": "games/tic-tac-mole/demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
+          "caption": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
+          "episode": "Episode 3 — Parallel Grids & Opponent Glyphs"
         },
         {
-          "src": "games/tic-tac-mole/demo/series/02-speed-clock-and-minimax/screenshots/01-clock-config.png",
-          "caption": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live.",
-          "episode": "Episode 2 — Speed Clock & Minimax Pressure"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/02-speed-clock-and-minimax/screenshots/02-timeout-auto.png",
-          "caption": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback.",
-          "episode": "Episode 2 — Speed Clock & Minimax Pressure"
+          "src": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
+          "caption": "Active match in Hardcore Mode with chromatic drift reacting to consecutive optimal replies.",
+          "episode": "Episode 4 — Chromatic Spectrum & Tartlet Synth"
         },
         {
           "src": "games/tic-tac-mole/demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
           "caption": "A blundered board breached by the perfect minimax AI with winning strike line highlighted.",
-          "episode": "Episode 2 — Speed Clock & Minimax Pressure"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/02-speed-clock-and-minimax/screenshots/04-perfect-hold.png",
-          "caption": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy.",
           "episode": "Episode 2 — Speed Clock & Minimax Pressure"
         },
         {
@@ -2302,33 +1397,8 @@
           "episode": "Episode 3 — Parallel Grids & Opponent Glyphs"
         },
         {
-          "src": "games/tic-tac-mole/demo/series/03-grids-and-glyphs/screenshots/02-grid-16-config.png",
-          "caption": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
-          "episode": "Episode 3 — Parallel Grids & Opponent Glyphs"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
-          "caption": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
-          "episode": "Episode 3 — Parallel Grids & Opponent Glyphs"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/01-spectrum-synthwave.png",
-          "caption": "Spectrum picker open displaying all 11 ThemeCAD palettes with Synthwave active.",
-          "episode": "Episode 4 — Chromatic Spectrum & Tartlet Synth"
-        },
-        {
           "src": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png",
           "caption": "Light-mode Quest Log palette selected with Lock Theme enabled to pause chromatic drift.",
-          "episode": "Episode 4 — Chromatic Spectrum & Tartlet Synth"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
-          "caption": "Active match in Hardcore Mode with chromatic drift reacting to consecutive optimal replies.",
-          "episode": "Episode 4 — Chromatic Spectrum & Tartlet Synth"
-        },
-        {
-          "src": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/04-tartlet-synth-drawer.png",
-          "caption": "Tartlet Adaptive Soundtrack drawer expanded below the playfield with live pattern source loaded.",
           "episode": "Episode 4 — Chromatic Spectrum & Tartlet Synth"
         }
       ],
