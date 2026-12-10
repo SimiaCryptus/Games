@@ -51,14 +51,15 @@ Work through every failing rule in order:
 5. On setting change: write back via `history.replaceState` (or `pushState` for major mode/preset switches + `popstate` listener), **omitting default values** and **preserving unrelated params** (especially `?theme=`, `?mute=`, `?sound=`).
 6. Verify: change two settings, reload the page (or copy the URL via `<cognotik-game-bar>`'s Share button), and confirm the exact configuration restores.
 
-### 2. Accurate `entry.json` & Player-Facing `README.md` (`entry-json`, `readme-standard`)
+### 2. Game Names, Accurate `entry.json` & Player-Facing `README.md` (`entry-json`, `readme-standard`)
 
-1. Ensure `games/<game>/entry.json` exists with valid `id`, `title`, `category: "game"`, `href`, `readme: "README.md"`, `icon`, `launchLabel`, and a crisp 1–2 sentence `pitch` (60–240 chars, plain text, accurate to the game's actual mechanics).
-2. Rewrite or update `games/<game>/README.md` following [`references/readme-template.md`](./references/readme-template.md):
+1. **Plain, arcade-first game name:** Use a short, inviting name without math/CS qualifiers (e.g., `"Wordsearch"` instead of `"Predictive Markov Wordsearch"`). Keep `entry.json` `title`, `README.md` `# <Title>`, and `index.html` `<title>` identical.
+2. **Jargon-free `entry.json`:** Ensure `games/<game>/entry.json` exists with valid `id`, `title`, `category: "game"`, `href`, `readme: "README.md"`, `icon`, `launchLabel`, and a crisp 1–2 sentence `pitch` (60–240 chars, plain text). Assume zero prior math, CS, or niche-game knowledge — no terms like `Markov`, `OKLab`, `Tartlet`, `Web Worker`, `minimax`, `DSP`, `classifier`, `client-side`, `no build step`, `cellular automaton`, `tessellation`, `autostereogram`, `procedural`, `voxel`, `lattice`, or `base 16` in `title` or `pitch`.
+3. **Player-facing `README.md` + GitHub invitation:** Rewrite or update `games/<game>/README.md` following [`references/readme-template.md`](./references/readme-template.md):
    - Plain `# <Title>` matching `entry.json`'s `title` (no images or emoji in the H1).
-   - Warm, plain-spoken, player-facing tone (not a developer build guide).
-   - 60–180 lines with `## What is this?`, `## The idea in brief` (or `## A little background`), `## Why it's interesting`, `## Who might enjoy this`, and `## Playing a game` (or `## Controls`).
-3. If `entry.json` was added or changed, rebuild `manifest.json` from repo root with `npm run manifest:build`.
+   - Warm, plain-spoken tone assuming zero prior background (move developer/build notes to `docs/`).
+   - 60–180 lines with `## What is this?`, `## The idea in brief` (or `## A little background`), `## Why it's interesting`, `## Who might enjoy this`, `## Playing a game` (or `## Controls`), and a closing `## Have an idea? Make it real on GitHub` section linking directly to the game's `https://github.com/...` repository inviting feedback, ideas, and contributions.
+4. If `entry.json` was added or changed, rebuild `manifest.json` from repo root with `npm run manifest:build`.
 
 ### 3. Shared Menubar Injection & Top-Left Clearance (`game-bar`, `menubar-clearance`)
 

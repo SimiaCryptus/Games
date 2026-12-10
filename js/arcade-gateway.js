@@ -84,6 +84,7 @@ function cacheDom() {
   dom.hudCard = $('#playDeck');
   dom.hudLogo = $('#deckLogo');
   dom.hudGenre = $('#deckGenre');
+  dom.hudExternal = $('#deckExternal');
   dom.hudCounter = $('#deckCounter');
   dom.hudTitle = $('#deckTitle');
   dom.hudPitch = $('#deckPitch');
@@ -154,6 +155,26 @@ async function shareUrl(title, text, url) {
   }
 }
 
+function getLaunchHref(game) {
+  if (!game || !game.href) return '#';
+  if (!game.external) return game.href;
+  const settings = window.CognotikSettings;
+  if (settings && typeof settings.decorateExternalHref === 'function') {
+    return settings.decorateExternalHref(game.href);
+  }
+  return game.href;
+}
+
+function launchGame(game) {
+  if (!game || !game.href) return;
+  const href = getLaunchHref(game);
+  if (game.external) {
+    window.open(href, '_blank', 'noopener,noreferrer');
+  } else {
+    window.location.href = href;
+  }
+}
+
 /* ── Merge manifest.json + media-index.json ── */
 async function loadCatalog() {
   const [manifestRes, mediaRes] = await Promise.all([
@@ -190,6 +211,7 @@ async function loadCatalog() {
       color: extra.color || fallbackColors[i % fallbackColors.length],
       launchLabel: raw.launchLabel || `Play ${raw.title || raw.id}`,
       href,
+      external: isExternal(href),
       thumbnail,
       video,
       readme,
@@ -242,13 +264,24 @@ function updateHUD(game, index, total) {
     dom.hudLogo.alt = `${game.title} logo`;
   }
   if (dom.hudGenre) dom.hudGenre.textContent = game.genre;
+  if (dom.hudExternal) dom.hudExternal.hidden = !game.external;
   if (dom.hudCounter) dom.hudCounter.textContent = `${index + 1} / ${total}`;
   if (dom.hudTitle) dom.hudTitle.textContent = game.title;
   if (dom.hudPitch) dom.hudPitch.textContent = game.pitch;
 
   if (dom.hudPlay) {
-    dom.hudPlay.href = game.href;
-    dom.hudPlay.setAttribute('aria-label', game.launchLabel);
+    dom.hudPlay.href = getLaunchHref(game);
+    if (game.external) {
+      dom.hudPlay.target = '_blank';
+      dom.hudPlay.rel = 'noopener noreferrer';
+      dom.hudPlay.innerHTML = '<span aria-hidden="true">↗</span><span>OPEN EXTERNAL</span>';
+      dom.hudPlay.setAttribute('aria-label', `${game.launchLabel} (external site, separate PWA)`);
+    } else {
+      dom.hudPlay.removeAttribute('target');
+      dom.hudPlay.removeAttribute('rel');
+      dom.hudPlay.innerHTML = '<span aria-hidden="true">▶</span><span>PLAY NOW</span>';
+      dom.hudPlay.setAttribute('aria-label', game.launchLabel);
+    }
   }
 
   if (dom.hudShots) {
@@ -293,16 +326,17 @@ function renderFilmstrip(games) {
       (g, i) => `
       <button
         type="button"
-        class="film-item${CURRENT_GAME?.id === g.id ? ' is-active' : ''}"
+        class="film-item${CURRENT_GAME?.id === g.id ? ' is-active' : ''}${g.external ? ' is-external' : ''}"
         data-game-id="${escapeHtml(g.id)}"
         data-index="${i}"
+        ${g.external ? 'data-external="true"' : ''}
         style="--item-accent:${escapeHtml(g.color)}"
-        title="${escapeHtml(g.title)} — ${escapeHtml(g.genre)}"
-        aria-label="${escapeHtml(g.title)}"
+        title="${escapeHtml(g.title)} — ${escapeHtml(g.genre)}${g.external ? ' (External site · Separate PWA)' : ''}"
+        aria-label="${escapeHtml(g.title)}${g.external ? ' (external site)' : ''}"
       >
         <img src="${escapeHtml(g.thumbnail)}" alt="" loading="lazy" decoding="async" />
         <span class="film-label">${escapeHtml(g.title)}</span>
-        ${g.video ? '<span class="film-dot" title="Has gameplay video"></span>' : ''}
+        ${g.external ? '<span class="film-ext-badge" title="External site · Separate PWA" aria-hidden="true">↗</span>' : g.video ? '<span class="film-dot" title="Has gameplay video"></span>' : ''}
       </button>`
     )
     .join('');
@@ -439,24 +473,29 @@ function renderLibraryGrid() {
     .map((g) => {
       const bgShot = g.screenshots[0]?.src || '';
       const badges = [];
+      if (g.external) badges.push('<span class="lib-card-badge-ext">External · PWA ↗</span>');
       if (g.video) badges.push('<span>▶ Video</span>');
       if (g.episodes.length) badges.push(`<span>🎞 ${g.episodes.length} Ep</span>`);
       else if (g.screenshots.length) badges.push(`<span>📷 ${g.screenshots.length}</span>`);
+      const launchHref = getLaunchHref(g);
+      const extAttrs = g.external
+        ? ' target="_blank" rel="noopener noreferrer" title="Opens external site (separate PWA) in a new tab"'
+        : '';
 
       return `
-        <article class="lib-card" style="--card-accent:${escapeHtml(g.color)}" data-game-id="${escapeHtml(g.id)}">
+        <article class="lib-card${g.external ? ' is-external' : ''}" style="--card-accent:${escapeHtml(g.color)}" data-game-id="${escapeHtml(g.id)}"${g.external ? ' data-external="true"' : ''}>
           <div class="lib-card-media">
             ${bgShot ? `<img class="lib-card-bg" src="${escapeHtml(bgShot)}" alt="" loading="lazy" />` : ''}
             <img class="lib-card-logo" src="${escapeHtml(g.thumbnail)}" alt="${escapeHtml(g.title)}" loading="lazy" />
             <div class="lib-card-badges">${badges.join('')}</div>
           </div>
           <div class="lib-card-body">
-            <div class="lib-card-meta">${escapeHtml(g.genre)}</div>
+            <div class="lib-card-meta">${escapeHtml(g.genre)}${g.external ? ' · External Site' : ''}</div>
             <h3 class="lib-card-title">${escapeHtml(g.title)}</h3>
             <p class="lib-card-pitch">${escapeHtml(g.pitch)}</p>
           </div>
           <div class="lib-card-actions">
-            <a class="lib-btn-play" href="${escapeHtml(g.href)}">▶ Play</a>
+            <a class="lib-btn-play" href="${escapeHtml(launchHref)}"${extAttrs}>${g.external ? '↗ Open External' : '▶ Play'}</a>
             <button type="button" class="lib-btn-focus" data-action="focus">3D View</button>
             <button type="button" class="lib-btn-info" data-action="showcase">Media &amp; Docs</button>
           </div>
@@ -507,8 +546,17 @@ function openShowcaseModal(game, initialTab = 'auto', startShotIdx = 0) {
   dom.modalLogo.src = game.thumbnail || 'icon.png';
   dom.modalLogo.alt = game.title;
   dom.modalTitle.textContent = game.title;
-  dom.modalGenre.textContent = `${game.genre}${game.tagline ? ` · ${game.tagline}` : ''}`;
-  dom.modalPlay.href = game.href;
+  dom.modalGenre.textContent = `${game.genre}${game.tagline ? ` · ${game.tagline}` : ''}${game.external ? ' · External Site (Separate PWA)' : ''}`;
+  dom.modalPlay.href = getLaunchHref(game);
+  if (game.external) {
+    dom.modalPlay.target = '_blank';
+    dom.modalPlay.rel = 'noopener noreferrer';
+    dom.modalPlay.textContent = '↗ Open External';
+  } else {
+    dom.modalPlay.removeAttribute('target');
+    dom.modalPlay.removeAttribute('rel');
+    dom.modalPlay.textContent = '▶ Play';
+  }
 
   if (dom.modalRepo) {
     if (game.repoUrl) {
@@ -725,7 +773,7 @@ function bindKeyboard() {
       if (CURRENT_GAME && !dom.drawer?.classList.contains('is-open')) {
         e.preventDefault();
         stage?.playLaunchSfx?.();
-        window.location.href = CURRENT_GAME.href;
+        launchGame(CURRENT_GAME);
       }
     } else if (e.key === 'i' || e.key === 'I') {
       if (CURRENT_GAME) openShowcaseModal(CURRENT_GAME, 'auto');
@@ -746,9 +794,12 @@ function triggerRandomSpin() {
     hideGestureHint();
     const landed = stage.spinRandom();
     if (landed) showToast(`Spinning the arcade…`);
-  } else if (ALL_GAMES.length) {
-    const pick = ALL_GAMES[Math.floor(Math.random() * ALL_GAMES.length)];
-    window.location.href = pick.href;
+  } else {
+    const internal = ALL_GAMES.filter((g) => !g.external);
+    if (internal.length) {
+      const pick = internal[Math.floor(Math.random() * internal.length)];
+      window.location.href = pick.href;
+    }
   }
 }
 
@@ -778,7 +829,7 @@ async function boot() {
       updateHUD(game, idx, total);
     },
     onSelectFocused(game) {
-      if (game) window.location.href = game.href;
+      if (game) launchGame(game);
     },
     onSatelliteClick(gameId, shotIndex) {
       const g = ALL_GAMES.find((x) => x.id === gameId);

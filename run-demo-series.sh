@@ -38,7 +38,8 @@ fi
 mapfile -d '' PACKAGES < <(
   find "$ROOT" \
     \( -name node_modules -o -name .git \) -prune \
-    -o -type f -path '*/e2e/package.json' -print0 \
+    -o -type f -path '*/e2e/package.json' -exec grep -l '"demo:series"' {} + \
+  | tr '\n' '\0' \
   | sort -z
 )
 

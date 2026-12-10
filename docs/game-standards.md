@@ -45,31 +45,56 @@ Every game with configurable settings (difficulty, mode, board dimensions, rules
 
 ---
 
-## 3. Standard 2 — Accurate Descriptions & Consistent READMEs
+## 3. Standard 2 — Game Names, Accurate Descriptions & Player-Facing READMEs
 
-Descriptions and READMEs are **player-facing** (not developer setup guides). They are rendered directly in the hub browse modal (`index.html`), the `<cognotik-game-bar>` game switcher drawer, and generated SEO companion pages (`scripts/generate-seo-pages.cjs`).
+Game titles, descriptions, and READMEs are **arcade-first and player-facing** (not academic abstracts or developer setup guides). They are rendered directly on the hub browse cards (`index.html`), in the `<cognotik-game-bar>` game switcher drawer, and on generated SEO companion pages (`scripts/generate-seo-pages.cjs`).
+
+### Game Naming Rules (`title` in `entry.json`, `README.md` H1, `<title>`)
+
+- **Short, inviting, and plain:** Pick a name that sounds like a game on an arcade shelf — typically 1–3 words, memorable, and easy to say aloud.
+- **Drop math/CS qualifiers:** Titles that made sense in a math lab often feel intimidating in an arcade. Rename technical titles to plain game names (e.g., `"Predictive Markov Wordsearch"` → **`"Wordsearch"`**).
+- **Consistent everywhere:** `entry.json`'s `title`, the `README.md` top `# <Title>` heading, and `<title>` in `index.html` must agree.
+
+### Zero Assumed Prior Knowledge (`pitch` & `README.md`)
+
+Write for a curious everyday player who has never studied computer science, higher math, audio engineering, or obscure tabletop games.
+
+- **Lead with what the player sees and does:** Describe the tactile experience first ("slide tiles", "dig through stone blocks", "hum to jump"), not the algorithm underneath.
+- **Keep `pitch` completely jargon-free:** Never put internal libraries, rendering terms, math jargon, or developer facts in `entry.json`'s `pitch`. Replace technical terms with everyday language:
+  - `Markov model` → _"letter patterns that form convincing fake word fragments"_
+  - `OKLab color graphs` / `Tartlet synth` → _"colors and music that react live to your play"_
+  - `Web Worker AI` / `minimax AI` → _"a sharp computer opponent"_ / _"an unbeatable computer opponent"_
+  - `audio-DSP feature extraction` / `classifier` → _"turns your voice into game controls right in your browser"_
+  - `autostereogram` → _"Magic Eye–style hidden-3D illusions"_
+  - `tessellations` / `3D lattice` → _"tiled boards"_ / _"multi-layer 3D board"_
+  - `cellular automaton` → _"living pixel patterns that follow simple rules"_
+  - `voxel` → _"3D block"_ (or explain it naturally in context)
+  - `no build step, no dependencies` → _"no installs, no accounts — just open and play"_
+- **Never assume familiarity with classic or niche games:** Even when referencing well-known games (Minesweeper, Tetris, Checkers, 2048) or niche ones (Hex, Boggle, Lemmings), briefly state the core goal in plain words so a complete newcomer immediately understands.
+- **Introduce deeper ideas gently:** If a game grows out of a cool math or design idea, explain it in `## The idea in brief` using everyday analogies _after_ the player already knows how the game feels to play.
 
 ### `entry.json` Metadata Contract
 
 Every game under `games/<game>/` must have an `entry.json` sidecar conforming to `scripts/manifest_schema.ts`:
 
 - Required fields: `id`, `title`, `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"README.md"` or `"INTRO.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
-- **`pitch` style:** 1–2 crisp sentences (60–240 characters), plain text (avoid inline HTML unless linking a sister subdomain), accurately describing what the player actually does and what makes the game distinctive. No filler ("This is a fun game where..."), no stale features.
+- **`pitch` style:** 1–2 crisp, plain-English sentences (60–240 characters), plain text (avoid inline HTML unless linking a sister subdomain), zero jargon, accurately describing what the player actually does and what makes the game fun. No filler ("This is a fun game where..."), no stale features.
 
-### `README.md` Structure & Tone
+### `README.md` Structure, Tone & GitHub Community Invitation
 
-Reference exemplars: [`games/mineminer/README.md`](../games/mineminer/README.md), [`games/bridges/README.md`](../games/bridges/README.md), [`games/wordsearch/README.md`](../games/wordsearch/README.md).
+Reference exemplars: [`games/mineminer/README.md`](../games/mineminer/README.md), [`games/bridges/README.md`](../games/bridges/README.md).
 
-- **Tone:** Warm, direct, curious, and plain-spoken. Explain the core mechanic and why it feels interesting without jargon walls or developer build instructions.
-- **Length:** Target **60–180 lines** (never a 20-line bullet stub, and avoid 500-line academic design docs in the primary `README.md` — move deep technical specs to `docs/`).
+- **Tone:** Warm, curious, inviting, and plain-spoken. Write as if introducing a friend to a favorite table game — never assume background knowledge and never turn the primary `README.md` into a developer build guide (move technical architecture or build notes to `docs/`).
+- **Length:** Target **60–180 lines**.
 - **Heading consistency:** The top `# <Title>` heading **must match** `entry.json`'s `title` (plain text, no image tags or emoji prefixes in the H1).
 - **Required sections (in order):**
   1. `# <Game Title>` followed by a single bold one-line hook (`**...**`).
-  2. `## What is this?` — 1–3 short paragraphs explaining what you see, what you do, and how a round plays.
-  3. `## The idea in brief` _(or `## A little background`)_ — the mathematical, mechanical, or design twist behind the game.
-  4. `## Why it's interesting` — 3–5 bullet points (`- **Bold lead-in.** Explanation.`) highlighting genuine gameplay/design hooks.
+  2. `## What is this?` — 1–3 short, jargon-free paragraphs explaining what you see, what you do, and how a round plays, assuming zero prior knowledge.
+  3. `## The idea in brief` _(or `## A little background`)_ — the cool twist behind the game, explained in everyday language.
+  4. `## Why it's interesting` — 3–5 bullet points (`- **Bold lead-in.** Explanation.`) highlighting genuine gameplay hooks.
   5. `## Who might enjoy this` — 3–4 bullet points describing the kinds of players who will click with it.
-  6. `## Playing a game` _(or `## Controls`)_ — brief, accurate controls, modes, and linkable-URL / zero-install note.
+  6. `## Playing a game` _(or `## Controls`)_ — clear controls, modes, and a brief note that settings live in the URL so any setup can be shared.
+  7. `## Have an idea? Make it real on GitHub` _(or `## Feedback & Ideas on GitHub`)_ — a warm closing invitation linking directly to the game's GitHub repository (`https://github.com/...`), welcoming players to report bugs, share feedback, pitch new twists or modes, or fork the code and build their own version. Make it clear that non-coders with ideas are just as welcome as contributors opening pull requests.
 
 ---
 

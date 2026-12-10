@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cognotik Multiplayer — Admin</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --border: #2a3142;
+      --text: #e6eaf2;
+      --muted: #8b95a8;
+      --accent: #7c5cff;
+      --danger: #e55353;
+      --ok: #3fb950;
+      --warn: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    h1 { font-size: 1.25rem; margin: 0; }
+    h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.875rem;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+    button.warn { border-color: var(--warn); color: var(--warn); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .card .label { font-size: 0.75rem; color: var(--muted); }
+    .card .value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85em; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: rgba(63, 185, 80, 0.15); color: var(--ok); }
+    .badge.warn { background: rgba(210, 153, 34, 0.18); color: var(--warn); }
+    #status { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Cognotik Multiplayer Admin</h1>
+      <div id="status">Loading...</div>
+    </div>
+    <div class="controls">
+      <input id="nodeTag" placeholder="Target node tag (optional)" size="20" />
+      <button id="refreshBtn">Refresh</button>
+      <button id="drainBtn" class="warn">Toggle Drain</button>
+    </div>
+  </header>
+
+  <section class="grid" id="statsGrid"></section>
+
+  <h2>Active Rooms</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Room ID</th>
+        <th>Game</th>
+        <th>Mode</th>
+        <th>Players</th>
+        <th>Seq</th>
+        <th>Idle (s)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="roomsBody"></tbody>
+  </table>
+
+  <h2>Temporary Bans</h2>
+  <div class="controls" style="margin-bottom: 10px;">
+    <input id="banUid" placeholder="uid (e.g. u_8f3a1c...)" size="22" />
+    <input id="banTtl" type="number" value="86400" min="60" style="width: 110px;" title="TTL in seconds" />
+    <button id="banBtn" class="danger">Ban UID</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>UID</th>
+        <th>Remaining (s)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="bansBody"></tbody>
+  </table>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let currentDraining = false;
+
+    function nodeQuery() {
+      const tag = $('nodeTag').value.trim();
+      return tag ? '?node=' + encodeURIComponent(tag) : '';
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch('/api/mp/admin' + path + nodeQuery(), opts);
+      if (!res.ok) throw new Error(res.status + ' ' + (await res.text()));
+      const ct = res.headers.get('content-type') || '';
+      return ct.includes('application/json') ? res.json() : res.text();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function refresh() {
+      try {
+        const [stats, rooms, bans] = await Promise.all([
+          api('/stats'),
+          api('/rooms'),
+          api('/bans'),
+        ]);
+        currentDraining = Boolean(stats.draining);
+        $('drainBtn').textContent = currentDraining ? 'Resume Node' : 'Drain Node';
+        $('status').innerHTML =
+          'Node <code>' + escapeHtml(stats.nodeTag) + '</code> &middot; ' +
+          (currentDraining
+            ? '<span class="badge warn">DRAINING</span>'
+            : '<span class="badge ok">ACTIVE</span>') +
+          ' &middot; Updated ' + new Date().toLocaleTimeString();
+
+        const cards = [
+          ['Active Rooms', stats.activeRooms],
+          ['Open Sockets', stats.activeSockets],
+          ['Total Events', stats.totalEvents],
+          ['OAuth Logins', stats.totalOAuthLogins],
+          ['Rate Limited', stats.totalRateLimited],
+          ['Proxied Joins', stats.totalProxied],
+          ['Uptime (s)', stats.uptimeSecs],
+          ['RSS (MB)', stats.rssMb != null ? stats.rssMb.toFixed(1) : 'n/a'],
+        ];
+        $('statsGrid').innerHTML = cards
+          .map(([k, v]) => '<div class="card"><div class="label">' + k + '</div><div class="value">' + escapeHtml(v) + '</div></div>')
+          .join('');
+
+        $('roomsBody').innerHTML = rooms.length
+          ? rooms.map((r) =>
+              '<tr>' +
+              '<td><code>' + escapeHtml(r.roomId) + '</code></td>' +
+              '<td>' + escapeHtml(r.gameId) + '</td>' +
+              '<td>' + escapeHtml(r.mode) + '</td>' +
+              '<td>' + r.connectedPlayers + ' / ' + r.totalPlayers + ' (max ' + r.maxPlayers + ')</td>' +
+              '<td>' + r.seq + '</td>' +
+              '<td>' + r.idleSecs + '</td>' +
+              '<td><button class="danger" onclick="closeRoom(\'' + escapeHtml(r.roomId) + '\')">Close</button></td>' +
+              '</tr>'
+            ).join('')
+          : '<tr><td colspan="7" style="color:var(--muted)">No active rooms</td></tr>';
+
+        $('bansBody').innerHTML = bans.length
+          ? bans.map((b) =>
+              '<tr>' +
+              '<td><code>' + escapeHtml(b.uid) + '</code></td>' +
+              '<td>' + b.remainingSecs + '</td>' +
+              '<td><button onclick="unbanUid(\'' + escapeHtml(b.uid) + '\')">Unban</button></td>' +
+              '</tr>'
+            ).join('')
+          : '<tr><td colspan="3" style="color:var(--muted)">No active bans</td></tr>';
+      } catch (err) {
+        $('status').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    window.closeRoom = async (roomId) => {
+      await api('/rooms/' + encodeURIComponent(roomId), { method: 'DELETE' });
+      refresh();
+    };
+
+    window.unbanUid = async (uid) => {
+      await api('/bans/' + encodeURIComponent(uid), { method: 'DELETE' });
+      refresh();
+    };
+
+    $('banBtn').onclick = async () => {
+      const uid = $('banUid').value.trim();
+      if (!uid) return;
+      const ttlSecs = Number($('banTtl').value) || 86400;
+      await api('/bans/' + encodeURIComponent(uid), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ttlSecs }),
+      });
+      $('banUid').value = '';
+      refresh();
+    };
+
+    $('drainBtn').onclick = async () => {
+      await api('/drain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draining: !currentDraining }),
+      });
+      refresh();
+    };
+
+    $('refreshBtn').onclick = refresh;
+    refresh();
+    setInterval(refresh, 5000);
+  </script>
+</body>
+</html>

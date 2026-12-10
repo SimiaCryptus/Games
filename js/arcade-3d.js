@@ -1134,8 +1134,20 @@ export function createArcadeStage(canvas, callbacks = {}) {
     isSpinningRandom = true;
     clearFocusedMedia();
 
-    let pick = Math.floor(Math.random() * games.length);
-    if (pick === focusedIndex) pick = (pick + 1 + Math.floor(Math.random() * (games.length - 1))) % games.length;
+    // Prefer internal (same-site) games so Surprise Me never lands on external PWAs
+    const candidates = games
+      .map((g, idx) => (!g.external && idx !== focusedIndex ? idx : -1))
+      .filter((idx) => idx >= 0);
+
+    let pick;
+    if (candidates.length) {
+      pick = candidates[Math.floor(Math.random() * candidates.length)];
+    } else {
+      pick = Math.floor(Math.random() * games.length);
+      if (pick === focusedIndex) {
+        pick = (pick + 1 + Math.floor(Math.random() * (games.length - 1))) % games.length;
+      }
+    }
 
     const desired = angleForIndex(pick);
     let delta = desired - currentAngle;

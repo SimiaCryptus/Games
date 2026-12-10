@@ -695,18 +695,17 @@
     }
 
     _launchRandom() {
-      const pool = this._games.filter((g) => !this._currentGame || g.id !== this._currentGame.id);
+      const pool = this._games.filter(
+        (g) =>
+          !isExternal(resolveEntryHref(g)) &&
+          (!this._currentGame || g.id !== this._currentGame.id)
+      );
       if (!pool.length) {
         window.location.href = '/?random=1';
         return;
       }
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      const rawHref = resolveEntryHref(pick);
-      if (isExternal(rawHref)) {
-        window.open(decorateExternalHref(rawHref), '_blank', 'noopener');
-      } else {
-        window.location.href = rawHref;
-      }
+      window.location.href = resolveEntryHref(pick);
     }
 
     async _shareCurrent() {
@@ -803,14 +802,16 @@
 
         for (const g of recentGames) {
           const rawHref = resolveEntryHref(g);
+          const ext = isExternal(rawHref);
           const a = document.createElement('a');
-          a.className = 'cg-recent-chip';
-          a.href = isExternal(rawHref) ? decorateExternalHref(rawHref) : rawHref;
-          if (isExternal(rawHref)) {
+          a.className = `cg-recent-chip${ext ? ' is-external' : ''}`;
+          a.href = ext ? decorateExternalHref(rawHref) : rawHref;
+          if (ext) {
             a.target = '_blank';
-            a.rel = 'noopener';
+            a.rel = 'noopener noreferrer';
+            a.title = `${g.title} — External site (separate PWA)`;
           }
-          a.textContent = g.title;
+          a.textContent = ext ? `${g.title} ↗` : g.title;
           this._els.recent.appendChild(a);
         }
       } else {
@@ -838,19 +839,29 @@
         return;
       }
 
+      const internalGames = [];
+      const externalGames = [];
       for (const g of filtered) {
+        if (isExternal(resolveEntryHref(g))) externalGames.push(g);
+        else internalGames.push(g);
+      }
+
+      const appendGameItem = (g) => {
         const isCurrent = Boolean(this._currentGame && g.id === this._currentGame.id);
         const rawHref = resolveEntryHref(g);
         const ext = isExternal(rawHref);
         const href = ext ? decorateExternalHref(rawHref) : rawHref;
 
         const item = document.createElement('a');
-        item.className = `cg-item${isCurrent ? ' is-current' : ''}`;
+        item.className = `cg-item${isCurrent ? ' is-current' : ''}${ext ? ' is-external' : ''}`;
         item.setAttribute('role', 'listitem');
+        item.dataset.gameId = g.id || '';
+        if (ext) item.dataset.external = 'true';
         item.href = href;
         if (ext) {
           item.target = '_blank';
-          item.rel = 'noopener';
+          item.rel = 'noopener noreferrer';
+          item.title = 'Opens external site (separate PWA) in a new tab';
         }
         if (isCurrent) {
           item.setAttribute('aria-current', 'page');
@@ -882,11 +893,10 @@
           tag.textContent = 'Now';
           titleRow.appendChild(tag);
         } else if (ext) {
-          const extSpan = document.createElement('span');
-          extSpan.className = 'cg-item-ext';
-          extSpan.setAttribute('aria-hidden', 'true');
-          extSpan.textContent = '↗';
-          titleRow.appendChild(extSpan);
+          const extTag = document.createElement('span');
+          extTag.className = 'cg-item-tag cg-item-tag-ext';
+          extTag.textContent = 'External ↗';
+          titleRow.appendChild(extTag);
         }
 
         const desc = document.createElement('p');
@@ -896,6 +906,22 @@
         meta.append(titleRow, desc);
         item.append(icon, meta);
         grid.appendChild(item);
+      };
+
+      for (const g of internalGames) {
+        appendGameItem(g);
+      }
+
+      if (externalGames.length) {
+        const heading = document.createElement('div');
+        heading.className = 'cg-section-head';
+        heading.setAttribute('role', 'presentation');
+        heading.textContent = 'External Sites · Separate PWAs';
+        grid.appendChild(heading);
+
+        for (const g of externalGames) {
+          appendGameItem(g);
+        }
       }
     }
 

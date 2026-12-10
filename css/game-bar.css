@@ -572,6 +572,32 @@
   background: color-mix(in oklab, var(--cg-brand) 18%, var(--cg-surface));
 }
 
+.cg-item.is-external {
+  border-style: dashed;
+}
+
+.cg-section-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklab, var(--cg-border) 65%, transparent);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cg-muted);
+}
+
+.cg-section-head:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
 .cg-item-icon {
   display: inline-flex;
   align-items: center;
@@ -617,6 +643,12 @@
   background: var(--cg-brand);
   color: var(--cg-on-accent);
   flex-shrink: 0;
+}
+
+.cg-item-tag-ext {
+  background: color-mix(in oklab, var(--cg-accent) 18%, transparent);
+  color: var(--cg-text);
+  border: 1px solid color-mix(in oklab, var(--cg-accent) 45%, transparent);
 }
 
 .cg-item-ext {

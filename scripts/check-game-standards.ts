@@ -36,7 +36,14 @@ type RuleId =
   | 'url-settings'
   | 'site-theme-sync'
   | 'site-audio-sync'
-  | 'viewport-dvh';
+  | 'viewport-dvh'
+  | 'viewport-accessible'
+  | 'safe-area-insets'
+  | 'touch-action'
+  | 'escape-handler'
+  | 'reduced-motion'
+  | 'focus-visible'
+  | 'classic-mode';
 
 type Status = 'pass' | 'fail' | 'na';
 
@@ -66,6 +73,13 @@ const ALL_RULES: readonly RuleId[] = [
   'site-theme-sync',
   'site-audio-sync',
   'viewport-dvh',
+  'viewport-accessible',
+  'safe-area-insets',
+  'touch-action',
+  'escape-handler',
+  'reduced-motion',
+  'focus-visible',
+  'classic-mode',
 ];
 
 const SHORT_LABELS: Record<RuleId, string> = {
@@ -79,6 +93,13 @@ const SHORT_LABELS: Record<RuleId, string> = {
   'site-theme-sync': 'theme',
   'site-audio-sync': 'audio',
   'viewport-dvh': 'dvh',
+  'viewport-accessible': 'vp',
+  'safe-area-insets': 'safe',
+  'touch-action': 'touch',
+  'escape-handler': 'esc',
+  'reduced-motion': 'rmot',
+  'focus-visible': 'focus',
+  'classic-mode': 'cls',
 };
 
 const argv = process.argv.slice(2);
@@ -179,6 +200,31 @@ function isExternalHref(href: unknown): boolean {
   return typeof href === 'string' && (/^https?:\/\//i.test(href) || href.startsWith('//'));
 }
 
+const JARGON_PATTERNS: ReadonlyArray<{ re: RegExp; term: string }> = [
+  { re: /\bmarkov\b/i, term: 'Markov' },
+  { re: /\boklab\b/i, term: 'OKLab' },
+  { re: /\btartlet\b/i, term: 'Tartlet' },
+  { re: /\bthemecad\b/i, term: 'ThemeCAD' },
+  { re: /\bweb worker\b/i, term: 'Web Worker' },
+  { re: /\bminimax\b/i, term: 'minimax' },
+  { re: /\b(?:audio-)?dsp\b/i, term: 'DSP' },
+  { re: /\bclassifier\b/i, term: 'classifier' },
+  { re: /\bclient-side\b/i, term: 'client-side' },
+  { re: /\bno build step\b/i, term: 'no build step' },
+  { re: /\bno dependencies\b/i, term: 'no dependencies' },
+  { re: /\bcellular automat(?:on|a)\b/i, term: 'cellular automaton' },
+  { re: /\btess?ellations?\b/i, term: 'tessellation' },
+  { re: /\bautostereogram\b/i, term: 'autostereogram' },
+  { re: /\bprocedural(?:ly)?\b/i, term: 'procedural' },
+  { re: /\bvoxels?\b/i, term: 'voxel' },
+  { re: /\blattice\b/i, term: 'lattice' },
+  { re: /\bbase\s*16\b/i, term: 'base 16' },
+];
+
+function findJargon(text: string): string[] {
+  return JARGON_PATTERNS.filter(({ re }) => re.test(text)).map(({ term }) => term);
+}
+
 async function auditGame(gameName: string): Promise<GameReport> {
   const gameDir = path.join(GAMES_DIR, gameName);
   const rules = {} as Record<RuleId, RuleResult>;
@@ -208,12 +254,26 @@ async function auditGame(gameName: string): Promise<GameReport> {
           entryMsgs.push(`entry.json missing non-empty "${field}"`);
         }
       }
+      if (typeof entry.title === 'string') {
+        const titleJargon = findJargon(entry.title);
+        if (titleJargon.length) {
+          entryMsgs.push(
+            `entry.json title ("${entry.title}") contains technical jargon: ${titleJargon.join(', ')}`
+          );
+        }
+      }
       if (typeof entry.pitch === 'string') {
         const plainPitch = entry.pitch.replace(/<[^>]*>/g, '').trim();
         if (plainPitch.length < 30) {
           entryMsgs.push(`entry.json pitch too short (${plainPitch.length} chars; target 60-240)`);
         } else if (plainPitch.length > 340) {
           entryMsgs.push(`entry.json pitch too long (${plainPitch.length} chars; target 60-240)`);
+        }
+        const pitchJargon = findJargon(plainPitch);
+        if (pitchJargon.length) {
+          entryMsgs.push(
+            `entry.json pitch contains jargon/assumed knowledge (${pitchJargon.join(', ')}) — rewrite in plain player-facing language`
+          );
         }
       }
     } catch (err) {
@@ -268,9 +328,18 @@ async function auditGame(gameName: string): Promise<GameReport> {
     const hasWhat = headings.some((h) => h.includes('what is this') || h.includes('overview'));
     const hasWhy = headings.some((h) => h.includes('why it') || h.includes('interesting'));
     const hasWho = headings.some((h) => h.includes('who might') || h.includes('who is this'));
+    const hasGithubSection = headings.some(
+      (h) => h.includes('github') || h.includes('feedback') || h.includes('make it real')
+    );
+    const hasGithubLink = /https:\/\/github\.com\/[^\s)"'>]+/i.test(readmeText);
     if (!hasWhat) readmeMsgs.push(`${readmeRel} missing "## What is this?" section`);
     if (!hasWhy) readmeMsgs.push(`${readmeRel} missing "## Why it's interesting" section`);
     if (!hasWho) readmeMsgs.push(`${readmeRel} missing "## Who might enjoy this" section`);
+    if (!hasGithubSection || !hasGithubLink) {
+      readmeMsgs.push(
+        `${readmeRel} missing GitHub feedback/ideas invitation section with https://github.com/... link`
+      );
+    }
   }
   rules['readme-standard'] = makeResult(
     'readme-standard',
@@ -451,6 +520,91 @@ async function auditGame(gameName: string): Promise<GameReport> {
       'CSS uses 100vh without pairing 100dvh fallback',
     ]);
   }
+
+  // Resolve primary HTML (fallback to web/index.html for external repos like vocal_parkour)
+  const webHtml = html || (await readText(path.join(gameDir, 'web', 'index.html')));
+
+  // 11. viewport-accessible
+  if (!webHtml) {
+    rules['viewport-accessible'] = makeResult('viewport-accessible', 'fail', [
+      'Missing index.html (or web/index.html)',
+    ]);
+  } else {
+    const vpMatch = /<meta\b[^>]*name=["']viewport["'][^>]*>/i.exec(webHtml);
+    const vpMsgs: string[] = [];
+    if (!vpMatch) {
+      vpMsgs.push('Missing <meta name="viewport"> tag');
+    } else {
+      const tag = vpMatch[0];
+      if (/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(\.0+)?\b/i.test(tag)) {
+        vpMsgs.push('Viewport meta disables pinch-zoom (remove user-scalable=no / maximum-scale=1)');
+      }
+      if (!/viewport-fit\s*=\s*cover/i.test(tag)) {
+        vpMsgs.push('Viewport meta missing viewport-fit=cover');
+      }
+    }
+    rules['viewport-accessible'] = makeResult(
+      'viewport-accessible',
+      vpMsgs.length ? 'fail' : 'pass',
+      vpMsgs
+    );
+  }
+
+  // 12. safe-area-insets
+  const hasSafeArea = /safe-area-inset-/i.test(allCss);
+  rules['safe-area-insets'] = makeResult(
+    'safe-area-insets',
+    hasSafeArea ? 'pass' : 'fail',
+    hasSafeArea ? [] : ['CSS does not reference env(safe-area-inset-*)']
+  );
+
+  // 13. touch-action
+  const hasTouchAction = /\btouch-action\s*:/i.test(allCss) || /\btouchAction\b/.test(allJs);
+  rules['touch-action'] = makeResult(
+    'touch-action',
+    hasTouchAction ? 'pass' : 'fail',
+    hasTouchAction ? [] : ['CSS/JS does not set touch-action on interactive playfield']
+  );
+
+  // 14. escape-handler
+  const hasEscape = /['"]Escape['"]/.test(allJs);
+  rules['escape-handler'] = makeResult(
+    'escape-handler',
+    hasEscape ? 'pass' : 'fail',
+    hasEscape ? [] : ['JS does not handle Escape key for modal dismiss / pause']
+  );
+
+  // 15. reduced-motion
+  const hasReducedMotion = /prefers-reduced-motion/i.test(allCss + '\n' + allJs);
+  rules['reduced-motion'] = makeResult(
+    'reduced-motion',
+    hasReducedMotion ? 'pass' : 'fail',
+    hasReducedMotion ? [] : ['CSS/JS does not respect prefers-reduced-motion']
+  );
+
+  // 16. focus-visible
+  const hasFocusVisible = /:focus-visible\b/.test(allCss);
+  rules['focus-visible'] = makeResult(
+    'focus-visible',
+    hasFocusVisible ? 'pass' : 'fail',
+    hasFocusVisible ? [] : ['CSS missing :focus-visible keyboard focus styles']
+  );
+
+  // 17. classic-mode
+  const hasClassicUrl = /['"]classic['"]/.test(allJs);
+  const hasClassicUi =
+    /classic/i.test(webHtml || '') &&
+    (/(?:classic-mode|classicMode|isClassic|data-classic|btn-classic|toggle-classic|cfg-classic|mode-classic)/i.test(
+      (webHtml || '') + '\n' + allJs
+    ));
+  const classicMsgs: string[] = [];
+  if (!hasClassicUrl) classicMsgs.push('JS does not support ?classic=1 URL parameter');
+  if (!hasClassicUi) classicMsgs.push('Missing Classic Mode UI toggle / indicator');
+  rules['classic-mode'] = makeResult(
+    'classic-mode',
+    classicMsgs.length ? 'fail' : 'pass',
+    classicMsgs
+  );
 
   let passed = 0;
   let failed = 0;

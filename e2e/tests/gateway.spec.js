@@ -237,4 +237,102 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
 
     expect(pageErrors).toEqual([]);
   });
+
+  test('AOL and Vocal Parkour are marked as external separate PWAs in the gateway and excluded from random spin', async ({
+    page,
+  }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await gotoArcade(page, '/?game=arcade-of-life');
+
+    await expect(page.locator('#deckTitle')).toHaveText('The Arcade of Life');
+    await expect(page.locator('#deckExternal')).toBeVisible();
+    await expect(page.locator('#deckExternal')).toContainText(/External/i);
+    await expect(page.locator('#deckPlay')).toHaveAttribute('target', '_blank');
+    await expect(page.locator('#deckPlay')).toContainText(/OPEN EXTERNAL/i);
+
+    // Vocal Parkour is also external
+    await page.locator('#filmstrip .film-item[data-game-id="vocal-parkour"]').click();
+    await expect(page.locator('#deckTitle')).toHaveText('Vocal Parkour');
+    await expect(page.locator('#deckExternal')).toBeVisible();
+    await expect(page.locator('#deckPlay')).toHaveAttribute('target', '_blank');
+
+    // Internal game hides external badge and opens in same tab
+    await page.locator('#filmstrip .film-item[data-game-id="0x800"]').click();
+    await expect(page.locator('#deckTitle')).toHaveText('0x800');
+    await expect(page.locator('#deckExternal')).toBeHidden();
+    await expect(page.locator('#deckPlay')).not.toHaveAttribute('target', '_blank');
+
+    // Library drawer marks external cards with badge and target=_blank
+    await page.locator('#openLibraryBtn').click();
+    await expect(page.locator('#libraryDrawer')).toBeVisible();
+    for (const extId of ['arcade-of-life', 'vocal-parkour']) {
+      const card = page.locator(`#libraryGrid .lib-card[data-game-id="${extId}"]`);
+      await expect(card).toHaveAttribute('data-external', 'true');
+      await expect(card.locator('.lib-card-badge-ext')).toContainText(/External/i);
+      await expect(card.locator('.lib-btn-play')).toHaveAttribute('target', '_blank');
+    }
+    await page.locator('#libraryClose').click();
+
+    // Force Math.random() to 0 (index 0 & 1 are AOL and Vocal Parkour) and verify Surprise Me skips them
+    await page.evaluate(() => {
+      Math.random = () => 0;
+    });
+    await page.locator('#randomGame').click();
+    await page.waitForTimeout(1300);
+    const landedTitle = await page.locator('#deckTitle').textContent();
+    expect(landedTitle).not.toBe('The Arcade of Life');
+    expect(landedTitle).not.toBe('Vocal Parkour');
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('shared game bar lists AOL and Vocal Parkour as external PWAs and excludes them from random navigation', async ({
+    page,
+  }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/games/0x800/index.html');
+
+    const bar = page.locator('cognotik-game-bar');
+    await expect(bar).toBeAttached();
+
+    // Expand bar and open game switcher drawer
+    await bar.locator('#cgExpand').click();
+    await bar.locator('#cgSwitcher').click();
+    await expect(bar.locator('#cgBackdrop')).toBeVisible();
+
+    // Verify External Sites · Separate PWAs section heading and items
+    await expect(bar.locator('.cg-section-head')).toContainText(/External Sites/i);
+    for (const extId of ['arcade-of-life', 'vocal-parkour']) {
+      const item = bar.locator(`.cg-item[data-game-id="${extId}"]`);
+      await expect(item).toBeVisible();
+      await expect(item).toHaveAttribute('data-external', 'true');
+      await expect(item).toHaveAttribute('target', '_blank');
+      await expect(item).toHaveAttribute('rel', /noopener/);
+      await expect(item.locator('.cg-item-tag-ext')).toContainText(/External/i);
+    }
+
+    // Force Math.random() to 0 (manifest indices 0 & 1 are AOL & Vocal Parkour)
+    // and ensure Random never calls window.open and navigates to a local same-origin game.
+    await page.evaluate(() => {
+      window.__openedUrls = [];
+      window.open = (url) => {
+        window.__openedUrls.push(String(url));
+        return null;
+      };
+      Math.random = () => 0;
+    });
+
+    await Promise.all([
+      page.waitForURL((url) => url.origin === 'http://127.0.0.1:8765' && url.pathname !== '/games/0x800/index.html'),
+      bar.locator('#cgDrawerRandom').click(),
+    ]);
+
+    const currentUrl = new URL(page.url());
+    expect(currentUrl.origin).toBe('http://127.0.0.1:8765');
+    expect(currentUrl.pathname).toMatch(/^\/games\//);
+    expect(currentUrl.pathname).not.toContain('/aol/');
+    expect(currentUrl.pathname).not.toContain('/vocal_parkour/');
+
+    expect(pageErrors).toEqual([]);
+  });
 });
