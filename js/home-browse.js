@@ -158,6 +158,7 @@
       paper: raw.paper ? resolveRef(dir, raw.paper) : '',
       demoSeries: raw.demoSeries ? resolveRef(dir, raw.demoSeries) : '',
       video: raw.video ? resolveRef(dir, raw.video) : '',
+      thumbnail: raw.thumbnail ? resolveRef(dir, raw.thumbnail) : '',
       landingHref: PV ? PV.landingPagePath({ id: raw.id }, SITE.companionDir) : `companion/${raw.id}/index.html`,
       dir,
       tags,
@@ -322,6 +323,16 @@
    * Rendering — cards
    * ---------------------------------------------------------- */
 
+  function renderEntryIconHtml(entry) {
+    if (PV && typeof PV.renderEntryIconHtml === 'function') {
+      return PV.renderEntryIconHtml(entry);
+    }
+    if (entry && entry.thumbnail) {
+      return `<img class="entry-icon-img" src="${escapeHtml(entry.thumbnail)}" alt="" loading="lazy" decoding="async" />`;
+    }
+    return escapeHtml(entry && entry.icon ? entry.icon : '·');
+  }
+
   function cardMarkup(entry, terms) {
     const mediaHtml = entry.video
       ? `<div class="entry-media featured-card-media" data-video="${escapeHtml(entry.video)}">
@@ -359,7 +370,7 @@
       <article class="entry-card" data-id="${escapeHtml(entry.id)}" tabindex="0"
                 role="button" aria-label="Details for ${escapeHtml(entry.title)}">
         <div class="entry-card-top">
-          <span class="entry-icon" aria-hidden="true">${escapeHtml(entry.icon)}</span>
+          <span class="entry-icon${entry.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${renderEntryIconHtml(entry)}</span>
           <div class="entry-heads">
             <h3 class="entry-title">${highlight(entry.title, terms)}</h3>
             ${subtitle}
@@ -726,7 +737,8 @@
     lastFocus = document.activeElement;
     currentEntry = entry;
 
-    el.modalIcon.textContent = entry.icon;
+    el.modalIcon.classList.toggle('has-thumbnail', Boolean(entry.thumbnail));
+    el.modalIcon.innerHTML = renderEntryIconHtml(entry);
     el.modalTitle.textContent = entry.title;
     el.modalSubtitle.textContent = entry.subtitle || '';
     el.modalLaunch.href = entry.href;

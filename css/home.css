@@ -598,6 +598,17 @@ nav {
     box-shadow 0.3s ease;
 }
 
+.modal-icon.has-thumbnail {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+}
+
 .featured-card:hover .featured-card-icon {
   transform: scale(1.08) rotate(-3deg);
   box-shadow: 0 0 30px -5px var(--accent2-glow);

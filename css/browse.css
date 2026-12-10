@@ -505,6 +505,23 @@
   transition: transform 0.25s ease;
 }
 
+.entry-icon.has-thumbnail {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  overflow: hidden;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+
+.entry-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .entry-card:hover .entry-icon {
   transform: scale(1.07) rotate(-3deg);
 }

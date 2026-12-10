@@ -411,7 +411,7 @@ function buildLandingPage(item, ctx, related, PV) {
             .map(
               (r) => `<a class="hub-card" href="../${esc(r.slug)}/index.html">
             <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">${esc(r.icon || '·')}</span>
+              <span class="entry-icon${r.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(r, { rootPrefix })}</span>
               <h3>${esc(r.title)}</h3>
             </div>
             ${r.pitch ? `<p>${esc(plainText(r.pitch, 120))}</p>` : ''}
@@ -544,7 +544,7 @@ ${head}
     </nav>
     <div class="pv-page-card">
       <div class="modal-header pv-page-header">
-        <div class="modal-icon" aria-hidden="true">${esc(item.icon || '▶')}</div>
+        <div class="modal-icon${item.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(item, { rootPrefix })}</div>
         <div class="modal-heads">
           <h1 class="modal-title">${esc(item.title)} — Video</h1>
           <p class="modal-subtitle">Gameplay &amp; interactive demonstration</p>
@@ -596,7 +596,7 @@ function buildHubPage(items, ctx, PV) {
 
   const renderCard = (i) => `<a class="hub-card" href="${esc(i.slug)}/index.html">
           <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">${esc(i.icon || '·')}</span>
+            <span class="entry-icon${i.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(i, { rootPrefix })}</span>
             <h3>${esc(i.title)}</h3>
           </div>
           ${i.pitch ? `<p>${esc(plainText(i.pitch, 150))}</p>` : ''}
@@ -721,6 +721,7 @@ function loadAllItems(root, manifestFile, PV) {
         paper: raw.paper ? PV.resolveRef(dir, raw.paper) : '',
         demoSeries: raw.demoSeries ? PV.resolveRef(dir, raw.demoSeries) : '',
         video: raw.video ? PV.resolveRef(dir, raw.video) : '',
+        thumbnail: raw.thumbnail ? PV.resolveRef(dir, raw.thumbnail) : '',
       });
     }
     return items;

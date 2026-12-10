@@ -325,6 +325,15 @@
       ${renderTabsSection(entry, o)}`;
   }
 
+  function renderEntryIconHtml(entry, opts) {
+    const rootPrefix = (opts && opts.rootPrefix) || '';
+    if (entry && entry.thumbnail) {
+      const src = prefixUrl(rootPrefix, entry.thumbnail);
+      return `<img class="entry-icon-img" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" />`;
+    }
+    return escapeHtml(entry && entry.icon ? entry.icon : '·');
+  }
+
   /**
    * Render the full non-embedded project card/view for standalone landing pages.
    * Mirrors the structure and classes of #modalCard on index.html.
@@ -351,7 +360,7 @@
            data-entry-title="${escapeHtml(entry.title)}"
            data-entry-href="${escapeHtml(playHref)}">
         <div class="modal-header pv-page-header">
-          <div class="modal-icon" aria-hidden="true">${escapeHtml(entry.icon || '·')}</div>
+          <div class="modal-icon${entry.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${renderEntryIconHtml(entry, { rootPrefix })}</div>
           <div class="modal-heads">
             <h1 class="modal-title">${escapeHtml(entry.title)}</h1>
             ${entry.subtitle ? `<p class="modal-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
@@ -517,6 +526,7 @@
     repoBrowseUrl,
     landingPagePath,
     buildTabs,
+    renderEntryIconHtml,
     renderMeta,
     renderTabsSection,
     renderBody,
