@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
@@ -10,20 +10,18 @@
     <meta name="author" content="SimiaCryptus" />
     <meta
       name="keywords"
-      content="browser games, math games, puzzle games, free online games, no install games, HTML5 games, javascript games, logic puzzles, strategy games, arcade, indie games"
+      content="browser games, math games, puzzle games, free online games, no install games, HTML5 games, javascript games, logic puzzles, strategy games, arcade, indie games, three.js"
     />
     <meta
       name="description"
-      content="Cognotik Games — a small arcade of original browser games. Puzzles, strategy, and arcade toys built on mathematical ideas. No installs, no accounts; everything runs in your browser."
+      content="Cognotik Games — an interactive 3D arcade of original browser games. Puzzles, strategy, and arcade toys built on mathematical ideas. No installs, no accounts; everything runs in your browser."
     />
-    <title>Cognotik Games — Original Browser Games</title>
+    <title>Cognotik Games — Interactive 3D Browser Arcade</title>
     <link rel="canonical" href="https://games.cognotik.com/" />
     <meta name="theme-color" content="#0a0a14" />
     <meta name="color-scheme" content="dark light" />
-    <!-- ── PWA ────────────────────────────────────────────────
-          NOTE: the installable app manifest is `app.webmanifest`.
-          `manifest.json` is the *content* manifest consumed by
-          js/home-browse.js — the two are unrelated. -->
+
+    <!-- ── PWA ──────────────────────────────────────────────── -->
     <link rel="manifest" href="/app.webmanifest" />
     <meta name="application-name" content="Cognotik Games" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -32,46 +30,44 @@
     <meta name="apple-mobile-web-app-title" content="Cognotik Games" />
     <meta name="msapplication-TileColor" content="#0a0a14" />
     <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
+
     <!-- Favicons / site icon -->
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <link rel="shortcut icon" href="icon.png" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cognotik Games" />
     <meta property="og:title" content="Cognotik Games — Original Browser Games" />
     <meta
       property="og:description"
-      content="A small arcade of original browser games — puzzles, strategy, and arcade toys grown out of mathematical ideas. Pick one and play; it all runs in your browser."
+      content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys grown out of mathematical ideas. Pick one and play; it all runs in your browser."
     />
     <meta property="og:url" content="https://games.cognotik.com/" />
     <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
     <meta property="og:image:alt" content="Cognotik Games — original browser games" />
     <meta property="og:locale" content="en_US" />
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cognotik Games — Original Browser Games" />
     <meta
       name="twitter:description"
-      content="A small arcade of original browser games — puzzles, strategy, and arcade toys. No installs, no accounts, just play."
+      content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys. No installs, no accounts, just play."
     />
     <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- ── Colour themes ─────────────────────────────────────────
-         css/themes.css declares the 16 semantic tokens for :root and
-         for every [data-theme="…"]; css/theme-bridge.css maps those
-         tokens onto the legacy variable names used by the other
-         stylesheets, so it must load *after* them.
-         The inline script below applies the stored choice before the
-         first paint to avoid a flash of the wrong palette. -->
+
+    <!-- Pre-first-paint theme boot (avoids flash of wrong palette) -->
     <script>
       (() => {
         try {
@@ -89,38 +85,21 @@
         }
       })();
     </script>
+
     <link rel="stylesheet" href="css/themes.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/videos.css" />
-    <link rel="stylesheet" href="css/browse.css" />
     <link rel="stylesheet" href="css/pwa.css" />
-    <!-- Adapter + picker chrome: must come after every stylesheet
-          that declares :root variables of its own. -->
     <link rel="stylesheet" href="css/theme-bridge.css" />
     <link rel="stylesheet" href="css/theme-picker.css" />
-    <!-- Prime the manifest fetch as early as possible -->
+    <link rel="stylesheet" href="css/arcade-gateway.css" />
+
+    <!-- Prime data fetches early -->
     <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
-    <script src="/lib/marked.min.js"></script>
-    <script src="js/index.js"></script>
-    <!-- Service-worker registration, install prompt, update toast -->
+    <link rel="preload" href="media-index.json" as="fetch" crossorigin="anonymous" />
+
+    <script src="/lib/marked.min.js" defer></script>
     <script src="js/pwa.js" defer></script>
-    <!--
-       Games-only build. `home-browse.js` reads this before rendering and
-       restricts the manifest-driven index to game entries (any entry whose
-       category is not in `categories` is dropped, and the category tab strip
-       collapses to a single implicit group).
-     -->
-    <script>
-      window.SITE_CONFIG = {
-        siteName: 'Cognotik Games',
-        categories: ['game'],
-        defaultCategory: 'game',
-        hideCategoryTabs: true,
-      };
-    </script>
-    <!-- Structured data: WebSite + Organization; the ItemList is emitted at
-         runtime by js/home-browse.js straight from manifest.json. -->
+
+    <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -130,7 +109,7 @@
             "@id": "https://games.cognotik.com/#website",
             "url": "https://games.cognotik.com/",
             "name": "Cognotik Games",
-            "description": "A small arcade of original browser games — puzzles, strategy, and arcade toys that run entirely in your browser.",
+            "description": "An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys that run entirely in your browser.",
             "inLanguage": "en",
             "potentialAction": {
               "@type": "SearchAction",
@@ -161,37 +140,47 @@
       }
     </script>
   </head>
-  <body>
-    <canvas id="bgCanvas" aria-hidden="true"></canvas>
-    <div class="aurora" aria-hidden="true">
-      <div class="aurora-blob aurora-blob-1"></div>
-      <div class="aurora-blob aurora-blob-2"></div>
-      <div class="aurora-blob aurora-blob-3"></div>
-    </div>
-    <div class="grid-overlay" aria-hidden="true"></div>
 
-    <nav>
-      <!-- primary navigation -->
-      <a class="brand" href="index.html">
-        <span class="brand-glyph">⚄</span>
+  <body>
+    <!-- ── Full-Viewport Three.js 3D Arcade Stage ── -->
+    <main id="arcadeStage" class="arcade-stage" aria-label="Interactive 3D Games Arcade">
+      <canvas id="arcadeCanvas" aria-label="3D Game Carousel"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+    </main>
+
+    <!-- ── Floating Top Arcade Bar ── -->
+    <header class="arcade-nav">
+      <a class="arcade-brand" href="index.html" aria-label="Cognotik Games Home">
+        <span class="brand-glyph" aria-hidden="true">⚄</span>
         <span class="brand-text">Cognotik Games</span>
       </a>
-      <span class="spacer"></span>
-      <a class="nav-link nav-section-link" href="#browse" data-jump-cat="game">All games</a>
+
+      <span class="nav-spacer"></span>
+
       <button
         type="button"
-        class="nav-link nav-random"
-        id="randomGame"
-        title="Play something random"
+        class="nav-pill nav-pill-accent"
+        id="openLibraryBtn"
+        title="Browse all games & search (/)"
       >
-        Surprise me <span class="arrow">⤳</span>
+        <span aria-hidden="true">▦</span>
+        <span>All Games</span>
+        <kbd>/</kbd>
       </button>
-      <button type="button" class="nav-link nav-random" id="shareSite" title="Share this arcade">
-        Share <span class="arrow">⇪</span>
-      </button>
+
       <button
         type="button"
-        class="nav-link"
+        class="nav-pill"
+        id="randomGame"
+        title="Spin the 3D arcade for a random game (R)"
+      >
+        <span aria-hidden="true">🎲</span>
+        <span class="hide-mobile">Surprise Me</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-pill"
         id="audioToggle"
         aria-pressed="false"
         title="Mute site-wide game audio"
@@ -199,6 +188,7 @@
         <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
         <span class="audio-toggle-label">Sound</span>
       </button>
+
       <!-- Colour-theme picker (populated by js/themes.js) -->
       <div class="theme-picker">
         <button
@@ -216,179 +206,228 @@
         </button>
         <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
       </div>
+
+      <button type="button" class="nav-pill" id="shareSite" title="Share this arcade">
+        <span aria-hidden="true">⇪</span>
+        <span class="hide-mobile">Share</span>
+      </button>
+
       <button
         type="button"
-        class="nav-link pwa-install"
+        class="nav-pill pwa-install"
         id="pwaInstall"
         title="Install Cognotik Games on this device"
         hidden
       >
-        Install <span class="arrow">⬇</span>
+        <span aria-hidden="true">⬇</span>
+        <span class="hide-mobile">Install</span>
       </button>
+
       <a
-        class="nav-link"
+        class="nav-pill"
         href="https://github.com/SimiaCryptus/Fun_With_Math"
         target="_blank"
         rel="noopener"
-        aria-label="View the Cognotik Games source on GitHub"
-        >GitHub <span class="arrow">↗</span></a
+        aria-label="View source on GitHub"
+        title="View source on GitHub"
       >
-    </nav>
+        <span class="hide-mobile">GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
 
-    <section class="hero hero-compact">
-      <div class="hero-badge">
-        <span class="hero-badge-dot"></span>
-        Free to play · no installs · runs entirely in the browser
+    <!-- ── Floating Quick Genre Strip ── -->
+    <nav class="genre-strip" id="genreStrip" aria-label="Filter games by genre"></nav>
+
+    <!-- ── Subtle Gesture / Controls Hint ── -->
+    <div class="gesture-hint" id="gestureHint" aria-hidden="true">
+      Drag or swipe to spin · Click center screen to play · Tap floating shots
+    </div>
+
+    <!-- ── Side Chevrons ── -->
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-prev"
+      id="btnPrevGame"
+      aria-label="Previous game"
+      title="Previous game (←)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-next"
+      id="btnNextGame"
+      aria-label="Next game"
+      title="Next game (→)"
+    >
+      ›
+    </button>
+
+    <!-- ── Bottom Play Deck + Logo Filmstrip Dock ── -->
+    <section class="arcade-dock" aria-label="Selected game controls">
+      <div class="play-deck" id="playDeck">
+        <div class="deck-logo-wrap">
+          <img id="deckLogo" src="icon.png" alt="" />
+        </div>
+
+        <div class="deck-info">
+          <div class="deck-meta">
+            <span class="deck-genre" id="deckGenre">Arcade</span>
+            <span class="deck-counter" id="deckCounter"></span>
+          </div>
+          <h1 class="deck-title" id="deckTitle">Loading Arcade…</h1>
+          <p class="deck-pitch" id="deckPitch">
+            Original browser games — free to play, no installs, no accounts.
+          </p>
+        </div>
+
+        <div class="deck-actions">
+          <a class="btn-play-hero" id="deckPlay" href="#">
+            <span aria-hidden="true">▶</span>
+            <span>PLAY NOW</span>
+          </a>
+
+          <div class="deck-secondary">
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckDetails"
+              title="Watch video, view screenshots & read docs (I)"
+            >
+              <span aria-hidden="true">📖</span>
+              <span>Media &amp; Docs</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckShots"
+              title="Open screenshot gallery"
+              hidden
+            >
+              <span aria-hidden="true">📷</span>
+              <span class="btn-badge">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckSeries"
+              title="Watch narrated Demo Series"
+              hidden
+            >
+              <span aria-hidden="true">🎞</span>
+              <span class="hide-mobile">Series</span>
+            </button>
+
+            <button type="button" class="deck-btn" id="deckShare" title="Share this game">
+              <span aria-hidden="true">⇪</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <p class="hero-lede">
-        A small arcade of original games — puzzles, strategy boards, and arcade toys, most of them
-        grown out of a mathematical idea that turned out to be fun to play with. Nothing to install,
-        no accounts, no ads: pick one and start playing.
-      </p>
-
-      <p class="hero-hint"><kbd>/</kbd> to search · <kbd>Esc</kbd> to clear</p>
+      <div class="filmstrip-wrap" aria-label="Quick game selector">
+        <div class="filmstrip" id="filmstrip"></div>
+      </div>
     </section>
 
-    <!-- ── Browse: search / filter / sort ─────────────────────── -->
-    <section id="browse" class="browse" aria-label="Browse all games">
-      <div class="browse-bar" id="browseBar">
-        <div class="browse-row browse-row-main">
-          <div class="search-field">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <label class="sr-only" for="searchInput">Search games</label>
+    <!-- ── All-Games Visual Library Drawer ── -->
+    <div
+      class="overlay-backdrop"
+      id="libraryDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All Games Library"
+      hidden
+    >
+      <div class="library-panel">
+        <div class="library-header">
+          <div>
+            <h2 class="library-title">All Cognotik Games</h2>
+            <div class="library-count" id="libraryCount">20 games</div>
+          </div>
+
+          <div class="library-search-wrap">
+            <span class="library-search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="librarySearch">Search games</label>
             <input
-              id="searchInput"
+              id="librarySearch"
               type="search"
-              class="search-input"
-              placeholder="Search games by title, genre, tag…"
+              class="library-search"
+              placeholder="Search by title, genre, mechanic…"
               autocomplete="off"
               spellcheck="false"
             />
+          </div>
+
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="libraryClose"
+            aria-label="Close library"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="library-genres" id="libraryGenres"></div>
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+    </div>
+
+    <!-- ── Game Media & Documentation Showcase Modal ── -->
+    <div
+      class="overlay-backdrop"
+      id="showcaseModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Game Showcase"
+      hidden
+    >
+      <div class="showcase-panel">
+        <div class="showcase-header">
+          <img class="showcase-logo" id="showcaseLogo" src="icon.png" alt="" />
+          <div class="showcase-heads">
+            <h2 class="showcase-title" id="showcaseTitle">Game Title</h2>
+            <p class="showcase-genre" id="showcaseGenre">Genre</p>
+          </div>
+          <div class="showcase-header-actions">
+            <a class="btn-play-hero" id="showcasePlay" href="#">▶ Play</a>
+            <a
+              class="deck-btn"
+              id="showcaseRepo"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              title="View source on GitHub"
+              hidden
+              >Source ↗</a
+            >
+            <button type="button" class="deck-btn" id="showcaseShare" title="Share this game">
+              ⇪
+            </button>
             <button
               type="button"
-              class="search-clear"
-              id="searchClear"
-              aria-label="Clear search"
-              hidden
+              class="modal-close-btn"
+              id="showcaseClose"
+              aria-label="Close showcase"
             >
               ✕
             </button>
           </div>
-
-          <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Filter by category">
-            <!-- Populated by js/home-browse.js -->
-          </div>
-
-          <div class="browse-tools">
-            <label class="sr-only" for="sortSelect">Sort order</label>
-            <select id="sortSelect" class="tool-select" title="Sort order">
-              <option value="curated">Curated</option>
-              <option value="az">Title A–Z</option>
-              <option value="za">Title Z–A</option>
-              <option value="media">Has gameplay video</option>
-            </select>
-            <div class="view-toggle" role="group" aria-label="Layout density">
-              <button type="button" data-view="grid" class="view-btn" title="Gallery view">
-                ▦
-              </button>
-              <button type="button" data-view="list" class="view-btn" title="Compact list">
-                ☰
-              </button>
-            </div>
-          </div>
         </div>
 
-        <div class="browse-row browse-row-tags" id="tagRow" hidden>
-          <span class="tag-row-label">Genres</span>
-          <div class="tag-chips" id="tagChips"></div>
-          <button type="button" class="tag-more" id="tagMore" hidden>more ▾</button>
-        </div>
-
-        <div class="browse-row browse-row-status">
-          <p class="browse-status" id="browseStatus" role="status" aria-live="polite">
-            Loading games…
-          </p>
-          <button type="button" class="reset-btn" id="resetFilters" hidden>Reset filters</button>
-        </div>
-      </div>
-
-      <div id="entryGroups" class="entry-groups">
-        <!-- Populated from manifest.json by js/home-browse.js -->
-      </div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <p class="empty-glyph" aria-hidden="true">∅</p>
-        <p class="empty-title">No games match that query.</p>
-        <p class="empty-sub">Try a broader term, or clear the active filters.</p>
-        <button type="button" class="reset-btn" id="emptyReset">Reset filters</button>
-      </div>
-
-      <noscript>
-        <p class="browse-status">
-          This index is rendered from <a href="manifest.json">manifest.json</a> and requires
-          JavaScript. The games themselves live under <code>/games</code> and each one has its own
-          playable page.
-        </p>
-      </noscript>
-    </section>
-
-    <footer>
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p>
-        Implemented in plain HTML, CSS, and JavaScript &mdash;
-        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener"
-          >view source on GitHub</a
-        >
-        &middot; no build step, no dependencies beyond a couple of CDN-loaded libraries
-      </p>
-      <p style="opacity: 0.75; font-size: 0.9em; max-width: 60ch; margin: 1em auto">
-        Every game here is original — designed, tuned, and played by hand, with AI-assisted tooling
-        used the way a workshop uses power tools. No trackers, no accounts, no in-app anything: your
-        saves stay in your own browser.
-      </p>
-      <p class="footer-mark">⚄</p>
-    </footer>
-    <!-- Back-to-top shortcut -->
-    <button
-      type="button"
-      class="back-to-top"
-      id="backToTop"
-      aria-label="Back to top"
-      title="Back to top"
-    >
-      ↑
-    </button>
-
-    <!-- Modal for expanded README view -->
-    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="modal-card" id="modalCard">
-        <div class="modal-header">
-          <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
-          <div class="modal-heads">
-            <h2 class="modal-title" id="modalTitle"></h2>
-            <p class="modal-subtitle" id="modalSubtitle"></p>
-          </div>
-          <a class="modal-launch" id="modalLaunch" href="#"
-            ><span class="play-glyph" aria-hidden="true">▶</span> Play</a
-          >
-          <button
-            type="button"
-            class="modal-share"
-            id="modalShare"
-            aria-label="Share this game"
-            title="Share this game"
-          >
-            <span aria-hidden="true">⇪</span>
-          </button>
-          <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-        </div>
-        <div class="modal-meta" id="modalMeta"></div>
-        <div class="modal-media" id="modalMedia"></div>
-        <div class="modal-body" id="modalBody"></div>
+        <div class="showcase-tabs" id="showcaseTabs" role="tablist"></div>
+        <div class="showcase-body" id="showcaseBody"></div>
       </div>
     </div>
-    <!-- PWA: update prompt + offline indicator (driven by js/pwa.js) -->
+
+    <!-- ── Toast Notification ── -->
+    <div class="arcade-toast" id="arcadeToast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ── PWA: update prompt + offline indicator ── -->
     <div class="pwa-toast" id="pwaUpdateToast" role="status" aria-live="polite" hidden>
       <span class="pwa-toast-text">A new version of the arcade is ready.</span>
       <button type="button" class="pwa-toast-btn" id="pwaReload">Reload</button>
@@ -400,35 +439,23 @@
       You're offline — games you've already opened still play.
     </div>
 
-    <script src="js/project-view.js"></script>
-    <script src="js/home-browse.js"></script>
-    <!-- Theme registry + picker behaviour + site-wide settings -->
+    <noscript>
+      <div style="padding: 2rem; max-width: 60ch; margin: 4rem auto; color: #eef2ff">
+        <h1>Cognotik Games</h1>
+        <p>
+          This interactive 3D arcade is rendered from <a href="manifest.json">manifest.json</a> and
+          requires JavaScript. All games live under <code>/games</code> and run directly in your
+          browser.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- Theme registry + picker + site-wide audio/theme sync -->
     <script src="js/theme-registry.js"></script>
     <script src="js/themes.js"></script>
     <script src="js/site-settings.js"></script>
-    <script>
-      // "Surprise me" — jump to a random game card rendered from the manifest.
-      // Also reachable as a PWA app shortcut via /?random=1, in which case we
-      // poll briefly until home-browse.js has painted the cards.
-      (() => {
-        const pick = () => {
-          const links = Array.from(
-            document.querySelectorAll(
-              '#entryGroups a[data-entry-launch], #entryGroups .entry-card a[href]'
-            )
-          ).filter((a) => a.getAttribute('href') && !a.getAttribute('href').startsWith('#'));
-          if (!links.length) return false;
-          window.location.href = links[Math.floor(Math.random() * links.length)].href;
-          return true;
-        };
-        document.getElementById('randomGame')?.addEventListener('click', pick);
-        if (new URLSearchParams(location.search).get('random') === '1') {
-          let tries = 0;
-          const timer = setInterval(() => {
-            if (pick() || ++tries > 40) clearInterval(timer);
-          }, 150);
-        }
-      })();
-    </script>
+
+    <!-- 3D Arcade Gateway Entrypoint -->
+    <script type="module" src="js/arcade-gateway.js"></script>
   </body>
 </html>

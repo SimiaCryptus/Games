@@ -1,0 +1,13 @@
+{
+  "name": "cognotik-games-gateway-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --config ./playwright.config.js",
+    "test:desktop": "playwright test --config ./playwright.config.js --project=desktop",
+    "test:mobile": "playwright test --config ./playwright.config.js --project=mobile"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

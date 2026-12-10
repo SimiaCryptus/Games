@@ -12,7 +12,7 @@
    Bump CACHE_VERSION to invalidate every cache on the next deploy.
    ───────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const STATIC_CACHE = `cognotik-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cognotik-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = `cognotik-fonts-${CACHE_VERSION}`;
@@ -28,23 +28,22 @@ const PRECACHE_URLS = [
   OFFLINE_URL,
   '/app.webmanifest',
   '/manifest.json',
+  '/media-index.json',
   '/css/themes.css',
   '/css/theme-bridge.css',
   '/css/theme-picker.css',
-  '/css/style.css',
-  '/css/home.css',
-  '/css/videos.css',
-  '/css/browse.css',
+  '/css/arcade-gateway.css',
   '/css/pwa.css',
   '/css/game-bar.css',
   '/css/game-bar-host.css',
-  '/js/index.js',
   '/js/theme-registry.js',
   '/js/themes.js',
   '/js/site-settings.js',
-  '/js/home-browse.js',
+  '/js/arcade-3d.js',
+  '/js/arcade-gateway.js',
   '/js/pwa.js',
   '/js/game-bar.js',
+  '/lib/three/three.module.js',
   '/lib/marked.min.js',
   '/icon.png',
   '/icons/icon-192.png',

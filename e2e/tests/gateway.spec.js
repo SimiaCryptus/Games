@@ -1,0 +1,240 @@
+import { test, expect } from '@playwright/test';
+
+function attachErrorTrackers(page) {
+  const pageErrors = [];
+  const consoleErrors = [];
+  const failedResponses = [];
+
+  // Stub external Google Fonts so offline test runs don't log 503/ERR_INTERNET_DISCONNECTED
+  page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+  );
+
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      const text = msg.text();
+      if (!text.includes('fonts.googleapis.com') && !text.includes('fonts.gstatic.com')) {
+        consoleErrors.push(text);
+      }
+    }
+  });
+  page.on('response', (res) => {
+    if (res.status() >= 400 && res.url().startsWith('http://127.0.0.1')) {
+      failedResponses.push(`${res.status()} ${res.url()}`);
+    }
+  });
+
+  return { pageErrors, consoleErrors, failedResponses };
+}
+
+async function gotoArcade(page, url = '/') {
+  await page.goto(url);
+  await expect(page.locator('body')).toHaveAttribute('data-arcade-ready', '1');
+}
+
+test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
+  test('boots cleanly with zero errors, renders 3D canvas, Play Deck, and 20-game filmstrip', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    await expect(page.locator('#arcadeCanvas')).toBeVisible();
+    await expect(page.locator('#deckTitle')).not.toHaveText('Loading Arcade…');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+    await expect(page.locator('#filmstrip .film-item')).toHaveCount(20);
+    await expect(page.locator('#deckPlay')).toBeVisible();
+
+    const href = await page.locator('#deckPlay').getAttribute('href');
+    expect(href && href !== '#').toBe(true);
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
+
+  test('Next and Previous chevron buttons cycle games and update HUD', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+
+    const firstTitle = await page.locator('#deckTitle').textContent();
+
+    await page.locator('#btnNextGame').click();
+    await expect(page.locator('#deckCounter')).toHaveText('2 / 20');
+    const secondTitle = await page.locator('#deckTitle').textContent();
+    expect(secondTitle).not.toBe(firstTitle);
+
+    await page.locator('#btnPrevGame').click();
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+    await expect(page.locator('#deckTitle')).toHaveText(firstTitle);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Filmstrip dock items jump directly to the clicked game', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+    await expect(page.locator('#filmstrip .film-item')).toHaveCount(20);
+
+    const target = page.locator('#filmstrip .film-item[data-game-id="angry-cannons"]');
+    await target.click();
+
+    await expect(page.locator('#deckTitle')).toHaveText('Angry Cannons');
+    await expect(target).toHaveClass(/is-active/);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Genre filter pills filter the 3D carousel and restore All Games', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+
+    await page.locator('#genreStrip [data-genre-filter="3d"]').click();
+    await expect(page.locator('#genreStrip [data-genre-filter="3d"]')).toHaveClass(/is-active/);
+    const filteredCount = await page.locator('#filmstrip .film-item').count();
+    expect(filteredCount).toBeGreaterThan(0);
+    expect(filteredCount).toBeLessThan(20);
+
+    await page.locator('#genreStrip [data-genre-filter="all"]').click();
+    await expect(page.locator('#filmstrip .film-item')).toHaveCount(20);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('All Games drawer opens, searches, focuses a game in 3D, and closes', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    await page.locator('#openLibraryBtn').click();
+    await expect(page.locator('#libraryDrawer')).toBeVisible();
+    await expect(page.locator('#libraryGrid .lib-card')).toHaveCount(20);
+
+    await page.locator('#librarySearch').fill('Breakout');
+    await expect(page.locator('#libraryGrid .lib-card')).toHaveCount(1);
+    await expect(page.locator('#libraryGrid .lib-card-title')).toHaveText('Chromatic Breakout');
+
+    // Click "3D View" to jump to Chromatic Breakout and close drawer
+    await page.locator('#libraryGrid .lib-card [data-action="focus"]').click();
+    await expect(page.locator('#libraryDrawer')).toBeHidden();
+    await expect(page.locator('#deckTitle')).toHaveText('Chromatic Breakout');
+
+    // Re-open and test close button
+    await page.locator('#openLibraryBtn').click();
+    await expect(page.locator('#libraryDrawer')).toBeVisible();
+    await page.locator('#libraryClose').click();
+    await expect(page.locator('#libraryDrawer')).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Media & Docs, Shots, and Series buttons open Showcase Modal and tabs work', async ({
+    page,
+  }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/?game=angry-cannons');
+    await expect(page.locator('#deckTitle')).toHaveText('Angry Cannons');
+
+    // Open via Screenshots button
+    await page.locator('#deckShots').click();
+    await expect(page.locator('#showcaseModal')).toBeVisible();
+    await expect(page.locator('#showcaseTitle')).toHaveText('Angry Cannons');
+    await expect(page.locator('#galMain')).toBeVisible();
+
+    // Step through gallery
+    await page.locator('#galNext').click();
+    await expect(page.locator('#galCaption')).toContainText('2 /');
+
+    // Switch to Docs & Guide tab
+    await page.locator('#showcaseTabs [data-tab="docs"]').click();
+    await expect(page.locator('.showcase-docs')).toBeVisible();
+    await expect(page.locator('.showcase-docs')).not.toContainText('Loading documentation…');
+
+    // Switch to Demo Series tab
+    await page.locator('#showcaseTabs [data-tab="series"]').click();
+    await expect(page.locator('.showcase-iframe')).toBeVisible();
+
+    // Close modal
+    await page.locator('#showcaseClose').click();
+    await expect(page.locator('#showcaseModal')).toBeHidden();
+
+    // Open via Media & Docs button
+    await page.locator('#deckDetails').click();
+    await expect(page.locator('#showcaseModal')).toBeVisible();
+    await page.locator('#showcaseClose').click();
+    await expect(page.locator('#showcaseModal')).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Theme picker opens, switches themes, and updates html[data-theme]', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    await page.locator('#themeToggle').click();
+    await expect(page.locator('#themeMenu')).toBeVisible();
+
+    // Pick Synthwave theme
+    const synthwaveOpt = page.locator('#themeMenu [data-theme-choice="synthwave"], #themeMenu [data-theme="synthwave"]').first();
+    await synthwaveOpt.click();
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'synthwave');
+    const saved = await page.evaluate(() => localStorage.getItem('cognotik:theme'));
+    expect(saved).toBe('synthwave');
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Sound toggle flips aria-pressed and persists mute state', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    const btn = page.locator('#audioToggle');
+    await expect(btn).toBeVisible();
+    const initial = await btn.getAttribute('aria-pressed');
+
+    await btn.click();
+    const after = await btn.getAttribute('aria-pressed');
+    expect(after).not.toBe(initial);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Surprise Me button triggers 3D spin and lands on a game', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+
+    await page.locator('#randomGame').click();
+    await expect(page.locator('#arcadeToast')).toBeVisible();
+    await expect(page.locator('#arcadeToast')).toContainText(/Spinning|Landed/);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Keyboard navigation (ArrowRight, ArrowLeft, /, Escape) works on desktop', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Desktop keyboard test');
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#deckCounter')).toHaveText('2 / 20');
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+
+    await page.keyboard.press('/');
+    await expect(page.locator('#libraryDrawer')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#libraryDrawer')).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+  });
+});

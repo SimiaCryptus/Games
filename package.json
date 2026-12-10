@@ -29,6 +29,7 @@
     "split:dry": "node split_repo.js --dry-run",
     "split": "node split_repo.js",
     "test": "node test/run-all.js",
+    "test:e2e": "npm --prefix e2e test",
     "serve": "npx http-server -p 8080 -c-1",
     "sitemap": "node scripts/generate-sitemap.js",
     "og-image": "node scripts/generate-og-image.js",
