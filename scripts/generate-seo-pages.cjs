@@ -284,7 +284,7 @@ function navBlock(rootPrefix, ctx, hubHref) {
         </button>
         <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
       </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
     </nav>`;
 }
 
@@ -297,16 +297,15 @@ function footerBlock(rootPrefix, ctx) {
         &middot;
         <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
         &middot;
-        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
       </p>
       <p class="footer-mark">${esc(ctx.brandGlyph)}</p>
     </footer>`;
 }
 
 function scriptsBlock(rootPrefix, includeProjectView) {
-  return `${
-    includeProjectView ? `<script src="${esc(rootPrefix)}js/project-view.js"></script>\n    ` : ''
-  }<script src="${esc(rootPrefix)}js/theme-registry.js"></script>\n    <script src="${esc(rootPrefix)}js/themes.js"></script>`;
+  return `${includeProjectView ? `<script src="${esc(rootPrefix)}js/project-view.js"></script>\n    ` : ''
+    }<script src="${esc(rootPrefix)}js/theme-registry.js"></script>\n    <script src="${esc(rootPrefix)}js/themes.js"></script>`;
 }
 
 /* ── Page builders ─────────────────────────────────────────── */
@@ -414,8 +413,8 @@ function buildLandingPage(item, ctx, related, PV) {
         <h2>More from ${esc(ctx.siteName)}</h2>
         <div class="hub-grid">
           ${related
-            .map(
-              (r) => `<a class="hub-card" href="../${esc(r.slug)}/index.html">
+        .map(
+          (r) => `<a class="hub-card" href="../${esc(r.slug)}/index.html">
             <div class="hub-card-top">
               <span class="entry-icon${r.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(r, { rootPrefix })}</span>
               <h3>${esc(r.title)}</h3>
@@ -427,8 +426,8 @@ function buildLandingPage(item, ctx, related, PV) {
               ${r.paper ? '<span class="entry-badge is-paper">§ paper</span>' : ''}
             </div>
           </a>`
-            )
-            .join('\n')}
+        )
+        .join('\n')}
         </div>
       </section>`
       : '';
@@ -574,13 +573,12 @@ ${head}
           <a class="pv-action-link" href="./index.html">
             Full project page <span aria-hidden="true">→</span>
           </a>
-          ${
-            item.demoSeries
-              ? `<a class="pv-action-link" href="./index.html?tab=demo-series">
+          ${item.demoSeries
+      ? `<a class="pv-action-link" href="./index.html?tab=demo-series">
                    Demo Series <span aria-hidden="true">→</span>
                  </a>`
-              : ''
-          }
+      : ''
+    }
         </div>
       </div>
     </div>
@@ -608,8 +606,8 @@ function buildHubPage(items, ctx, PV) {
           ${i.pitch ? `<p>${esc(plainText(i.pitch, 150))}</p>` : ''}
           <div class="hub-card-badges">
             <span class="entry-badge is-cat-${esc(i.category || 'game')}">${esc(
-              (PV.CATEGORY_META[i.category] || PV.CATEGORY_META.game).short
-            )}</span>
+    (PV.CATEGORY_META[i.category] || PV.CATEGORY_META.game).short
+  )}</span>
             ${i.video ? '<span class="entry-badge is-media">▶ demo</span>' : ''}
             ${i.demoSeries ? '<span class="entry-badge is-series">▤ series</span>' : ''}
             ${i.paper ? '<span class="entry-badge is-paper">§ paper</span>' : ''}
@@ -619,18 +617,18 @@ function buildHubPage(items, ctx, PV) {
   const sections = singleCategory
     ? `<div class="hub-grid">${items.map(renderCard).join('\n')}</div>`
     : categories
-        .map((cat) => {
-          const list = items.filter((i) => (i.category || 'game') === cat);
-          const label = (PV.CATEGORY_META[cat] || { label: cat }).label;
-          return `<section style="margin-top:2rem">
+      .map((cat) => {
+        const list = items.filter((i) => (i.category || 'game') === cat);
+        const label = (PV.CATEGORY_META[cat] || { label: cat }).label;
+        return `<section style="margin-top:2rem">
             <header class="entry-group-head">
               <h2>${esc(label)}</h2>
               <span class="entry-group-count">${list.length}</span>
             </header>
             <div class="hub-grid">${list.map(renderCard).join('\n')}</div>
           </section>`;
-        })
-        .join('\n');
+      })
+      .join('\n');
 
   const jsonLd = {
     '@context': 'https://schema.org',

@@ -1,90 +1,89 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="author" content="SimiaCryptus" />
-    
-    <meta name="description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
-    <title>Madame Claude — Cognotik Games</title>
-    <link rel="canonical" href="https://games.cognotik.com/companion/madame-claude/index.html" />
-    <meta name="theme-color" content="#0a0a14" />
-    <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/png" href="../../icon.png" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Cognotik Games" />
-    <meta property="og:title" content="Madame Claude — Cognotik Games" />
-    <meta property="og:description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
-    <meta property="og:url" content="https://games.cognotik.com/companion/madame-claude/index.html" />
-    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Madame Claude — Cognotik Games" />
-    <meta name="twitter:description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
-    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      (() => {
-        try {
-          const choice = localStorage.getItem('cognotik:theme') || 'auto';
-          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-          const root = document.documentElement;
-          root.setAttribute(
-            'data-theme',
-            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
-          );
-          root.dataset.themeChoice = choice;
-        } catch (_) {
-          document.documentElement.setAttribute('data-theme', 'mainMenu');
-        }
-      })();
-    </script>
-    <link rel="stylesheet" href="../../css/themes.css" />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/home.css" />
-    <link rel="stylesheet" href="../../css/videos.css" />
-    <link rel="stylesheet" href="../../css/browse.css" />
-    <link rel="stylesheet" href="../../css/theme-bridge.css" />
-    <link rel="stylesheet" href="../../css/theme-picker.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Madame Claude","headline":"Madame Claude","description":"An agentic fortune teller (bring your own Anthropic API Key)","url":"https://games.cognotik.com/companion/madame-claude/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/madame-claude/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/madame-claude/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Madame Claude","item":"https://games.cognotik.com/companion/madame-claude/index.html"}]},{"@type":"VideoObject","name":"Madame Claude — demonstration","description":"An agentic fortune teller (bring your own Anthropic API Key)","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_Madame_Claude.mp4","uploadDate":"2026-12-07"}]}</script>
-    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="SimiaCryptus" />
+
+  <meta name="description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
+  <title>Madame Claude — Cognotik Games</title>
+  <link rel="canonical" href="https://games.cognotik.com/companion/madame-claude/index.html" />
+  <meta name="theme-color" content="#0a0a14" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" type="image/png" href="../../icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Cognotik Games" />
+  <meta property="og:title" content="Madame Claude — Cognotik Games" />
+  <meta property="og:description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
+  <meta property="og:url" content="https://games.cognotik.com/companion/madame-claude/index.html" />
+  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Madame Claude — Cognotik Games" />
+  <meta name="twitter:description" content="An agentic fortune teller (bring your own Anthropic API Key)" />
+  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const choice = localStorage.getItem('cognotik:theme') || 'auto';
+        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+        const root = document.documentElement;
+        root.setAttribute(
+          'data-theme',
+          choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+        );
+        root.dataset.themeChoice = choice;
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'mainMenu');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/videos.css" />
+  <link rel="stylesheet" href="../../css/browse.css" />
+  <link rel="stylesheet" href="../../css/theme-bridge.css" />
+  <link rel="stylesheet" href="../../css/theme-picker.css" />
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Madame Claude","headline":"Madame Claude","description":"An agentic fortune teller (bring your own Anthropic API Key)","url":"https://games.cognotik.com/companion/madame-claude/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/madame-claude/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/madame-claude/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Madame Claude","item":"https://games.cognotik.com/companion/madame-claude/index.html"}]},{"@type":"VideoObject","name":"Madame Claude — demonstration","description":"An agentic fortune teller (bring your own Anthropic API Key)","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_Madame_Claude.mp4","uploadDate":"2026-12-07"}]}</script>
+
 </head>
+
 <body>
   <div class="aurora" aria-hidden="true">
-      <div class="aurora-blob aurora-blob-1"></div>
-      <div class="aurora-blob aurora-blob-2"></div>
-      <div class="aurora-blob aurora-blob-3"></div>
-    </div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
   <nav>
-      <a class="brand" href="../../index.html">
-        <span class="brand-glyph">⚄</span>
-        <span class="brand-text">Cognotik Games</span>
-      </a>
-      <span class="spacer"></span>
-      <a class="nav-link" href="../../index.html">Arcade</a>
-      <a class="nav-link" href="../index.html">All pages</a>
-      <div class="theme-picker">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="themeToggle"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
-        >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
-        </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
-      </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
-    </nav>
+    <a class="brand" href="../../index.html">
+      <span class="brand-glyph">⚄</span>
+      <span class="brand-text">Cognotik Games</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="nav-link" href="../../index.html">Arcade</a>
+    <a class="nav-link" href="../index.html">All pages</a>
+    <div class="theme-picker">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
+        aria-controls="themeMenu" title="Colour theme">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Theme</span>
+        <span class="arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+    </div>
+    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
+        class="arrow">↗</span></a>
+  </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -93,223 +92,227 @@
       <span aria-hidden="true">›</span>
       <span>Madame Claude</span>
     </nav>
-    
-      <div class="pv-page-card" data-entry-id="madame-claude"
-           data-entry-title="Madame Claude"
-           data-entry-href="../../games/madame-claude/index.html">
-        <div class="modal-header pv-page-header">
-          <div class="modal-icon" aria-hidden="true">MC</div>
-          <div class="modal-heads">
-            <h1 class="modal-title">Madame Claude</h1>
-            
-          </div>
-          <a class="modal-launch" href="../../games/madame-claude/index.html"
-             aria-label="Open Madame Claude">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play
-          </a>
-          <button type="button" class="modal-share" data-share="madame-claude"
-                  aria-label="Share Madame Claude" title="Share Madame Claude">
-            <span aria-hidden="true">⇪</span>
-          </button>
+
+    <div class="pv-page-card" data-entry-id="madame-claude" data-entry-title="Madame Claude"
+      data-entry-href="../../games/madame-claude/index.html">
+      <div class="modal-header pv-page-header">
+        <div class="modal-icon" aria-hidden="true">MC</div>
+        <div class="modal-heads">
+          <h1 class="modal-title">Madame Claude</h1>
+
         </div>
-        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source" href="https://github.com/Simiacryptus/madame-claude" target="_blank" rel="noopener">
-           Simiacryptus/madame-claude @ 1a8a706 ↗
-         </a></div>
-        <div class="modal-media pv-page-media">
-           <video controls preload="metadata" playsinline
-                  aria-label="Madame Claude demonstration video">
-             <source src="../../videos/demo_Madame_Claude.mp4" type="video/mp4" />
-           </video>
-         </div>
-        <div class="modal-body">
-          
-      <div class="modal-pitch">An agentic fortune teller (bring your own Anthropic API Key)</div>
-      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/madame-claude/index.html"
-          aria-label="Open Madame Claude">
-         <span class="play-glyph" aria-hidden="true">▶</span> Play now
-       </a><button type="button" class="entry-share is-wide" data-share="madame-claude">
-         <span aria-hidden="true">⇪</span> Share
-       </button><a class="pv-action-link" href="./video.html">
-           Watch video page <span aria-hidden="true">→</span>
-         </a></div>
-      <section class="pv-tabs" data-pv-root="madame-claude">
-      <div class="pv-section-label">Overview</div>
-      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
-                  id="pv-madame-claude-panel-overview"
-                  aria-labelledby="pv-madame-claude-tab-overview"
-                  data-pv-panel="overview"
-                  >
-                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/madame-claude/README.md"><h1>Madame Claude — A Virtual Tarot Parlor</h1>
-<p>Step into Madame Claude&#39;s parlor: a quiet, candlelit corner of the browser
-where cards are drawn, turned, and read. There&#39;s no app to install and no
-account to create — just a deck, a question (or none at all), and a reading
-waiting to unfold.</p>
-<h2>What is this, exactly?</h2>
-<p>Madame Claude is a digital tarot reading experience. You visit her page,
-optionally tell her what&#39;s on your mind — a worry, a question, a name, a
-date, or nothing — and she deals you a spread of cards. Each card is
-beautifully illustrated, and when you turn it over, she offers her
-interpretation.</p>
-<p>There are two ways she reads for you:</p>
-<ul>
-<li><strong>On her own</strong> — a built-in storyteller weaves a reading from each card&#39;s
-traditional meaning, its position in the spread, and whether it landed
-upright or reversed. This works instantly, for anyone, with no setup.</li>
-<li><strong>With a little extra help</strong> — if you bring your own Anthropic API key
-(a personal credential for Claude, Anthropic&#39;s AI), Madame Claude speaks
-in a richer, more personal voice, weaving your own words into the
-reading. This is entirely optional, and your key never goes anywhere
-except directly from your browser to Anthropic — nothing is stored on a
-server, because there is no server.</li>
-</ul>
-<h2>The idea behind the cards</h2>
-<p>Traditional tarot reading has a charming rule of thumb: the cards you draw
-are the cards you were &quot;meant&quot; to draw, at least for today. Madame Claude
-takes this literally. Behind the scenes, she builds a &quot;seed&quot; — a kind of
-fingerprint made from your rough location, today&#39;s date, and whatever you
-typed — and uses it to shuffle a deck in a perfectly reproducible way.</p>
-<p>That means:</p>
-<ul>
-<li>Ask again later today, with the same words, and you&#39;ll get the very same
-cards. It&#39;s not random chance each time — it&#39;s <em>your</em> reading for <em>today</em>.</li>
-<li>Change your question, or wait for tomorrow, and the cards shuffle anew.</li>
-<li>If you want to share a specific reading with a friend, you can send them
-a link that reproduces your exact spread — without ever sharing your
-private words or your API key. Only the cards travel.</li>
-</ul>
-<p>This gives the experience a strange, pleasing quality: it feels less like
-rolling dice and more like consulting something that already knows what day
-it is.</p>
-<h2>Why it&#39;s interesting</h2>
-<p>Madame Claude sits at a small but delightful intersection of ideas:</p>
-<ul>
-<li><strong>Determinism dressed as fate.</strong> Ordinary randomness feels arbitrary;
-seeded randomness tied to your date and words feels <em>intentional</em>, even
-though it&#39;s just arithmetic. It&#39;s a neat trick for turning &quot;random&quot; into
-&quot;meant to be.&quot;</li>
-<li><strong>A little bit of theater.</strong> The cards are hand-designed with a
-consistent visual language (procedurally generated once, then saved as
-images), the flip animations are unhurried, and the whole thing leans
-into atmosphere rather than efficiency.</li>
-<li><strong>AI as a storyteller, not an oracle.</strong> When a Claude API key is
-supplied, the model is explicitly asked to interpret — never to predict.
-It&#39;s a gentle example of using a language model for reflection and
-narrative rather than &quot;answers.&quot;</li>
-<li><strong>Privacy by construction.</strong> There&#39;s no backend server collecting your
-questions. Everything happens in your browser tab. If you don&#39;t bring an
-API key, nothing you type ever leaves your machine at all.</li>
-</ul>
-<h2>Who might enjoy this</h2>
-<ul>
-<li>Anyone curious about tarot who wants a low-stakes, judgment-free way to
-draw a few cards and reflect on them.</li>
-<li>People who enjoy small, self-contained, well-crafted web toys — the kind
-of thing you bookmark and revisit occasionally, not a productivity tool.</li>
-<li>Writers, journalers, or anyone who likes prompts for reflection; a
-three-card &quot;past, present, future&quot; spread can be a surprisingly good
-nudge for thinking something through.</li>
-<li>Anyone interested in seeing a thoughtful, minimal example of pairing a
-large language model with a persona and a clear ethical frame — the AI is
-asked to reflect, not to foretell.</li>
-<li>Folks who simply want to see nicely drawn tarot cards and a bit of
-candlelit web design, no explanation required.</li>
-</ul>
-<p>There&#39;s nothing to configure, nothing to sign up for, and nothing kept
-after you close the tab — unless you choose to remember your key, or share
-a link to a reading you&#39;d like to revisit. Pull up a chair; Madame Claude
-is listening.</p>
-</div>
-                </div></div>
-    </section>
-        </div>
+        <a class="modal-launch" href="../../games/madame-claude/index.html" aria-label="Open Madame Claude">
+          <span class="play-glyph" aria-hidden="true">▶</span> Play
+        </a>
+        <button type="button" class="modal-share" data-share="madame-claude" aria-label="Share Madame Claude"
+          title="Share Madame Claude">
+          <span aria-hidden="true">⇪</span>
+        </button>
       </div>
+      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source"
+          href="https://github.com/Simiacryptus/madame-claude" target="_blank" rel="noopener">
+          Simiacryptus/madame-claude @ 1a8a706 ↗
+        </a></div>
+      <div class="modal-media pv-page-media">
+        <video controls preload="metadata" playsinline aria-label="Madame Claude demonstration video">
+          <source src="../../videos/demo_Madame_Claude.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-pitch">An agentic fortune teller (bring your own Anthropic API Key)</div>
+        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
+            href="../../games/madame-claude/index.html" aria-label="Open Madame Claude">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play now
+          </a><button type="button" class="entry-share is-wide" data-share="madame-claude">
+            <span aria-hidden="true">⇪</span> Share
+          </button><a class="pv-action-link" href="./video.html">
+            Watch video page <span aria-hidden="true">→</span>
+          </a></div>
+        <section class="pv-tabs" data-pv-root="madame-claude">
+          <div class="pv-section-label">Overview</div>
+          <div class="pv-panels">
+            <div class="pv-tabpanel" role="tabpanel" id="pv-madame-claude-panel-overview"
+              aria-labelledby="pv-madame-claude-tab-overview" data-pv-panel="overview">
+              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/madame-claude/README.md">
+                <h1>Madame Claude — A Virtual Tarot Parlor</h1>
+                <p>Step into Madame Claude&#39;s parlor: a quiet, candlelit corner of the browser
+                  where cards are drawn, turned, and read. There&#39;s no app to install and no
+                  account to create — just a deck, a question (or none at all), and a reading
+                  waiting to unfold.</p>
+                <h2>What is this, exactly?</h2>
+                <p>Madame Claude is a digital tarot reading experience. You visit her page,
+                  optionally tell her what&#39;s on your mind — a worry, a question, a name, a
+                  date, or nothing — and she deals you a spread of cards. Each card is
+                  beautifully illustrated, and when you turn it over, she offers her
+                  interpretation.</p>
+                <p>There are two ways she reads for you:</p>
+                <ul>
+                  <li><strong>On her own</strong> — a built-in storyteller weaves a reading from each card&#39;s
+                    traditional meaning, its position in the spread, and whether it landed
+                    upright or reversed. This works instantly, for anyone, with no setup.</li>
+                  <li><strong>With a little extra help</strong> — if you bring your own Anthropic API key
+                    (a personal credential for Claude, Anthropic&#39;s AI), Madame Claude speaks
+                    in a richer, more personal voice, weaving your own words into the
+                    reading. This is entirely optional, and your key never goes anywhere
+                    except directly from your browser to Anthropic — nothing is stored on a
+                    server, because there is no server.</li>
+                </ul>
+                <h2>The idea behind the cards</h2>
+                <p>Traditional tarot reading has a charming rule of thumb: the cards you draw
+                  are the cards you were &quot;meant&quot; to draw, at least for today. Madame Claude
+                  takes this literally. Behind the scenes, she builds a &quot;seed&quot; — a kind of
+                  fingerprint made from your rough location, today&#39;s date, and whatever you
+                  typed — and uses it to shuffle a deck in a perfectly reproducible way.</p>
+                <p>That means:</p>
+                <ul>
+                  <li>Ask again later today, with the same words, and you&#39;ll get the very same
+                    cards. It&#39;s not random chance each time — it&#39;s <em>your</em> reading for <em>today</em>.
+                  </li>
+                  <li>Change your question, or wait for tomorrow, and the cards shuffle anew.</li>
+                  <li>If you want to share a specific reading with a friend, you can send them
+                    a link that reproduces your exact spread — without ever sharing your
+                    private words or your API key. Only the cards travel.</li>
+                </ul>
+                <p>This gives the experience a strange, pleasing quality: it feels less like
+                  rolling dice and more like consulting something that already knows what day
+                  it is.</p>
+                <h2>Why it&#39;s interesting</h2>
+                <p>Madame Claude sits at a small but delightful intersection of ideas:</p>
+                <ul>
+                  <li><strong>Determinism dressed as fate.</strong> Ordinary randomness feels arbitrary;
+                    seeded randomness tied to your date and words feels <em>intentional</em>, even
+                    though it&#39;s just arithmetic. It&#39;s a neat trick for turning &quot;random&quot; into
+                    &quot;meant to be.&quot;</li>
+                  <li><strong>A little bit of theater.</strong> The cards are hand-designed with a
+                    consistent visual language (procedurally generated once, then saved as
+                    images), the flip animations are unhurried, and the whole thing leans
+                    into atmosphere rather than efficiency.</li>
+                  <li><strong>AI as a storyteller, not an oracle.</strong> When a Claude API key is
+                    supplied, the model is explicitly asked to interpret — never to predict.
+                    It&#39;s a gentle example of using a language model for reflection and
+                    narrative rather than &quot;answers.&quot;</li>
+                  <li><strong>Privacy by construction.</strong> There&#39;s no backend server collecting your
+                    questions. Everything happens in your browser tab. If you don&#39;t bring an
+                    API key, nothing you type ever leaves your machine at all.</li>
+                </ul>
+                <h2>Who might enjoy this</h2>
+                <ul>
+                  <li>Anyone curious about tarot who wants a low-stakes, judgment-free way to
+                    draw a few cards and reflect on them.</li>
+                  <li>People who enjoy small, self-contained, well-crafted web toys — the kind
+                    of thing you bookmark and revisit occasionally, not a productivity tool.</li>
+                  <li>Writers, journalers, or anyone who likes prompts for reflection; a
+                    three-card &quot;past, present, future&quot; spread can be a surprisingly good
+                    nudge for thinking something through.</li>
+                  <li>Anyone interested in seeing a thoughtful, minimal example of pairing a
+                    large language model with a persona and a clear ethical frame — the AI is
+                    asked to reflect, not to foretell.</li>
+                  <li>Folks who simply want to see nicely drawn tarot cards and a bit of
+                    candlelit web design, no explanation required.</li>
+                </ul>
+                <p>There&#39;s nothing to configure, nothing to sign up for, and nothing kept
+                  after you close the tab — unless you choose to remember your key, or share
+                  a link to a reading you&#39;d like to revisit. Pull up a chair; Madame Claude
+                  is listening.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
     <section class="pv-related">
-        <h2>More from Cognotik Games</h2>
-        <div class="hub-grid">
-          <a class="hub-card" href="../arcade-of-life/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">AL</span>
-              <h3>The Arcade of Life</h3>
-            </div>
-            <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak, and explore…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../vocal-parkour/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">VP</span>
-              <h3>Vocal Parkour</h3>
-            </div>
-            <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and an…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              
-              
-            </div>
-          </a>
-<a class="hub-card" href="../mineminer/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">MM</span>
-              <h3>MineMiner</h3>
-            </div>
-            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../wordsearch/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">WS</span>
-              <h3>Predictive Markov Wordsearch</h3>
-            </div>
-            <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained on reference…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../3d-checkers/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">3D</span>
-              <h3>3D Checkers</h3>
-            </div>
-            <p>A 3D implementation of the classic game of Checkers.</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../bridges/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon" aria-hidden="true">BR</span>
-              <h3>Bridges</h3>
-            </div>
-            <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes. The goal is to…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              
-              
-            </div>
-          </a>
-        </div>
-      </section>
+      <h2>More from Cognotik Games</h2>
+      <div class="hub-grid">
+        <a class="hub-card" href="../arcade-of-life/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">AL</span>
+            <h3>The Arcade of Life</h3>
+          </div>
+          <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak,
+            and explore…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../vocal-parkour/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">VP</span>
+            <h3>Vocal Parkour</h3>
+          </div>
+          <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and
+            an…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+
+
+          </div>
+        </a>
+        <a class="hub-card" href="../mineminer/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">MM</span>
+            <h3>MineMiner</h3>
+          </div>
+          <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../wordsearch/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">WS</span>
+            <h3>Predictive Markov Wordsearch</h3>
+          </div>
+          <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained
+            on reference…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../3d-checkers/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">3D</span>
+            <h3>3D Checkers</h3>
+          </div>
+          <p>A 3D implementation of the classic game of Checkers.</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../bridges/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon" aria-hidden="true">BR</span>
+            <h3>Bridges</h3>
+          </div>
+          <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes.
+            The goal is to…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+
+
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
   <footer>
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p>
-        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
-      </p>
-      <p class="footer-mark">⚄</p>
-    </footer>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p>
+      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+    </p>
+    <p class="footer-mark">⚄</p>
+  </footer>
   <script src="../../js/project-view.js"></script>
-    <script src="../../js/themes.js"></script>
+  <script src="../../js/themes.js"></script>
 </body>
+
 </html>

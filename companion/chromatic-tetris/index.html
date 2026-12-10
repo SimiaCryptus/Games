@@ -1,93 +1,97 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="author" content="SimiaCryptus" />
-    
-    <meta name="description" content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
-    <title>Chromatic Tetris — Cognotik Games</title>
-    <link rel="canonical" href="https://games.cognotik.com/companion/chromatic-tetris/index.html" />
-    <meta name="theme-color" content="#0a0a14" />
-    <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/png" href="../../icon.png" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Cognotik Games" />
-    <meta property="og:title" content="Chromatic Tetris — Cognotik Games" />
-    <meta property="og:description" content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
-    <meta property="og:url" content="https://games.cognotik.com/companion/chromatic-tetris/index.html" />
-    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chromatic Tetris — Cognotik Games" />
-    <meta name="twitter:description" content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
-    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      (() => {
-        try {
-          const choice = localStorage.getItem('cognotik:theme') || 'auto';
-          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-          const root = document.documentElement;
-          root.setAttribute('data-theme', resolved);
-          root.dataset.themeChoice = choice;
-          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-        } catch (_) {
-          document.documentElement.setAttribute('data-theme', 'mainMenu');
-          document.documentElement.dataset.themeScheme = 'dark';
-        }
-      })();
-    </script>
-    <link rel="stylesheet" href="../../css/themes.css" />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/home.css" />
-    <link rel="stylesheet" href="../../css/videos.css" />
-    <link rel="stylesheet" href="../../css/browse.css" />
-    <link rel="stylesheet" href="../../css/theme-bridge.css" />
-    <link rel="stylesheet" href="../../css/theme-picker.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Tetris","headline":"Chromatic Tetris","description":"Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows.","url":"https://games.cognotik.com/companion/chromatic-tetris/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/chromatic-tetris/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/chromatic-tetris/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Chromatic Tetris","item":"https://games.cognotik.com/companion/chromatic-tetris/index.html"}]}]}</script>
-    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="SimiaCryptus" />
+
+  <meta name="description"
+    content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
+  <title>Chromatic Tetris — Cognotik Games</title>
+  <link rel="canonical" href="https://games.cognotik.com/companion/chromatic-tetris/index.html" />
+  <meta name="theme-color" content="#0a0a14" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" type="image/png" href="../../icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Cognotik Games" />
+  <meta property="og:title" content="Chromatic Tetris — Cognotik Games" />
+  <meta property="og:description"
+    content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
+  <meta property="og:url" content="https://games.cognotik.com/companion/chromatic-tetris/index.html" />
+  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chromatic Tetris — Cognotik Games" />
+  <meta name="twitter:description"
+    content="Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows." />
+  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const choice = localStorage.getItem('cognotik:theme') || 'auto';
+        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+        const root = document.documentElement;
+        root.setAttribute('data-theme', resolved);
+        root.dataset.themeChoice = choice;
+        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'mainMenu');
+        document.documentElement.dataset.themeScheme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/videos.css" />
+  <link rel="stylesheet" href="../../css/browse.css" />
+  <link rel="stylesheet" href="../../css/theme-bridge.css" />
+  <link rel="stylesheet" href="../../css/theme-picker.css" />
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Tetris","headline":"Chromatic Tetris","description":"Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows.","url":"https://games.cognotik.com/companion/chromatic-tetris/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/chromatic-tetris/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/chromatic-tetris/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Chromatic Tetris","item":"https://games.cognotik.com/companion/chromatic-tetris/index.html"}]}]}</script>
+
 </head>
+
 <body>
   <div class="aurora" aria-hidden="true">
-      <div class="aurora-blob aurora-blob-1"></div>
-      <div class="aurora-blob aurora-blob-2"></div>
-      <div class="aurora-blob aurora-blob-3"></div>
-    </div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
   <nav>
-      <a class="brand" href="../../index.html">
-        <span class="brand-glyph">⚄</span>
-        <span class="brand-text">Cognotik Games</span>
-      </a>
-      <span class="spacer"></span>
-      <a class="nav-link" href="../../index.html">Arcade</a>
-      <a class="nav-link" href="../index.html">All pages</a>
-      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
-      <div class="theme-picker">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="themeToggle"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
-        >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
-        </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
-      </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
-    </nav>
+    <a class="brand" href="../../index.html">
+      <span class="brand-glyph">⚄</span>
+      <span class="brand-text">Cognotik Games</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="nav-link" href="../../index.html">Arcade</a>
+    <a class="nav-link" href="../index.html">All pages</a>
+    <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span
+        class="arrow">↗</span></a>
+    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span
+        class="arrow">↗</span></a>
+    <div class="theme-picker">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
+        aria-controls="themeMenu" title="Colour theme">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Theme</span>
+        <span class="arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+    </div>
+    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
+        class="arrow">↗</span></a>
+  </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -96,252 +100,309 @@
       <span aria-hidden="true">›</span>
       <span>Chromatic Tetris</span>
     </nav>
-    
-      <div class="pv-page-card" data-entry-id="chromatic-tetris"
-           data-entry-title="Chromatic Tetris"
-           data-entry-href="../../games/chromatic-tetris/index.html">
-        <div class="modal-header pv-page-header">
-          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/chromatic-tetris/logo.svg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="modal-heads">
-            <h1 class="modal-title">Chromatic Tetris</h1>
-            
-          </div>
-          <a class="modal-launch" href="../../games/chromatic-tetris/index.html"
-             aria-label="Play Chromatic Tetris">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play
-          </a>
-          <button type="button" class="modal-share" data-share="chromatic-tetris"
-                  aria-label="Share Chromatic Tetris" title="Share Chromatic Tetris">
-            <span aria-hidden="true">⇪</span>
-          </button>
+
+    <div class="pv-page-card" data-entry-id="chromatic-tetris" data-entry-title="Chromatic Tetris"
+      data-entry-href="../../games/chromatic-tetris/index.html">
+      <div class="modal-header pv-page-header">
+        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+            src="../../games/chromatic-tetris/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+        <div class="modal-heads">
+          <h1 class="modal-title">Chromatic Tetris</h1>
+
         </div>
-        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/chromatic-tetris" target="_blank" rel="noopener">
-           Simiacryptus/chromatic-tetris @ 21826b5 ↗
-         </a></div>
-        
-        <div class="modal-body">
-          
-      <div class="modal-pitch">Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows.</div>
-      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/chromatic-tetris/index.html"
-          aria-label="Play Chromatic Tetris">
-         <span class="play-glyph" aria-hidden="true">▶</span> Play now
-       </a><button type="button" class="entry-share is-wide" data-share="chromatic-tetris">
-         <span aria-hidden="true">⇪</span> Share
-       </button></div>
-      <section class="pv-tabs" data-pv-root="chromatic-tetris">
-      <div class="pv-tablist" role="tablist" aria-label="Chromatic Tetris sections">
-          <button type="button" class="pv-tab" role="tab"
-                        id="pv-chromatic-tetris-tab-overview"
-                        aria-controls="pv-chromatic-tetris-panel-overview"
-                        aria-selected="true"
-                        data-pv-tab="overview">
-                        Overview
-                      </button><button type="button" class="pv-tab" role="tab"
-                        id="pv-chromatic-tetris-tab-demo-series"
-                        aria-controls="pv-chromatic-tetris-panel-demo-series"
-                        aria-selected="false"
-                        data-pv-tab="demo-series">
-                        Demo Series
-                      </button>
-        </div>
-      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
-                  id="pv-chromatic-tetris-panel-overview"
-                  aria-labelledby="pv-chromatic-tetris-tab-overview"
-                  data-pv-panel="overview"
-                  >
-                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/chromatic-tetris/README.md"><h1>Chromatic Tetris</h1>
-<p><strong>Stack falling blocks to clear rows as every drop, combo, and close call reshapes the colors and live music around you.</strong></p>
-<h2>What is this?</h2>
-<p>Colorful shapes made of four blocks fall down a tall grid. Move and rotate them on the way down so they fit together into complete horizontal rows — every full row vanishes and earns points. Your goal is to clear each stage&#39;s line target before your stack reaches the top, playing through a 10-stage campaign from <em>First Light</em> to <em>Chromatic Apex</em> and then into an escalating endless loop.</p>
-<p>All the modern comforts of a snappy falling-block game are built right in: a faint landing outline shows where your piece will touch down, a side preview shows the next four pieces coming up, a Hold slot lets you stash one piece for later, and pieces give you a brief moment to slide or spin into tight gaps before locking in place. Clearing four rows at once, chaining back-to-back clears, spinning T-shaped pieces into tight slots, or emptying the whole board all award bonus points.</p>
-<p>As you progress through the campaign, each stage layers in new twists — walls that wrap from one side to the other, chain-reaction gravity, pulsing drop speeds, shimmering Prism tiles, and rows rising from the bottom — before bringing them all together in the finale.</p>
-<h2>The idea in brief</h2>
-<p>Most puzzle games treat color themes and background music as static wallpaper. Chromatic Tetris instead wires the playfield directly into a living color palette and a built-in live music synthesizer.</p>
-<p>As you lock pieces, build streaks, or climb dangerously close to the top, the colors glide smoothly across curated palettes while keeping every block crisp and easy to read. At the same time, the soundtrack responds to your every move — panning across stereo space with your active piece, brightening as your combo grows, and building tension when your stack gets high.</p>
-<h2>Why it&#39;s interesting</h2>
-<ul>
-<li><strong>Five twists that combine across 10 stages.</strong> <em>Wrap Walls</em> connect the left and right edges so pieces can slide and spin seamlessly across the seam. <em>Cascade Gravity</em> makes unsupported blocks fall after a clear to spark multi-step chain reactions. <em>Surge Waves</em> speed up and ease off the drop pace in rhythmic waves, while <em>Rising Garbage</em> pushes extra rows up from below until multi-line clears shove the pressure meter back down.</li>
-<li><strong>Prism tiles reward bold clears.</strong> Shimmering, color-shifting Prism tiles appear inside falling pieces and rising rows. Clearing a row with a Prism tile leaps the board to a fresh color palette, rotates the lead instrument (<em>Crystal Glass</em>, <em>Woody Marimba</em>, <em>Chiptune Pulse</em>, or <em>Overdriven Reed</em>), pushes back rising rows, and awards bonus points.</li>
-<li><strong>Living color, or a steady palette if you prefer.</strong> Piece locks, big clears, combos, and stack danger all nudge the board across 11 hand-tuned color palettes. If you prefer a steady look while you focus, open the <strong>Spectrum</strong> menu and toggle <strong>Lock Theme</strong> to hold your chosen palette in place.</li>
-<li><strong>Live synthesized sound you can watch in real time.</strong> There are no audio files to download — every note is generated live in your browser, and each of the seven block shapes has its own distinct instrument feel (glass, marimba, vibraphone, kalimba, harpsichord, steelpan, and reed). Click <strong>Synth</strong> in the top bar to open the live player and watch the soundtrack respond as you play.</li>
-</ul>
-<h2>The 10-stage campaign</h2>
-<ol>
-<li><strong>First Light</strong> — Classic falling-block board with smooth live color shifts.</li>
-<li><strong>Cylindrical Horizon</strong> — Wrap-around left and right walls open up seam plays.</li>
-<li><strong>Chromatic Cascade</strong> — Unsupported blocks drop after clears to spark chain combos.</li>
-<li><strong>Rising Tide</strong> — Extra rows rise periodically from below; multi-line clears push them back.</li>
-<li><strong>Gravity Surge</strong> — Rhythmic waves speed up and relax the drop pace.</li>
-<li><strong>Toroidal Cascade</strong> — Wrap walls and cascade gravity combine for sweeping combos.</li>
-<li><strong>Daylight Prism</strong> — Bright, high-contrast stage with abundant Prism tiles and rising rows.</li>
-<li><strong>Portal Tide</strong> — Wrap walls, surge waves, and rising rows collide.</li>
-<li><strong>Zero-G Float</strong> — Floatier drop speed with cascade chains and wrap walls for big setups.</li>
-<li><strong>Chromatic Apex</strong> — Fast pace with every special rule active, leading into an endless loop.</li>
-</ol>
-<h2>Who might enjoy this</h2>
-<ul>
-<li>Falling-block puzzle fans looking for a fresh 10-stage campaign of twists without giving up snappy controls, a Hold slot, or tight spin-in plays.</li>
-<li>Players who enjoy games where shifting color and live music let you feel combos, rhythm, and close calls.</li>
-<li>Quick-session arcade players who want to jump straight into a favorite stage — or see how far they can push into the endless loop after Stage 10.</li>
-</ul>
-<h2>Playing a game</h2>
-<p>Play directly in your browser with zero installs, using keyboard or on-screen touch controls:</p>
-<table>
-<thead>
-<tr>
-<th>Input</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>←</code> / <code>→</code> or <code>A</code> / <code>D</code></td>
-<td>Move Left / Right</td>
-</tr>
-<tr>
-<td><code>↑</code> / <code>X</code> / <code>W</code></td>
-<td>Rotate Clockwise</td>
-</tr>
-<tr>
-<td><code>Z</code></td>
-<td>Rotate Counter-Clockwise</td>
-</tr>
-<tr>
-<td><code>↓</code> / <code>S</code></td>
-<td>Soft Drop</td>
-</tr>
-<tr>
-<td><code>Space</code> / <code>Enter</code></td>
-<td>Hard Drop / Start</td>
-</tr>
-<tr>
-<td><code>C</code> / <code>Shift</code></td>
-<td>Hold Piece</td>
-</tr>
-<tr>
-<td><code>P</code> / <code>Escape</code></td>
-<td>Pause / Resume</td>
-</tr>
-<tr>
-<td><code>M</code></td>
-<td>Mute / Unmute Audio</td>
-</tr>
-</tbody></table>
-<p>You can pick any starting stage (1–10) right on the start or game-over overlay and toggle <strong>Lock Theme</strong> in the <strong>Spectrum</strong> menu. Your starting stage (<code>?stage=</code>), theme lock (<code>?lockTheme=1</code>), palette (<code>?theme=</code>), and audio state (<code>?mute=</code>) are stored in the URL so any setup can be bookmarked or shared with a single link.</p>
-<h2>Have an idea? Make it real on GitHub</h2>
-<p>Chromatic Tetris is open source on <a href="https://github.com/Simiacryptus/chromatic-tetris">GitHub</a>. Whether you spotted a bug, have feedback on how a stage feels, want to pitch a new twist or game mode, or feel like forking the repo to bring your own idea to life, you&#39;re warmly invited to jump in — rough ideas from non-coders are just as welcome as pull requests.</p>
-</div>
-                </div><div class="pv-tabpanel" role="tabpanel"
-                  id="pv-chromatic-tetris-panel-demo-series"
-                  aria-labelledby="pv-chromatic-tetris-tab-demo-series"
-                  data-pv-panel="demo-series"
-                  hidden>
-                  
-            <div class="pv-embed-bar">
-              <span class="pv-embed-label">Demo Series</span>
-              <a class="pv-embed-external" href="../../games/chromatic-tetris/demo/series/index.html" target="_blank" rel="noopener">
-                Open in new tab <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <iframe class="pv-embed-frame"
-              title="Chromatic Tetris — Narrated Demo Series"
-              data-src="../../games/chromatic-tetris/demo/series/index.html"
-              loading="lazy"></iframe>
-                </div></div>
-    </section>
-        </div>
+        <a class="modal-launch" href="../../games/chromatic-tetris/index.html" aria-label="Play Chromatic Tetris">
+          <span class="play-glyph" aria-hidden="true">▶</span> Play
+        </a>
+        <button type="button" class="modal-share" data-share="chromatic-tetris" aria-label="Share Chromatic Tetris"
+          title="Share Chromatic Tetris">
+          <span aria-hidden="true">⇪</span>
+        </button>
       </div>
-    <section class="pv-related">
-        <h2>More from Cognotik Games</h2>
-        <div class="hub-grid">
-          <a class="hub-card" href="../arcade-of-life/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>The Arcade of Life</h3>
-            </div>
-            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../vocal-parkour/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>Vocal Parkour</h3>
-            </div>
-            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              
-              
-            </div>
-          </a>
-<a class="hub-card" href="../mineminer/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>MineMiner</h3>
-            </div>
-            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../wordsearch/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>Wordsearch</h3>
-            </div>
-            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../3d-checkers/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>3D Checkers</h3>
-            </div>
-            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
-            <div class="hub-card-badges">
-              <span class="entry-badge is-media">▶ demo</span>
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
-<a class="hub-card" href="../arithmatic-dynamics/index.html">
-            <div class="hub-card-top">
-              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-              <h3>Arithmetic Dynamics</h3>
-            </div>
-            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
-            <div class="hub-card-badges">
-              
-              <span class="entry-badge is-series">▤ series</span>
-              
-            </div>
-          </a>
+      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤
+          Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/chromatic-tetris"
+          target="_blank" rel="noopener">
+          Simiacryptus/chromatic-tetris @ 21826b5 ↗
+        </a></div>
+
+      <div class="modal-body">
+
+        <div class="modal-pitch">Stack falling blocks to clear rows while colors and live music shift with every move.
+          Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows.
         </div>
-      </section>
+        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
+            href="../../games/chromatic-tetris/index.html" aria-label="Play Chromatic Tetris">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play now
+          </a><button type="button" class="entry-share is-wide" data-share="chromatic-tetris">
+            <span aria-hidden="true">⇪</span> Share
+          </button></div>
+        <section class="pv-tabs" data-pv-root="chromatic-tetris">
+          <div class="pv-tablist" role="tablist" aria-label="Chromatic Tetris sections">
+            <button type="button" class="pv-tab" role="tab" id="pv-chromatic-tetris-tab-overview"
+              aria-controls="pv-chromatic-tetris-panel-overview" aria-selected="true" data-pv-tab="overview">
+              Overview
+            </button><button type="button" class="pv-tab" role="tab" id="pv-chromatic-tetris-tab-demo-series"
+              aria-controls="pv-chromatic-tetris-panel-demo-series" aria-selected="false" data-pv-tab="demo-series">
+              Demo Series
+            </button>
+          </div>
+          <div class="pv-panels">
+            <div class="pv-tabpanel" role="tabpanel" id="pv-chromatic-tetris-panel-overview"
+              aria-labelledby="pv-chromatic-tetris-tab-overview" data-pv-panel="overview">
+              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/chromatic-tetris/README.md">
+                <h1>Chromatic Tetris</h1>
+                <p><strong>Stack falling blocks to clear rows as every drop, combo, and close call reshapes the colors
+                    and live music around you.</strong></p>
+                <h2>What is this?</h2>
+                <p>Colorful shapes made of four blocks fall down a tall grid. Move and rotate them on the way down so
+                  they fit together into complete horizontal rows — every full row vanishes and earns points. Your goal
+                  is to clear each stage&#39;s line target before your stack reaches the top, playing through a 10-stage
+                  campaign from <em>First Light</em> to <em>Chromatic Apex</em> and then into an escalating endless
+                  loop.</p>
+                <p>All the modern comforts of a snappy falling-block game are built right in: a faint landing outline
+                  shows where your piece will touch down, a side preview shows the next four pieces coming up, a Hold
+                  slot lets you stash one piece for later, and pieces give you a brief moment to slide or spin into
+                  tight gaps before locking in place. Clearing four rows at once, chaining back-to-back clears, spinning
+                  T-shaped pieces into tight slots, or emptying the whole board all award bonus points.</p>
+                <p>As you progress through the campaign, each stage layers in new twists — walls that wrap from one side
+                  to the other, chain-reaction gravity, pulsing drop speeds, shimmering Prism tiles, and rows rising
+                  from the bottom — before bringing them all together in the finale.</p>
+                <h2>The idea in brief</h2>
+                <p>Most puzzle games treat color themes and background music as static wallpaper. Chromatic Tetris
+                  instead wires the playfield directly into a living color palette and a built-in live music
+                  synthesizer.</p>
+                <p>As you lock pieces, build streaks, or climb dangerously close to the top, the colors glide smoothly
+                  across curated palettes while keeping every block crisp and easy to read. At the same time, the
+                  soundtrack responds to your every move — panning across stereo space with your active piece,
+                  brightening as your combo grows, and building tension when your stack gets high.</p>
+                <h2>Why it&#39;s interesting</h2>
+                <ul>
+                  <li><strong>Five twists that combine across 10 stages.</strong> <em>Wrap Walls</em> connect the left
+                    and right edges so pieces can slide and spin seamlessly across the seam. <em>Cascade Gravity</em>
+                    makes unsupported blocks fall after a clear to spark multi-step chain reactions. <em>Surge
+                      Waves</em> speed up and ease off the drop pace in rhythmic waves, while <em>Rising Garbage</em>
+                    pushes extra rows up from below until multi-line clears shove the pressure meter back down.</li>
+                  <li><strong>Prism tiles reward bold clears.</strong> Shimmering, color-shifting Prism tiles appear
+                    inside falling pieces and rising rows. Clearing a row with a Prism tile leaps the board to a fresh
+                    color palette, rotates the lead instrument (<em>Crystal Glass</em>, <em>Woody Marimba</em>,
+                    <em>Chiptune Pulse</em>, or <em>Overdriven Reed</em>), pushes back rising rows, and awards bonus
+                    points.</li>
+                  <li><strong>Living color, or a steady palette if you prefer.</strong> Piece locks, big clears, combos,
+                    and stack danger all nudge the board across 11 hand-tuned color palettes. If you prefer a steady
+                    look while you focus, open the <strong>Spectrum</strong> menu and toggle <strong>Lock Theme</strong>
+                    to hold your chosen palette in place.</li>
+                  <li><strong>Live synthesized sound you can watch in real time.</strong> There are no audio files to
+                    download — every note is generated live in your browser, and each of the seven block shapes has its
+                    own distinct instrument feel (glass, marimba, vibraphone, kalimba, harpsichord, steelpan, and reed).
+                    Click <strong>Synth</strong> in the top bar to open the live player and watch the soundtrack respond
+                    as you play.</li>
+                </ul>
+                <h2>The 10-stage campaign</h2>
+                <ol>
+                  <li><strong>First Light</strong> — Classic falling-block board with smooth live color shifts.</li>
+                  <li><strong>Cylindrical Horizon</strong> — Wrap-around left and right walls open up seam plays.</li>
+                  <li><strong>Chromatic Cascade</strong> — Unsupported blocks drop after clears to spark chain combos.
+                  </li>
+                  <li><strong>Rising Tide</strong> — Extra rows rise periodically from below; multi-line clears push
+                    them back.</li>
+                  <li><strong>Gravity Surge</strong> — Rhythmic waves speed up and relax the drop pace.</li>
+                  <li><strong>Toroidal Cascade</strong> — Wrap walls and cascade gravity combine for sweeping combos.
+                  </li>
+                  <li><strong>Daylight Prism</strong> — Bright, high-contrast stage with abundant Prism tiles and rising
+                    rows.</li>
+                  <li><strong>Portal Tide</strong> — Wrap walls, surge waves, and rising rows collide.</li>
+                  <li><strong>Zero-G Float</strong> — Floatier drop speed with cascade chains and wrap walls for big
+                    setups.</li>
+                  <li><strong>Chromatic Apex</strong> — Fast pace with every special rule active, leading into an
+                    endless loop.</li>
+                </ol>
+                <h2>Who might enjoy this</h2>
+                <ul>
+                  <li>Falling-block puzzle fans looking for a fresh 10-stage campaign of twists without giving up snappy
+                    controls, a Hold slot, or tight spin-in plays.</li>
+                  <li>Players who enjoy games where shifting color and live music let you feel combos, rhythm, and close
+                    calls.</li>
+                  <li>Quick-session arcade players who want to jump straight into a favorite stage — or see how far they
+                    can push into the endless loop after Stage 10.</li>
+                </ul>
+                <h2>Playing a game</h2>
+                <p>Play directly in your browser with zero installs, using keyboard or on-screen touch controls:</p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Input</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>←</code> / <code>→</code> or <code>A</code> / <code>D</code></td>
+                      <td>Move Left / Right</td>
+                    </tr>
+                    <tr>
+                      <td><code>↑</code> / <code>X</code> / <code>W</code></td>
+                      <td>Rotate Clockwise</td>
+                    </tr>
+                    <tr>
+                      <td><code>Z</code></td>
+                      <td>Rotate Counter-Clockwise</td>
+                    </tr>
+                    <tr>
+                      <td><code>↓</code> / <code>S</code></td>
+                      <td>Soft Drop</td>
+                    </tr>
+                    <tr>
+                      <td><code>Space</code> / <code>Enter</code></td>
+                      <td>Hard Drop / Start</td>
+                    </tr>
+                    <tr>
+                      <td><code>C</code> / <code>Shift</code></td>
+                      <td>Hold Piece</td>
+                    </tr>
+                    <tr>
+                      <td><code>P</code> / <code>Escape</code></td>
+                      <td>Pause / Resume</td>
+                    </tr>
+                    <tr>
+                      <td><code>M</code></td>
+                      <td>Mute / Unmute Audio</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>You can pick any starting stage (1–10) right on the start or game-over overlay and toggle
+                  <strong>Lock Theme</strong> in the <strong>Spectrum</strong> menu. Your starting stage
+                  (<code>?stage=</code>), theme lock (<code>?lockTheme=1</code>), palette (<code>?theme=</code>), and
+                  audio state (<code>?mute=</code>) are stored in the URL so any setup can be bookmarked or shared with
+                  a single link.</p>
+                <h2>Have an idea? Make it real on GitHub</h2>
+                <p>Chromatic Tetris is open source on <a
+                    href="https://github.com/Simiacryptus/chromatic-tetris">GitHub</a>. Whether you spotted a bug, have
+                  feedback on how a stage feels, want to pitch a new twist or game mode, or feel like forking the repo
+                  to bring your own idea to life, you&#39;re warmly invited to jump in — rough ideas from non-coders are
+                  just as welcome as pull requests.</p>
+              </div>
+            </div>
+            <div class="pv-tabpanel" role="tabpanel" id="pv-chromatic-tetris-panel-demo-series"
+              aria-labelledby="pv-chromatic-tetris-tab-demo-series" data-pv-panel="demo-series" hidden>
+
+              <div class="pv-embed-bar">
+                <span class="pv-embed-label">Demo Series</span>
+                <a class="pv-embed-external" href="../../games/chromatic-tetris/demo/series/index.html" target="_blank"
+                  rel="noopener">
+                  Open in new tab <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <iframe class="pv-embed-frame" title="Chromatic Tetris — Narrated Demo Series"
+                data-src="../../games/chromatic-tetris/demo/series/index.html" loading="lazy"></iframe>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="pv-related">
+      <h2>More from Cognotik Games</h2>
+      <div class="hub-grid">
+        <a class="hub-card" href="../arcade-of-life/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>The Arcade of Life</h3>
+          </div>
+          <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of
+            incoming…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../vocal-parkour/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Vocal Parkour</h3>
+          </div>
+          <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming
+            targets. It…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+
+
+          </div>
+        </a>
+        <a class="hub-card" href="../mineminer/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>MineMiner</h3>
+          </div>
+          <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and
+            defuse…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../wordsearch/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Wordsearch</h3>
+          </div>
+          <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake
+            word…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../3d-checkers/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>3D Checkers</h3>
+          </div>
+          <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or
+            X-ray the…</p>
+          <div class="hub-card-badges">
+            <span class="entry-badge is-media">▶ demo</span>
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+        <a class="hub-card" href="../arithmatic-dynamics/index.html">
+          <div class="hub-card-top">
+            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+                src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Arithmetic Dynamics</h3>
+          </div>
+          <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single
+            answer. Every…</p>
+          <div class="hub-card-badges">
+
+            <span class="entry-badge is-series">▤ series</span>
+
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
   <footer>
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p>
-        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
-        &middot;
-        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-        &middot;
-        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
-      </p>
-      <p class="footer-mark">⚄</p>
-    </footer>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p>
+      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+      <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+      &middot;
+      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+      &middot;
+      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+    </p>
+    <p class="footer-mark">⚄</p>
+  </footer>
   <script src="../../js/project-view.js"></script>
-    <script src="../../js/theme-registry.js"></script>
-    <script src="../../js/themes.js"></script>
+  <script src="../../js/theme-registry.js"></script>
+  <script src="../../js/themes.js"></script>
 </body>
+
 </html>

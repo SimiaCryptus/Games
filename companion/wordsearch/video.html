@@ -1,95 +1,99 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="author" content="SimiaCryptus" />
-    
-    <meta name="description" content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
-    <title>Wordsearch — Video Demonstration · Cognotik Games</title>
-    <link rel="canonical" href="https://games.cognotik.com/companion/wordsearch/video.html" />
-    <meta name="theme-color" content="#0a0a14" />
-    <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/png" href="../../icon.png" />
-    <meta property="og:type" content="video.other" />
-    <meta property="og:site_name" content="Cognotik Games" />
-    <meta property="og:title" content="Wordsearch — Video Demonstration · Cognotik Games" />
-    <meta property="og:description" content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
-    <meta property="og:url" content="https://games.cognotik.com/companion/wordsearch/video.html" />
-    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Wordsearch — Video Demonstration · Cognotik Games" />
-    <meta name="twitter:description" content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
-    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      (() => {
-        try {
-          const choice = localStorage.getItem('cognotik:theme') || 'auto';
-          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-          const root = document.documentElement;
-          root.setAttribute('data-theme', resolved);
-          root.dataset.themeChoice = choice;
-          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-        } catch (_) {
-          document.documentElement.setAttribute('data-theme', 'mainMenu');
-          document.documentElement.dataset.themeScheme = 'dark';
-        }
-      })();
-    </script>
-    <link rel="stylesheet" href="../../css/themes.css" />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/home.css" />
-    <link rel="stylesheet" href="../../css/videos.css" />
-    <link rel="stylesheet" href="../../css/browse.css" />
-    <link rel="stylesheet" href="../../css/theme-bridge.css" />
-    <link rel="stylesheet" href="../../css/theme-picker.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Wordsearch — Demonstration","description":"Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode.","thumbnailUrl":["https://games.cognotik.com/og-image.png"],"uploadDate":"2026-12-10","contentUrl":"https://games.cognotik.com/games/wordsearch/demo/demo.mp4","embedUrl":"https://games.cognotik.com/companion/wordsearch/video.html","publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Wordsearch","item":"https://games.cognotik.com/companion/wordsearch/index.html"},{"@type":"ListItem","position":3,"name":"Video","item":"https://games.cognotik.com/companion/wordsearch/video.html"}]}]}</script>
-    <meta property="og:video" content="https://games.cognotik.com/games/wordsearch/demo/demo.mp4" />
-    <meta property="og:video:type" content="video/mp4" />
-    <meta name="twitter:player" content="https://games.cognotik.com/companion/wordsearch/video.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="SimiaCryptus" />
+
+  <meta name="description"
+    content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
+  <title>Wordsearch — Video Demonstration · Cognotik Games</title>
+  <link rel="canonical" href="https://games.cognotik.com/companion/wordsearch/video.html" />
+  <meta name="theme-color" content="#0a0a14" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" type="image/png" href="../../icon.png" />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:site_name" content="Cognotik Games" />
+  <meta property="og:title" content="Wordsearch — Video Demonstration · Cognotik Games" />
+  <meta property="og:description"
+    content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
+  <meta property="og:url" content="https://games.cognotik.com/companion/wordsearch/video.html" />
+  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wordsearch — Video Demonstration · Cognotik Games" />
+  <meta name="twitter:description"
+    content="Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode." />
+  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const choice = localStorage.getItem('cognotik:theme') || 'auto';
+        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+        const root = document.documentElement;
+        root.setAttribute('data-theme', resolved);
+        root.dataset.themeChoice = choice;
+        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'mainMenu');
+        document.documentElement.dataset.themeScheme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/videos.css" />
+  <link rel="stylesheet" href="../../css/browse.css" />
+  <link rel="stylesheet" href="../../css/theme-bridge.css" />
+  <link rel="stylesheet" href="../../css/theme-picker.css" />
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Wordsearch — Demonstration","description":"Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode.","thumbnailUrl":["https://games.cognotik.com/og-image.png"],"uploadDate":"2026-12-10","contentUrl":"https://games.cognotik.com/games/wordsearch/demo/demo.mp4","embedUrl":"https://games.cognotik.com/companion/wordsearch/video.html","publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"Wordsearch","item":"https://games.cognotik.com/companion/wordsearch/index.html"},{"@type":"ListItem","position":3,"name":"Video","item":"https://games.cognotik.com/companion/wordsearch/video.html"}]}]}</script>
+  <meta property="og:video" content="https://games.cognotik.com/games/wordsearch/demo/demo.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta name="twitter:player" content="https://games.cognotik.com/companion/wordsearch/video.html" />
 </head>
+
 <body>
   <div class="aurora" aria-hidden="true">
-      <div class="aurora-blob aurora-blob-1"></div>
-      <div class="aurora-blob aurora-blob-2"></div>
-      <div class="aurora-blob aurora-blob-3"></div>
-    </div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
   <nav>
-      <a class="brand" href="../../index.html">
-        <span class="brand-glyph">⚄</span>
-        <span class="brand-text">Cognotik Games</span>
-      </a>
-      <span class="spacer"></span>
-      <a class="nav-link" href="../../index.html">Arcade</a>
-      <a class="nav-link" href="../index.html">All pages</a>
-      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
-      <div class="theme-picker">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="themeToggle"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
-        >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
-        </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
-      </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
-    </nav>
+    <a class="brand" href="../../index.html">
+      <span class="brand-glyph">⚄</span>
+      <span class="brand-text">Cognotik Games</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="nav-link" href="../../index.html">Arcade</a>
+    <a class="nav-link" href="../index.html">All pages</a>
+    <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span
+        class="arrow">↗</span></a>
+    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span
+        class="arrow">↗</span></a>
+    <div class="theme-picker">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
+        aria-controls="themeMenu" title="Colour theme">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Theme</span>
+        <span class="arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+    </div>
+    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
+        class="arrow">↗</span></a>
+  </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -100,7 +104,8 @@
     </nav>
     <div class="pv-page-card">
       <div class="modal-header pv-page-header">
-        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
+            src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></div>
         <div class="modal-heads">
           <h1 class="modal-title">Wordsearch — Video</h1>
           <p class="modal-subtitle">Gameplay &amp; interactive demonstration</p>
@@ -110,13 +115,14 @@
         </a>
       </div>
       <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline autoplay muted loop
-               aria-label="Wordsearch demonstration video">
+        <video controls preload="metadata" playsinline autoplay muted loop aria-label="Wordsearch demonstration video">
           <source src="../../games/wordsearch/demo/demo.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="modal-body">
-        <div class="modal-pitch">Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode.</div>
+        <div class="modal-pitch">Hunt hidden words on a square or honeycomb letter grid where the background letters
+          form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode.
+        </div>
         <div class="modal-actions">
           <a class="entry-play is-large" href="../../games/wordsearch/index.html">
             <span class="play-glyph" aria-hidden="true">▶</span> Play now
@@ -125,25 +131,26 @@
             Full project page <span aria-hidden="true">→</span>
           </a>
           <a class="pv-action-link" href="./index.html?tab=demo-series">
-                   Demo Series <span aria-hidden="true">→</span>
-                 </a>
+            Demo Series <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
   </main>
   <footer>
-      <div class="footer-divider" aria-hidden="true"></div>
-      <p>
-        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
-        &middot;
-        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-        &middot;
-        <a href="https://github.com/SimiaCryptus/Fun_With_Math" target="_blank" rel="noopener">View source on GitHub</a>.
-      </p>
-      <p class="footer-mark">⚄</p>
-    </footer>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p>
+      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+      <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+      &middot;
+      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+      &middot;
+      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+    </p>
+    <p class="footer-mark">⚄</p>
+  </footer>
   <script src="../../js/theme-registry.js"></script>
-    <script src="../../js/themes.js"></script>
+  <script src="../../js/themes.js"></script>
 </body>
+
 </html>
