@@ -141,7 +141,7 @@ fn sanitize_return_to(state: &AppState, raw: Option<&str>) -> String {
     "/".to_string()
 }
 
-fn sanitize_display_name(raw: &str) -> String {
+pub fn sanitize_display_name(raw: &str) -> String {
     let cleaned: String = raw
         .chars()
         .filter(|c| c.is_alphanumeric() || *c == ' ' || *c == '-' || *c == '_')

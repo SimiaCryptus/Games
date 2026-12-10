@@ -12,7 +12,7 @@ Cognotik Games (`games.cognotik.com`) is a static site on AWS S3 + CloudFront (`
 1. **Zero Database, Zero Persistence:** Rooms live strictly in RAM and expire automatically when idle. No DynamoDB, no Postgres, no Redis, no migrations. If an instance restarts, players click "Host" again in one second.
 2. **Parallel Event-Driven Games — No Real-Time Action Sync:** Avoid 60 Hz physics, rollback netcode, or PvP Pong. Each player runs their own local game instance and communicates via low-frequency room events (word claims, Tetris attacks, turn moves, score heartbeats).
 3. **Link Sharing Only — No Social Features:** Players create a room, copy the URL (`?room=...`), and share it via Discord/SMS/Slack. **No chat, no friends lists, no profiles, no public lobbies, no moderation burden.**
-4. **Stateless OAuth Login (Abuse Prevention Only):** OAuth2 (Google / GitHub) verifies a real account and mints a signed `HttpOnly` cookie. Any server in the ASG can verify the cookie locally with HMAC-SHA256 — no session store needed. Single-player stays 100% anonymous and offline-capable.
+4. **Stateless OAuth Login (Host-Only Abuse Prevention):** OAuth2 (Google / GitHub) is **only required to host (create) a room**, preventing anonymous room-creation spam. Joining via a shareable room link (`?room=...`) requires **no login** — the high-entropy room code acts as the capability key, and guests receive a stable room-scoped guest ID so reloads reclaim their seat. Single-player stays 100% anonymous and offline-capable.
 5. **Server-Tagged Room Routing:** Room IDs embed a short server tag derived from the host instance's private IP, allowing an ALB + ASG to scale horizontally without Redis or shared state.
 
 ---
@@ -176,7 +176,7 @@ Authentication exists solely to stop anonymous bots from flooding rooms or abusi
 
 | Guardrail                 | Limit                                                                                        |
 | :------------------------ | :------------------------------------------------------------------------------------------- |
-| **Auth required**         | Must hold valid signed session cookie to create or join a room                               |
+| **Auth required (host)**  | Must hold valid signed session cookie to **create** a room; guests join via link capability  |
 | **Origin check**          | Reject WebSocket upgrades from untrusted `Origin` headers (prevents CSWSH)                   |
 | **Active rooms per user** | Max **3 active rooms** per `uid`                                                             |
 | **Players per room**      | Max **16 players** (game default 2–8)                                                        |

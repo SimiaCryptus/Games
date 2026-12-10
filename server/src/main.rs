@@ -569,4 +569,56 @@ mod tests {
         assert!(saw_attack, "Alice on Node A should receive Bob's event proxied through Node B");
         assert_eq!(state_b.metrics.total_proxied.load(Ordering::Relaxed), 1);
     }
+
+    #[tokio::test]
+    async fn unauthenticated_guest_can_join_via_link_but_cannot_host() {
+        let (addr, _state) = spawn_test_server(0, "secret-admin").await;
+        let base = format!("http://{addr}");
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .unwrap();
+
+        // 1. Unauthenticated user CANNOT host a room (401)
+        let denied = client
+            .post(format!("{base}/api/mp/rooms"))
+            .json(&serde_json::json!({ "gameId": "3d-checkers" }))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(denied.status(), reqwest::StatusCode::UNAUTHORIZED);
+
+        // 2. Authenticated host creates a room
+        let host_cookie = dev_login_cookie(&client, &base, "Host").await;
+        let created: serde_json::Value = client
+            .post(format!("{base}/api/mp/rooms"))
+            .header("cookie", &host_cookie)
+            .json(&serde_json::json!({ "gameId": "3d-checkers", "turnMode": true }))
+            .send()
+            .await
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
+        let room_id = created["roomId"].as_str().unwrap().to_string();
+
+        // 3. Unauthenticated guest CAN join via WebSocket with ?guest=&name= (no cookie!)
+        let url = format!("ws://{addr}/ws/mp/rooms/{room_id}?since=0&guest=tok123&name=GuestBob");
+        let (mut ws_guest, _) = tokio_tungstenite::connect_async(url.clone()).await.unwrap();
+        let welcome: serde_json::Value =
+            serde_json::from_str(ws_guest.next().await.unwrap().unwrap().to_text().unwrap())
+                .unwrap();
+        assert_eq!(welcome["type"], "sys:welcome");
+        let guest_uid = welcome["payload"]["localUid"].as_str().unwrap().to_string();
+        assert!(guest_uid.starts_with("g_"));
+
+        // 4. Reconnecting with the same guest token reclaims the exact same guest uid & seat
+        drop(ws_guest);
+        let (mut ws_guest2, _) = tokio_tungstenite::connect_async(url).await.unwrap();
+        let welcome2: serde_json::Value =
+            serde_json::from_str(ws_guest2.next().await.unwrap().unwrap().to_text().unwrap())
+                .unwrap();
+        assert_eq!(welcome2["payload"]["localUid"], guest_uid);
+        assert_eq!(welcome2["payload"]["players"].as_array().unwrap().len(), 1);
+    }
 }

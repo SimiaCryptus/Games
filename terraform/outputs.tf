@@ -22,3 +22,18 @@ output "website_url" {
       description = "ARN of the ACM certificate"
       value       = aws_acm_certificate.website.arn
     }
+
+    output "mp_alb_dns_name" {
+      description = "DNS name of the multiplayer ALB"
+      value       = aws_lb.mp.dns_name
+    }
+
+    output "mp_artifacts_bucket" {
+      description = "Private S3 bucket for the compiled Rust multiplayer server binary"
+      value       = aws_s3_bucket.mp_artifacts.id
+    }
+
+    output "mp_asg_name" {
+      description = "Name of the multiplayer Auto Scaling Group"
+      value       = aws_autoscaling_group.mp.name
+    }

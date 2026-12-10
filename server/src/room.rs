@@ -12,8 +12,8 @@ use futures_util::{SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
 use tokio::sync::{Mutex, broadcast};
 
-use crate::auth::{SessionClaims, extract_session, verify_ws_origin};
-use crate::crypto::{decode_ip_tag, random_code};
+use crate::auth::{SessionClaims, extract_session, sanitize_display_name, verify_ws_origin};
+use crate::crypto::{decode_ip_tag, derive_uid, random_code};
 use crate::proxy::{proxy_http_get, proxy_websocket};
 use crate::state::{AppState, BroadcastFrame, PlayerInfo, Room, RoomInner, now_unix_ms};
 
@@ -54,6 +54,10 @@ pub struct CreateRoomResponse {
 pub struct WsJoinQuery {
     #[serde(default)]
     pub since: u64,
+    /// Optional client-generated token so unauthenticated guests reclaim their seat on reload.
+    pub guest: Option<String>,
+    /// Optional display name for unauthenticated guests.
+    pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -153,7 +157,7 @@ pub async fn create_room_handler(
         .unwrap_or(8)
         .clamp(2, state.config.max_players_per_room);
 
-    let room_id = format!("{}-{}", state.node_tag, random_code(6));
+    let room_id = format!("{}-{}", state.node_tag, random_code(8));
     let (tx, _) = broadcast::channel(256);
 
     let now = Instant::now();
@@ -193,17 +197,16 @@ pub async fn create_room_handler(
         .into_response()
 }
 
-/// `GET /api/mp/rooms/:roomId` — fetch room metadata (proxied if hosted on a peer node).
+/// `GET /api/mp/rooms/:roomId` — fetch room metadata (room link acts as capability key; proxied if on peer node).
 pub async fn get_room_handler(
     State(state): State<Arc<AppState>>,
     Path(room_id): Path<String>,
     headers: HeaderMap,
 ) -> Response {
-    let Some(session) = extract_session(&state, &headers) else {
-        return StatusCode::UNAUTHORIZED.into_response();
-    };
-    if state.is_banned(&session.uid) {
-        return (StatusCode::FORBIDDEN, "Account temporarily restricted").into_response();
+    if let Some(session) = extract_session(&state, &headers) {
+        if state.is_banned(&session.uid) {
+            return (StatusCode::FORBIDDEN, "Account temporarily restricted").into_response();
+        }
     }
 
     if let Some((tag, _)) = room_id.split_once('-') {
@@ -237,7 +240,8 @@ pub async fn get_room_handler(
     .into_response()
 }
 
-/// `GET /ws/mp/rooms/:roomId?since=0`
+/// `GET /ws/mp/rooms/:roomId?since=0&guest=...&name=...`
+/// Login is only required to host a room; anyone holding the room link may join as a guest.
 pub async fn ws_room_handler(
     State(state): State<Arc<AppState>>,
     Path(room_id): Path<String>,
@@ -249,9 +253,28 @@ pub async fn ws_room_handler(
         return (StatusCode::FORBIDDEN, "Untrusted origin").into_response();
     }
 
-    let Some(session) = extract_session(&state, &headers) else {
-        return StatusCode::UNAUTHORIZED.into_response();
+    let session = match extract_session(&state, &headers) {
+        Some(s) => s,
+        None => {
+            let guest_seed = query
+                .guest
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty() && s.len() <= 64)
+                .map(str::to_string)
+                .unwrap_or_else(|| random_code(16));
+            let derived = derive_uid(
+                "guest",
+                &format!("{room_id}:{guest_seed}"),
+                &state.config.cluster_secret,
+            );
+            let uid = format!("g_{}", derived.trim_start_matches("u_"));
+            let raw_name = query.name.as_deref().unwrap_or("Guest");
+            let name = sanitize_display_name(raw_name);
+            SessionClaims { uid, name, exp: 0 }
+        }
     };
+
     if state.is_banned(&session.uid) {
         return (StatusCode::FORBIDDEN, "Account temporarily restricted").into_response();
     }
@@ -262,7 +285,15 @@ pub async fn ws_room_handler(
             let Some(peer_ip) = decode_ip_tag(tag, &state.config.cluster_secret) else {
                 return StatusCode::NOT_FOUND.into_response();
             };
-            let peer_path = format!("/ws/mp/rooms/{room_id}?since={}", query.since);
+            let mut peer_path = format!("/ws/mp/rooms/{room_id}?since={}", query.since);
+            if let Some(ref g) = query.guest {
+                peer_path.push_str("&guest=");
+                peer_path.push_str(g);
+            }
+            if let Some(ref n) = query.name {
+                peer_path.push_str("&name=");
+                peer_path.push_str(&n.replace(' ', "%20"));
+            }
             let cookie_header = headers
                 .get(axum::http::header::COOKIE)
                 .and_then(|v| v.to_str().ok())
