@@ -829,6 +829,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/chapter-banner.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -836,6 +842,66 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/fx-overlay.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/banner-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/banner-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/banner-3.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/banner-4.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-2-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-2-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-3-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-3-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-4-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/main-video/compositions/generated/fx-4-2.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1147,6 +1213,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/chapter-banner.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1154,6 +1226,54 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/fx-overlay.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/banner-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/banner-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/banner-3.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/banner-4.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/fx-1-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/fx-2-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/fx-4-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/demo/main-video/compositions/generated/fx-4-2.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1207,6 +1327,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/chapter-banner.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1214,6 +1340,42 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/fx-overlay.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/banner-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/banner-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/banner-3.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/banner-4.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/fx-1-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/demo/main-video/compositions/generated/fx-4-1.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1729,6 +1891,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/chapter-banner.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -1736,6 +1904,54 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/fx-overlay.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/banner-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/banner-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/banner-3.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/banner-4.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/fx-1-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/fx-2-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/fx-3-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/squirrely/demo/main-video/compositions/generated/fx-4-1.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2053,6 +2269,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/chapter-banner.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -2060,6 +2282,48 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/fx-overlay.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/banner-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/banner-2.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/banner-3.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/banner-4.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/fx-2-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/fx-3-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/tomb-crawler/demo/main-video/compositions/generated/fx-4-1.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

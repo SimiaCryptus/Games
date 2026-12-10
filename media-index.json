@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T20:49:57.455Z",
+  "generatedAt": "2026-12-10T21:19:53.254Z",
   "games": {
     "arcade-of-life": {
       "color": "#3ee69a",
@@ -548,11 +548,26 @@
       "color": "#a86bff",
       "genre": "Math Puzzle",
       "tagline": "Split, swap & collapse expressions",
-      "video": "",
+      "video": "games/arithmatic-dynamics/demo/demo.mp4",
       "screenshots": [
         {
           "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/01-opening-warmup.png",
           "caption": "Opening warmup level (25 − 2) with round-number glow on 25 and hint bar above the stage.",
+          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
+        },
+        {
+          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/02-warmup-solved.png",
+          "caption": "Warmup solved in one combine move, displaying the Solved! = 23 banner and earned star.",
+          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
+        },
+        {
+          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/03-swap-solved.png",
+          "caption": "Level add-02-swap solved by swapping 3 + 20 into 20 + 3 and combining for two golden stars.",
+          "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
+        },
+        {
+          "src": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/04-cancel-solved.png",
+          "caption": "Ungrouped (7 + 3) − 3 and cancelled the inverse +3 / −3 pair straight to 7.",
           "episode": "Episode 1 — Core Moves: Combine, Swap & Cancel"
         },
         {
@@ -614,29 +629,14 @@
           "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/02-hard-mode-prompt.png",
           "caption": "Hard difficulty prompts the player to type the answer when combining tiles.",
           "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/03-hard-mode-solved.png",
-          "caption": "Manual answer 23 verified and accepted, completing the level in Hard mode.",
-          "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/04-theme-synthwave.png",
-          "caption": "Synthwave dark theme applied live with neon magenta and cyan OKLab accents.",
-          "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
-        },
-        {
-          "src": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/05-theme-questlog.png",
-          "caption": "Quest Log warm parchment light theme applied live via the ThemeCAD swatch picker.",
-          "episode": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes"
         }
       ],
       "episodes": [
         {
           "slug": "01-core-moves",
           "title": "Episode 1 — Core Moves: Combine, Swap & Cancel",
-          "duration": "",
-          "video": "",
+          "duration": "62.3s",
+          "video": "games/arithmatic-dynamics/demo/series/01-core-moves/video.mp4",
           "url": "games/arithmatic-dynamics/demo/series/01-core-moves/index.html",
           "poster": "games/arithmatic-dynamics/demo/series/01-core-moves/screenshots/01-opening-warmup.png"
         },
@@ -644,7 +644,7 @@
           "slug": "02-split-and-history",
           "title": "Episode 2 — Splitting, Grouping & Path History",
           "duration": "",
-          "video": "",
+          "video": "games/arithmatic-dynamics/demo/series/02-split-and-history/video.mp4",
           "url": "games/arithmatic-dynamics/demo/series/02-split-and-history/index.html",
           "poster": "games/arithmatic-dynamics/demo/series/02-split-and-history/screenshots/01-plus-19-start.png"
         },
@@ -652,7 +652,7 @@
           "slug": "03-multiply-and-custom",
           "title": "Episode 3 — Multiplication, Factoring & Custom Expressions",
           "duration": "",
-          "video": "",
+          "video": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/video.mp4",
           "url": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/index.html",
           "poster": "games/arithmatic-dynamics/demo/series/03-multiply-and-custom/screenshots/01-mul-cancel-solved.png"
         },
@@ -660,7 +660,7 @@
           "slug": "04-difficulty-and-themes",
           "title": "Episode 4 — Difficulty Gates, Settings & ThemeCAD Themes",
           "duration": "",
-          "video": "",
+          "video": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/video.mp4",
           "url": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/index.html",
           "poster": "games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/screenshots/01-settings-open.png"
         }
@@ -1303,6 +1303,21 @@
           "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
         },
         {
+          "src": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/02-taunt-and-legend.png",
+          "caption": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
+          "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
+        },
+        {
+          "src": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
+          "caption": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic.",
+          "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
+        },
+        {
+          "src": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
+          "caption": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic.",
+          "episode": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View"
+        },
+        {
           "src": "games/squirrely/demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
           "caption": "Level 9 (Night Shift) with vehicle headlights illuminating the dark multi-lane highway.",
           "episode": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway"
@@ -1341,43 +1356,38 @@
           "src": "games/squirrely/demo/series/04-themes-and-audio/screenshots/03-theme-jungle-biome.png",
           "caption": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
           "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
-        },
-        {
-          "src": "games/squirrely/demo/series/04-themes-and-audio/screenshots/04-tartlet-synth-drawer.png",
-          "caption": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Soundtrack"
         }
       ],
       "episodes": [
         {
           "slug": "01-highway-crossing",
           "title": "Episode 1 — Crossing the Highway & Tree Hollows",
-          "duration": "",
-          "video": "",
+          "duration": "53.7s",
+          "video": "games/squirrely/demo/series/01-highway-crossing/video.mp4",
           "url": "games/squirrely/demo/series/01-highway-crossing/index.html",
           "poster": "games/squirrely/demo/series/01-highway-crossing/screenshots/01-title-screen.png"
         },
         {
           "slug": "02-driver-personalities-hazards",
           "title": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View",
-          "duration": "",
-          "video": "",
+          "duration": "71.0s",
+          "video": "games/squirrely/demo/series/02-driver-personalities-hazards/video.mp4",
           "url": "games/squirrely/demo/series/02-driver-personalities-hazards/index.html",
           "poster": "games/squirrely/demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png"
         },
         {
           "slug": "03-levels-settings-pause",
           "title": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway",
-          "duration": "",
-          "video": "",
+          "duration": "66.2s",
+          "video": "games/squirrely/demo/series/03-levels-settings-pause/video.mp4",
           "url": "games/squirrely/demo/series/03-levels-settings-pause/index.html",
           "poster": "games/squirrely/demo/series/03-levels-settings-pause/screenshots/01-night-shift.png"
         },
         {
           "slug": "04-themes-and-audio",
           "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
-          "duration": "",
-          "video": "",
+          "duration": "69.3s",
+          "video": "games/squirrely/demo/series/04-themes-and-audio/video.mp4",
           "url": "games/squirrely/demo/series/04-themes-and-audio/index.html",
           "poster": "games/squirrely/demo/series/04-themes-and-audio/screenshots/01-theme-new-game.png"
         }
@@ -1415,6 +1425,26 @@
           "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
         },
         {
+          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/02-bomb-fuse.png",
+          "caption": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
+          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
+        },
+        {
+          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/03-rubble-breach.png",
+          "caption": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
+          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
+        },
+        {
+          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
+          "caption": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
+          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
+        },
+        {
+          "src": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
+          "caption": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
+          "episode": "Episode 2 — Explosives, Cracked Walls & Guardians"
+        },
+        {
           "src": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/01-orthographic-camera.png",
           "caption": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
           "episode": "Episode 3 — Cameras, Layouts, Pause & Settings"
@@ -1448,58 +1478,38 @@
           "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png",
           "caption": "Live 3D Caverns tomb re-tinted in the Synthwave OKLab palette.",
           "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/03-newgame-light-theme.png",
-          "caption": "High-legibility New Game light theme rendering sunlit parchment stonework and dark explorer silhouette.",
-          "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/04-jungle-biome.png",
-          "caption": "Jungle Biome dark emerald palette illuminating the procedural caverns.",
-          "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/05-gameover-summary.png",
-          "caption": "Game Over tally ('The Tomb Claims You') showing final score, New Best badge, deepest point, and distance bonus.",
-          "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
-        },
-        {
-          "src": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/06-fresh-descent.png",
-          "caption": "Fresh procedural descent launched cleanly from the Game Over screen.",
-          "episode": "Episode 4 — ThemeCAD Palettes & Endgame"
         }
       ],
       "episodes": [
         {
           "slug": "01-hex-tomb-basics",
           "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
-          "duration": "",
-          "video": "",
+          "duration": "62.4s",
+          "video": "games/tomb-crawler/demo/series/01-hex-tomb-basics/video.mp4",
           "url": "games/tomb-crawler/demo/series/01-hex-tomb-basics/index.html",
           "poster": "games/tomb-crawler/demo/series/01-hex-tomb-basics/screenshots/01-title-screen.png"
         },
         {
           "slug": "02-explosives-and-guardians",
           "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
-          "duration": "",
-          "video": "",
+          "duration": "91.6s",
+          "video": "games/tomb-crawler/demo/series/02-explosives-and-guardians/video.mp4",
           "url": "games/tomb-crawler/demo/series/02-explosives-and-guardians/index.html",
           "poster": "games/tomb-crawler/demo/series/02-explosives-and-guardians/screenshots/01-explosives-ready.png"
         },
         {
           "slug": "03-cameras-layouts-controls",
           "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
-          "duration": "",
-          "video": "",
+          "duration": "91.3s",
+          "video": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/video.mp4",
           "url": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/index.html",
           "poster": "games/tomb-crawler/demo/series/03-cameras-layouts-controls/screenshots/01-orthographic-camera.png"
         },
         {
           "slug": "04-themes-and-endgame",
           "title": "Episode 4 — ThemeCAD Palettes & Endgame",
-          "duration": "",
-          "video": "",
+          "duration": "107.7s",
+          "video": "games/tomb-crawler/demo/series/04-themes-and-endgame/video.mp4",
           "url": "games/tomb-crawler/demo/series/04-themes-and-endgame/index.html",
           "poster": "games/tomb-crawler/demo/series/04-themes-and-endgame/screenshots/01-theme-picker-synthwave.png"
         }
@@ -1761,7 +1771,7 @@
       "color": "#ff3e9d",
       "genre": "Rhythm Runner",
       "tagline": "One-button portal rhythm platformer",
-      "video": "",
+      "video": "games/chromatic-dash/demo/demo.mp4",
       "screenshots": [
         {
           "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/01-01-title-screen.png",
@@ -1779,6 +1789,36 @@
           "episode": "Episode 1 — One-Button Rhythm Platforming"
         },
         {
+          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/04-04-crash-and-respawn.png",
+          "caption": "Instant respawn after a spike collision, incrementing the Attempt counter.",
+          "episode": "Episode 1 — One-Button Rhythm Platforming"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/05-05-pause-overlay.png",
+          "caption": "Pause overlay displaying current level progress, attempt count, active mode, and resume controls.",
+          "episode": "Episode 1 — One-Button Rhythm Platforming"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
+          "caption": "Ship mode gliding through Stereo Prism's floor-and-ceiling pillar corridor after crossing the Ship portal.",
+          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
+          "caption": "Ball mode in Level 3 (Gravity Flux), snapping gravity between floor and ceiling to dodge spikes.",
+          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
+          "caption": "Wave mode carving 45-degree diagonal trails through Level 4's staggered corridor.",
+          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
+          "caption": "1.5× Hyper speed sprint in Level 4 with shifted OKLab palette and high-intensity trail.",
+          "episode": "Episode 2 — Portals, Vehicles & Gravity Flips"
+        },
+        {
           "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/01-01-six-levels.png",
           "caption": "Six escalating stages from Easy Stereo Prism to Demon Spectrum Finale in the title selector.",
           "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
@@ -1794,6 +1834,16 @@
           "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
         },
         {
+          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/04-04-checkpoint-respawn.png",
+          "caption": "Respawned directly at the saved Practice checkpoint without resetting to 0%.",
+          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
+        },
+        {
+          "src": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/05-05-level-complete.png",
+          "caption": "Level 1 Complete celebration overlay showing attempts, Prism Coins collected, and Next Level progression.",
+          "episode": "Episode 3 — Practice Mode & Six Escalating Levels"
+        },
+        {
           "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/01-01-theme-quest-log.png",
           "caption": "ThemeCAD light palette (Quest Log) with Lock Theme enabled and the Spectrum picker open.",
           "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
@@ -1802,45 +1852,30 @@
           "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/02-02-theme-jungle-biome.png",
           "caption": "Switching to Jungle Biome dark palette with WCAG-verified contrast across UI and canvas.",
           "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/03-03-live-chromatic-drift.png",
-          "caption": "Live OKLab chromatic drift morphing the arena palette smoothly after crossing the Ship portal.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/04-04-tartlet-synth-drawer.png",
-          "caption": "Tartlet Adaptive Soundtrack drawer open beneath the playfield, morphing live with vehicle mode and speed.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
-        },
-        {
-          "src": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/05-05-audio-controls.png",
-          "caption": "Sound toggle restored to Sound: On with the Tartlet Synth drawer active.",
-          "episode": "Episode 4 — Perceptual Themes & Adaptive Synth"
         }
       ],
       "episodes": [
         {
           "slug": "01-core-rhythm-platforming",
           "title": "Episode 1 — One-Button Rhythm Platforming",
-          "duration": "",
-          "video": "",
+          "duration": "71.8s",
+          "video": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/video.mp4",
           "url": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/index.html",
           "poster": "games/chromatic-dash/demo/series/01-core-rhythm-platforming/screenshots/01-01-title-screen.png"
         },
         {
           "slug": "02-portals-and-vehicles",
           "title": "Episode 2 — Portals, Vehicles & Gravity Flips",
-          "duration": "",
-          "video": "",
+          "duration": "78.4s",
+          "video": "games/chromatic-dash/demo/series/02-portals-and-vehicles/video.mp4",
           "url": "games/chromatic-dash/demo/series/02-portals-and-vehicles/index.html",
-          "poster": ""
+          "poster": "games/chromatic-dash/demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png"
         },
         {
           "slug": "03-practice-and-levels",
           "title": "Episode 3 — Practice Mode & Six Escalating Levels",
-          "duration": "",
-          "video": "",
+          "duration": "75.2s",
+          "video": "games/chromatic-dash/demo/series/03-practice-and-levels/video.mp4",
           "url": "games/chromatic-dash/demo/series/03-practice-and-levels/index.html",
           "poster": "games/chromatic-dash/demo/series/03-practice-and-levels/screenshots/01-01-six-levels.png"
         },
@@ -1848,7 +1883,7 @@
           "slug": "04-themes-and-adaptive-audio",
           "title": "Episode 4 — Perceptual Themes & Adaptive Synth",
           "duration": "",
-          "video": "",
+          "video": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/video.mp4",
           "url": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/index.html",
           "poster": "games/chromatic-dash/demo/series/04-themes-and-adaptive-audio/screenshots/01-01-theme-quest-log.png"
         }
@@ -1858,7 +1893,7 @@
       "color": "#ffbe0b",
       "genre": "Synth Puzzle",
       "tagline": "Cylindrical wrap & cascade Tetris",
-      "video": "",
+      "video": "games/chromatic-tetris/demo/demo.mp4",
       "screenshots": [
         {
           "src": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/01-title-screen.png",
@@ -1940,32 +1975,32 @@
         {
           "slug": "01-first-light-core-controls",
           "title": "Episode 1 — First Light & Core Controls",
-          "duration": "",
-          "video": "",
+          "duration": "59.7s",
+          "video": "games/chromatic-tetris/demo/series/01-first-light-core-controls/video.mp4",
           "url": "games/chromatic-tetris/demo/series/01-first-light-core-controls/index.html",
           "poster": "games/chromatic-tetris/demo/series/01-first-light-core-controls/screenshots/01-title-screen.png"
         },
         {
           "slug": "02-signature-mechanics",
           "title": "Episode 2 — Wrap Walls, Cascade Gravity & Prism Cells",
-          "duration": "",
-          "video": "",
+          "duration": "63.6s",
+          "video": "games/chromatic-tetris/demo/series/02-signature-mechanics/video.mp4",
           "url": "games/chromatic-tetris/demo/series/02-signature-mechanics/index.html",
           "poster": "games/chromatic-tetris/demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png"
         },
         {
           "slug": "03-campaign-stages-and-flow",
           "title": "Episode 3 — Campaign Stages, Rising Garbage & Pause",
-          "duration": "",
-          "video": "",
+          "duration": "71.4s",
+          "video": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/video.mp4",
           "url": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/index.html",
           "poster": "games/chromatic-tetris/demo/series/03-campaign-stages-and-flow/screenshots/01-stage-selector.png"
         },
         {
           "slug": "04-themecad-spectrum-and-synth",
           "title": "Episode 4 — ThemeCAD Spectrums & Tartlet Synth",
-          "duration": "",
-          "video": "",
+          "duration": "72.5s",
+          "video": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/video.mp4",
           "url": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/index.html",
           "poster": "games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/screenshots/01-spectrum-picker-open.png"
         }
