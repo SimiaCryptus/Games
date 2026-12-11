@@ -364,7 +364,7 @@ overclaim.
 
 ## 🗂 Project Structure
 
-```
+```text
 index.html              ← Landing page / experiment gallery
 css/
   style.css             ← Shared stylesheet

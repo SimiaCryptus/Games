@@ -115,13 +115,7 @@ export class AudioManager {
    */
   update(
     dt,
-    {
-      combo = 0,
-      danger = 0,
-      slowMo = false,
-      ambientBoost = 0,
-      discreteStateKey = '',
-    } = {}
+    { combo = 0, danger = 0, slowMo = false, ambientBoost = 0, discreteStateKey = '' } = {}
   ) {
     if (!this.unlocked || this.muted) return;
 
@@ -137,13 +131,9 @@ export class AudioManager {
     this._paramAccum = 0;
     this._urgentDirty = false;
 
-    const targetCutoff = slowMo
-      ? 680
-      : Math.min(4000, 1050 + combo * 210 + danger * 850);
+    const targetCutoff = slowMo ? 680 : Math.min(4000, 1050 + combo * 210 + danger * 850);
     const targetEnergy = Math.min(0.92, 0.32 + combo * 0.045 + danger * 0.25);
-    const targetSpace = slowMo
-      ? 0.68
-      : Math.min(0.7, 0.22 + ambientBoost * 0.35);
+    const targetSpace = slowMo ? 0.68 : Math.min(0.7, 0.22 + ambientBoost * 0.35);
     const targetTension = Math.max(0.12, Math.min(0.88, 0.14 + danger * 0.72));
 
     const k = 0.45;

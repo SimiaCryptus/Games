@@ -81,7 +81,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.1em 0.34em;
-    font-family: var(--font-display, "Shrikhand"), Georgia, serif;
+    font-family: var(--font-display, 'Shrikhand'), Georgia, serif;
     font-weight: 400;
     font-size: clamp(40px, 4.4vw, 58px);
     line-height: 1.16;
@@ -117,11 +117,11 @@
   /* optional per-word accents (dormant until a word-classer tags them) */
   /* brand / key term — Shrikhand display, bold poster's display face inflection */
   .caption-word.cap-brand {
-    font-family: var(--font-display, "Shrikhand"), Georgia, serif;
+    font-family: var(--font-display, 'Shrikhand'), Georgia, serif;
   }
   /* numerals / data — the mono chrome voice, slightly recessed */
   .caption-word.cap-num {
-    font-family: var(--font-body, "Libre Baskerville"), ui-monospace, monospace;
+    font-family: var(--font-body, 'Libre Baskerville'), ui-monospace, monospace;
     color: color-mix(in srgb, var(--cap-ink, #1c1410) 72%, var(--cap-canvas, #ffffff));
   }
   /* emphasis — a tomato-red em-dash-weight underline (the lone accent) */
@@ -163,21 +163,21 @@
   var DURATION = 0;
 
   (function () {
-    var stage = document.getElementById("caption-stage");
+    var stage = document.getElementById('caption-stage');
 
     // build DOM: one .caption-group per group, .caption-word per word
     GROUPS.forEach(function (group, g) {
-      var groupEl = document.createElement("div");
-      groupEl.className = "caption-group";
-      groupEl.id = "caption-group-" + g;
-      var pill = document.createElement("div");
-      pill.className = "caption-pill";
-      var line = document.createElement("div");
-      line.className = "caption-line";
+      var groupEl = document.createElement('div');
+      groupEl.className = 'caption-group';
+      groupEl.id = 'caption-group-' + g;
+      var pill = document.createElement('div');
+      pill.className = 'caption-pill';
+      var line = document.createElement('div');
+      line.className = 'caption-line';
       (group.words || []).forEach(function (w, i) {
-        var span = document.createElement("span");
-        span.className = "caption-word";
-        span.id = "caption-word-" + g + "-" + i;
+        var span = document.createElement('span');
+        span.className = 'caption-word';
+        span.id = 'caption-word-' + g + '-' + i;
         span.textContent = String(w.text);
         line.appendChild(span);
       });
@@ -190,7 +190,7 @@
     var tl = gsap.timeline({ paused: true });
 
     GROUPS.forEach(function (group, g) {
-      var groupEl = document.getElementById("caption-group-" + g);
+      var groupEl = document.getElementById('caption-group-' + g);
       var words = group.words || [];
       var next = GROUPS[g + 1];
       var isLast = g === GROUPS.length - 1;
@@ -205,25 +205,25 @@
       // 3-state karaoke via className SETS — seek-safe (gsap.set applies on the
       // engine's frame-by-frame seek; .call callbacks would NOT fire).
       words.forEach(function (w, i) {
-        var el = document.getElementById("caption-word-" + g + "-" + i);
+        var el = document.getElementById('caption-word-' + g + '-' + i);
         var at = Math.max(start, Number(w.start));
-        tl.set(el, { className: "caption-word" }, start); // upcoming (also resets on reverse-seek)
-        tl.set(el, { className: "caption-word is-active" }, at); // current
-        tl.fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, at);
+        tl.set(el, { className: 'caption-word' }, start); // upcoming (also resets on reverse-seek)
+        tl.set(el, { className: 'caption-word is-active' }, at); // current
+        tl.fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.16, ease: 'back.out(2.2)' }, at);
         if (i + 1 < words.length) {
           var nextAt = Math.max(start, Number(words[i + 1].start));
-          tl.set(el, { className: "caption-word is-spoken" }, nextAt); // demote when next activates
+          tl.set(el, { className: 'caption-word is-spoken' }, nextAt); // demote when next activates
         }
       });
       if (words.length) {
-        var lastEl = document.getElementById("caption-word-" + g + "-" + (words.length - 1));
+        var lastEl = document.getElementById('caption-word-' + g + '-' + (words.length - 1));
         var lastSpoken = Math.min(end, Number(words[words.length - 1].end) + 0.1);
-        tl.set(lastEl, { className: "caption-word is-spoken" }, lastSpoken);
+        tl.set(lastEl, { className: 'caption-word is-spoken' }, lastSpoken);
       }
     });
 
     // full-span anchor so the sub-comp timeline spans the whole video
     tl.to({}, { duration: DURATION }, 0);
-    window.__timelines["captions"] = tl;
+    window.__timelines['captions'] = tl;
   })();
 </script>

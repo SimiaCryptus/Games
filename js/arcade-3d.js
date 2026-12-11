@@ -787,7 +787,9 @@ export function createArcadeStage(canvas, callbacks = {}) {
 
       const factory = mod?.createCatalogDisplay || mod?.default;
       if (typeof factory !== 'function') {
-        console.warn(`[arcade-3d] Display script "${game.display}" does not export createCatalogDisplay`);
+        console.warn(
+          `[arcade-3d] Display script "${game.display}" does not export createCatalogDisplay`
+        );
         return;
       }
 
@@ -1471,7 +1473,10 @@ export function createArcadeStage(canvas, callbacks = {}) {
       const bob = reducedMotion ? 0 : Math.sin(t * 1.9 + idx * 0.7) * (isFocused ? 0.065 : 0.03);
       const targetY = (isFocused ? 0.22 : 0) + bob;
 
-      cab.group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), Math.min(1, dt * 7));
+      cab.group.scale.lerp(
+        new THREE.Vector3(targetScale, targetScale, targetScale),
+        Math.min(1, dt * 7)
+      );
       cab.group.position.y += (targetY - cab.group.position.y) * Math.min(1, dt * 7);
       cab.trimMat.emissiveIntensity = isFocused
         ? 0.95 + Math.sin(t * 3.5) * 0.2

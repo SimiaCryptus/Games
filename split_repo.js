@@ -297,7 +297,7 @@ function slugify(s) {
   return String(s)
     .normalize('NFKD')
     .replace(/[_\s]+/g, '-')
-    .replace(/[^A-Za-z0-9.\-]+/g, '-')
+    .replace(/[^A-Za-z0-9.-]+/g, '-')
     .replace(/-{2,}/g, '-')
     .replace(/^[-.]+|[-.]+$/g, '')
     .toLowerCase();

@@ -21,7 +21,7 @@
   cursor: pointer;
   color: var(--text-muted);
   background: transparent;
-  border: 1px solid var(--hairline, rgb(255 255 255 / 18%));
+  border: 1px solid var(--hairline, rgb(255 255 255 / 0.18));
   border-radius: 999px;
   padding: 0.35em 0.85em;
   transition:
@@ -71,12 +71,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   padding: 0.85rem;
-  border: 1px solid var(--hairline, rgb(255 255 255 / 12%));
+  border: 1px solid var(--hairline, rgb(255 255 255 / 0.12));
   border-radius: 14px;
-  background: var(--surface-glass-strong, rgb(22 27 34 / 92%));
+  background: var(--surface-glass-strong, rgb(22 27 34 / 0.92));
   backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: var(--drop, 0 24px 60px -18px rgb(0 0 0 / 60%));
+  box-shadow: var(--drop, 0 24px 60px -18px rgb(0 0 0 / 0.6));
 }
 
 .theme-menu[hidden] {
@@ -114,6 +113,7 @@
   text-align: left;
   cursor: pointer;
   border-radius: 10px;
+
   /* Resolved against the option's own data-theme. */
   color: var(--color-text);
   background: var(--color-canvas);
@@ -126,7 +126,7 @@
 .theme-option:hover,
 .theme-option:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -12px rgb(0 0 0 / 70%);
+  box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.7);
   outline: none;
 }
 
@@ -167,22 +167,26 @@
 .theme-dot-1 {
   background: var(--color-brand);
 }
+
 .theme-dot-2 {
   background: var(--color-accent-2);
 }
+
 .theme-dot-3 {
   background: var(--color-success);
 }
+
 .theme-dot-4 {
   background: var(--color-highlight);
 }
+
 .theme-dot-5 {
   background: var(--color-surface-2);
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
 
-@media (max-width: 720px) {
+@media (width <= 720px) {
   .theme-toggle .theme-toggle-label {
     display: none;
   }

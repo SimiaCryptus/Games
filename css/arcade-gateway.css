@@ -9,7 +9,7 @@
   --game-accent: var(--color-brand, #00e5ff);
   --hud-glass: color-mix(in oklch, var(--color-surface-1, #121628) 76%, transparent);
   --hud-glass-strong: color-mix(in oklch, var(--color-surface-1, #121628) 92%, transparent);
-  --hud-border: color-mix(in oklch, var(--color-border, #556688) 42%, transparent);
+  --hud-border: color-mix(in oklch, var(--color-border, #568) 42%, transparent);
   --hud-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
 }
 
@@ -40,7 +40,11 @@ body {
   overflow: hidden;
   background: var(--color-canvas, #0a0d1a);
   color: var(--color-text, #eef2ff);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -61,7 +65,6 @@ body {
   touch-action: none;
   cursor: grab;
   user-select: none;
-  -webkit-user-select: none;
 }
 
 /* Subtle top/bottom vignette so floating HUD is always razor-legible */
@@ -70,14 +73,13 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--color-canvas, #0a0d1a) 72%, transparent) 0%,
-      transparent 16%,
-      transparent 66%,
-      color-mix(in oklch, var(--color-canvas, #0a0d1a) 88%, transparent) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--color-canvas, #0a0d1a) 72%, transparent) 0%,
+    transparent 16%,
+    transparent 66%,
+    color-mix(in oklch, var(--color-canvas, #0a0d1a) 88%, transparent) 100%
+  );
 }
 
 /* ── Floating Top Arcade Nav ── */
@@ -112,7 +114,6 @@ body {
   background: var(--hud-glass);
   border: 1px solid var(--hud-border);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--hud-shadow);
   white-space: nowrap;
 }
@@ -144,12 +145,18 @@ body {
   border: 1px solid var(--hud-border);
   background: var(--hud-glass);
   color: var(--color-text);
-  font: 600 0.84rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.84rem/1 Inter,
+    system-ui,
+    sans-serif;
   text-decoration: none;
   cursor: pointer;
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.16s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
@@ -208,7 +215,6 @@ body {
   border: 1px solid var(--hud-border);
   background: var(--hud-glass-strong);
   backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
   box-shadow: var(--hud-shadow);
   color: var(--color-text);
 }
@@ -278,7 +284,10 @@ body {
   border: 1px solid var(--hud-border);
   background: color-mix(in oklch, var(--color-surface-2, #1b2238) 55%, transparent);
   color: var(--color-text);
-  font: 600 0.84rem/1.25 'Inter', system-ui, sans-serif;
+  font:
+    600 0.84rem/1.25 Inter,
+    system-ui,
+    sans-serif;
   text-decoration: none;
   text-align: left;
   cursor: pointer;
@@ -338,7 +347,9 @@ body {
 .audio-toggle-status {
   padding: 3px 9px;
   border-radius: 999px;
-  font: 700 0.7rem/1 'JetBrains Mono', monospace;
+  font:
+    700 0.7rem/1 'JetBrains Mono',
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   background: color-mix(in srgb, var(--game-accent) 22%, transparent);
@@ -370,7 +381,6 @@ body {
   border-radius: 0;
   background: transparent;
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   box-shadow: none;
 }
 
@@ -400,7 +410,6 @@ body {
   background: var(--hud-glass);
   border: 1px solid var(--hud-border);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .genre-strip::-webkit-scrollbar {
@@ -414,7 +423,10 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--color-text-muted);
-  font: 600 0.76rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.76rem/1 Inter,
+    system-ui,
+    sans-serif;
   cursor: pointer;
   transition: all 0.18s ease;
   white-space: nowrap;
@@ -444,12 +456,16 @@ body {
   background: color-mix(in oklch, var(--color-canvas) 65%, transparent);
   border: 1px solid var(--hud-border);
   color: var(--color-text-muted);
-  font: 500 0.74rem/1.3 'JetBrains Mono', monospace;
+  font:
+    500 0.74rem/1.3 'JetBrains Mono',
+    monospace;
   letter-spacing: 0.01em;
   text-align: center;
   pointer-events: none;
   backdrop-filter: blur(10px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
 .gesture-hint.is-hidden {
@@ -475,8 +491,10 @@ body {
   place-items: center;
   cursor: pointer;
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.16s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .stage-chevron:hover {
@@ -530,8 +548,9 @@ body {
     var(--hud-shadow),
     0 0 36px color-mix(in srgb, var(--game-accent) 16%, transparent);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .deck-logo-wrap {
@@ -569,7 +588,9 @@ body {
   display: inline-block;
   padding: 2px 9px;
   border-radius: 999px;
-  font: 700 0.7rem/1.3 'JetBrains Mono', monospace;
+  font:
+    700 0.7rem/1.3 'JetBrains Mono',
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: color-mix(in srgb, var(--game-accent) 20%, transparent);
@@ -588,7 +609,9 @@ body {
   gap: 4px;
   padding: 2px 9px;
   border-radius: 999px;
-  font: 700 0.68rem/1.3 'JetBrains Mono', monospace;
+  font:
+    700 0.68rem/1.3 'JetBrains Mono',
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: color-mix(in srgb, var(--color-accent, #a86bff) 22%, transparent);
@@ -597,7 +620,9 @@ body {
 }
 
 .deck-counter {
-  font: 600 0.72rem/1 'JetBrains Mono', monospace;
+  font:
+    600 0.72rem/1 'JetBrains Mono',
+    monospace;
   color: var(--color-text-muted);
 }
 
@@ -642,14 +667,20 @@ body {
   border-radius: 14px;
   background: var(--game-accent);
   color: #080b16;
-  font: 800 0.96rem/1 'Inter', system-ui, sans-serif;
+  font:
+    800 0.96rem/1 Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
   box-shadow:
     0 6px 24px color-mix(in srgb, var(--game-accent) 46%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
 .btn-play-hero:hover {
@@ -678,9 +709,14 @@ body {
   border: 1px solid var(--hud-border);
   background: color-mix(in oklch, var(--color-surface-2) 72%, transparent);
   color: var(--color-text);
-  font: 600 0.76rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.76rem/1 Inter,
+    system-ui,
+    sans-serif;
   cursor: pointer;
-  transition: border-color 0.16s ease, transform 0.14s ease;
+  transition:
+    border-color 0.16s ease,
+    transform 0.14s ease;
   white-space: nowrap;
 }
 
@@ -718,7 +754,6 @@ body {
   background: var(--hud-glass);
   border: 1px solid var(--hud-border);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .film-item {
@@ -734,7 +769,10 @@ body {
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
   flex-shrink: 0;
 }
 
@@ -749,7 +787,10 @@ body {
 
 .film-label {
   width: 100%;
-  font: 600 0.62rem/1.1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.62rem/1.1 Inter,
+    system-ui,
+    sans-serif;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -777,7 +818,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font: 700 0.6rem/1 'JetBrains Mono', monospace;
+  font:
+    700 0.6rem/1 'JetBrains Mono',
+    monospace;
   background: rgba(8, 11, 22, 0.85);
   color: #eef4ff;
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -803,7 +846,6 @@ body {
   z-index: 50;
   background: rgba(4, 7, 16, 0.72);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -853,7 +895,9 @@ body {
 }
 
 .library-count {
-  font: 600 0.78rem/1 'JetBrains Mono', monospace;
+  font:
+    600 0.78rem/1 'JetBrains Mono',
+    monospace;
   color: var(--color-text-muted);
 }
 
@@ -872,7 +916,10 @@ body {
   border: 1px solid var(--hud-border);
   background: color-mix(in oklch, var(--color-canvas) 68%, transparent);
   color: var(--color-text);
-  font: 500 0.88rem/1 'Inter', system-ui, sans-serif;
+  font:
+    500 0.88rem/1 Inter,
+    system-ui,
+    sans-serif;
   outline: none;
 }
 
@@ -934,7 +981,10 @@ body {
   overflow: hidden;
   background: color-mix(in oklch, var(--color-surface-2) 70%, transparent);
   border: 1px solid color-mix(in srgb, var(--card-accent, #58a6ff) 30%, var(--hud-border));
-  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .lib-card:hover {
@@ -990,7 +1040,9 @@ body {
   background: rgba(8, 11, 22, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #eef4ff;
-  font: 700 0.65rem/1.3 'JetBrains Mono', monospace;
+  font:
+    700 0.65rem/1.3 'JetBrains Mono',
+    monospace;
 }
 
 .lib-card-badges .lib-card-badge-ext {
@@ -1008,7 +1060,9 @@ body {
 }
 
 .lib-card-meta {
-  font: 700 0.68rem/1 'JetBrains Mono', monospace;
+  font:
+    700 0.68rem/1 'JetBrains Mono',
+    monospace;
   text-transform: uppercase;
   color: var(--card-accent);
   margin-bottom: 4px;
@@ -1047,7 +1101,10 @@ body {
   border-radius: 10px;
   background: var(--card-accent);
   color: #080b16;
-  font: 800 0.82rem/1 'Inter', system-ui, sans-serif;
+  font:
+    800 0.82rem/1 Inter,
+    system-ui,
+    sans-serif;
   text-decoration: none;
   display: grid;
   place-items: center;
@@ -1061,7 +1118,10 @@ body {
   border: 1px solid var(--hud-border);
   background: color-mix(in oklch, var(--color-surface-1) 80%, transparent);
   color: var(--color-text);
-  font: 600 0.75rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.75rem/1 Inter,
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 
@@ -1151,7 +1211,10 @@ body {
   border: 1px solid var(--hud-border);
   background: transparent;
   color: var(--color-text-muted);
-  font: 600 0.82rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.82rem/1 Inter,
+    system-ui,
+    sans-serif;
   cursor: pointer;
   transition: all 0.16s ease;
 }
@@ -1254,7 +1317,9 @@ body {
 }
 
 .gallery-count {
-  font: 700 0.75rem/1 'JetBrains Mono', monospace;
+  font:
+    700 0.75rem/1 'JetBrains Mono',
+    monospace;
   color: var(--game-accent);
   flex-shrink: 0;
 }
@@ -1277,7 +1342,9 @@ body {
   background: #0b0e1c;
   cursor: pointer;
   opacity: 0.65;
-  transition: opacity 0.16s ease, border-color 0.16s ease;
+  transition:
+    opacity 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .gallery-thumb img {
@@ -1379,10 +1446,15 @@ body {
   background: var(--hud-glass-strong);
   border: 1px solid var(--game-accent);
   color: var(--color-text);
-  font: 600 0.84rem/1 'Inter', system-ui, sans-serif;
+  font:
+    600 0.84rem/1 Inter,
+    system-ui,
+    sans-serif;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .arcade-toast.is-visible {
@@ -1391,7 +1463,7 @@ body {
 }
 
 /* ── Mobile & Tablet Responsive Polish ── */
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .arcade-nav {
     padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 6px;
     gap: 6px;

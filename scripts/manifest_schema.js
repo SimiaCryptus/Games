@@ -24,18 +24,44 @@ export const CATEGORY_ROOTS = {
 };
 
 export const LEGACY_SOURCES = [
-  { file: 'labs.json', category: 'lab', sections: ['featured', 'essays', 'demos'], defaultSection: 'featured' },
+  {
+    file: 'labs.json',
+    category: 'lab',
+    sections: ['featured', 'essays', 'demos'],
+    defaultSection: 'featured',
+  },
   { file: 'games.json', category: 'game', sections: ['games'], defaultSection: 'games' },
   { file: 'essays.json', category: 'essay', sections: ['essays'], defaultSection: 'essays' },
 ];
 
 export const ENTRY_KEY_ORDER = [
-  'id', 'category', 'section', 'order', 'icon', 'title', 'subtitle',
-  'href', 'readme', 'video', 'launchLabel', 'pitch', 'tags', 'hidden', 'repo',
+  'id',
+  'category',
+  'section',
+  'order',
+  'icon',
+  'title',
+  'subtitle',
+  'href',
+  'readme',
+  'video',
+  'launchLabel',
+  'pitch',
+  'tags',
+  'hidden',
+  'repo',
 ];
 
 export const REPO_KEY_ORDER = [
-  'url', 'remote', 'host', 'slug', 'path', 'subpath', 'commit', 'branch', 'submodule',
+  'url',
+  'remote',
+  'host',
+  'slug',
+  'path',
+  'subpath',
+  'commit',
+  'branch',
+  'submodule',
 ];
 
 /** Extra bookkeeping keys that only exist in the unified manifest. */
@@ -343,7 +369,10 @@ export function validateEntryFile(raw, source = '<memory>') {
   if (e.hidden !== undefined && typeof e.hidden !== 'boolean') {
     errors.push(at('"hidden" must be a boolean when present'));
   }
-  if (e.tags !== undefined && (!Array.isArray(e.tags) || e.tags.some((t) => typeof t !== 'string'))) {
+  if (
+    e.tags !== undefined &&
+    (!Array.isArray(e.tags) || e.tags.some((t) => typeof t !== 'string'))
+  ) {
     errors.push(at('"tags" must be an array of strings when present'));
   }
   if (typeof e.id === 'string' && e.id !== slugify(e.id)) {
@@ -371,7 +400,8 @@ export function validateManifestEntry(entry, source = '<memory>') {
 export function orderKeys(obj, order) {
   const out = {};
   for (const key of order) if (obj[key] !== undefined) out[key] = obj[key];
-  for (const key of Object.keys(obj)) if (!(key in out) && obj[key] !== undefined) out[key] = obj[key];
+  for (const key of Object.keys(obj))
+    if (!(key in out) && obj[key] !== undefined) out[key] = obj[key];
   return out;
 }
 

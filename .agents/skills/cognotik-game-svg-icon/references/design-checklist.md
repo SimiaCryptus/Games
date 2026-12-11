@@ -7,16 +7,16 @@ Cognotik Games uses a ThemeCAD OKLab palette (`css/themes.css` and per-game
 palette (such as RGB chromatic games or warm retro themes), anchor your colors
 to these defaults so the game feels cohesive with the Cognotik Games gateway:
 
-| Role | Dark Default | Notes |
-| :--- | :--- | :--- |
-| Canvas / badge dark backdrop | `#0a0d14` | Deep midnight navy |
-| Elevated surface | `#141926` | Subtle card/panel layer |
-| Primary brand accent | `#58a6ff` | Crisp arcade blue |
-| Secondary brand accent | `#bc8cff` | Complementary violet (+52° hue) |
-| Positive / active accent | `#56d364` / `#7ee787` | Semantic green |
-| Warm highlight | `#f0b429` / `#e3b341` | Semantic amber |
-| Danger / energetic accent | `#ff6b6b` / `#f85149` | Semantic coral-red |
-| Light ink / crisp highlight | `#e6edf3` | High-contrast foreground |
+| Role                         | Dark Default          | Notes                           |
+| :--------------------------- | :-------------------- | :------------------------------ |
+| Canvas / badge dark backdrop | `#0a0d14`             | Deep midnight navy              |
+| Elevated surface             | `#141926`             | Subtle card/panel layer         |
+| Primary brand accent         | `#58a6ff`             | Crisp arcade blue               |
+| Secondary brand accent       | `#bc8cff`             | Complementary violet (+52° hue) |
+| Positive / active accent     | `#56d364` / `#7ee787` | Semantic green                  |
+| Warm highlight               | `#f0b429` / `#e3b341` | Semantic amber                  |
+| Danger / energetic accent    | `#ff6b6b` / `#f85149` | Semantic coral-red              |
+| Light ink / crisp highlight  | `#e6edf3`             | High-contrast foreground        |
 
 ---
 
@@ -67,6 +67,7 @@ derive `favicon.svg` (`viewBox="0 0 64 64"`) from `logo.svg`:
    a transparent background.
 
 When inspecting `/tmp/<game>-favicon-v*.png`:
+
 - Verify the **16×16 (4× zoom)** cell first: check for merged gaps, vanished
   strokes, or muddy anti-aliasing.
 - Verify the **16×16 actual** cell on both dark and light rows: it should read
@@ -79,11 +80,11 @@ When inspecting `/tmp/<game>-favicon-v*.png`:
 Different games under `games/` use different static-site layouts. Check the
 game's `package.json` and directory structure before placing favicon files:
 
-| Game Layout Pattern | Where to Put `favicon.svg` & PNGs | Notes |
-| :--- | :--- | :--- |
-| **Static root** (most games, e.g. `mineminer`, `3d-checkers`, `bridges`, `chromatic-*`) | Game root (`games/<game>/`) | Reference with `./favicon.svg` in `index.html`. |
-| **Subdirectory web app** (e.g. `vocal_parkour/web/`) | Inside `games/<game>/web/` (and optionally copy to root if needed) | Ensure the HTML `<head>` paths resolve both in dev server and in production deploy. |
-| **PWA with `manifest.webmanifest`** (e.g. `wordsearch`, `aol`) | Game root (`games/<game>/`) or `icons/` | Run `export-favicons.mjs --pwa` and ensure manifest icons stay valid. |
+| Game Layout Pattern                                                                     | Where to Put `favicon.svg` & PNGs                                  | Notes                                                                               |
+| :-------------------------------------------------------------------------------------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| **Static root** (most games, e.g. `mineminer`, `3d-checkers`, `bridges`, `chromatic-*`) | Game root (`games/<game>/`)                                        | Reference with `./favicon.svg` in `index.html`.                                     |
+| **Subdirectory web app** (e.g. `vocal_parkour/web/`)                                    | Inside `games/<game>/web/` (and optionally copy to root if needed) | Ensure the HTML `<head>` paths resolve both in dev server and in production deploy. |
+| **PWA with `manifest.webmanifest`** (e.g. `wordsearch`, `aol`)                          | Game root (`games/<game>/`) or `icons/`                            | Run `export-favicons.mjs --pwa` and ensure manifest icons stay valid.               |
 
 ### Recommended `<head>` Snippet
 

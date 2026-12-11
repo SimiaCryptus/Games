@@ -270,10 +270,13 @@ With `DEV_AUTH_ENABLED=true`, the Multiplayer UI displays a **Dev Sign-In (Local
 To add multiplayer to another game under `games/<game>/`:
 
 1. **Include the shared SDK** in `games/<game>/index.html` (outside the managed `cognotik:game-bar` block):
+
    ```html
    <script src="/js/multiplayer.js" defer></script>
    ```
+
 2. **Create `games/<game>/src/multiplayer.js`** and register with `window.CognotikMultiplayer.registerGame(...)`:
+
    ```js
    window.CognotikMultiplayer.registerGame({
      gameId: 'my-game',
@@ -303,19 +306,26 @@ To add multiplayer to another game under `games/<game>/`:
      },
    });
    ```
+
 3. **Send events** using the server's generic primitives:
    - **Turn-based move** (`turnMode: true` on room):
+
      ```js
      mp.send('turn:move', { notation, hash }, { endTurn: true });
      ```
+
    - **First-writer-wins claim** (communal Wordsearch, draw/resign/rematch deduplication):
+
      ```js
      mp.send('word:claim', { word }, { claimKey: `word:${word}` });
      ```
+
    - **Targeted attack** (VS Tetris, Number Crush):
+
      ```js
      mp.send('attack:garbage', { lines: 2 }, { targetId: opponentUid });
      ```
+
 4. **Defer single-player autostart when `?room=` is present:** Check `new URLSearchParams(location.search).has('room')` on boot so the game waits for `applyRoomConfig` instead of starting a local match with local settings.
 
 ### Reference Implementation: 3D Checkers

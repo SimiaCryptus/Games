@@ -366,7 +366,10 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     });
 
     await Promise.all([
-      page.waitForURL((url) => url.origin === 'http://127.0.0.1:8765' && url.pathname !== '/games/0x800/index.html'),
+      page.waitForURL(
+        (url) =>
+          url.origin === 'http://127.0.0.1:8765' && url.pathname !== '/games/0x800/index.html'
+      ),
       bar.locator('#cgDrawerRandom').click(),
     ]);
 

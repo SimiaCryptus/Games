@@ -32,14 +32,14 @@ registry-generated cheatsheet.
 
 ### Built-In Synthesized Sounds (Zero Audio Files)
 
-| Category | Names |
-| :------- | :---- |
-| **Drums** | `bd`, `sd`, `hh`, `oh`, `cp`, `rim`, `lt`, `mt`, `ht`, `cr`, `rd` |
-| **Oscillators** | `sine`, `square`, `triangle`, `sawtooth` |
-| **Noise** | `white`, `pink`, `brown` |
-| **Voices** | `voice`, `aah`, `ooh`, `hum`, `whisper`, `choir` |
-| **Ambiences** | `rain`, `wind`, `fire`, `stream`, `surf`, `crowd` (use `.slow(4)` or `.slow(8)`, `.intensity()`, `.density()`) |
-| **Foley & Creatures** | `drip`, `click`, `tick`, `creak`, `step`, `bird`, `insect`, `engine` |
+| Category              | Names                                                                                                          |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------- |
+| **Drums**             | `bd`, `sd`, `hh`, `oh`, `cp`, `rim`, `lt`, `mt`, `ht`, `cr`, `rd`                                              |
+| **Oscillators**       | `sine`, `square`, `triangle`, `sawtooth`                                                                       |
+| **Noise**             | `white`, `pink`, `brown`                                                                                       |
+| **Voices**            | `voice`, `aah`, `ooh`, `hum`, `whisper`, `choir`                                                               |
+| **Ambiences**         | `rain`, `wind`, `fire`, `stream`, `surf`, `crowd` (use `.slow(4)` or `.slow(8)`, `.intensity()`, `.density()`) |
+| **Foley & Creatures** | `drip`, `click`, `tick`, `creak`, `step`, `bird`, `insect`, `engine`                                           |
 
 ### High-Value Synthesis Controls
 
@@ -96,10 +96,10 @@ const leadFx = (x) =>
     .pan(entityPan)
     .room(entityRoom)
     .delay(entityDelay)
-    .shape(entityShape)       // defaults to 0 (skipped when inactive)
-    .ringmod(entityRingFreq)  // defaults to 0
+    .shape(entityShape) // defaults to 0 (skipped when inactive)
+    .ringmod(entityRingFreq) // defaults to 0
     .ringmix(0.28)
-    .fshift(entityFshift)     // defaults to 0
+    .fshift(entityFshift) // defaults to 0
     .attack(0.004)
     .decay(0.15)
     .sustain(0.1)
@@ -135,16 +135,17 @@ song('intro@4 (theme@8 1.turn@4 2.lift@4)*2 bridge@8');
 ### Lightweight Material Timbres (Collision / Hit / Pickup)
 
 Avoid per-hit `body()` / `cavity()` convolvers on rapid-fire collisions. Use FM
-+ `peak` resonance instead:
 
-| Material | Controls |
-| :------- | :------- |
-| **Woody Marimba** | `{ s: 'sine', fm: 0.65, fmh: 4, peak: 6, peakfreq: 920, peakq: 2.4 }` |
-| **Kalimba Tine** | `{ s: 'sine', fm: 0.9, fmh: 5.4, peak: 5, peakfreq: 1350, peakq: 2.8 }` |
+- `peak` resonance instead:
+
+| Material          | Controls                                                                  |
+| :---------------- | :------------------------------------------------------------------------ |
+| **Woody Marimba** | `{ s: 'sine', fm: 0.65, fmh: 4, peak: 6, peakfreq: 920, peakq: 2.4 }`     |
+| **Kalimba Tine**  | `{ s: 'sine', fm: 0.9, fmh: 5.4, peak: 5, peakfreq: 1350, peakq: 2.8 }`   |
 | **Glass Crystal** | `{ s: 'triangle', timbre: 'glass', peak: 4, peakfreq: 2800, peakq: 2.0 }` |
-| **Steel / Metal** | `{ s: 'sine', fm: 2.9, fmh: 2.76, peak: 6, peakfreq: 1900, peakq: 3.5 }` |
-| **Chip Pluck** | `{ s: 'square', pw: 0.2, peak: 4, peakfreq: 1150, peakq: 1.8 }` |
-| **Vibraphone** | `{ s: 'sine', fm: 2.0, fmh: 3.5, trem: 6, tremdepth: 0.3 }` |
+| **Steel / Metal** | `{ s: 'sine', fm: 2.9, fmh: 2.76, peak: 6, peakfreq: 1900, peakq: 3.5 }`  |
+| **Chip Pluck**    | `{ s: 'square', pw: 0.2, peak: 4, peakfreq: 1150, peakq: 1.8 }`           |
+| **Vibraphone**    | `{ s: 'sine', fm: 2.0, fmh: 3.5, trem: 6, tremdepth: 0.3 }`               |
 
 ### Classic Arcade & UI Stingers (Pattern Strings for `_playPattern`)
 

@@ -697,8 +697,7 @@
     _launchRandom() {
       const pool = this._games.filter(
         (g) =>
-          !isExternal(resolveEntryHref(g)) &&
-          (!this._currentGame || g.id !== this._currentGame.id)
+          !isExternal(resolveEntryHref(g)) && (!this._currentGame || g.id !== this._currentGame.id)
       );
       if (!pool.length) {
         window.location.href = '/?random=1';

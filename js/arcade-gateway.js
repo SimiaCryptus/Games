@@ -23,7 +23,8 @@ const escapeHtml = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 
-const isExternal = (p) => /^[a-z][a-z0-9+.-]*:/i.test(String(p || '')) || String(p || '').startsWith('//');
+const isExternal = (p) =>
+  /^[a-z][a-z0-9+.-]*:/i.test(String(p || '')) || String(p || '').startsWith('//');
 
 function normalizePosix(p) {
   const abs = p.startsWith('/');
@@ -190,9 +191,7 @@ async function loadCatalog() {
   const mediaIndex = mediaRes && mediaRes.ok ? await mediaRes.json() : { games: {} };
   const mediaMap = mediaIndex.games || {};
 
-  const rawEntries = (manifest.entries || []).filter(
-    (e) => !e.category || e.category === 'game'
-  );
+  const rawEntries = (manifest.entries || []).filter((e) => !e.category || e.category === 'game');
 
   const fallbackColors = ['#00e5ff', '#ff3e9d', '#ffbe0b', '#3ee69a', '#a86bff', '#ff6b4a'];
 
@@ -380,7 +379,11 @@ const GENRE_GROUPS = [
   { id: 'all', label: 'All Games' },
   { id: '3d', label: '3D & Voxel', match: (g) => /3D|Voxel|Space/i.test(g.genre + ' ' + g.pitch) },
   { id: 'puzzle', label: 'Puzzle & Math', match: (g) => /Puzzle|2048|Word|Math/i.test(g.genre) },
-  { id: 'arcade', label: 'Arcade & Rhythm', match: (g) => /Arcade|Rhythm|Runner|Action|Magic-Eye/i.test(g.genre) },
+  {
+    id: 'arcade',
+    label: 'Arcade & Rhythm',
+    match: (g) => /Arcade|Rhythm|Runner|Action|Magic-Eye/i.test(g.genre),
+  },
   { id: 'strategy', label: 'Strategy', match: (g) => /Strategy|Tactics|Roguelite/i.test(g.genre) },
   { id: 'video', label: 'With Video', match: (g) => Boolean(g.video) },
 ];
@@ -414,12 +417,19 @@ function applyFilter(genreId = ACTIVE_GENRE, query = SEARCH_QUERY, focusId = nul
     btn.classList.toggle('is-active', btn.dataset.genreFilter === ACTIVE_GENRE);
   });
 
-  const targetId = focusId || (CURRENT_GAME && FILTERED_GAMES.some((g) => g.id === CURRENT_GAME.id) ? CURRENT_GAME.id : FILTERED_GAMES[0].id);
+  const targetId =
+    focusId ||
+    (CURRENT_GAME && FILTERED_GAMES.some((g) => g.id === CURRENT_GAME.id)
+      ? CURRENT_GAME.id
+      : FILTERED_GAMES[0].id);
 
   if (stage) {
     stage.setGames(FILTERED_GAMES, targetId);
   } else {
-    const idx = Math.max(0, FILTERED_GAMES.findIndex((g) => g.id === targetId));
+    const idx = Math.max(
+      0,
+      FILTERED_GAMES.findIndex((g) => g.id === targetId)
+    );
     updateHUD(FILTERED_GAMES[idx], idx, FILTERED_GAMES.length);
   }
 }
@@ -591,8 +601,10 @@ function openShowcaseModal(game, initialTab = 'auto', startShotIdx = 0) {
   // Build available tabs dynamically from the game's prepared media
   const tabs = [];
   if (game.video) tabs.push({ id: 'video', label: '🎬 Gameplay Video' });
-  if (game.screenshots.length) tabs.push({ id: 'screenshots', label: `📷 Screenshots (${game.screenshots.length})` });
-  if (game.demoSeries) tabs.push({ id: 'series', label: `🎞 Demo Series (${game.episodes.length || 'Interactive'})` });
+  if (game.screenshots.length)
+    tabs.push({ id: 'screenshots', label: `📷 Screenshots (${game.screenshots.length})` });
+  if (game.demoSeries)
+    tabs.push({ id: 'series', label: `🎞 Demo Series (${game.episodes.length || 'Interactive'})` });
   tabs.push({ id: 'docs', label: '📖 Docs & Guide' });
 
   let chosen = initialTab;
@@ -693,7 +705,8 @@ async function renderShowcaseTab(tabId) {
       }
       $$('.gallery-thumb', dom.modalBody).forEach((t, ti) => {
         t.classList.toggle('is-active', ti === modalShotIndex);
-        if (ti === modalShotIndex) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (ti === modalShotIndex)
+          t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       });
     };
 
@@ -723,7 +736,8 @@ async function renderShowcaseTab(tabId) {
   }
 
   if (tabId === 'docs') {
-    dom.modalBody.innerHTML = '<div class="showcase-docs"><p class="showcase-loading">Loading documentation…</p></div>';
+    dom.modalBody.innerHTML =
+      '<div class="showcase-docs"><p class="showcase-loading">Loading documentation…</p></div>';
     const html = await loadReadmeHtml(game);
     if (modalGame?.id !== game.id) return;
     dom.modalBody.innerHTML = `<div class="showcase-docs markdown-body">${html}</div>`;
@@ -852,8 +866,7 @@ function closeActivePopout(refocus = false) {
 
 function isAnyPopoutOpen() {
   return Boolean(
-    (dom.settingsMenu && !dom.settingsMenu.hidden) ||
-      (dom.aboutMenu && !dom.aboutMenu.hidden)
+    (dom.settingsMenu && !dom.settingsMenu.hidden) || (dom.aboutMenu && !dom.aboutMenu.hidden)
   );
 }
 

@@ -30,7 +30,7 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
       ></div>
     </div>
     <script>
-      window.__timelines["main"] = gsap.timeline({ paused: true });
+      window.__timelines['main'] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>
@@ -53,12 +53,12 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo(
-      "#headline",
-      { opacity: 0, filter: "blur(8px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" },
-      0.4,
+      '#headline',
+      { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out' },
+      0.4
     );
-    window.__timelines["intro"] = tl;
+    window.__timelines['intro'] = tl;
   </script>
 </template>
 ```

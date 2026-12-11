@@ -30,7 +30,7 @@
   --accent2: var(--color-accent-2);
   --text: var(--color-text);
   --text-muted: var(--color-text-muted);
-  --shadow: 0 4px 24px rgb(0 0 0 / 45%);
+  --shadow: 0 4px 24px rgb(0 0 0 / 0.45);
 
   /* ── home.css atmosphere ──────────────────────────────────── */
   --accent-glow: color-mix(in oklab, var(--color-brand) 45%, transparent);
@@ -47,7 +47,7 @@
   --field-bg: color-mix(in oklab, var(--color-surface-2) 82%, transparent);
   --veil: color-mix(in oklab, var(--color-canvas) 84%, transparent);
   --ink: var(--color-on-accent);
-  --drop: 0 24px 60px -18px rgb(0 0 0 / 55%);
+  --drop: 0 24px 60px -18px rgb(0 0 0 / 0.55);
   --wash: color-mix(in oklab, var(--color-brand) 10%, transparent);
 }
 
@@ -79,9 +79,11 @@ body {
 .aurora-blob-1 {
   background: radial-gradient(circle, var(--color-brand) 0%, transparent 70%);
 }
+
 .aurora-blob-2 {
   background: radial-gradient(circle, var(--color-accent-2) 0%, transparent 70%);
 }
+
 .aurora-blob-3 {
   background: radial-gradient(circle, var(--color-success) 0%, transparent 70%);
 }
@@ -115,7 +117,6 @@ nav {
 .hero-title-accent,
 .footer-mark {
   background: linear-gradient(135deg, var(--color-brand), var(--color-accent-2));
-  -webkit-background-clip: text;
   background-clip: text;
 }
 
@@ -127,7 +128,6 @@ nav {
     var(--color-warning) 100%
   );
   background-size: 200% 200%;
-  -webkit-background-clip: text;
   background-clip: text;
 }
 
@@ -267,18 +267,22 @@ footer,
   border-color: var(--hairline);
   background: color-mix(in oklab, var(--color-text) 5%, transparent);
 }
+
 .entry-badge.is-cat-lab {
   color: var(--color-link);
   border-color: color-mix(in oklab, var(--color-link) 32%, transparent);
 }
+
 .entry-badge.is-cat-game {
   color: var(--color-success);
   border-color: color-mix(in oklab, var(--color-success) 32%, transparent);
 }
+
 .entry-badge.is-cat-essay {
   color: var(--color-warning);
   border-color: color-mix(in oklab, var(--color-warning) 32%, transparent);
 }
+
 .entry-badge.is-media {
   color: var(--color-accent-2);
   border-color: color-mix(in oklab, var(--color-accent-2) 32%, transparent);
@@ -308,6 +312,7 @@ footer,
 .share-link {
   color: var(--color-text);
 }
+
 .share-link:hover {
   border-color: var(--color-brand);
   background: color-mix(in oklab, var(--color-brand) 14%, transparent);

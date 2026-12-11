@@ -1,3 +1,7 @@
 node_modules
 dist
+lib
+games
+companion
+packages/*/dist
 package-lock.json

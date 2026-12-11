@@ -21,8 +21,8 @@
 - Every group ends with a hard kill after its exit, or a stale group can stay on screen:
 
 ```js
-tl.to(group, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
-tl.set(group, { opacity: 0, visibility: "hidden" }, end);
+tl.to(group, { opacity: 0, duration: 0.12, ease: 'power2.in' }, end - 0.12);
+tl.set(group, { opacity: 0, visibility: 'hidden' }, end);
 ```
 
 `tl.set` is an instant flip, so setting `visibility` on the group is fine; never tween it on a `.clip`.

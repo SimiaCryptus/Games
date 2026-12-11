@@ -8,17 +8,17 @@ This document defines the site-wide standard for Playwright narrated end-to-end 
 
 An audit of the 9 existing E2E demo suites (`3d-checkers`, `aol`, `chromatic-breakout`, `marching-orders`, `mineminer`, `number-crush`, `stereo-arcade`, `troggle`, `wordsearch`) revealed **~19,500 lines of duplicated infrastructure**:
 
-| File | Lines / Game | Duplication Across 9 Games | Notes |
-| :--- | ---: | :--- | :--- |
-| `e2e/narrator.ts` | 898 | **100% byte-identical** (8,082 lines) | TTS synthesis, `.tts-cache`, SRT/VTT, FFmpeg muxing |
-| `e2e/demoReport.ts` | 370 | **100% byte-identical** (3,330 lines) | HTML walkthrough report & screenshot capture |
-| `e2e/fixtures/splash.ts` | 364 | **100% byte-identical** (3,276 lines) | Intro/outro cards & QR SVG generation |
-| `e2e/fixtures/uiMotion.ts` | 201 | **100% byte-identical** (1,809 lines) | Visible cursor, click ripples, typed input |
-| `demo/demo.css` | 330 | **100% byte-identical** (2,970 lines) | Report & series index styling |
-| `e2e/buildSeriesIndex.ts` | ~250 | ~98% identical (~2,250 lines) | Differs only in project name, tokens path, default theme |
-| `e2e/fixtures/demoHarness.ts` | 234–617 | ~100–160 lines of shared boilerplate each | Local HTTP server, Three.js vendor rewrite, `setupEpisode`, canvas helpers |
-| `e2e/playwright.config.ts` | 23–31 | ~95% identical | Differs only in SwiftShader WebGL flags |
-| `e2e/demos/*.spec.ts` | ~25/spec | Repeated lifecycle hooks across 37+ specs | `beforeAll`/`beforeEach`/`afterEach`/`afterAll` |
+| File                          | Lines / Game | Duplication Across 9 Games                | Notes                                                                      |
+| :---------------------------- | -----------: | :---------------------------------------- | :------------------------------------------------------------------------- |
+| `e2e/narrator.ts`             |          898 | **100% byte-identical** (8,082 lines)     | TTS synthesis, `.tts-cache`, SRT/VTT, FFmpeg muxing                        |
+| `e2e/demoReport.ts`           |          370 | **100% byte-identical** (3,330 lines)     | HTML walkthrough report & screenshot capture                               |
+| `e2e/fixtures/splash.ts`      |          364 | **100% byte-identical** (3,276 lines)     | Intro/outro cards & QR SVG generation                                      |
+| `e2e/fixtures/uiMotion.ts`    |          201 | **100% byte-identical** (1,809 lines)     | Visible cursor, click ripples, typed input                                 |
+| `demo/demo.css`               |          330 | **100% byte-identical** (2,970 lines)     | Report & series index styling                                              |
+| `e2e/buildSeriesIndex.ts`     |         ~250 | ~98% identical (~2,250 lines)             | Differs only in project name, tokens path, default theme                   |
+| `e2e/fixtures/demoHarness.ts` |      234–617 | ~100–160 lines of shared boilerplate each | Local HTTP server, Three.js vendor rewrite, `setupEpisode`, canvas helpers |
+| `e2e/playwright.config.ts`    |        23–31 | ~95% identical                            | Differs only in SwiftShader WebGL flags                                    |
+| `e2e/demos/*.spec.ts`         |     ~25/spec | Repeated lifecycle hooks across 37+ specs | `beforeAll`/`beforeEach`/`afterEach`/`afterAll`                            |
 
 Maintaining separate copies causes voice/TTS fixes, report improvements, and styling updates to drift across submodules.
 
@@ -33,6 +33,7 @@ Location: `packages/e2e-demo-kit/`
 1. **Compiled ESM + `.d.ts` (`dist/`)**: Node.js 22+ refuses to strip TypeScript types inside `node_modules/` (`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`). Shipping compiled `dist/*.js` and `dist/*.d.ts` guarantees seamless execution under both Playwright and `node --experimental-strip-types buildSeriesIndex.ts`.
 2. **Version-agnostic structural Playwright types**: `src/playwrightTypes.ts` defines structural interfaces (`DemoPage`, `DemoLocator`, `DemoTestRunner`, `DemoPlaywrightConfig`) compatible with `@playwright/test`. This avoids installing duplicate Playwright binaries inside `packages/e2e-demo-kit/` and prevents TypeScript private-field conflicts when game submodules pin different Playwright versions.
 3. **Submodule-friendly dependency**: Each game's `e2e/package.json` declares:
+
    ```json
    "devDependencies": {
      "@cognotik/e2e-demo-kit": "file:../../../packages/e2e-demo-kit",
@@ -40,22 +41,23 @@ Location: `packages/e2e-demo-kit/`
      "@types/node": "^22.10.2"
    }
    ```
+
    All imports use the package name (`@cognotik/e2e-demo-kit`), so if the package is later published to npm or a git repository, zero game source files need to change.
 4. **Auto-build in `run-demo-series.sh`**: Running `./run-demo-series.sh` compiles `packages/e2e-demo-kit` via `npm run demo-kit:build` before running game suites.
 
 ### Exported Submodules
 
-| Entry / Export | Responsibility |
-| :--- | :--- |
-| `DemoNarrator`, `synthesizeClip`, `detectTtsProvider`, `computeTtsCacheKey`, `buildSrt`, `buildVtt` | Standardized TTS voice handling, on-disk caching, subtitle generation, FFmpeg muxing |
-| `DemoReport`, `syncDemoCss`, `syncDemoThemesCss` | Standardized HTML walkthrough report, `episode.json` manifest, cursor-clean screenshots |
-| `buildSeriesIndex` | Standardized `demo/series/index.html` and `demo/series/series.json` generator |
-| `createSplashHelpers`, `generateQrSvg` | Theme-aware intro/outro splash cards with QR code |
-| `installDemoCursor`, `demoClick`, `demoType`, `demoSelect`, `demoPressKey`, `demoSetRange`, `demoHoverPoint`, `demoClickPoint`, `demoClickCanvas`, `demoDragCanvas` | Visible pointer overlay + DOM & Canvas motion helpers |
-| `startStaticServer`, `createThreeVendorConfig` | Local static HTTP server with complete MIME table, vendor mounts, and HTML rewrites |
-| `createDemoHarness` (`setupEpisode`, `defineEpisode`, `buildSeriesIndex`, `showIntroSplash`, `showOutroSplash`) | Declarative per-game harness factory eliminating lifecycle boilerplate |
-| `createPlaywrightConfig` | Standard Playwright config factory with optional `{ webgl: true }` SwiftShader flags |
-| `./assets/demo.css` | Canonical report stylesheet synced automatically into `<demoRoot>/demo.css` |
+| Entry / Export                                                                                                                                                      | Responsibility                                                                          |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------- |
+| `DemoNarrator`, `synthesizeClip`, `detectTtsProvider`, `computeTtsCacheKey`, `buildSrt`, `buildVtt`                                                                 | Standardized TTS voice handling, on-disk caching, subtitle generation, FFmpeg muxing    |
+| `DemoReport`, `syncDemoCss`, `syncDemoThemesCss`                                                                                                                    | Standardized HTML walkthrough report, `episode.json` manifest, cursor-clean screenshots |
+| `buildSeriesIndex`                                                                                                                                                  | Standardized `demo/series/index.html` and `demo/series/series.json` generator           |
+| `createSplashHelpers`, `generateQrSvg`                                                                                                                              | Theme-aware intro/outro splash cards with QR code                                       |
+| `installDemoCursor`, `demoClick`, `demoType`, `demoSelect`, `demoPressKey`, `demoSetRange`, `demoHoverPoint`, `demoClickPoint`, `demoClickCanvas`, `demoDragCanvas` | Visible pointer overlay + DOM & Canvas motion helpers                                   |
+| `startStaticServer`, `createThreeVendorConfig`                                                                                                                      | Local static HTTP server with complete MIME table, vendor mounts, and HTML rewrites     |
+| `createDemoHarness` (`setupEpisode`, `defineEpisode`, `buildSeriesIndex`, `showIntroSplash`, `showOutroSplash`)                                                     | Declarative per-game harness factory eliminating lifecycle boilerplate                  |
+| `createPlaywrightConfig`                                                                                                                                            | Standard Playwright config factory with optional `{ webgl: true }` SwiftShader flags    |
+| `./assets/demo.css`                                                                                                                                                 | Canonical report stylesheet synced automatically into `<demoRoot>/demo.css`             |
 
 ---
 
@@ -64,6 +66,7 @@ Location: `packages/e2e-demo-kit/`
 ### Provider Auto-Detection Priority
 
 When `DEMO_TTS_PROVIDER` is `"auto"` (default):
+
 1. `elevenlabs` (when `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` or `DEMO_TTS_VOICE` are set)
 2. `edge-tts` (CLI on `PATH`)
 3. `piper` (CLI on `PATH` + `DEMO_PIPER_MODEL`)
@@ -75,21 +78,21 @@ When `DEMO_TTS_PROVIDER` is `"auto"` (default):
 
 ### Environment Variable Contract
 
-| Variable | Default | Purpose |
-| :--- | :--- | :--- |
-| `DEMO_VIDEO` | `"1"` | Set to `"0"` for fast verification mode (skips TTS, pacing pauses, splash cards, video muxing) |
-| `DEMO_TTS_PROVIDER` | `"auto"` | Force a specific provider (`elevenlabs`, `openai`, `edge-tts`, `piper`, `say`, `espeak-ng`, `espeak`, `ffmpeg-flite`) |
-| `DEMO_TTS_VOICE` | provider default | Override voice ID/name |
-| `DEMO_TTS_MODEL` | provider default | Override TTS model (`eleven_multilingual_v2`, `tts-1`, etc.) |
-| `DEMO_TTS_SPEED` | `1.0` | Optional speech rate multiplier (OpenAI, `edge-tts`, `say`, `espeak*`) |
-| `DEMO_TTS_CACHE` | `"1"` | Set to `"0"` to disable disk caching |
-| `DEMO_TTS_CACHE_DIR` | `<cwd>/.tts-cache` | Override cache directory (can point to a shared repo-level cache) |
-| `DEMO_BURN_SUBTITLES` | `"0"` | Set to `"1"` to hard-burn subtitles into MP4 frames in addition to soft `mov_text` + `.srt`/`.vtt` |
-| `DEMO_THEME` | game `defaultTheme` or `"system"` | Override report & splash card theme |
-| `ELEVENLABS_API_KEY` | — | ElevenLabs API key |
-| `ELEVENLABS_VOICE_ID` | — | ElevenLabs voice ID |
-| `ELEVENLABS_MODEL_ID` | `"eleven_multilingual_v2"` | ElevenLabs model ID |
-| `ELEVENLABS_BASE_URL` | `"https://api.elevenlabs.io"` | Custom ElevenLabs API endpoint |
+| Variable              | Default                           | Purpose                                                                                                               |
+| :-------------------- | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `DEMO_VIDEO`          | `"1"`                             | Set to `"0"` for fast verification mode (skips TTS, pacing pauses, splash cards, video muxing)                        |
+| `DEMO_TTS_PROVIDER`   | `"auto"`                          | Force a specific provider (`elevenlabs`, `openai`, `edge-tts`, `piper`, `say`, `espeak-ng`, `espeak`, `ffmpeg-flite`) |
+| `DEMO_TTS_VOICE`      | provider default                  | Override voice ID/name                                                                                                |
+| `DEMO_TTS_MODEL`      | provider default                  | Override TTS model (`eleven_multilingual_v2`, `tts-1`, etc.)                                                          |
+| `DEMO_TTS_SPEED`      | `1.0`                             | Optional speech rate multiplier (OpenAI, `edge-tts`, `say`, `espeak*`)                                                |
+| `DEMO_TTS_CACHE`      | `"1"`                             | Set to `"0"` to disable disk caching                                                                                  |
+| `DEMO_TTS_CACHE_DIR`  | `<cwd>/.tts-cache`                | Override cache directory (can point to a shared repo-level cache)                                                     |
+| `DEMO_BURN_SUBTITLES` | `"0"`                             | Set to `"1"` to hard-burn subtitles into MP4 frames in addition to soft `mov_text` + `.srt`/`.vtt`                    |
+| `DEMO_THEME`          | game `defaultTheme` or `"system"` | Override report & splash card theme                                                                                   |
+| `ELEVENLABS_API_KEY`  | —                                 | ElevenLabs API key                                                                                                    |
+| `ELEVENLABS_VOICE_ID` | —                                 | ElevenLabs voice ID                                                                                                   |
+| `ELEVENLABS_MODEL_ID` | `"eleven_multilingual_v2"`        | ElevenLabs model ID                                                                                                   |
+| `ELEVENLABS_BASE_URL` | `"https://api.elevenlabs.io"`     | Custom ElevenLabs API endpoint                                                                                        |
 
 ### Cache Compatibility Guarantee
 
@@ -150,6 +153,7 @@ games/<game>/e2e/
 ```
 
 **Deleted files** (no longer duplicated per game):
+
 - `e2e/narrator.ts`
 - `e2e/demoReport.ts`
 - `e2e/fixtures/splash.ts`
@@ -173,15 +177,19 @@ games/<game>/e2e/
 ## 6. Verification Checklist
 
 1. Build & test the shared kit from the repo root:
+
    ```bash
    npm run demo-kit:test
    ```
+
 2. Install & verify a migrated game in fast mode (no TTS / video overhead):
+
    ```bash
    cd games/<game>/e2e
    npm install
    npm run demo:series:fast
    ```
+
 3. Confirm generated artifacts exist:
    - `games/<game>/demo/demo.css`
    - `games/<game>/demo/series/index.html` and `series.json`

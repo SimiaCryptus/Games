@@ -1,461 +1,673 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-
-  <meta name="description"
-    content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…" />
-  <title>Physical Visualizer — Cognotik Games</title>
-  <link rel="canonical" href="https://games.cognotik.com/companion/physical-visualizer/index.html" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="icon" type="image/png" href="../../icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Cognotik Games" />
-  <meta property="og:title" content="Physical Visualizer — Cognotik Games" />
-  <meta property="og:description"
-    content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…" />
-  <meta property="og:url" content="https://games.cognotik.com/companion/physical-visualizer/index.html" />
-  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Physical Visualizer — Cognotik Games" />
-  <meta name="twitter:description"
-    content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…" />
-  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <script>
-    (() => {
-      try {
-        const choice = localStorage.getItem('cognotik:theme') || 'auto';
-        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-        const root = document.documentElement;
-        root.setAttribute(
-          'data-theme',
-          choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
-        );
-        root.dataset.themeChoice = choice;
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'mainMenu');
+    <meta
+      name="description"
+      content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…"
+    />
+    <title>Physical Visualizer — Cognotik Games</title>
+    <link
+      rel="canonical"
+      href="https://games.cognotik.com/companion/physical-visualizer/index.html"
+    />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Physical Visualizer — Cognotik Games" />
+    <meta
+      property="og:description"
+      content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…"
+    />
+    <meta
+      property="og:url"
+      content="https://games.cognotik.com/companion/physical-visualizer/index.html"
+    />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Physical Visualizer — Cognotik Games" />
+    <meta
+      name="twitter:description"
+      content="A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…"
+    />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const root = document.documentElement;
+          root.setAttribute(
+            'data-theme',
+            choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice
+          );
+          root.dataset.themeChoice = choice;
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "Physical Visualizer",
+            "headline": "Physical Visualizer",
+            "description": "A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…",
+            "url": "https://games.cognotik.com/companion/physical-visualizer/index.html",
+            "inLanguage": "en",
+            "author": { "@type": "Person", "name": "SimiaCryptus" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Cognotik Games",
+              "url": "https://games.cognotik.com/"
+            },
+            "mainEntityOfPage": "https://games.cognotik.com/companion/physical-visualizer/index.html",
+            "gamePlatform": "Web Browser",
+            "applicationCategory": "Game",
+            "sameAs": "https://games.cognotik.com/games/physical-visualizer/index.html"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Cognotik Games",
+                "item": "https://games.cognotik.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "All Pages",
+                "item": "https://games.cognotik.com/companion/index.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Physical Visualizer",
+                "item": "https://games.cognotik.com/companion/physical-visualizer/index.html"
+              }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Physical Visualizer — demonstration",
+            "description": "A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…",
+            "thumbnailUrl": "https://games.cognotik.com/og-image.png",
+            "contentUrl": "https://games.cognotik.com/videos/demo_viz.mp4",
+            "uploadDate": "2026-12-07"
+          }
+        ]
       }
-    })();
-  </script>
-  <link rel="stylesheet" href="../../css/themes.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/home.css" />
-  <link rel="stylesheet" href="../../css/videos.css" />
-  <link rel="stylesheet" href="../../css/browse.css" />
-  <link rel="stylesheet" href="../../css/theme-bridge.css" />
-  <link rel="stylesheet" href="../../css/theme-picker.css" />
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Physical Visualizer","headline":"Physical Visualizer","description":"A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…","url":"https://games.cognotik.com/companion/physical-visualizer/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/physical-visualizer/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/physical-visualizer/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Physical Visualizer","item":"https://games.cognotik.com/companion/physical-visualizer/index.html"}]},{"@type":"VideoObject","name":"Physical Visualizer — demonstration","description":"A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable…","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_viz.mp4","uploadDate":"2026-12-07"}]}</script>
+    </script>
+  </head>
 
-</head>
-
-<body>
-  <div class="aurora" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <nav>
-    <a class="brand" href="../../index.html">
-      <span class="brand-glyph">⚄</span>
-      <span class="brand-text">Cognotik Games</span>
-    </a>
-    <span class="spacer"></span>
-    <a class="nav-link" href="../../index.html">Arcade</a>
-    <a class="nav-link" href="../index.html">All pages</a>
-    <div class="theme-picker">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
-        aria-controls="themeMenu" title="Colour theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="theme-toggle-label">Theme</span>
-        <span class="arrow" aria-hidden="true">▾</span>
-      </button>
-      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
     </div>
-    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
-        class="arrow">↗</span></a>
-  </nav>
-  <main class="pv-page-shell">
-    <nav class="pv-crumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">Cognotik Games</a>
-      <span aria-hidden="true">›</span>
-      <a href="../index.html">All pages</a>
-      <span aria-hidden="true">›</span>
-      <span>Physical Visualizer</span>
-    </nav>
-
-    <div class="pv-page-card" data-entry-id="physical-visualizer" data-entry-title="Physical Visualizer"
-      data-entry-href="../../games/physical-visualizer/index.html">
-      <div class="modal-header pv-page-header">
-        <div class="modal-icon" aria-hidden="true">PV</div>
-        <div class="modal-heads">
-          <h1 class="modal-title">Physical Visualizer</h1>
-
-        </div>
-        <a class="modal-launch" href="../../games/physical-visualizer/index.html" aria-label="Open Physical Visualizer">
-          <span class="play-glyph" aria-hidden="true">▶</span> Play
-        </a>
-        <button type="button" class="modal-share" data-share="physical-visualizer"
-          aria-label="Share Physical Visualizer" title="Share Physical Visualizer">
-          <span aria-hidden="true">⇪</span>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
         </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
       </div>
-      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><a class="modal-source"
-          href="https://github.com/Simiacryptus/physical-visualizer" target="_blank" rel="noopener">
-          Simiacryptus/physical-visualizer @ 6c6b400 ↗
-        </a></div>
-      <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline aria-label="Physical Visualizer demonstration video">
-          <source src="../../videos/demo_viz.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="modal-body">
+      <a
+        class="nav-link"
+        href="https://github.com/SimiaCryptus/Games"
+        target="_blank"
+        rel="noopener"
+        >GitHub <span class="arrow">↗</span></a
+      >
+    </nav>
+    <main class="pv-page-shell">
+      <nav class="pv-crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Cognotik Games</a>
+        <span aria-hidden="true">›</span>
+        <a href="../index.html">All pages</a>
+        <span aria-hidden="true">›</span>
+        <span>Physical Visualizer</span>
+      </nav>
 
-        <div class="modal-pitch">A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery
-          pulses on every kick drum — then tilt the phone and the glitter on screen slides downhill like it has real
-          weight, or shake it to shatter into the next scene. Wrapped around it all is a pixel-exact, skinnable homage
-          to a late-1990s desktop music player, complete with spectrum display, equalizer, and playlist, running
-          entirely offline in your browser.</div>
-        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
-            href="../../games/physical-visualizer/index.html" aria-label="Open Physical Visualizer">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play now
-          </a><button type="button" class="entry-share is-wide" data-share="physical-visualizer">
-            <span aria-hidden="true">⇪</span> Share
-          </button><a class="pv-action-link" href="./video.html">
-            Watch video page <span aria-hidden="true">→</span>
-          </a></div>
-        <section class="pv-tabs" data-pv-root="physical-visualizer">
-          <div class="pv-section-label">Overview</div>
-          <div class="pv-panels">
-            <div class="pv-tabpanel" role="tabpanel" id="pv-physical-visualizer-panel-overview"
-              aria-labelledby="pv-physical-visualizer-tab-overview" data-pv-panel="overview">
-              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/physical-visualizer/README.md">
-                <h1>Physical Visualizer</h1>
-                <p><em>A music visualizer you can hold in your hand — and tilt, shake, and set down.</em></p>
-                <hr>
-                <h2>What it is</h2>
-                <p>Physical Visualizer turns your phone into a small, glowing instrument. Play a song,
-                  and the screen fills with swirling, feedback-heavy imagery that pulses on every
-                  kick drum. Then tilt the phone: the glitter on screen slides downhill and pools in
-                  the low corner, as though the pixels actually weigh something. Shake it, and the
-                  current pattern shatters into the next one.</p>
-                <p>It lives entirely inside your web browser. There is nothing to download from an
-                  app store, no account to make, and no server it talks to. Open the page once, and
-                  it keeps working afterwards even with no internet connection. If you like, you can
-                  add it to your home screen and it behaves like an ordinary app.</p>
-                <p>Wrapped around all of this is a deliberately retro control panel: the tiny,
-                  pixel-exact chrome of a late-1990s desktop music player, complete with the little
-                  green spectrum display, a scrolling song title, a ten-band equalizer, and a
-                  playlist window. It looks like a relic. It is driven by very modern machinery.</p>
-                <hr>
-                <h2>A little background</h2>
-                <p>In 1997, a small program called Winamp changed how a generation listened to
-                  music on computers. Its most beloved feature wasn&#39;t the playback — it was the
-                  <em>visualizers</em>: plug-ins that took the sound coming out of your speakers and drew
-                  something hypnotic to go with it. The most famous, Milkdrop, worked by feeding
-                  each frame back into the next with a slight zoom, twist, and fade. The result was
-                  an endlessly evolving bloom of colour that seemed to breathe with the music.
-                </p>
-                <p>Winamp was also <em>skinnable</em>. People drew their own control panels — brushed metal,
-                  alien spacecraft, cartoon characters — and shared them by the thousands. A skin
-                  was a small zip file, and dropping one onto the player instantly re-dressed the
-                  whole thing.</p>
-                <p>Two things have changed since then. First, browsers can now do what only
-                  installed desktop software could do in 1997: read audio in real time, draw with
-                  the graphics chip, and run offline. Second, the device in your pocket knows
-                  which way is down. It has an accelerometer and a gyroscope. Winamp never had
-                  those.</p>
-                <p>Physical Visualizer is what happens when you put those ideas together.</p>
-                <hr>
-                <h2>The idea in one sentence</h2>
-                <p><strong>Sound and motion are both just signals, so they can drive the same picture.</strong></p>
-                <p>Traditional visualizers listen to music and draw. This one listens to music <em>and</em>
-                  to the physical state of the device — how it is tilted, how hard it was just
-                  moved, whether it is lying flat on a table — and treats all of it as equal
-                  input. Gravity is a real force in the simulation. Bass is a real force in the
-                  simulation. They push on the same particles.</p>
-                <p>This is why tilting doesn&#39;t merely swing the &quot;camera&quot; around. In the <em>Gravity
-                    Well</em> scene, thousands of sparks fall toward whichever edge of the phone is
-                  lowest, pile up, and then get kicked into the air by each drum hit. In <em>Liquid
-                    Sand</em>, tilting biases the flow of a two-dimensional fluid while the bass line
-                  injects turbulence at the center. In <em>Tunnel of Love</em>, tilt steers you down a
-                  neon corridor and a quick twist of the wrist rolls the horizon.</p>
-                <p>Even the retro control panel takes part: the windows float a few pixels above the
-                  imagery and drift with the tilt of the device, like objects sitting on glass.</p>
-                <hr>
-                <h2>How you use it</h2>
-                <p><strong>Waking it up.</strong> The first thing you see is a large plate reading
-                  &quot;▶ CLICK TO WAKE&quot;. Tapping it does two jobs at once: it switches on audio and it
-                  asks your phone for permission to read its motion sensors. Phones require a
-                  deliberate tap for both, which is why the app asks once, up front, rather than
-                  nagging later. The plate also carries a plain-language warning about flashing
-                  imagery — more on that below.</p>
-                <p><strong>Choosing what to hear.</strong> You can:</p>
-                <ul>
-                  <li>Open one or more audio files stored on your phone (the &quot;📂&quot; button, or just
-                    drag files onto the page on a desktop).</li>
-                  <li>Use the microphone (&quot;🎤&quot;), so the visuals react to whatever is playing in the
-                    room — a record player, a friend&#39;s speaker, a live band.</li>
-                  <li>Do nothing, and a short built-in loop plays so you can see it work immediately.</li>
-                </ul>
-                <p>One honest limitation: music from streaming services is encrypted and cannot be
-                  visualised by a web page. That is a rule of the platform, not a choice of this
-                  project.</p>
-                <p><strong>Playing with it.</strong></p>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Do this</th>
-                      <th>And this happens</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Tilt the phone</td>
-                      <td>Particles, fluids and tunnels respond to &quot;down&quot;</td>
-                    </tr>
-                    <tr>
-                      <td>Shake it</td>
-                      <td>The current scene shatters into the next one, with a small buzz</td>
-                    </tr>
-                    <tr>
-                      <td>Swipe left / right</td>
-                      <td>Previous / next scene</td>
-                    </tr>
-                    <tr>
-                      <td>Swipe up</td>
-                      <td>Fullscreen</td>
-                    </tr>
-                    <tr>
-                      <td>Pinch</td>
-                      <td>Strengthen or soften the feedback trails</td>
-                    </tr>
-                    <tr>
-                      <td>Press and hold</td>
-                      <td>See the name and details of the current scene</td>
-                    </tr>
-                    <tr>
-                      <td>Lay it flat on a table</td>
-                      <td>After a few seconds the controls fade and it becomes a lava lamp</td>
-                    </tr>
-                    <tr>
-                      <td>Pick it back up</td>
-                      <td>The controls return</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p>If your phone won&#39;t share its motion sensors (or you&#39;re on a desktop), nothing
-                  breaks: dragging a finger across the screen acts as a virtual tilt, springing
-                  back to centre when you let go.</p>
-                <p><strong>The control panel.</strong> The classic three-window layout — player, equalizer,
-                  playlist — snaps together magnetically as you drag the windows around, exactly
-                  like the original. Double-tapping a title bar collapses that window into a thin
-                  strip. On a narrow phone screen the windows stack vertically instead, with the
-                  visuals filling the whole background. The sprites stay small and authentic; the
-                  invisible tap targets around them are made finger-sized.</p>
-                <p>Drop any Winamp <code>.wsz</code> skin file onto the page and the whole panel re-dresses
-                  itself. As a small flourish, the visualizer can also borrow the skin&#39;s colour
-                  palette, so changing skins can recolour the entire scene.</p>
-                <hr>
-                <h2>Why it&#39;s interesting</h2>
-                <p><strong>It makes the device part of the artwork.</strong> Most phone apps treat the phone as
-                  a window you look through. This treats it as a physical object with mass and
-                  orientation — a snow globe, a bottle of glitter, a level. You find yourself
-                  tilting it gently to pour light from one corner to the other.</p>
-                <p><strong>It&#39;s a small argument about what browsers can do now.</strong> No install, no store,
-                  no build tools, no server. A plain web page reads real-time audio, runs a
-                  particle simulation on the graphics chip at sixty frames a second, reads the
-                  gyroscope, and works on a plane. A decade ago, every one of those was a reason
-                  to write a native app.</p>
-                <p><strong>It respects old craft.</strong> The 1997 interface isn&#39;t a costume. It reproduces the
-                  exact pixel dimensions, the bitmap fonts, the windowshade mode, the falling peak
-                  dots on the little spectrum display, and it loads the same skin files people made
-                  twenty-five years ago. Those files still work. That feels worth honouring.</p>
-                <p><strong>It is careful.</strong> Feedback visualizers can flash, and flashing can hurt people.
-                  The app constantly measures how bright the screen is and how quickly that
-                  brightness changes. If it detects too many hard flashes in a short window, it
-                  smooths the picture for a couple of seconds. Scenes cannot switch this off; they
-                  can only be <em>gentler</em> than the limit. If your system is set to &quot;reduce motion&quot;,
-                  the app starts on a calm scene with camera shake and parallax disabled.</p>
-                <p><strong>It looks after your battery.</strong> It measures its own frame rate and quietly
-                  lowers the rendering resolution on slower phones rather than stuttering. When
-                  the screen is hidden or the phone appears to be in a pocket, it throttles itself.</p>
-                <hr>
-                <h2>Who might enjoy it</h2>
-                <ul>
-                  <li>
-                    <p><strong>Anyone who misses Winamp.</strong> If the phrase &quot;it really whips the llama&#39;s
-                      ass&quot;
-                      means something to you, this is a warm, slightly absurd homecoming — on a
-                      device that didn&#39;t exist then.</p>
-                  </li>
-                  <li>
-                    <p><strong>People who like ambient light.</strong> Set the phone flat on a nightstand or a
-                      shelf, start some quiet music, and it becomes a slow, self-changing lava lamp
-                      that dims its controls and just glows.</p>
-                  </li>
-                  <li>
-                    <p><strong>Hosts and small-party DJs.</strong> Point the microphone at the room, prop the phone
-                      against a wall or cast it to a TV, and there&#39;s a reactive backdrop for whatever
-                      is playing — no laptop, no software licence.</p>
-                  </li>
-                  <li>
-                    <p><strong>Musicians practising or performing.</strong> The visuals react to a live instrument
-                      through the microphone, and the equalizer and spectrum display are functional,
-                      not decorative. It&#39;s a rough but genuine visual monitor.</p>
-                  </li>
-                  <li>
-                    <p><strong>Teachers and the curious.</strong> It is a vivid, hands-on illustration of several
-                      ideas at once: what a frequency spectrum is, what an accelerometer measures,
-                      how feedback loops make complex patterns, and why a phone can tell which way
-                      is up. Tilting a device and watching &quot;gravity&quot; move on screen makes the
-                      abstract very concrete.</p>
-                  </li>
-                  <li>
-                    <p><strong>Skin collectors and tinkerers.</strong> Thousands of community skins from the
-                      1990s and 2000s are still floating around online. This is a place to see them
-                      live again, on a phone, floating over something no desktop of the era could
-                      have drawn.</p>
-                  </li>
-                  <li>
-                    <p><strong>People with older or modest phones.</strong> It is built to scale itself down
-                      gracefully rather than demand the latest hardware.</p>
-                  </li>
-                </ul>
-                <hr>
-                <h2>Where it stands today</h2>
-                <p>The core experience — audio analysis, beat detection, the feedback-driven
-                  scenes, motion sensing, the gravity and tunnel scenes, offline installation, and
-                  the safety guard — works. The faithful skinned control panel is the largest piece
-                  still being finished; in the meantime a simpler set of buttons stands in for it.
-                  A few scenes (notably <em>Liquid Sand</em>) and some polish such as bloom lighting are
-                  still on the way.</p>
-                <p>It is a work in progress in the way a good hobby is a work in progress: usable
-                  now, more delightful later.</p>
-                <hr>
-                <h2>Things to know before you start</h2>
-                <ul>
-                  <li><strong>Flashing imagery.</strong> The guard described above is always on, but if you are
-                    sensitive to flashing lights, please don&#39;t use it.</li>
-                  <li><strong>Motion sensors need a secure page and a tap.</strong> If you open the page over an
-                    insecure connection or decline the permission, you get the finger-drag tilt
-                    instead. Everything else still works.</li>
-                  <li><strong>Streaming apps can&#39;t be visualised.</strong> Use files you own or the microphone.</li>
-                  <li><strong>On iPhones, the ring/silent switch may mute playback.</strong> If you hear nothing,
-                    check the switch on the side of the phone.</li>
-                  <li><strong>Your music stays on your device.</strong> Files you open are kept in your browser&#39;s
-                    local storage only. Nothing is uploaded anywhere.</li>
-                </ul>
+      <div
+        class="pv-page-card"
+        data-entry-id="physical-visualizer"
+        data-entry-title="Physical Visualizer"
+        data-entry-href="../../games/physical-visualizer/index.html"
+      >
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon" aria-hidden="true">PV</div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Physical Visualizer</h1>
+          </div>
+          <a
+            class="modal-launch"
+            href="../../games/physical-visualizer/index.html"
+            aria-label="Open Physical Visualizer"
+          >
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button
+            type="button"
+            class="modal-share"
+            data-share="physical-visualizer"
+            aria-label="Share Physical Visualizer"
+            title="Share Physical Visualizer"
+          >
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta">
+          <span class="entry-badge is-cat-game">Games</span
+          ><a
+            class="modal-source"
+            href="https://github.com/Simiacryptus/physical-visualizer"
+            target="_blank"
+            rel="noopener"
+          >
+            Simiacryptus/physical-visualizer @ 6c6b400 ↗
+          </a>
+        </div>
+        <div class="modal-media pv-page-media">
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            aria-label="Physical Visualizer demonstration video"
+          >
+            <source src="../../videos/demo_viz.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="modal-body">
+          <div class="modal-pitch">
+            A music visualizer you can hold in your hand. Play a song and feedback-heavy imagery
+            pulses on every kick drum — then tilt the phone and the glitter on screen slides
+            downhill like it has real weight, or shake it to shatter into the next scene. Wrapped
+            around it all is a pixel-exact, skinnable homage to a late-1990s desktop music player,
+            complete with spectrum display, equalizer, and playlist, running entirely offline in
+            your browser.
+          </div>
+          <div class="modal-actions">
+            <a
+              class="entry-play is-large"
+              data-entry-launch
+              href="../../games/physical-visualizer/index.html"
+              aria-label="Open Physical Visualizer"
+            >
+              <span class="play-glyph" aria-hidden="true">▶</span> Play now </a
+            ><button type="button" class="entry-share is-wide" data-share="physical-visualizer">
+              <span aria-hidden="true">⇪</span> Share</button
+            ><a class="pv-action-link" href="./video.html">
+              Watch video page <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <section class="pv-tabs" data-pv-root="physical-visualizer">
+            <div class="pv-section-label">Overview</div>
+            <div class="pv-panels">
+              <div
+                class="pv-tabpanel"
+                role="tabpanel"
+                id="pv-physical-visualizer-panel-overview"
+                aria-labelledby="pv-physical-visualizer-tab-overview"
+                data-pv-panel="overview"
+              >
+                <div
+                  class="pv-prose"
+                  data-pv-prose="overview"
+                  data-src="../../games/physical-visualizer/README.md"
+                >
+                  <h1>Physical Visualizer</h1>
+                  <p>
+                    <em
+                      >A music visualizer you can hold in your hand — and tilt, shake, and set
+                      down.</em
+                    >
+                  </p>
+                  <hr />
+                  <h2>What it is</h2>
+                  <p>
+                    Physical Visualizer turns your phone into a small, glowing instrument. Play a
+                    song, and the screen fills with swirling, feedback-heavy imagery that pulses on
+                    every kick drum. Then tilt the phone: the glitter on screen slides downhill and
+                    pools in the low corner, as though the pixels actually weigh something. Shake
+                    it, and the current pattern shatters into the next one.
+                  </p>
+                  <p>
+                    It lives entirely inside your web browser. There is nothing to download from an
+                    app store, no account to make, and no server it talks to. Open the page once,
+                    and it keeps working afterwards even with no internet connection. If you like,
+                    you can add it to your home screen and it behaves like an ordinary app.
+                  </p>
+                  <p>
+                    Wrapped around all of this is a deliberately retro control panel: the tiny,
+                    pixel-exact chrome of a late-1990s desktop music player, complete with the
+                    little green spectrum display, a scrolling song title, a ten-band equalizer, and
+                    a playlist window. It looks like a relic. It is driven by very modern machinery.
+                  </p>
+                  <hr />
+                  <h2>A little background</h2>
+                  <p>
+                    In 1997, a small program called Winamp changed how a generation listened to
+                    music on computers. Its most beloved feature wasn&#39;t the playback — it was
+                    the <em>visualizers</em>: plug-ins that took the sound coming out of your
+                    speakers and drew something hypnotic to go with it. The most famous, Milkdrop,
+                    worked by feeding each frame back into the next with a slight zoom, twist, and
+                    fade. The result was an endlessly evolving bloom of colour that seemed to
+                    breathe with the music.
+                  </p>
+                  <p>
+                    Winamp was also <em>skinnable</em>. People drew their own control panels —
+                    brushed metal, alien spacecraft, cartoon characters — and shared them by the
+                    thousands. A skin was a small zip file, and dropping one onto the player
+                    instantly re-dressed the whole thing.
+                  </p>
+                  <p>
+                    Two things have changed since then. First, browsers can now do what only
+                    installed desktop software could do in 1997: read audio in real time, draw with
+                    the graphics chip, and run offline. Second, the device in your pocket knows
+                    which way is down. It has an accelerometer and a gyroscope. Winamp never had
+                    those.
+                  </p>
+                  <p>Physical Visualizer is what happens when you put those ideas together.</p>
+                  <hr />
+                  <h2>The idea in one sentence</h2>
+                  <p>
+                    <strong
+                      >Sound and motion are both just signals, so they can drive the same
+                      picture.</strong
+                    >
+                  </p>
+                  <p>
+                    Traditional visualizers listen to music and draw. This one listens to music
+                    <em>and</em> to the physical state of the device — how it is tilted, how hard it
+                    was just moved, whether it is lying flat on a table — and treats all of it as
+                    equal input. Gravity is a real force in the simulation. Bass is a real force in
+                    the simulation. They push on the same particles.
+                  </p>
+                  <p>
+                    This is why tilting doesn&#39;t merely swing the &quot;camera&quot; around. In
+                    the <em>Gravity Well</em> scene, thousands of sparks fall toward whichever edge
+                    of the phone is lowest, pile up, and then get kicked into the air by each drum
+                    hit. In <em>Liquid Sand</em>, tilting biases the flow of a two-dimensional fluid
+                    while the bass line injects turbulence at the center. In
+                    <em>Tunnel of Love</em>, tilt steers you down a neon corridor and a quick twist
+                    of the wrist rolls the horizon.
+                  </p>
+                  <p>
+                    Even the retro control panel takes part: the windows float a few pixels above
+                    the imagery and drift with the tilt of the device, like objects sitting on
+                    glass.
+                  </p>
+                  <hr />
+                  <h2>How you use it</h2>
+                  <p>
+                    <strong>Waking it up.</strong> The first thing you see is a large plate reading
+                    &quot;▶ CLICK TO WAKE&quot;. Tapping it does two jobs at once: it switches on
+                    audio and it asks your phone for permission to read its motion sensors. Phones
+                    require a deliberate tap for both, which is why the app asks once, up front,
+                    rather than nagging later. The plate also carries a plain-language warning about
+                    flashing imagery — more on that below.
+                  </p>
+                  <p><strong>Choosing what to hear.</strong> You can:</p>
+                  <ul>
+                    <li>
+                      Open one or more audio files stored on your phone (the &quot;📂&quot; button,
+                      or just drag files onto the page on a desktop).
+                    </li>
+                    <li>
+                      Use the microphone (&quot;🎤&quot;), so the visuals react to whatever is
+                      playing in the room — a record player, a friend&#39;s speaker, a live band.
+                    </li>
+                    <li>
+                      Do nothing, and a short built-in loop plays so you can see it work
+                      immediately.
+                    </li>
+                  </ul>
+                  <p>
+                    One honest limitation: music from streaming services is encrypted and cannot be
+                    visualised by a web page. That is a rule of the platform, not a choice of this
+                    project.
+                  </p>
+                  <p><strong>Playing with it.</strong></p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Do this</th>
+                        <th>And this happens</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Tilt the phone</td>
+                        <td>Particles, fluids and tunnels respond to &quot;down&quot;</td>
+                      </tr>
+                      <tr>
+                        <td>Shake it</td>
+                        <td>The current scene shatters into the next one, with a small buzz</td>
+                      </tr>
+                      <tr>
+                        <td>Swipe left / right</td>
+                        <td>Previous / next scene</td>
+                      </tr>
+                      <tr>
+                        <td>Swipe up</td>
+                        <td>Fullscreen</td>
+                      </tr>
+                      <tr>
+                        <td>Pinch</td>
+                        <td>Strengthen or soften the feedback trails</td>
+                      </tr>
+                      <tr>
+                        <td>Press and hold</td>
+                        <td>See the name and details of the current scene</td>
+                      </tr>
+                      <tr>
+                        <td>Lay it flat on a table</td>
+                        <td>After a few seconds the controls fade and it becomes a lava lamp</td>
+                      </tr>
+                      <tr>
+                        <td>Pick it back up</td>
+                        <td>The controls return</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    If your phone won&#39;t share its motion sensors (or you&#39;re on a desktop),
+                    nothing breaks: dragging a finger across the screen acts as a virtual tilt,
+                    springing back to centre when you let go.
+                  </p>
+                  <p>
+                    <strong>The control panel.</strong> The classic three-window layout — player,
+                    equalizer, playlist — snaps together magnetically as you drag the windows
+                    around, exactly like the original. Double-tapping a title bar collapses that
+                    window into a thin strip. On a narrow phone screen the windows stack vertically
+                    instead, with the visuals filling the whole background. The sprites stay small
+                    and authentic; the invisible tap targets around them are made finger-sized.
+                  </p>
+                  <p>
+                    Drop any Winamp <code>.wsz</code> skin file onto the page and the whole panel
+                    re-dresses itself. As a small flourish, the visualizer can also borrow the
+                    skin&#39;s colour palette, so changing skins can recolour the entire scene.
+                  </p>
+                  <hr />
+                  <h2>Why it&#39;s interesting</h2>
+                  <p>
+                    <strong>It makes the device part of the artwork.</strong> Most phone apps treat
+                    the phone as a window you look through. This treats it as a physical object with
+                    mass and orientation — a snow globe, a bottle of glitter, a level. You find
+                    yourself tilting it gently to pour light from one corner to the other.
+                  </p>
+                  <p>
+                    <strong>It&#39;s a small argument about what browsers can do now.</strong> No
+                    install, no store, no build tools, no server. A plain web page reads real-time
+                    audio, runs a particle simulation on the graphics chip at sixty frames a second,
+                    reads the gyroscope, and works on a plane. A decade ago, every one of those was
+                    a reason to write a native app.
+                  </p>
+                  <p>
+                    <strong>It respects old craft.</strong> The 1997 interface isn&#39;t a costume.
+                    It reproduces the exact pixel dimensions, the bitmap fonts, the windowshade
+                    mode, the falling peak dots on the little spectrum display, and it loads the
+                    same skin files people made twenty-five years ago. Those files still work. That
+                    feels worth honouring.
+                  </p>
+                  <p>
+                    <strong>It is careful.</strong> Feedback visualizers can flash, and flashing can
+                    hurt people. The app constantly measures how bright the screen is and how
+                    quickly that brightness changes. If it detects too many hard flashes in a short
+                    window, it smooths the picture for a couple of seconds. Scenes cannot switch
+                    this off; they can only be <em>gentler</em> than the limit. If your system is
+                    set to &quot;reduce motion&quot;, the app starts on a calm scene with camera
+                    shake and parallax disabled.
+                  </p>
+                  <p>
+                    <strong>It looks after your battery.</strong> It measures its own frame rate and
+                    quietly lowers the rendering resolution on slower phones rather than stuttering.
+                    When the screen is hidden or the phone appears to be in a pocket, it throttles
+                    itself.
+                  </p>
+                  <hr />
+                  <h2>Who might enjoy it</h2>
+                  <ul>
+                    <li>
+                      <p>
+                        <strong>Anyone who misses Winamp.</strong> If the phrase &quot;it really
+                        whips the llama&#39;s ass&quot; means something to you, this is a warm,
+                        slightly absurd homecoming — on a device that didn&#39;t exist then.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>People who like ambient light.</strong> Set the phone flat on a
+                        nightstand or a shelf, start some quiet music, and it becomes a slow,
+                        self-changing lava lamp that dims its controls and just glows.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>Hosts and small-party DJs.</strong> Point the microphone at the
+                        room, prop the phone against a wall or cast it to a TV, and there&#39;s a
+                        reactive backdrop for whatever is playing — no laptop, no software licence.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>Musicians practising or performing.</strong> The visuals react to a
+                        live instrument through the microphone, and the equalizer and spectrum
+                        display are functional, not decorative. It&#39;s a rough but genuine visual
+                        monitor.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>Teachers and the curious.</strong> It is a vivid, hands-on
+                        illustration of several ideas at once: what a frequency spectrum is, what an
+                        accelerometer measures, how feedback loops make complex patterns, and why a
+                        phone can tell which way is up. Tilting a device and watching
+                        &quot;gravity&quot; move on screen makes the abstract very concrete.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>Skin collectors and tinkerers.</strong> Thousands of community skins
+                        from the 1990s and 2000s are still floating around online. This is a place
+                        to see them live again, on a phone, floating over something no desktop of
+                        the era could have drawn.
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        <strong>People with older or modest phones.</strong> It is built to scale
+                        itself down gracefully rather than demand the latest hardware.
+                      </p>
+                    </li>
+                  </ul>
+                  <hr />
+                  <h2>Where it stands today</h2>
+                  <p>
+                    The core experience — audio analysis, beat detection, the feedback-driven
+                    scenes, motion sensing, the gravity and tunnel scenes, offline installation, and
+                    the safety guard — works. The faithful skinned control panel is the largest
+                    piece still being finished; in the meantime a simpler set of buttons stands in
+                    for it. A few scenes (notably <em>Liquid Sand</em>) and some polish such as
+                    bloom lighting are still on the way.
+                  </p>
+                  <p>
+                    It is a work in progress in the way a good hobby is a work in progress: usable
+                    now, more delightful later.
+                  </p>
+                  <hr />
+                  <h2>Things to know before you start</h2>
+                  <ul>
+                    <li>
+                      <strong>Flashing imagery.</strong> The guard described above is always on, but
+                      if you are sensitive to flashing lights, please don&#39;t use it.
+                    </li>
+                    <li>
+                      <strong>Motion sensors need a secure page and a tap.</strong> If you open the
+                      page over an insecure connection or decline the permission, you get the
+                      finger-drag tilt instead. Everything else still works.
+                    </li>
+                    <li>
+                      <strong>Streaming apps can&#39;t be visualised.</strong> Use files you own or
+                      the microphone.
+                    </li>
+                    <li>
+                      <strong>On iPhones, the ring/silent switch may mute playback.</strong> If you
+                      hear nothing, check the switch on the side of the phone.
+                    </li>
+                    <li>
+                      <strong>Your music stays on your device.</strong> Files you open are kept in
+                      your browser&#39;s local storage only. Nothing is uploaded anywhere.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
-    </div>
-    <section class="pv-related">
-      <h2>More from Cognotik Games</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="../arcade-of-life/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">AL</span>
-            <h3>The Arcade of Life</h3>
-          </div>
-          <p>A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton rulesets. Play, tweak,
-            and explore…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../vocal-parkour/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">VP</span>
-            <h3>Vocal Parkour</h3>
-          </div>
-          <p>A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP feature extraction and
-            an…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-
-
-          </div>
-        </a>
-        <a class="hub-card" href="../mineminer/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">MM</span>
-            <h3>MineMiner</h3>
-          </div>
-          <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../wordsearch/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">WS</span>
-            <h3>Predictive Markov Wordsearch</h3>
-          </div>
-          <p>A wordsearch generator where the filler letters aren&#39;t random — a character-level Markov model trained
-            on reference…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../3d-checkers/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">3D</span>
-            <h3>3D Checkers</h3>
-          </div>
-          <p>A 3D implementation of the classic game of Checkers.</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../bridges/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon" aria-hidden="true">BR</span>
-            <h3>Bridges</h3>
-          </div>
-          <p>A generalized version of the classic game &#39;Hex&#39; using a variety of tesselations and board sizes.
-            The goal is to…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-
-
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="footer-divider" aria-hidden="true"></div>
-    <p>
-      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
-    </p>
-    <p class="footer-mark">⚄</p>
-  </footer>
-  <script src="../../js/project-view.js"></script>
-  <script src="../../js/themes.js"></script>
-</body>
-
+      <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">AL</span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>
+              A browser-based arcade built on Conway&#39;s Game of Life and 50+ cellular automaton
+              rulesets. Play, tweak, and explore…
+            </p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+            </div>
+          </a>
+          <a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">VP</span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>
+              A vocal-gesture rhythm game: navigate levels using your voice. Real-time audio-DSP
+              feature extraction and an…
+            </p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+            </div>
+          </a>
+          <a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">MM</span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>A Minecraft-inspired implementation of Minesweeper extended into 3D.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+            </div>
+          </a>
+          <a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">WS</span>
+              <h3>Predictive Markov Wordsearch</h3>
+            </div>
+            <p>
+              A wordsearch generator where the filler letters aren&#39;t random — a character-level
+              Markov model trained on reference…
+            </p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+            </div>
+          </a>
+          <a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">3D</span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>A 3D implementation of the classic game of Checkers.</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+            </div>
+          </a>
+          <a class="hub-card" href="../bridges/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon" aria-hidden="true">BR</span>
+              <h3>Bridges</h3>
+            </div>
+            <p>
+              A generalized version of the classic game &#39;Hex&#39; using a variety of
+              tesselations and board sizes. The goal is to…
+            </p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and
+        mathematical explorations.
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener"
+          >View source on GitHub</a
+        >.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+    <script src="../../js/project-view.js"></script>
+    <script src="../../js/themes.js"></script>
+  </body>
 </html>

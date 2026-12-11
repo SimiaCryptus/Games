@@ -28,13 +28,13 @@ Add `"three": "<version>"` to `devDependencies` if the game uses Three.js with `
 ## 2. `e2e/playwright.config.ts`
 
 ```ts
-import { defineConfig } from "@playwright/test";
-import { createPlaywrightConfig } from "@cognotik/e2e-demo-kit";
+import { defineConfig } from '@playwright/test';
+import { createPlaywrightConfig } from '@cognotik/e2e-demo-kit';
 
 export default defineConfig(
   createPlaywrightConfig({
     webgl: false, // Set true for Three.js / WebGL games
-  }),
+  })
 );
 ```
 
@@ -43,7 +43,7 @@ export default defineConfig(
 ## 3. `e2e/fixtures/demoHarness.ts`
 
 ```ts
-import path from "node:path";
+import path from 'node:path';
 import {
   createDemoHarness,
   createThreeVendorConfig,
@@ -58,7 +58,7 @@ import {
   demoType,
   installDemoCursor,
   type EpisodeContext,
-} from "@cognotik/e2e-demo-kit";
+} from '@cognotik/e2e-demo-kit';
 
 export {
   demoClick,
@@ -74,17 +74,17 @@ export {
   type EpisodeContext,
 };
 
-const E2E_ROOT = path.resolve(import.meta.dirname, "..");
-const REPO_ROOT = path.resolve(E2E_ROOT, "..");
+const E2E_ROOT = path.resolve(import.meta.dirname, '..');
+const REPO_ROOT = path.resolve(E2E_ROOT, '..');
 
 export const harness = createDemoHarness({
-  projectName: "<Game Display Name>",
-  brandLabel: "<Game Display Name>",
+  projectName: '<Game Display Name>',
+  brandLabel: '<Game Display Name>',
   repoRoot: REPO_ROOT,
-  repoUrl: "https://games.cognotik.com/games/<game-slug>/",
-  installCmd: "python3 -m http.server 8766",
-  tokensCssPath: path.join(REPO_ROOT, "tokens.css"), // Omit if unthemed
-  defaultTheme: "midnight", // Optional default theme
+  repoUrl: 'https://games.cognotik.com/games/<game-slug>/',
+  installCmd: 'python3 -m http.server 8766',
+  tokensCssPath: path.join(REPO_ROOT, 'tokens.css'), // Omit if unthemed
+  defaultTheme: 'midnight', // Optional default theme
   // Optional: uncomment for Three.js CDN-to-local rewrite
   // server: createThreeVendorConfig(E2E_ROOT, "https://cdn.jsdelivr.net/npm/three@0.165.0/"),
 });
@@ -107,7 +107,7 @@ export const {
 ## 4. `e2e/buildSeriesIndex.ts`
 
 ```ts
-import { buildSeriesIndex } from "./fixtures/demoHarness.ts";
+import { buildSeriesIndex } from './fixtures/demoHarness.ts';
 
 if (import.meta.main) {
   buildSeriesIndex();
@@ -119,41 +119,41 @@ if (import.meta.main) {
 ## 5. `e2e/demos/01-intro.spec.ts`
 
 ```ts
-import { test, expect } from "@playwright/test";
+import { test, expect } from '@playwright/test';
 import {
   defineEpisode,
   demoClick,
   showIntroSplash,
   showOutroSplash,
-} from "../fixtures/demoHarness";
+} from '../fixtures/demoHarness';
 
 const NARRATION = {
-  intro: "Welcome to <Game Display Name>.",
-  closing: "Thanks for watching!",
+  intro: 'Welcome to <Game Display Name>.',
+  closing: 'Thanks for watching!',
 } as const;
 
 defineEpisode(
   test,
   {
-    slug: "01-intro",
-    title: "Episode 1 — Introduction",
-    testTitle: "Episode 1: Introduction & core loop",
+    slug: '01-intro',
+    title: 'Episode 1 — Introduction',
+    testTitle: 'Episode 1: Introduction & core loop',
     narrationLines: Object.values(NARRATION),
   },
   async ({ page, demo, narrator, appUrl, paced }) => {
     await showIntroSplash(page, narrator, {
-      badge: "Episode 1",
-      title: "Introduction",
-      subtitle: "Explore the core controls and gameplay loop.",
-      commands: ["Start", "Play"],
+      badge: 'Episode 1',
+      title: 'Introduction',
+      subtitle: 'Explore the core controls and gameplay loop.',
+      commands: ['Start', 'Play'],
     });
 
     await page.goto(appUrl);
     await narrator.say(page, NARRATION.intro);
-    await demo.capture(page, "opening", "Opening screen.");
+    await demo.capture(page, 'opening', 'Opening screen.');
 
     await narrator.say(page, NARRATION.closing);
     await showOutroSplash(page, narrator);
-  },
+  }
 );
 ```

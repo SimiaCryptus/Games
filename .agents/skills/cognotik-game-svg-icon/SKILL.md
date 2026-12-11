@@ -33,7 +33,7 @@ For a target game under `games/<game>/`:
    - `favicon.svg` (distilled from `logo.svg` for 16×16 and 32×32 clarity)
    - `favicon-32.png` (32×32 transparent PNG fallback)
    - `apple-touch-icon.png` (180×180 opaque PNG)
-   - *(If `manifest.webmanifest` or a PWA `manifest.json` exists)* `icon-192.png`,
+   - _(If `manifest.webmanifest` or a PWA `manifest.json` exists)_ `icon-192.png`,
      `icon-512.png`, `maskable-512.png`
 3. **`games/<game>/entry.json`**: Updated with `"thumbnail": "<relative-path-to-logo.svg>"`
    while preserving the existing 2–3 character `"icon"` text fallback.

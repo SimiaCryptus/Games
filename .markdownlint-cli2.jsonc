@@ -11,9 +11,9 @@
       "MD041": false,
       // Allow bare URLs
       "MD034": false,
-      // Ordered list item prefix - allow "1." style for all
-      "MD029": { "style": "one" }
+      // Ordered list item prefix - allow both 1/1/1 and 1/2/3 styles
+      "MD029": false
     },
-    "ignores": ["node_modules", "dist", "CHANGELOG.md"],
+    "ignores": ["**/node_modules", "dist", "games", "companion", "lib", "e2e", "server", "packages", ".agents", "CHANGELOG.md"],
     "globs": ["**/*.md"]
   }

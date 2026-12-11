@@ -116,7 +116,9 @@
   }
 
   function isEmbedFile(pathStr) {
-    const clean = String(pathStr || '').split(/[?#]/)[0].toLowerCase();
+    const clean = String(pathStr || '')
+      .split(/[?#]/)[0]
+      .toLowerCase();
     return clean.endsWith('.html') || clean.endsWith('.htm') || clean.endsWith('.pdf');
   }
 
@@ -168,10 +170,7 @@
         kind: embed ? 'iframe' : 'markdown',
         src,
         title: `${entry.title} — Paper`,
-        html:
-          o.paperHtml != null
-            ? o.paperHtml
-            : '<p class="readme-loading">Loading paper…</p>',
+        html: o.paperHtml != null ? o.paperHtml : '<p class="readme-loading">Loading paper…</p>',
       });
     }
 
@@ -429,7 +428,12 @@
         activate(btn.dataset.pvTab, false);
       });
       tablist.addEventListener('keydown', (ev) => {
-        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' && ev.key !== 'Home' && ev.key !== 'End') {
+        if (
+          ev.key !== 'ArrowLeft' &&
+          ev.key !== 'ArrowRight' &&
+          ev.key !== 'Home' &&
+          ev.key !== 'End'
+        ) {
           return;
         }
         const idx = tabs.indexOf(document.activeElement);

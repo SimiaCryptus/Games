@@ -38,12 +38,12 @@ the player, so rendering loads the SDK, WASM and animation from project files.
 ```html
 <canvas id="anim" style="width:100%;height:100%"></canvas>
 <script type="module">
-  import { DotLottie } from "./lib/dotlottie-web/index.js";
+  import { DotLottie } from './lib/dotlottie-web/index.js';
 
-  DotLottie.setWasmUrl(new URL("./lib/dotlottie-web/dotlottie-player.wasm", import.meta.url).href);
+  DotLottie.setWasmUrl(new URL('./lib/dotlottie-web/dotlottie-player.wasm', import.meta.url).href);
   const player = new DotLottie({
-    canvas: document.getElementById("anim"),
-    src: "assets/hello.lottie",
+    canvas: document.getElementById('anim'),
+    src: 'assets/hello.lottie',
     autoplay: false,
     loop: false,
     renderConfig: { autoResize: false, freezeOnOffscreen: false },
@@ -60,7 +60,7 @@ the player, so rendering loads the SDK, WASM and animation from project files.
   function renderAt(t) {
     /* draw the frame for t seconds from state derived from t alone */
   }
-  window.addEventListener("hf-seek", (e) => {
+  window.addEventListener('hf-seek', (e) => {
     renderAt(e.detail.time);
     // async work (GPU submit, image decode): e.detail.waitUntil(promise), called synchronously
   });

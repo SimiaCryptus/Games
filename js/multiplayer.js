@@ -139,8 +139,8 @@
       return null;
     }
 
-    const modeObj =
-      (gameDesc.modes || []).find((m) => m.id === modeId) || (gameDesc.modes || [])[0] || {
+    const modeObj = (gameDesc.modes || []).find((m) => m.id === modeId) ||
+      (gameDesc.modes || [])[0] || {
         id: 'default',
         maxPlayers: 2,
         turnMode: false,
@@ -406,7 +406,10 @@
   }
 
   function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+    );
   }
 
   // ---- Zero-Dependency ISO/IEC 18004 QR Code SVG Generator (Versions 1–9, ECC-L, Byte Mode) ----

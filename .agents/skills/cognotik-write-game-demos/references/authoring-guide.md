@@ -20,12 +20,12 @@ All narration lines live in a top-level `const NARRATION = { ... } as const` obj
 
 Demos must pass 100% reliably in both `DEMO_VIDEO=0` (fast) and `DEMO_VIDEO=1` (recorded) modes. Put reusable game-specific helpers in `games/<game>/e2e/fixtures/demoHarness.ts`:
 
-| Game Type | Recommended Helper Patterns |
-| :--- | :--- |
-| **Canvas 2D / Physics** (e.g., Breakout, Angry Cannons) | `waitForCanvasReady(page)` waiting for non-zero dimensions + 2 `requestAnimationFrame` ticks; deterministic seed query (`?seed=42`); helper to aim/launch with exact normalized canvas vectors (`demoDragCanvas`) or an in-page auto-tracker (`requestAnimationFrame` loop) for live rallies. |
+| Game Type                                                       | Recommended Helper Patterns                                                                                                                                                                                                                                                                                           |
+| :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Canvas 2D / Physics** (e.g., Breakout, Angry Cannons)         | `waitForCanvasReady(page)` waiting for non-zero dimensions + 2 `requestAnimationFrame` ticks; deterministic seed query (`?seed=42`); helper to aim/launch with exact normalized canvas vectors (`demoDragCanvas`) or an in-page auto-tracker (`requestAnimationFrame` loop) for live rallies.                         |
 | **Three.js / WebGL 3D** (e.g., 3D Checkers, MineMiner, Troggle) | `createThreeVendorConfig` for offline Three.js; `webgl: true` in `createPlaywrightConfig`; `waitForSceneReady(page)` checking app handle + camera; screen-projection helper (`project(camera)`) to find visible, raycast-pickable targets before calling `demoClickPoint`; `demoDragCanvas` for smooth camera orbits. |
-| **Grid / Puzzle / DOM** (e.g., Wordsearch, Number Crush) | Solver helper running inside `page.evaluate()` that reads board state and returns valid moves/paths so the demo always demonstrates real legal plays and combos without flaky hardcoded coordinates. |
-| **ThemeCAD & Tartlet Audio** | Helper to open the theme picker, cycle 2–3 contrasting canonical themes (`midnight`, `daylight`, `synthwave`, etc.) with `demoClick` / `demoSelect`, and open the Tartlet Synth drawer to show live adaptive tracks. |
+| **Grid / Puzzle / DOM** (e.g., Wordsearch, Number Crush)        | Solver helper running inside `page.evaluate()` that reads board state and returns valid moves/paths so the demo always demonstrates real legal plays and combos without flaky hardcoded coordinates.                                                                                                                  |
+| **ThemeCAD & Tartlet Audio**                                    | Helper to open the theme picker, cycle 2–3 contrasting canonical themes (`midnight`, `daylight`, `synthwave`, etc.) with `demoClick` / `demoSelect`, and open the Tartlet Synth drawer to show live adaptive tracks.                                                                                                  |
 
 ---
 
@@ -47,10 +47,10 @@ Demos must pass 100% reliably in both `DEMO_VIDEO=0` (fast) and `DEMO_VIDEO=1` (
 
 ## 4. Common Pitfalls & Fixes
 
-| Symptom | Cause & Fix |
-| :--- | :--- |
-| Blank WebGL canvas in headless Chromium | Enable `createPlaywrightConfig({ webgl: true })` so SwiftShader software WebGL flags are passed. |
-| External CDN script stalls or fails offline | Install the library (e.g. `three`) in `e2e/package.json` and pass `server: createThreeVendorConfig(E2E_ROOT, cdnPrefix)`. |
+| Symptom                                                  | Cause & Fix                                                                                                                      |
+| :------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| Blank WebGL canvas in headless Chromium                  | Enable `createPlaywrightConfig({ webgl: true })` so SwiftShader software WebGL flags are passed.                                 |
+| External CDN script stalls or fails offline              | Install the library (e.g. `three`) in `e2e/package.json` and pass `server: createThreeVendorConfig(E2E_ROOT, cdnPrefix)`.        |
 | Intro modal / photosensitivity warning blocks episode 1+ | Pre-acknowledge via `page.addInitScript(() => localStorage.setItem(...))` in a helper when episodes jump straight into gameplay. |
-| Cursor overlay appears in static screenshots | Handled automatically by `DemoReport.capture()` (hides `#demo-cursor-layer` during capture). |
-| `.tts-cache/` misses on every run | Ensure narration strings are static constants (no timestamps or random values) and `DEMO_TTS_CACHE` is not `"0"`. |
+| Cursor overlay appears in static screenshots             | Handled automatically by `DemoReport.capture()` (hides `#demo-cursor-layer` during capture).                                     |
+| `.tts-cache/` misses on every run                        | Ensure narration strings are static constants (no timestamps or random values) and `DEMO_TTS_CACHE` is not `"0"`.                |

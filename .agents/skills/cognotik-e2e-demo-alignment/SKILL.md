@@ -62,6 +62,7 @@ Add `"@cognotik/e2e-demo-kit": "file:../../../packages/e2e-demo-kit"` to
 `@playwright/test`, `@types/node`, and any game-specific devDeps (such as `three`).
 
 Ensure the standard scripts exist:
+
 - `demo:series`
 - `demo:series:fast`
 - `demo:ep`
@@ -100,6 +101,7 @@ npm run demo:series:fast
 ```
 
 Verify:
+
 1. All episode specs pass in fast mode (`DEMO_VIDEO=0`) with zero errors.
 2. `buildSeriesIndex.ts` succeeds and prints `[series] Wrote .../demo/series/index.html (N episode(s))`.
 3. Output artifacts exist:
@@ -107,4 +109,4 @@ Verify:
    - `games/<game>/demo/themes.css` (if `tokensCssPath` is set)
    - `games/<game>/demo/series/index.html` and `games/<game>/demo/series/series.json`
    - `games/<game>/demo/series/<slug>/index.html` and `episode.json` for every episode
-4. *(Optional full check)* Run a single episode with `npm run demo:ep -- demos/01-*.spec.ts` and confirm the narrator logs `cached` hits from `.tts-cache/` and outputs `video.mp4`, `video.srt`, and `video.vtt`.
+4. _(Optional full check)_ Run a single episode with `npm run demo:ep -- demos/01-*.spec.ts` and confirm the narrator logs `cached` hits from `.tts-cache/` and outputs `video.mp4`, `video.srt`, and `video.vtt`.

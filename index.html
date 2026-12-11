@@ -1,95 +1,106 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SimiaCryptus" />
+    <meta
+      name="keywords"
+      content="browser games, math games, puzzle games, free online games, no install games, HTML5 games, javascript games, logic puzzles, strategy games, arcade, indie games, three.js"
+    />
+    <meta
+      name="description"
+      content="Cognotik Games — an interactive 3D arcade of original browser games. Puzzles, strategy, and arcade toys built on mathematical ideas. No installs, no accounts; everything runs in your browser."
+    />
+    <title>Cognotik Games — Interactive 3D Browser Arcade</title>
+    <link rel="canonical" href="https://games.cognotik.com/" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-  <meta name="keywords"
-    content="browser games, math games, puzzle games, free online games, no install games, HTML5 games, javascript games, logic puzzles, strategy games, arcade, indie games, three.js" />
-  <meta name="description"
-    content="Cognotik Games — an interactive 3D arcade of original browser games. Puzzles, strategy, and arcade toys built on mathematical ideas. No installs, no accounts; everything runs in your browser." />
-  <title>Cognotik Games — Interactive 3D Browser Arcade</title>
-  <link rel="canonical" href="https://games.cognotik.com/" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
+    <!-- ── PWA ──────────────────────────────────────────────── -->
+    <link rel="manifest" href="/app.webmanifest" />
+    <meta name="application-name" content="Cognotik Games" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cognotik Games" />
+    <meta name="msapplication-TileColor" content="#0a0a14" />
+    <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
 
-  <!-- ── PWA ──────────────────────────────────────────────── -->
-  <link rel="manifest" href="/app.webmanifest" />
-  <meta name="application-name" content="Cognotik Games" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cognotik Games" />
-  <meta name="msapplication-TileColor" content="#0a0a14" />
-  <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
+    <!-- Favicons / site icon -->
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="icon.png" />
 
-  <!-- Favicons / site icon -->
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-  <link rel="shortcut icon" href="icon.png" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Cognotik Games — Original Browser Games" />
+    <meta
+      property="og:description"
+      content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys grown out of mathematical ideas. Pick one and play; it all runs in your browser."
+    />
+    <meta property="og:url" content="https://games.cognotik.com/" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:image:alt" content="Cognotik Games — original browser games" />
+    <meta property="og:locale" content="en_US" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Cognotik Games" />
-  <meta property="og:title" content="Cognotik Games — Original Browser Games" />
-  <meta property="og:description"
-    content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys grown out of mathematical ideas. Pick one and play; it all runs in your browser." />
-  <meta property="og:url" content="https://games.cognotik.com/" />
-  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-  <meta property="og:image:alt" content="Cognotik Games — original browser games" />
-  <meta property="og:locale" content="en_US" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cognotik Games — Original Browser Games" />
+    <meta
+      name="twitter:description"
+      content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys. No installs, no accounts, just play."
+    />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cognotik Games — Original Browser Games" />
-  <meta name="twitter:description"
-    content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys. No installs, no accounts, just play." />
-  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
-    rel="stylesheet" />
+    <!-- Pre-first-paint theme boot (avoids flash of wrong palette) -->
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
 
-  <!-- Pre-first-paint theme boot (avoids flash of wrong palette) -->
-  <script>
-    (() => {
-      try {
-        const choice = localStorage.getItem('cognotik:theme') || 'auto';
-        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-        const root = document.documentElement;
-        root.setAttribute('data-theme', resolved);
-        root.dataset.themeChoice = choice;
-        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'mainMenu');
-        document.documentElement.dataset.themeScheme = 'dark';
-      }
-    })();
-  </script>
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/pwa.css" />
+    <link rel="stylesheet" href="css/theme-bridge.css" />
+    <link rel="stylesheet" href="css/theme-picker.css" />
+    <link rel="stylesheet" href="css/arcade-gateway.css" />
 
-  <link rel="stylesheet" href="css/themes.css" />
-  <link rel="stylesheet" href="css/pwa.css" />
-  <link rel="stylesheet" href="css/theme-bridge.css" />
-  <link rel="stylesheet" href="css/theme-picker.css" />
-  <link rel="stylesheet" href="css/arcade-gateway.css" />
+    <!-- Prime data fetches early -->
+    <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="media-index.json" as="fetch" crossorigin="anonymous" />
 
-  <!-- Prime data fetches early -->
-  <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
-  <link rel="preload" href="media-index.json" as="fetch" crossorigin="anonymous" />
+    <script src="/lib/marked.min.js" defer></script>
+    <script src="js/pwa.js" defer></script>
 
-  <script src="/lib/marked.min.js" defer></script>
-  <script src="js/pwa.js" defer></script>
-
-  <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
-  <script type="application/ld+json">
+    <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -133,300 +144,435 @@
         ]
       }
     </script>
-</head>
+  </head>
 
-<body>
-  <!-- ── Full-Viewport Three.js 3D Arcade Stage ── -->
-  <main id="arcadeStage" class="arcade-stage" aria-label="Interactive 3D Games Arcade">
-    <canvas id="arcadeCanvas" aria-label="3D Game Carousel"></canvas>
-    <div class="stage-vignette" aria-hidden="true"></div>
-  </main>
+  <body>
+    <!-- ── Full-Viewport Three.js 3D Arcade Stage ── -->
+    <main id="arcadeStage" class="arcade-stage" aria-label="Interactive 3D Games Arcade">
+      <canvas id="arcadeCanvas" aria-label="3D Game Carousel"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+    </main>
 
-  <!-- ── Floating Top Arcade Bar ── -->
-  <header class="arcade-nav">
-    <a class="arcade-brand" href="index.html" aria-label="Cognotik Games Home">
-      <span class="brand-glyph" aria-hidden="true">⚄</span>
-      <span class="brand-text">Cognotik Games</span>
-    </a>
+    <!-- ── Floating Top Arcade Bar ── -->
+    <header class="arcade-nav">
+      <a class="arcade-brand" href="index.html" aria-label="Cognotik Games Home">
+        <span class="brand-glyph" aria-hidden="true">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
 
-    <span class="nav-spacer"></span>
+      <span class="nav-spacer"></span>
 
-    <button type="button" class="nav-pill nav-pill-accent" id="openLibraryBtn" title="Browse all games & search (/)">
-      <span aria-hidden="true">▦</span>
-      <span>All Games</span>
-      <kbd>/</kbd>
-    </button>
-
-    <button type="button" class="nav-pill" id="randomGame" title="Spin the 3D arcade for a random game (R)">
-      <span aria-hidden="true">🎲</span>
-      <span class="hide-mobile">Surprise Me</span>
-    </button>
-
-    <button type="button" class="nav-pill pwa-install" id="pwaInstall" title="Install Cognotik Games on this device"
-      hidden>
-      <span aria-hidden="true">⬇</span>
-      <span class="hide-mobile">Install</span>
-    </button>
-
-    <!-- Settings popout (Sound + Colour Theme) -->
-    <div class="nav-popout" id="settingsPopout">
-      <button type="button" class="nav-pill nav-popout-toggle" id="settingsToggle" aria-haspopup="true"
-        aria-expanded="false" aria-controls="settingsMenu" title="Audio &amp; theme settings (T)">
-        <span aria-hidden="true">⚙</span>
-        <span class="hide-mobile">Settings</span>
-        <span class="popout-arrow" aria-hidden="true">▾</span>
+      <button
+        type="button"
+        class="nav-pill nav-pill-accent"
+        id="openLibraryBtn"
+        title="Browse all games & search (/)"
+      >
+        <span aria-hidden="true">▦</span>
+        <span>All Games</span>
+        <kbd>/</kbd>
       </button>
 
-      <div class="nav-popout-panel nav-popout-settings" id="settingsMenu" role="dialog" aria-label="Arcade settings"
-        hidden>
-        <div class="popout-section">
-          <p class="popout-section-title">Audio</p>
-          <button type="button" class="popout-action-row" id="audioToggle" aria-pressed="false"
-            title="Mute site-wide game audio">
-            <span class="popout-row-left">
-              <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
-              <span class="audio-toggle-label">Sound</span>
-            </span>
-            <span class="audio-toggle-status" aria-hidden="true">On</span>
-          </button>
-        </div>
+      <button
+        type="button"
+        class="nav-pill"
+        id="randomGame"
+        title="Spin the 3D arcade for a random game (R)"
+      >
+        <span aria-hidden="true">🎲</span>
+        <span class="hide-mobile">Surprise Me</span>
+      </button>
 
-        <div class="popout-divider" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="nav-pill pwa-install"
+        id="pwaInstall"
+        title="Install Cognotik Games on this device"
+        hidden
+      >
+        <span aria-hidden="true">⬇</span>
+        <span class="hide-mobile">Install</span>
+      </button>
 
-        <div class="popout-section">
-          <div class="theme-menu theme-menu-inline" id="themeMenu" data-inline="true" role="menu"
-            aria-label="Colour theme"></div>
+      <!-- Settings popout (Sound + Colour Theme) -->
+      <div class="nav-popout" id="settingsPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="settingsToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="settingsMenu"
+          title="Audio &amp; theme settings (T)"
+        >
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settingsMenu"
+          role="dialog"
+          aria-label="Arcade settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">Audio</p>
+            <button
+              type="button"
+              class="popout-action-row"
+              id="audioToggle"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="popout-row-left">
+                <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+                <span class="audio-toggle-label">Sound</span>
+              </span>
+              <span class="audio-toggle-status" aria-hidden="true">On</span>
+            </button>
+          </div>
+
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <div
+              class="theme-menu theme-menu-inline"
+              id="themeMenu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
         </div>
       </div>
+
+      <!-- About popout (Share, Math, Tools, GitHub) -->
+      <div class="nav-popout" id="aboutPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="aboutToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="aboutMenu"
+          title="About Cognotik Games &amp; links"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div
+          class="nav-popout-panel nav-popout-about"
+          id="aboutMenu"
+          role="dialog"
+          aria-label="About Cognotik Games"
+          hidden
+        >
+          <div class="popout-about-header">
+            <p class="popout-section-title">Cognotik Games</p>
+            <p class="popout-about-blurb">
+              Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+            </p>
+          </div>
+
+          <div class="popout-links">
+            <button
+              type="button"
+              class="popout-action-row"
+              id="shareSite"
+              title="Share this arcade"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Arcade</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Mathematical Explorations at math.cognotik.com"
+              title="Mathematical Explorations"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Math</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Cognotik Tools at tools.cognotik.com"
+              title="Cognotik Tools"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">🛠</span>
+                <span>
+                  <span class="popout-row-label">Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Games"
+              target="_blank"
+              rel="noopener"
+              aria-label="View source on GitHub"
+              title="View source on GitHub"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub</span>
+                  <span class="popout-row-sub">SimiaCryptus/Games</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Floating Quick Genre Strip ── -->
+    <nav class="genre-strip" id="genreStrip" aria-label="Filter games by genre"></nav>
+
+    <!-- ── Subtle Gesture / Controls Hint ── -->
+    <div class="gesture-hint" id="gestureHint" aria-hidden="true">
+      Drag or swipe to spin · Click center screen to play · Tap floating shots
     </div>
 
-    <!-- About popout (Share, Math, Tools, GitHub) -->
-    <div class="nav-popout" id="aboutPopout">
-      <button type="button" class="nav-pill nav-popout-toggle" id="aboutToggle" aria-haspopup="true"
-        aria-expanded="false" aria-controls="aboutMenu" title="About Cognotik Games &amp; links">
-        <span aria-hidden="true">ⓘ</span>
-        <span class="hide-mobile">About</span>
-        <span class="popout-arrow" aria-hidden="true">▾</span>
-      </button>
+    <!-- ── Side Chevrons ── -->
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-prev"
+      id="btnPrevGame"
+      aria-label="Previous game"
+      title="Previous game (←)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="stage-chevron stage-chevron-next"
+      id="btnNextGame"
+      aria-label="Next game"
+      title="Next game (→)"
+    >
+      ›
+    </button>
 
-      <div class="nav-popout-panel nav-popout-about" id="aboutMenu" role="dialog" aria-label="About Cognotik Games"
-        hidden>
-        <div class="popout-about-header">
-          <p class="popout-section-title">Cognotik Games</p>
-          <p class="popout-about-blurb">
-            Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+    <!-- ── Bottom Play Deck + Logo Filmstrip Dock ── -->
+    <section class="arcade-dock" aria-label="Selected game controls">
+      <div class="play-deck" id="playDeck">
+        <div class="deck-logo-wrap">
+          <img id="deckLogo" src="icon.png" alt="" />
+        </div>
+
+        <div class="deck-info">
+          <div class="deck-meta">
+            <span class="deck-genre" id="deckGenre">Arcade</span>
+            <span class="deck-external" id="deckExternal" hidden>External · Separate PWA ↗</span>
+            <span class="deck-counter" id="deckCounter"></span>
+          </div>
+          <h1 class="deck-title" id="deckTitle">Loading Arcade…</h1>
+          <p class="deck-pitch" id="deckPitch">
+            Original browser games — free to play, no installs, no accounts.
           </p>
         </div>
 
-        <div class="popout-links">
-          <button type="button" class="popout-action-row" id="shareSite" title="Share this arcade">
-            <span class="popout-row-left">
-              <span class="popout-row-icon" aria-hidden="true">⇪</span>
-              <span>
-                <span class="popout-row-label">Share Arcade</span>
-                <span class="popout-row-sub">Copy link or share</span>
-              </span>
-            </span>
-          </button>
-
-          <a class="popout-action-row" href="https://math.cognotik.com/" target="_blank" rel="noopener"
-            aria-label="Visit Mathematical Explorations at math.cognotik.com" title="Mathematical Explorations">
-            <span class="popout-row-left">
-              <span class="popout-row-icon" aria-hidden="true">∑</span>
-              <span>
-                <span class="popout-row-label">Math</span>
-                <span class="popout-row-sub">math.cognotik.com</span>
-              </span>
-            </span>
-            <span class="popout-row-ext" aria-hidden="true">↗</span>
+        <div class="deck-actions">
+          <a class="btn-play-hero" id="deckPlay" href="#">
+            <span aria-hidden="true">▶</span>
+            <span>PLAY NOW</span>
           </a>
 
-          <a class="popout-action-row" href="https://tools.cognotik.com/" target="_blank" rel="noopener"
-            aria-label="Visit Cognotik Tools at tools.cognotik.com" title="Cognotik Tools">
-            <span class="popout-row-left">
-              <span class="popout-row-icon" aria-hidden="true">🛠</span>
-              <span>
-                <span class="popout-row-label">Tools</span>
-                <span class="popout-row-sub">tools.cognotik.com</span>
-              </span>
-            </span>
-            <span class="popout-row-ext" aria-hidden="true">↗</span>
-          </a>
+          <div class="deck-secondary">
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckDetails"
+              title="Watch video, view screenshots & read docs (I)"
+            >
+              <span aria-hidden="true">📖</span>
+              <span>Media &amp; Docs</span>
+            </button>
 
-          <a class="popout-action-row" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener"
-            aria-label="View source on GitHub" title="View source on GitHub">
-            <span class="popout-row-left">
-              <span class="popout-row-icon" aria-hidden="true">⌘</span>
-              <span>
-                <span class="popout-row-label">GitHub</span>
-                <span class="popout-row-sub">SimiaCryptus/Games</span>
-              </span>
-            </span>
-            <span class="popout-row-ext" aria-hidden="true">↗</span>
-          </a>
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckShots"
+              title="Open screenshot gallery"
+              hidden
+            >
+              <span aria-hidden="true">📷</span>
+              <span class="btn-badge">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="deck-btn"
+              id="deckSeries"
+              title="Watch narrated Demo Series"
+              hidden
+            >
+              <span aria-hidden="true">🎞</span>
+              <span class="hide-mobile">Series</span>
+            </button>
+
+            <button type="button" class="deck-btn" id="deckShare" title="Share this game">
+              <span aria-hidden="true">⇪</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
 
-  <!-- ── Floating Quick Genre Strip ── -->
-  <nav class="genre-strip" id="genreStrip" aria-label="Filter games by genre"></nav>
-
-  <!-- ── Subtle Gesture / Controls Hint ── -->
-  <div class="gesture-hint" id="gestureHint" aria-hidden="true">
-    Drag or swipe to spin · Click center screen to play · Tap floating shots
-  </div>
-
-  <!-- ── Side Chevrons ── -->
-  <button type="button" class="stage-chevron stage-chevron-prev" id="btnPrevGame" aria-label="Previous game"
-    title="Previous game (←)">
-    ‹
-  </button>
-  <button type="button" class="stage-chevron stage-chevron-next" id="btnNextGame" aria-label="Next game"
-    title="Next game (→)">
-    ›
-  </button>
-
-  <!-- ── Bottom Play Deck + Logo Filmstrip Dock ── -->
-  <section class="arcade-dock" aria-label="Selected game controls">
-    <div class="play-deck" id="playDeck">
-      <div class="deck-logo-wrap">
-        <img id="deckLogo" src="icon.png" alt="" />
+      <div class="filmstrip-wrap" aria-label="Quick game selector">
+        <div class="filmstrip" id="filmstrip"></div>
       </div>
+    </section>
 
-      <div class="deck-info">
-        <div class="deck-meta">
-          <span class="deck-genre" id="deckGenre">Arcade</span>
-          <span class="deck-external" id="deckExternal" hidden>External · Separate PWA ↗</span>
-          <span class="deck-counter" id="deckCounter"></span>
-        </div>
-        <h1 class="deck-title" id="deckTitle">Loading Arcade…</h1>
-        <p class="deck-pitch" id="deckPitch">
-          Original browser games — free to play, no installs, no accounts.
-        </p>
-      </div>
+    <!-- ── All-Games Visual Library Drawer ── -->
+    <div
+      class="overlay-backdrop"
+      id="libraryDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All Games Library"
+      hidden
+    >
+      <div class="library-panel">
+        <div class="library-header">
+          <div>
+            <h2 class="library-title">All Cognotik Games</h2>
+            <div class="library-count" id="libraryCount">20 games</div>
+          </div>
 
-      <div class="deck-actions">
-        <a class="btn-play-hero" id="deckPlay" href="#">
-          <span aria-hidden="true">▶</span>
-          <span>PLAY NOW</span>
-        </a>
+          <div class="library-search-wrap">
+            <span class="library-search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="librarySearch">Search games</label>
+            <input
+              id="librarySearch"
+              type="search"
+              class="library-search"
+              placeholder="Search by title, genre, mechanic…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
 
-        <div class="deck-secondary">
-          <button type="button" class="deck-btn" id="deckDetails" title="Watch video, view screenshots & read docs (I)">
-            <span aria-hidden="true">📖</span>
-            <span>Media &amp; Docs</span>
-          </button>
-
-          <button type="button" class="deck-btn" id="deckShots" title="Open screenshot gallery" hidden>
-            <span aria-hidden="true">📷</span>
-            <span class="btn-badge">0</span>
-          </button>
-
-          <button type="button" class="deck-btn" id="deckSeries" title="Watch narrated Demo Series" hidden>
-            <span aria-hidden="true">🎞</span>
-            <span class="hide-mobile">Series</span>
-          </button>
-
-          <button type="button" class="deck-btn" id="deckShare" title="Share this game">
-            <span aria-hidden="true">⇪</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="filmstrip-wrap" aria-label="Quick game selector">
-      <div class="filmstrip" id="filmstrip"></div>
-    </div>
-  </section>
-
-  <!-- ── All-Games Visual Library Drawer ── -->
-  <div class="overlay-backdrop" id="libraryDrawer" role="dialog" aria-modal="true" aria-label="All Games Library"
-    hidden>
-    <div class="library-panel">
-      <div class="library-header">
-        <div>
-          <h2 class="library-title">All Cognotik Games</h2>
-          <div class="library-count" id="libraryCount">20 games</div>
-        </div>
-
-        <div class="library-search-wrap">
-          <span class="library-search-icon" aria-hidden="true">⌕</span>
-          <label class="sr-only" for="librarySearch">Search games</label>
-          <input id="librarySearch" type="search" class="library-search" placeholder="Search by title, genre, mechanic…"
-            autocomplete="off" spellcheck="false" />
-        </div>
-
-        <button type="button" class="modal-close-btn" id="libraryClose" aria-label="Close library">
-          ✕
-        </button>
-      </div>
-
-      <div class="library-genres" id="libraryGenres"></div>
-      <div class="library-grid" id="libraryGrid"></div>
-    </div>
-  </div>
-
-  <!-- ── Game Media & Documentation Showcase Modal ── -->
-  <div class="overlay-backdrop" id="showcaseModal" role="dialog" aria-modal="true" aria-label="Game Showcase" hidden>
-    <div class="showcase-panel">
-      <div class="showcase-header">
-        <img class="showcase-logo" id="showcaseLogo" src="icon.png" alt="" />
-        <div class="showcase-heads">
-          <h2 class="showcase-title" id="showcaseTitle">Game Title</h2>
-          <p class="showcase-genre" id="showcaseGenre">Genre</p>
-        </div>
-        <div class="showcase-header-actions">
-          <a class="btn-play-hero" id="showcasePlay" href="#">▶ Play</a>
-          <a class="deck-btn" id="showcaseRepo" href="#" target="_blank" rel="noopener" title="View source on GitHub"
-            hidden>Source ↗</a>
-          <button type="button" class="deck-btn" id="showcaseShare" title="Share this game">
-            ⇪
-          </button>
-          <button type="button" class="modal-close-btn" id="showcaseClose" aria-label="Close showcase">
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="libraryClose"
+            aria-label="Close library"
+          >
             ✕
           </button>
         </div>
+
+        <div class="library-genres" id="libraryGenres"></div>
+        <div class="library-grid" id="libraryGrid"></div>
       </div>
-
-      <div class="showcase-tabs" id="showcaseTabs" role="tablist"></div>
-      <div class="showcase-body" id="showcaseBody"></div>
     </div>
-  </div>
 
-  <!-- ── Toast Notification ── -->
-  <div class="arcade-toast" id="arcadeToast" role="status" aria-live="polite" hidden></div>
+    <!-- ── Game Media & Documentation Showcase Modal ── -->
+    <div
+      class="overlay-backdrop"
+      id="showcaseModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Game Showcase"
+      hidden
+    >
+      <div class="showcase-panel">
+        <div class="showcase-header">
+          <img class="showcase-logo" id="showcaseLogo" src="icon.png" alt="" />
+          <div class="showcase-heads">
+            <h2 class="showcase-title" id="showcaseTitle">Game Title</h2>
+            <p class="showcase-genre" id="showcaseGenre">Genre</p>
+          </div>
+          <div class="showcase-header-actions">
+            <a class="btn-play-hero" id="showcasePlay" href="#">▶ Play</a>
+            <a
+              class="deck-btn"
+              id="showcaseRepo"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              title="View source on GitHub"
+              hidden
+              >Source ↗</a
+            >
+            <button type="button" class="deck-btn" id="showcaseShare" title="Share this game">
+              ⇪
+            </button>
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="showcaseClose"
+              aria-label="Close showcase"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
 
-  <!-- ── PWA: update prompt + offline indicator ── -->
-  <div class="pwa-toast" id="pwaUpdateToast" role="status" aria-live="polite" hidden>
-    <span class="pwa-toast-text">A new version of the arcade is ready.</span>
-    <button type="button" class="pwa-toast-btn" id="pwaReload">Reload</button>
-    <button type="button" class="pwa-toast-dismiss" id="pwaUpdateDismiss" aria-label="Dismiss">
-      ✕
-    </button>
-  </div>
-  <div class="pwa-offline" id="pwaOffline" role="status" aria-live="polite" hidden>
-    You're offline — games you've already opened still play.
-  </div>
-
-  <noscript>
-    <div style="padding: 2rem; max-width: 60ch; margin: 4rem auto; color: #eef2ff">
-      <h1>Cognotik Games</h1>
-      <p>
-        This interactive 3D arcade is rendered from <a href="manifest.json">manifest.json</a> and
-        requires JavaScript. All games live under <code>/games</code> and run directly in your
-        browser.
-      </p>
+        <div class="showcase-tabs" id="showcaseTabs" role="tablist"></div>
+        <div class="showcase-body" id="showcaseBody"></div>
+      </div>
     </div>
-  </noscript>
 
-  <!-- Theme registry + picker + site-wide audio/theme sync -->
-  <script src="js/theme-registry.js"></script>
-  <script src="js/themes.js"></script>
-  <script src="js/site-settings.js"></script>
+    <!-- ── Toast Notification ── -->
+    <div class="arcade-toast" id="arcadeToast" role="status" aria-live="polite" hidden></div>
 
-  <!-- 3D Arcade Gateway Entrypoint -->
-  <script type="module" src="js/arcade-gateway.js"></script>
-</body>
+    <!-- ── PWA: update prompt + offline indicator ── -->
+    <div class="pwa-toast" id="pwaUpdateToast" role="status" aria-live="polite" hidden>
+      <span class="pwa-toast-text">A new version of the arcade is ready.</span>
+      <button type="button" class="pwa-toast-btn" id="pwaReload">Reload</button>
+      <button type="button" class="pwa-toast-dismiss" id="pwaUpdateDismiss" aria-label="Dismiss">
+        ✕
+      </button>
+    </div>
+    <div class="pwa-offline" id="pwaOffline" role="status" aria-live="polite" hidden>
+      You're offline — games you've already opened still play.
+    </div>
 
+    <noscript>
+      <div style="padding: 2rem; max-width: 60ch; margin: 4rem auto; color: #eef2ff">
+        <h1>Cognotik Games</h1>
+        <p>
+          This interactive 3D arcade is rendered from <a href="manifest.json">manifest.json</a> and
+          requires JavaScript. All games live under <code>/games</code> and run directly in your
+          browser.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- Theme registry + picker + site-wide audio/theme sync -->
+    <script src="js/theme-registry.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/site-settings.js"></script>
+
+    <!-- 3D Arcade Gateway Entrypoint -->
+    <script type="module" src="js/arcade-gateway.js"></script>
+  </body>
 </html>

@@ -55,11 +55,11 @@ Supports two integration tiers:
 
 ## Reusable Templates
 
-| Template | Destination | Notes |
-| :------- | :---------- | :---- |
-| [`resources/soundtrack-starter.tartlet`](./resources/soundtrack-starter.tartlet) | `<game>/audio/soundtrack.tartlet` | Validated 5-track D-minor starter with `cutoff`, `energy`, `space`, `tension` params. |
-| [`resources/audioManager-starter.js`](./resources/audioManager-starter.js) | `<game>/src/audio/audioManager.js` | Drop-in `AudioManager` with gesture unlock, mute/music toggles, and debounced delta-diffed `setParams()`. |
-| [`resources/sfxEngine-starter.js`](./resources/sfxEngine-starter.js) | `<game>/src/audio/sfxEngine.js` | Drop-in `SfxEngine` with cooldowns, sliding-window polyphony cap, direct voices, cached stingers, and sustained voices. |
+| Template                                                                         | Destination                        | Notes                                                                                                                   |
+| :------------------------------------------------------------------------------- | :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| [`resources/soundtrack-starter.tartlet`](./resources/soundtrack-starter.tartlet) | `<game>/audio/soundtrack.tartlet`  | Validated 5-track D-minor starter with `cutoff`, `energy`, `space`, `tension` params.                                   |
+| [`resources/audioManager-starter.js`](./resources/audioManager-starter.js)       | `<game>/src/audio/audioManager.js` | Drop-in `AudioManager` with gesture unlock, mute/music toggles, and debounced delta-diffed `setParams()`.               |
+| [`resources/sfxEngine-starter.js`](./resources/sfxEngine-starter.js)             | `<game>/src/audio/sfxEngine.js`    | Drop-in `SfxEngine` with cooldowns, sliding-window polyphony cap, direct voices, cached stingers, and sustained voices. |
 
 ## Integration Workflow
 

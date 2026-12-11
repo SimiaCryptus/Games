@@ -132,34 +132,42 @@ From [`css/game-bar.css`](../css/game-bar.css) and [`css/game-bar-host.css`](../
 ### Layout Rules for Games
 
 1. **Flow-based topbars (`<header class="topbar">`):** Reserve horizontal space on the left when collapsed:
+
    ```css
    .topbar {
      padding-left: max(12px, var(--cognotik-safe-left, 0px));
    }
    ```
+
    When the bar is collapsed, topbar items start cleanly to the right of the `"⚄ Games"` pill (`112px`). When the user expands the bar, `body` shifts down by `38px` and `--cognotik-safe-left` drops back to `0px`, reclaiming the full row!
 2. **Fixed / absolute top-left HUDs (`#hud`, `.hud-tl`, `#side-panel`):** Never hardcode `top: 8px; left: 8px;` without clearance variables. Choose either:
    - **Shift right of the pill (preferred for compact horizontal HUDs):**
+
      ```css
      .hud-tl {
        top: calc(var(--cognotik-bar-height, 0px) + 12px + env(safe-area-inset-top, 0px));
        left: max(12px, var(--cognotik-safe-left, 0px));
      }
      ```
+
    - **Drop below the pill (preferred for tall side panels or stacked HUDs):**
+
      ```css
      .side-panel {
        top: max(12px, var(--cognotik-safe-top, 0px));
        left: calc(12px + env(safe-area-inset-left, 0px));
      }
      ```
+
 3. **Full-viewport containers:** Account for `--cognotik-bar-height` so expanding the bar never clips the bottom `38px` of a game board:
+
    ```css
    .app-shell {
      height: calc(100vh - var(--cognotik-bar-height, 0px));
      height: calc(100dvh - var(--cognotik-bar-height, 0px));
    }
    ```
+
 4. **Never set `z-index` above `2147483000`** (`<cognotik-game-bar>`'s host z-index).
 
 ---

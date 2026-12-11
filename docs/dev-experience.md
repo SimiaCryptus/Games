@@ -24,29 +24,29 @@ A **novice developer** — someone who has just installed Git and Node.js and ma
 
 An automated audit of all 21 directories under `games/` (`0x800` through `xmas-cookies`) established the following baseline:
 
-| Game | Build Archetype | `package.json` Scripts | Unit Tests / E2E | Lint / Format / Coverage | `.github/workflows` | `entry.readme` | `LICENSE` / `CONTRIBUTING` | Root Scratch Clutter |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`0x800`** | Static ESM | `start`, `test`, `themes`, `solve:theme` | `node test/run.js` / E2E | None / None / None | None | `README.md` | No / No | `0x800.notes.md`, `notes.md`, `notes copy.md`, `idea.md`, `docops.status.json` |
-| **`3d-checkers`** | Static ESM | `start`, `test`, `themes`, `solve:theme` | `node --test` / E2E | None / None / None | None | `README.md` | No / No | `3d-checkers.notes.md`, `notes.md`, `notes copy.md`, `idea.md`, `docops.status.json`, stray `pnpm-lock.yaml` |
-| **`angry-cannons`** | Static ESM | `start`, `test`, `solve:theme`, `solve:paths`, `check:audio`, `levels:check` | `node --test` / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md`, `plan.md` |
-| **`aol`** | Static + Asset Scripts | 30+ scripts (`serve`, `test:*`, `lint`, `format`, `validate`, `build:play`) | Node scripts / E2E | ESLint + Stylelint + HTMLHint + MD / Prettier / None | None | `INTRO.md` | **Yes** / No | `aol.notes.md`, `notes.md`, `notes copy.md` |
-| **`arithmatic-dynamics`** | Static ESM | `test`, `lint`, `format`, `typecheck`, `check`, `solve:theme` (no `serve`/`start`) | `node --test` / E2E | **ESLint v9** / **Prettier** / None | None | `README.md` | No / No | `arithmatic-dynamics.notes.md`, `idea.md`, `notes.md`, `notes copy.md`, `plan.md` |
-| **`bridges`** | Static ESM | `serve`, `test`, `themes`, `solve:theme` | Node / E2E | None / None / None | None | `README.md` | No / No | `bridges.notes.md`, `idea.md`, `notes.md` |
-| **`chromatic-breakout`** | Static ESM | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`) | Playwright only / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md`, `plan.md` |
-| **`chromatic-dash`** | Static ESM | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`) | Playwright only / E2E | None / None / None | None | `README.md` | No / No | `notes.md` |
-| **`chromatic-tetris`** | Static ESM | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`) | Playwright only / E2E | None / None / None | None | `README.md` | No / No | `notes.md` |
-| **`labrek-space-mining`** | Static ESM | `test`, `solve:theme` (no `serve`) | Node / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md` |
-| **`marching-orders`** | Static ESM | `start`, `levels`, `levels:check`, `solve:theme` | **None** / E2E | None / None / None | None | `README.md` | No / No | `marching-orders.notes.md`, `notes.md`, `notes copy.md`, `docops.status.json` |
-| **`mineminer`** | Static ESM | `dev`, `test`, `solve:theme`, `check:audio` | Node / E2E | None / None / None | None | `README.md` | No / No | `notes.md`, `notes copy.md`, `docops.status.json` |
-| **`number-crush`** | Vite + ESM | `dev`, `build`, `preview`, `test`, `lint`, `format`, `typecheck`, `check` | **Vitest** / E2E | Config deps present (missing config files) / None | None | `README.md` | No / No | `idea.md`, `notes.md`, `number-crush.notes.md`, `plan.md`, `pnpm-lock.yaml` |
-| **`squirrely`** | Static ESM | `start`, `test`, `solve:theme`, `check:audio`, `headless` | Node / E2E | None / None / None | None | `README.md` | No / No | `squirrely.notes.md`, `notes.md`, `notes copy.md` |
-| **`stereo-arcade`** | Static ESM | `solve:theme` only (no `serve`, no `test`) | **None** / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md`, `notes copy.md`, `stereo-tac-toe.notes.md` |
-| **`tic-tac-mole`** | Static ESM | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`) | Playwright only / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md` |
-| **`tomb-crawler`** | Static ESM | `solve:theme` only (no `serve`, no `test`) | **None** / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `notes.md`, `notes copy.md` |
-| **`troggle`** | Static ESM | `test`, `solve:theme` (no `serve`) | Node / E2E | None / None / None | None | `README.md` | No / No | `troggle.notes.md`, `idea.md`, `notes.md`, `notes copy.md`, `docops.status.json` |
-| **`vocal_parkour`** | Subdir Monorepo (`web/` Vite+TS + `native/`) | **No root `package.json`** (`web/package.json` has `dev`/`build`/`test`/`check`) | Vitest in `web/` / Playwright in `web/` | ESLint + Prettier in `web/` / None | None | `INTRO.md` | **Yes** / No | `notes.md` |
-| **`wordsearch`** | Static ESM | `serve`, `test` (Mocha), `check:audio`, `solve:theme` | Mocha / E2E | None / None / None | None | `README.md` | No / No | `dir.txt`, `idea.md`, `notes.md`, `notes copy.md`, `wordsearch.notes.md` |
-| **`xmas-cookies`** | Static ESM | `start`, `test`, `solve:theme` | `node --test` / E2E | None / None / None | None | `README.md` | No / No | `idea.md`, `plan.md` |
+| Game                      | Build Archetype                              | `package.json` Scripts                                                             | Unit Tests / E2E                        | Lint / Format / Coverage                             | `.github/workflows` | `entry.readme` | `LICENSE` / `CONTRIBUTING` | Root Scratch Clutter                                                                                         |
+| :------------------------ | :------------------------------------------- | :--------------------------------------------------------------------------------- | :-------------------------------------- | :--------------------------------------------------- | :------------------ | :------------- | :------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| **`0x800`**               | Static ESM                                   | `start`, `test`, `themes`, `solve:theme`                                           | `node test/run.js` / E2E                | None / None / None                                   | None                | `README.md`    | No / No                    | `0x800.notes.md`, `notes.md`, `notes copy.md`, `idea.md`, `docops.status.json`                               |
+| **`3d-checkers`**         | Static ESM                                   | `start`, `test`, `themes`, `solve:theme`                                           | `node --test` / E2E                     | None / None / None                                   | None                | `README.md`    | No / No                    | `3d-checkers.notes.md`, `notes.md`, `notes copy.md`, `idea.md`, `docops.status.json`, stray `pnpm-lock.yaml` |
+| **`angry-cannons`**       | Static ESM                                   | `start`, `test`, `solve:theme`, `solve:paths`, `check:audio`, `levels:check`       | `node --test` / E2E                     | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`, `plan.md`                                                                             |
+| **`aol`**                 | Static + Asset Scripts                       | 30+ scripts (`serve`, `test:*`, `lint`, `format`, `validate`, `build:play`)        | Node scripts / E2E                      | ESLint + Stylelint + HTMLHint + MD / Prettier / None | None                | `INTRO.md`     | **Yes** / No               | `aol.notes.md`, `notes.md`, `notes copy.md`                                                                  |
+| **`arithmatic-dynamics`** | Static ESM                                   | `test`, `lint`, `format`, `typecheck`, `check`, `solve:theme` (no `serve`/`start`) | `node --test` / E2E                     | **ESLint v9** / **Prettier** / None                  | None                | `README.md`    | No / No                    | `arithmatic-dynamics.notes.md`, `idea.md`, `notes.md`, `notes copy.md`, `plan.md`                            |
+| **`bridges`**             | Static ESM                                   | `serve`, `test`, `themes`, `solve:theme`                                           | Node / E2E                              | None / None / None                                   | None                | `README.md`    | No / No                    | `bridges.notes.md`, `idea.md`, `notes.md`                                                                    |
+| **`chromatic-breakout`**  | Static ESM                                   | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`)      | Playwright only / E2E                   | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`, `plan.md`                                                                             |
+| **`chromatic-dash`**      | Static ESM                                   | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`)      | Playwright only / E2E                   | None / None / None                                   | None                | `README.md`    | No / No                    | `notes.md`                                                                                                   |
+| **`chromatic-tetris`**    | Static ESM                                   | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`)      | Playwright only / E2E                   | None / None / None                                   | None                | `README.md`    | No / No                    | `notes.md`                                                                                                   |
+| **`labrek-space-mining`** | Static ESM                                   | `test`, `solve:theme` (no `serve`)                                                 | Node / E2E                              | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`                                                                                        |
+| **`marching-orders`**     | Static ESM                                   | `start`, `levels`, `levels:check`, `solve:theme`                                   | **None** / E2E                          | None / None / None                                   | None                | `README.md`    | No / No                    | `marching-orders.notes.md`, `notes.md`, `notes copy.md`, `docops.status.json`                                |
+| **`mineminer`**           | Static ESM                                   | `dev`, `test`, `solve:theme`, `check:audio`                                        | Node / E2E                              | None / None / None                                   | None                | `README.md`    | No / No                    | `notes.md`, `notes copy.md`, `docops.status.json`                                                            |
+| **`number-crush`**        | Vite + ESM                                   | `dev`, `build`, `preview`, `test`, `lint`, `format`, `typecheck`, `check`          | **Vitest** / E2E                        | Config deps present (missing config files) / None    | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`, `number-crush.notes.md`, `plan.md`, `pnpm-lock.yaml`                                  |
+| **`squirrely`**           | Static ESM                                   | `start`, `test`, `solve:theme`, `check:audio`, `headless`                          | Node / E2E                              | None / None / None                                   | None                | `README.md`    | No / No                    | `squirrely.notes.md`, `notes.md`, `notes copy.md`                                                            |
+| **`stereo-arcade`**       | Static ESM                                   | `solve:theme` only (no `serve`, no `test`)                                         | **None** / E2E                          | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`, `notes copy.md`, `stereo-tac-toe.notes.md`                                            |
+| **`tic-tac-mole`**        | Static ESM                                   | `test` (Playwright), `solve:theme`, `solve:paths`, `check:audio` (no `serve`)      | Playwright only / E2E                   | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`                                                                                        |
+| **`tomb-crawler`**        | Static ESM                                   | `solve:theme` only (no `serve`, no `test`)                                         | **None** / E2E                          | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `notes.md`, `notes copy.md`                                                                       |
+| **`troggle`**             | Static ESM                                   | `test`, `solve:theme` (no `serve`)                                                 | Node / E2E                              | None / None / None                                   | None                | `README.md`    | No / No                    | `troggle.notes.md`, `idea.md`, `notes.md`, `notes copy.md`, `docops.status.json`                             |
+| **`vocal_parkour`**       | Subdir Monorepo (`web/` Vite+TS + `native/`) | **No root `package.json`** (`web/package.json` has `dev`/`build`/`test`/`check`)   | Vitest in `web/` / Playwright in `web/` | ESLint + Prettier in `web/` / None                   | None                | `INTRO.md`     | **Yes** / No               | `notes.md`                                                                                                   |
+| **`wordsearch`**          | Static ESM                                   | `serve`, `test` (Mocha), `check:audio`, `solve:theme`                              | Mocha / E2E                             | None / None / None                                   | None                | `README.md`    | No / No                    | `dir.txt`, `idea.md`, `notes.md`, `notes copy.md`, `wordsearch.notes.md`                                     |
+| **`xmas-cookies`**        | Static ESM                                   | `start`, `test`, `solve:theme`                                                     | `node --test` / E2E                     | None / None / None                                   | None                | `README.md`    | No / No                    | `idea.md`, `plan.md`                                                                                         |
 
 #### Key Baseline Findings
 
@@ -63,25 +63,25 @@ An automated audit of all 21 directories under `games/` (`0x800` through `xmas-c
 
 ## 2. Standardized Project-Root Lifecycle Scripts
 
-Novice developers should never have to hunt through `package.json` or guess whether a project uses `npm start`, `npm run dev`, `pnpm dev`, `vitest`, `mocha`, or `node --test`. Inspired by GitHub's *Scripts to Rule Them All*, **every game repository must expose a uniform set of executable scripts directly in the project root**, backed by identically named `package.json` scripts.
+Novice developers should never have to hunt through `package.json` or guess whether a project uses `npm start`, `npm run dev`, `pnpm dev`, `vitest`, `mocha`, or `node --test`. Inspired by GitHub's _Scripts to Rule Them All_, **every game repository must expose a uniform set of executable scripts directly in the project root**, backed by identically named `package.json` scripts.
 
 ### 2.1 Canonical Root Scripts
 
 Every game repository **must** include these five executable POSIX shell scripts (`chmod +x`, `#!/usr/bin/env bash`, `set -euo pipefail`) in the project root:
 
-| Root Script | `package.json` Equivalent | Required? | Purpose & Behavior |
-| :--- | :--- | :--- | :--- |
-| **`./setup`** | `npm run setup` | **Required** | Idempotent first-time & update bootstrap. Checks Node.js (`>=20.11.0`), installs dependencies (`npm ci` if `package-lock.json` exists, else `npm install`, or skips cleanly if zero-dep), verifies vendored `.themecad`/`.tartlet` tools if present, and prints a friendly next-step message (`Run ./serve to play locally`). |
-| **`./serve`** | `npm run serve` (alias `dev`) | **Required** | Launches a local development server (default port `8080`, honoring `PORT` env var) with caching disabled (`-c-1`) or Vite HMR, and prints the clickable `http://localhost:8080` URL. |
-| **`./build`** | `npm run build` | **Required** | Produces a clean, self-contained, relative-path static deployment artifact in `dist/` ready for GitHub Pages and static hosting. Runs theme/audio generation (if applicable), bundles or copies runtime files, writes `dist/.nojekyll`, and when `STANDALONE=1` strips catalog-only `/js/game-bar.js` injections. |
-| **`./test`** | `npm run test` | **Required** | Runs the fast unit/logic test suite. Supports `--coverage` (forwards to `npm run test:coverage`) and `--watch` (where supported). Must exit `0` on pass, non-zero on failure, and run in **< 10 seconds** without requiring a browser. |
-| **`./check`** | `npm run check` | **Required** | Single-command pre-PR quality gate. Runs `lint`, `format:check`, `typecheck` (if configured), `solve:theme` / `check:audio` / `levels:check` (if present), `test:coverage`, and `./build` smoke verification. This is the exact command CI runs. |
+| Root Script   | `package.json` Equivalent     | Required?    | Purpose & Behavior                                                                                                                                                                                                                                                                                                            |
+| :------------ | :---------------------------- | :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`./setup`** | `npm run setup`               | **Required** | Idempotent first-time & update bootstrap. Checks Node.js (`>=20.11.0`), installs dependencies (`npm ci` if `package-lock.json` exists, else `npm install`, or skips cleanly if zero-dep), verifies vendored `.themecad`/`.tartlet` tools if present, and prints a friendly next-step message (`Run ./serve to play locally`). |
+| **`./serve`** | `npm run serve` (alias `dev`) | **Required** | Launches a local development server (default port `8080`, honoring `PORT` env var) with caching disabled (`-c-1`) or Vite HMR, and prints the clickable `http://localhost:8080` URL.                                                                                                                                          |
+| **`./build`** | `npm run build`               | **Required** | Produces a clean, self-contained, relative-path static deployment artifact in `dist/` ready for GitHub Pages and static hosting. Runs theme/audio generation (if applicable), bundles or copies runtime files, writes `dist/.nojekyll`, and when `STANDALONE=1` strips catalog-only `/js/game-bar.js` injections.             |
+| **`./test`**  | `npm run test`                | **Required** | Runs the fast unit/logic test suite. Supports `--coverage` (forwards to `npm run test:coverage`) and `--watch` (where supported). Must exit `0` on pass, non-zero on failure, and run in **< 10 seconds** without requiring a browser.                                                                                        |
+| **`./check`** | `npm run check`               | **Required** | Single-command pre-PR quality gate. Runs `lint`, `format:check`, `typecheck` (if configured), `solve:theme` / `check:audio` / `levels:check` (if present), `test:coverage`, and `./build` smoke verification. This is the exact command CI runs.                                                                              |
 
 #### Optional Extended Root Scripts (When Applicable)
 
-| Root Script | `package.json` Equivalent | When to Include |
-| :--- | :--- | :--- |
-| **`./test-e2e`** | `npm run test:e2e` | Games with Playwright E2E smoke tests or `@cognotik/e2e-demo-kit` suites (`e2e/`). Accepts `--headed` and `--record`. |
+| Root Script      | `package.json` Equivalent | When to Include                                                                                                       |
+| :--------------- | :------------------------ | :-------------------------------------------------------------------------------------------------------------------- |
+| **`./test-e2e`** | `npm run test:e2e`        | Games with Playwright E2E smoke tests or `@cognotik/e2e-demo-kit` suites (`e2e/`). Accepts `--headed` and `--record`. |
 
 > **Why both root scripts and `package.json` scripts?**
 >
@@ -121,11 +121,12 @@ Every game repository **must** have a root `package.json` (including `vocal_park
 }
 ```
 
-*(Omit `typecheck`, `solve:theme`, or `check:audio` only when the game does not use TypeScript/JSDoc checking, ThemeCAD, or Tartlet. For Vite games like `number-crush`, `serve`/`dev` run `vite`, `build` runs `vite build`, `preview` runs `vite preview`, and `test` runs `vitest run`.)*
+_(Omit `typecheck`, `solve:theme`, or `check:audio` only when the game does not use TypeScript/JSDoc checking, ThemeCAD, or Tartlet. For Vite games like `number-crush`, `serve`/`dev` run `vite`, `build` runs `vite build`, `preview` runs `vite preview`, and `test` runs `vitest run`.)_
 
 ### 2.3 Cross-Platform & Novice Ergonomics Rules
 
 1. **Line Endings (`.gitattributes`):** Every repo must include a `.gitattributes` file enforcing `LF` on shell scripts so Windows contributors using Git Bash or WSL never hit `bad interpreter: /usr/bin/env: 'bash\r'`:
+
    ```gitattributes
    * text=auto eol=lf
    setup text eol=lf
@@ -135,6 +136,7 @@ Every game repository **must** have a root `package.json` (including `vocal_park
    check text eol=lf
    *.sh text eol=lf
    ```
+
 2. **Actionable Error Messages:** If `node` is missing or older than `20.11.0`, `./setup` must print a friendly message with the exact version needed and a link to `https://nodejs.org/` rather than a cryptic syntax error.
 3. **Zero Surprise Globals:** Never require globally installed tools (`http-server`, `eslint`, `prettier`, `vite`, `pnpm`). All tooling runs via local `devDependencies` (installed by `./setup`) or built-in Node.js APIs.
 4. **Standardize on `npm`:** Standalone game repos must use `npm` + `package-lock.json` (not `pnpm-lock.yaml` or `yarn.lock`). Node.js ships with `npm` out of the box, removing an entire install step for novices.
@@ -142,6 +144,7 @@ Every game repository **must** have a root `package.json` (including `vocal_park
 ### 2.4 Reference Root Script Templates
 
 #### `./setup`
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -173,6 +176,7 @@ echo "  ./check   — run full lint, format, test, and build checks"
 ```
 
 #### `./test`
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -187,6 +191,7 @@ fi
 ```
 
 #### `./check`
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -234,10 +239,10 @@ Previously, `docs/game-standards.md` required each game's `README.md` to be a pu
 
 **New Standard:** Split the two audiences into two dedicated, purpose-built files:
 
-| File | Audience | Rendered Where | Tone & Contents |
-| :--- | :--- | :--- | :--- |
-| **`COGNOTIK.md`** | Everyday players browsing the arcade | `games.cognotik.com` hub cards, `<cognotik-game-bar>`, SEO companion pages (`scripts/generate-seo-pages.cjs`) | Warm, plain-spoken, zero jargon, zero assumed math/CS/game knowledge (the exact contract previously in `README.md` under `docs/game-standards.md` Standard 2). Referenced by `"readme": "COGNOTIK.md"` in `entry.json`. |
-| **`README.md`** | GitHub readers, novice developers, forkers, and contributors | `github.com/Simiacryptus/<game>` repository homepage (and every fork's homepage) | Clear, encouraging developer guide: live playable links, screenshot, 3-command Quick Start, "First 5-Minute Tweaks" customization ideas, project map, scripts table, GitHub Pages self-hosting instructions, contributing & license links. |
+| File              | Audience                                                     | Rendered Where                                                                                                | Tone & Contents                                                                                                                                                                                                                            |
+| :---------------- | :----------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`COGNOTIK.md`** | Everyday players browsing the arcade                         | `games.cognotik.com` hub cards, `<cognotik-game-bar>`, SEO companion pages (`scripts/generate-seo-pages.cjs`) | Warm, plain-spoken, zero jargon, zero assumed math/CS/game knowledge (the exact contract previously in `README.md` under `docs/game-standards.md` Standard 2). Referenced by `"readme": "COGNOTIK.md"` in `entry.json`.                    |
+| **`README.md`**   | GitHub readers, novice developers, forkers, and contributors | `github.com/Simiacryptus/<game>` repository homepage (and every fork's homepage)                              | Clear, encouraging developer guide: live playable links, screenshot, 3-command Quick Start, "First 5-Minute Tweaks" customization ideas, project map, scripts table, GitHub Pages self-hosting instructions, contributing & license links. |
 
 #### Catalog Migration Footprint (`entry.json` → `COGNOTIK.md`)
 
@@ -254,7 +259,7 @@ Because the parent catalog already resolves `entry.readme` dynamically (`aol` an
 
 Every game's `README.md` should be concise (**80–160 lines**), scannable, and welcoming to beginners. Required sections in order:
 
-```markdown
+````markdown
 # <Game Title>
 
 [![CI](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/ci.yml)
@@ -264,7 +269,7 @@ Every game's `README.md` should be concise (**80–160 lines**), scannable, and 
 
 > **One-sentence hook describing what the game is and what makes it fun.**
 
-![<Game Title> screenshot](<relative-path-to-curated-screenshot.png>)
+![<Game Title> screenshot](relative-path-to-curated-screenshot.png)
 
 ## Play Online
 
@@ -284,7 +289,7 @@ cd <repo>
 ```
 
 Open **http://localhost:8080** in your browser.
-*(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)*
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
 ## Fork & Make It Yours
 
@@ -298,7 +303,7 @@ This repo is designed to be forked, customized, and self-hosted for free on GitH
 
 - **Change the colors:** Edit `theme.themecad.js` and run `npm run solve:theme`.
 - **Tweak game balance / rules:** Adjust constants in `src/config.js` (e.g., board size, speed, difficulty presets).
-- **Customize sound effects / music:** Edit `audio/soundtrack.tartlet` and validate with `npm run check:audio`. *(omit if no audio)*
+- **Customize sound effects / music:** Edit `audio/soundtrack.tartlet` and validate with `npm run check:audio`. _(omit if no audio)_
 - **Add a new mode or level:** See `src/engine/` and add a matching unit test in `tests/`.
 
 ## Project Map
@@ -319,12 +324,12 @@ This repo is designed to be forked, customized, and self-hosted for free on GitH
 
 ## Scripts
 
-| Command | Windows / npm | What it does |
-| :--- | :--- | :--- |
-| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies |
-| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080` |
-| `./test` | `npm test` | Runs fast unit tests (`./test --coverage` for coverage) |
-| `./build` | `npm run build` | Builds standalone static bundle in `dist/` |
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
 | `./check` | `npm run check` | Runs format, lint, theme/audio checks, tests, and build |
 
 ## Contributing & License
@@ -332,7 +337,8 @@ This repo is designed to be forked, customized, and self-hosted for free on GitH
 Ideas, bug reports, custom levels, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
 
 Licensed under the [MIT License](LICENSE).
-```
+
+````
 
 ### 3.3 Supporting Documentation & Repository Hygiene
 
@@ -360,6 +366,7 @@ Tooling should act as a **helpful guardrail for novices** — catching typos and
 Standardize on **Prettier 3** with the exact settings already used in the parent `Games` repository:
 
 - **`.prettierrc.json`**:
+
   ```json
   {
     "semi": true,
@@ -371,7 +378,9 @@ Standardize on **Prettier 3** with the exact settings already used in the parent
     "endOfLine": "lf"
   }
   ```
+
 - **`.prettierignore`**:
+
   ```text
   dist/
   coverage/
@@ -384,7 +393,9 @@ Standardize on **Prettier 3** with the exact settings already used in the parent
   tokens.css
   package-lock.json
   ```
+
 - **`.editorconfig`** (so VS Code, JetBrains, and other editors match Prettier automatically on save):
+
   ```ini
   root = true
 
@@ -456,10 +467,10 @@ export default [
 
 Eliminate ad-hoc test runners (`node test/run.js`, `mocha`) in favor of two canonical runners:
 
-| Archetype | Canonical Runner | Coverage Command | Zero Extra Test Deps? |
-| :--- | :--- | :--- | :--- |
-| **Archetype A — Zero-Build Static ESM** (19/21 games) | **Node.js built-in `node --test`** | `node --test --experimental-test-coverage --test-coverage-lines=60 tests/**/*.test.js` | **Yes** (built into Node 20.11+ / 22) |
-| **Archetype B — Vite / TypeScript** (`number-crush`, `vocal_parkour`) | **Vitest** (`vitest run`) | `vitest run --coverage` (`@vitest/coverage-v8`) | Uses Vite pipeline |
+| Archetype                                                             | Canonical Runner                   | Coverage Command                                                                       | Zero Extra Test Deps?                 |
+| :-------------------------------------------------------------------- | :--------------------------------- | :------------------------------------------------------------------------------------- | :------------------------------------ |
+| **Archetype A — Zero-Build Static ESM** (19/21 games)                 | **Node.js built-in `node --test`** | `node --test --experimental-test-coverage --test-coverage-lines=60 tests/**/*.test.js` | **Yes** (built into Node 20.11+ / 22) |
+| **Archetype B — Vite / TypeScript** (`number-crush`, `vocal_parkour`) | **Vitest** (`vitest run`)          | `vitest run --coverage` (`@vitest/coverage-v8`)                                        | Uses Vite pipeline                    |
 
 - **Games currently missing unit tests** (`marching-orders`, `stereo-arcade`, `tomb-crawler`, plus Playwright-only `chromatic-breakout`, `chromatic-dash`, `chromatic-tetris`, `tic-tac-mole`): Extract core rules/scoring/collision helpers into pure ES modules under `src/engine/` so they can be unit-tested in milliseconds under `node --test` without launching a browser.
 
@@ -689,7 +700,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-> **Why the `pages_enabled` guard matters for novices:** When a novice forks a repo and pushes their very first tweak *before* toggling **Settings → Pages → GitHub Actions**, `actions/configure-pages` would normally fail with an intimidating red X and cryptic API error. Checking `steps.pages.outcome == 'success'` keeps the run green and prints a friendly 1-line tip in the job summary explaining how to turn on live hosting!
+> **Why the `pages_enabled` guard matters for novices:** When a novice forks a repo and pushes their very first tweak _before_ toggling **Settings → Pages → GitHub Actions**, `actions/configure-pages` would normally fail with an intimidating red X and cryptic API error. Checking `steps.pages.outcome == 'success'` keeps the run green and prints a friendly 1-line tip in the job summary explaining how to turn on live hosting!
 
 ---
 
@@ -699,18 +710,18 @@ jobs:
 
 Extend [`scripts/check-game-standards.ts`](scripts/check-game-standards.ts) (or add a companion `scripts/check-dev-experience.ts` wired to `npm run dx:check`) to verify every game repository statically across all 21 submodules:
 
-| Rule ID | Static Check | Severity |
-| :--- | :--- | :--- |
-| `cognotik-doc` | `entry.json` sets `"readme": "COGNOTIK.md"` and `COGNOTIK.md` passes player-facing checks (title match, zero jargon, 60–180 lines) | Error |
-| `github-readme` | Root `README.md` exists with Quick Start (`./setup`, `./serve`), Fork/Pages section, Project Map, and link to `COGNOTIK.md` | Error |
-| `root-scripts` | Executable `./setup`, `./serve`, `./build`, `./test`, `./check` exist in project root with `LF` line endings | Error |
-| `package-scripts` | Root `package.json` exists with `engines.node`, `setup`, `serve`, `build`, `test`, `test:coverage`, `lint`, `format:check`, `check` | Error |
-| `lint-format-config` | `eslint.config.js` (or `.mjs`), `.prettierrc.json`, `.editorconfig`, `.gitattributes`, and `.nvmrc` exist | Error |
-| `unit-tests` | At least one non-empty unit test file exists under `tests/` or `test/` (separate from Playwright `e2e/`) | Error |
-| `github-workflows` | `.github/workflows/ci.yml` and `.github/workflows/pages.yml` exist and invoke `./setup` and `./check` | Error |
-| `subpath-safe` | `index.html` contains zero root-absolute asset URLs outside the managed `cognotik:game-bar` block (and Vite configs set `base: './'`) | Error |
-| `license-contributing` | Root `LICENSE` and `CONTRIBUTING.md` exist | Error |
-| `clean-root` | No scratch files (`notes.md`, `notes copy.md`, `*.notes.md`, `idea.md`, `plan.md`, `dir.txt`, `docops.status.json`) in project root | Warning → Error |
+| Rule ID                | Static Check                                                                                                                          | Severity        |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------ | :-------------- |
+| `cognotik-doc`         | `entry.json` sets `"readme": "COGNOTIK.md"` and `COGNOTIK.md` passes player-facing checks (title match, zero jargon, 60–180 lines)    | Error           |
+| `github-readme`        | Root `README.md` exists with Quick Start (`./setup`, `./serve`), Fork/Pages section, Project Map, and link to `COGNOTIK.md`           | Error           |
+| `root-scripts`         | Executable `./setup`, `./serve`, `./build`, `./test`, `./check` exist in project root with `LF` line endings                          | Error           |
+| `package-scripts`      | Root `package.json` exists with `engines.node`, `setup`, `serve`, `build`, `test`, `test:coverage`, `lint`, `format:check`, `check`   | Error           |
+| `lint-format-config`   | `eslint.config.js` (or `.mjs`), `.prettierrc.json`, `.editorconfig`, `.gitattributes`, and `.nvmrc` exist                             | Error           |
+| `unit-tests`           | At least one non-empty unit test file exists under `tests/` or `test/` (separate from Playwright `e2e/`)                              | Error           |
+| `github-workflows`     | `.github/workflows/ci.yml` and `.github/workflows/pages.yml` exist and invoke `./setup` and `./check`                                 | Error           |
+| `subpath-safe`         | `index.html` contains zero root-absolute asset URLs outside the managed `cognotik:game-bar` block (and Vite configs set `base: './'`) | Error           |
+| `license-contributing` | Root `LICENSE` and `CONTRIBUTING.md` exist                                                                                            | Error           |
+| `clean-root`           | No scratch files (`notes.md`, `notes copy.md`, `*.notes.md`, `idea.md`, `plan.md`, `dir.txt`, `docops.status.json`) in project root   | Warning → Error |
 
 ### 7.2 Phased Rollout Plan
 

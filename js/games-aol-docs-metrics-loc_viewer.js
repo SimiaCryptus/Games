@@ -203,7 +203,7 @@ function buildFolderTree(rows) {
     bytes: 0,
   };
   for (const r of rows) {
-    const parts = r.path.split(/[\/\\]/).filter(Boolean);
+    const parts = r.path.split(/[/\\]/).filter(Boolean);
     let node = root;
     node.files++;
     node.lines += r.lines;
@@ -319,7 +319,7 @@ function renderFolderTree() {
 function collectAllDirPaths(rows) {
   const dirs = new Set(['']);
   for (const r of rows) {
-    const parts = r.path.split(/[\/\\]/).filter(Boolean);
+    const parts = r.path.split(/[/\\]/).filter(Boolean);
     let acc = '';
     for (let i = 0; i < parts.length - 1; i++) {
       acc = acc ? acc + '/' + parts[i] : parts[i];
@@ -331,7 +331,7 @@ function collectAllDirPaths(rows) {
 function collectTopLevelDirs(rows) {
   const dirs = new Set(['']);
   for (const r of rows) {
-    const parts = r.path.split(/[\/\\]/).filter(Boolean);
+    const parts = r.path.split(/[/\\]/).filter(Boolean);
     if (parts.length > 1) dirs.add(parts[0]);
   }
   return dirs;

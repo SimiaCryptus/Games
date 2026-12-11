@@ -17,28 +17,28 @@ This document codifies the **canonical player-facing UX standards** so every gam
 
 ### Baseline UX Audit Across All 20 Games
 
-| Game | Renderer | Viewport Meta | Touch / Pointer | On-Screen Touch UI | Keyboard + `Esc` | Welcome Overlay | `prefers-reduced-motion` / `:focus-visible` / ARIA Dialog | Notable Strengths & Gaps |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`0x800`** | DOM / SVG | `viewport-fit=cover` | Pointer + swipe | Yes (compact) | Yes + `Esc` | Compact HUD start | Yes / Yes / Yes | **Exemplar** for mobile viewport, a11y, and `?` help modal. Needs Classic 4×4 square 2048 mode. |
-| **`3d-checkers`** | Three.js | Standard | Pointer | No | Yes + `Esc` | None (drops to board) | No / Yes / No | Strong camera/view presets (`Compact`/`Exploded`/`Slice`/`X-ray`). Missing `touch-action`, mobile CSS, and welcome screen. |
-| **`angry-cannons`** | Three.js | Standard | Pointer | Partial (buttons) | Yes (no `Esc`) | None (drops to range) | Yes / Yes / Yes | Good ARIA + build/share flow. Missing `touch-action`, `Esc` pause/close, and mobile layout rules. |
-| **`arcade-of-life`** | WebGL | Standard | Pointer + Touch | Yes (toolbars) | Yes + `Esc` | Photosensitivity + Title | Yes / Yes / No | **Exemplar** for photosensitivity warning & touch parity. Dense settings UI; needs Classic `B3/S23` 1-click entry. |
-| **`arithmatic-dynamics`** | DOM / SVG | `user-scalable=no` ⚠ | Pointer | N/A (direct tap) | Partial (no `Esc`) | None | Yes / Yes / No | Clean tactile tile interaction. Remove `user-scalable=no`; add welcome/help & `Esc` dismiss. |
-| **`bridges`** | Three.js | Standard | Pointer | No | Yes (no `Esc`) | None (drops to board) | Yes / Yes / No | Good 3D orbit + mobile CSS. Missing welcome overlay, `Esc`, and ARIA dialog semantics. |
-| **`chromatic-breakout`** | Canvas 2D | Standard | Pointer | Yes | Yes + `Esc` | Yes (overlay card) | No / Yes / No | Clean start/pause overlay. Missing `safe-area-inset` and `prefers-reduced-motion`. |
-| **`chromatic-dash`** | Canvas 2D | Standard | Pointer | Yes | Yes + `Esc` | Yes (overlay card) | Yes / Yes / No | Clean one-button play & practice toggle. Missing `safe-area-inset` and mobile media queries. |
-| **`chromatic-tetris`** | Canvas 2D | Standard | Pointer | Yes (7-button bar) | Yes + `Esc` | Yes (overlay card) | No / Yes / No | **Exemplar** for welcome card, live rule pills, and mobile touch bar. Missing `safe-area-inset` & `prefers-reduced-motion`. |
-| **`labrek-space-mining`** | Three.js | Standard | Mouse-heavy | No | Yes + `Esc` | None (sandbox HUD) | Yes / Yes / No | Rich inspector tools. Lacks pointer/touch orbit support, `touch-action`, `safe-area-inset`, and onboarding. |
-| **`marching-orders`** | Three.js | Standard | Pointer | No | Yes + `Esc` | None (drops to level) | No / No / No | Good keyboard shortcuts (`Space`, `R`, `V`). Missing `touch-action`, mobile CSS, a11y, and welcome overlay. |
-| **`mineminer`** | Three.js | `user-scalable=no` ⚠ | Pointer + Touch | No | Yes + `Esc` | None (drops to vault) | No / No / No | Strong dual-camera (orbit + tunnel) & undo. Remove `user-scalable=no`; add welcome screen, mobile CSS, and a11y. |
-| **`number-crush`** | Canvas 2D | Standard | Pointer drag | N/A (direct drag) | No keyboard | Yes (setup menu) | Yes / Yes / No | Clean pre-game setup card. Lacks keyboard navigation, `Esc`, and mobile breakpoint tuning. |
-| **`squirrely`** | Three.js | `user-scalable=no` ⚠ | Pointer + Touch | No | Yes (no `Esc`) | Yes (title overlay) | Yes / Yes / No | Clean minimal title overlay. Remove `user-scalable=no`; add `Esc` pause and mobile touch/swipe hints. |
-| **`stereo-arcade`** | Canvas 2D | Standard | Minimal | No | Yes + `Esc` | None (dropdowns) | No / Yes / No | Unique stereogram engine. Needs touch controls for mobile mini-games and Classic visible 2D mode. |
-| **`tic-tac-mole`** | Canvas 2D | Standard | Pointer tap | N/A (direct tap) | Partial (no `Esc`) | Yes (mode picker) | Yes / Yes / No | Great welcome card with board-count & symbol selectors. Add `Esc` pause and keyboard grid focus. |
-| **`tomb-crawler`** | Three.js | `user-scalable=no` ⚠ | Pointer + Touch | Yes (turn/item) | Yes + `Esc` | Yes (title + pause) | Yes / Yes / No | **Exemplar** for complete lifecycle screens (Title, Pause, Game Over, Settings, Daily). Remove `user-scalable=no`. |
-| **`troggle`** | Three.js | `viewport-fit=cover` | Pointer drag | No | Yes + `Esc` | Yes (title + daily) | Yes / Yes / No | Strong viewport meta, countdown, and Daily Cube. Needs mobile layout tuning and Classic 2D Boggle mode. |
-| **`vocal_parkour`** | WebGL | Missing `<meta>` ⚠ | Pointer | Partial | Yes + `Esc` | None | No / No / No | External subdomain (`vp.cognotik.com`). Needs viewport meta, mobile layout, a11y, and Classic tap/key fallback. |
-| **`wordsearch`** | Canvas 2D | Standard | Pointer + Touch | N/A (direct drag) | No `Esc` | Config/play panels | No / No / No | **Exemplar** for deep URL-linkable settings & Collapse mode. Needs `Esc`, a11y, and 1-click Classic preset. |
+| Game                      | Renderer  | Viewport Meta        | Touch / Pointer | On-Screen Touch UI | Keyboard + `Esc`   | Welcome Overlay          | `prefers-reduced-motion` / `:focus-visible` / ARIA Dialog | Notable Strengths & Gaps                                                                                                    |
+| :------------------------ | :-------- | :------------------- | :-------------- | :----------------- | :----------------- | :----------------------- | :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| **`0x800`**               | DOM / SVG | `viewport-fit=cover` | Pointer + swipe | Yes (compact)      | Yes + `Esc`        | Compact HUD start        | Yes / Yes / Yes                                           | **Exemplar** for mobile viewport, a11y, and `?` help modal. Needs Classic 4×4 square 2048 mode.                             |
+| **`3d-checkers`**         | Three.js  | Standard             | Pointer         | No                 | Yes + `Esc`        | None (drops to board)    | No / Yes / No                                             | Strong camera/view presets (`Compact`/`Exploded`/`Slice`/`X-ray`). Missing `touch-action`, mobile CSS, and welcome screen.  |
+| **`angry-cannons`**       | Three.js  | Standard             | Pointer         | Partial (buttons)  | Yes (no `Esc`)     | None (drops to range)    | Yes / Yes / Yes                                           | Good ARIA + build/share flow. Missing `touch-action`, `Esc` pause/close, and mobile layout rules.                           |
+| **`arcade-of-life`**      | WebGL     | Standard             | Pointer + Touch | Yes (toolbars)     | Yes + `Esc`        | Photosensitivity + Title | Yes / Yes / No                                            | **Exemplar** for photosensitivity warning & touch parity. Dense settings UI; needs Classic `B3/S23` 1-click entry.          |
+| **`arithmatic-dynamics`** | DOM / SVG | `user-scalable=no` ⚠ | Pointer         | N/A (direct tap)   | Partial (no `Esc`) | None                     | Yes / Yes / No                                            | Clean tactile tile interaction. Remove `user-scalable=no`; add welcome/help & `Esc` dismiss.                                |
+| **`bridges`**             | Three.js  | Standard             | Pointer         | No                 | Yes (no `Esc`)     | None (drops to board)    | Yes / Yes / No                                            | Good 3D orbit + mobile CSS. Missing welcome overlay, `Esc`, and ARIA dialog semantics.                                      |
+| **`chromatic-breakout`**  | Canvas 2D | Standard             | Pointer         | Yes                | Yes + `Esc`        | Yes (overlay card)       | No / Yes / No                                             | Clean start/pause overlay. Missing `safe-area-inset` and `prefers-reduced-motion`.                                          |
+| **`chromatic-dash`**      | Canvas 2D | Standard             | Pointer         | Yes                | Yes + `Esc`        | Yes (overlay card)       | Yes / Yes / No                                            | Clean one-button play & practice toggle. Missing `safe-area-inset` and mobile media queries.                                |
+| **`chromatic-tetris`**    | Canvas 2D | Standard             | Pointer         | Yes (7-button bar) | Yes + `Esc`        | Yes (overlay card)       | No / Yes / No                                             | **Exemplar** for welcome card, live rule pills, and mobile touch bar. Missing `safe-area-inset` & `prefers-reduced-motion`. |
+| **`labrek-space-mining`** | Three.js  | Standard             | Mouse-heavy     | No                 | Yes + `Esc`        | None (sandbox HUD)       | Yes / Yes / No                                            | Rich inspector tools. Lacks pointer/touch orbit support, `touch-action`, `safe-area-inset`, and onboarding.                 |
+| **`marching-orders`**     | Three.js  | Standard             | Pointer         | No                 | Yes + `Esc`        | None (drops to level)    | No / No / No                                              | Good keyboard shortcuts (`Space`, `R`, `V`). Missing `touch-action`, mobile CSS, a11y, and welcome overlay.                 |
+| **`mineminer`**           | Three.js  | `user-scalable=no` ⚠ | Pointer + Touch | No                 | Yes + `Esc`        | None (drops to vault)    | No / No / No                                              | Strong dual-camera (orbit + tunnel) & undo. Remove `user-scalable=no`; add welcome screen, mobile CSS, and a11y.            |
+| **`number-crush`**        | Canvas 2D | Standard             | Pointer drag    | N/A (direct drag)  | No keyboard        | Yes (setup menu)         | Yes / Yes / No                                            | Clean pre-game setup card. Lacks keyboard navigation, `Esc`, and mobile breakpoint tuning.                                  |
+| **`squirrely`**           | Three.js  | `user-scalable=no` ⚠ | Pointer + Touch | No                 | Yes (no `Esc`)     | Yes (title overlay)      | Yes / Yes / No                                            | Clean minimal title overlay. Remove `user-scalable=no`; add `Esc` pause and mobile touch/swipe hints.                       |
+| **`stereo-arcade`**       | Canvas 2D | Standard             | Minimal         | No                 | Yes + `Esc`        | None (dropdowns)         | No / Yes / No                                             | Unique stereogram engine. Needs touch controls for mobile mini-games and Classic visible 2D mode.                           |
+| **`tic-tac-mole`**        | Canvas 2D | Standard             | Pointer tap     | N/A (direct tap)   | Partial (no `Esc`) | Yes (mode picker)        | Yes / Yes / No                                            | Great welcome card with board-count & symbol selectors. Add `Esc` pause and keyboard grid focus.                            |
+| **`tomb-crawler`**        | Three.js  | `user-scalable=no` ⚠ | Pointer + Touch | Yes (turn/item)    | Yes + `Esc`        | Yes (title + pause)      | Yes / Yes / No                                            | **Exemplar** for complete lifecycle screens (Title, Pause, Game Over, Settings, Daily). Remove `user-scalable=no`.          |
+| **`troggle`**             | Three.js  | `viewport-fit=cover` | Pointer drag    | No                 | Yes + `Esc`        | Yes (title + daily)      | Yes / Yes / No                                            | Strong viewport meta, countdown, and Daily Cube. Needs mobile layout tuning and Classic 2D Boggle mode.                     |
+| **`vocal_parkour`**       | WebGL     | Missing `<meta>` ⚠   | Pointer         | Partial            | Yes + `Esc`        | None                     | No / No / No                                              | External subdomain (`vp.cognotik.com`). Needs viewport meta, mobile layout, a11y, and Classic tap/key fallback.             |
+| **`wordsearch`**          | Canvas 2D | Standard             | Pointer + Touch | N/A (direct drag)  | No `Esc`           | Config/play panels       | No / No / No                                              | **Exemplar** for deep URL-linkable settings & Collapse mode. Needs `Esc`, a11y, and 1-click Classic preset.                 |
 
 ---
 
@@ -48,12 +48,12 @@ Every Cognotik game is a zero-install browser game that must work reliably acros
 
 ### 2.1 Supported Browser & Platform Matrix
 
-| Platform | Target Browsers | Support Tier | Key Constraints |
-| :--- | :--- | :--- | :--- |
-| **Desktop** (Windows, macOS, Linux) | Chrome, Edge, Firefox, Safari (latest 2 major versions) | **Tier 1 (Full)** | Mouse + keyboard, trackpad pinch/scroll, ultrawide & split-screen (`≥ 640px` wide) |
-| **Mobile** (iOS / iPadOS) | Safari (WebKit) & installed Home Screen PWA | **Tier 1 (Full)** | Dynamic address bar (`100dvh`), notch/Dynamic Island (`safe-area-inset-*`), strict audio unlock, WebGL memory limits |
-| **Mobile** (Android) | Chrome, Firefox, Samsung Internet | **Tier 1 (Full)** | Variable DPR (`2.0–4.0`), gesture navigation bar at bottom edge, back-button history hygiene |
-| **Tablets** (iPad, Android) | Safari, Chrome (both portrait & landscape) | **Tier 1 (Full)** | Hybrid touch + external keyboard; never assume `max-width` implies touch or wide screen implies mouse |
+| Platform                            | Target Browsers                                         | Support Tier      | Key Constraints                                                                                                      |
+| :---------------------------------- | :------------------------------------------------------ | :---------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **Desktop** (Windows, macOS, Linux) | Chrome, Edge, Firefox, Safari (latest 2 major versions) | **Tier 1 (Full)** | Mouse + keyboard, trackpad pinch/scroll, ultrawide & split-screen (`≥ 640px` wide)                                   |
+| **Mobile** (iOS / iPadOS)           | Safari (WebKit) & installed Home Screen PWA             | **Tier 1 (Full)** | Dynamic address bar (`100dvh`), notch/Dynamic Island (`safe-area-inset-*`), strict audio unlock, WebGL memory limits |
+| **Mobile** (Android)                | Chrome, Firefox, Samsung Internet                       | **Tier 1 (Full)** | Variable DPR (`2.0–4.0`), gesture navigation bar at bottom edge, back-button history hygiene                         |
+| **Tablets** (iPad, Android)         | Safari, Chrome (both portrait & landscape)              | **Tier 1 (Full)** | Hybrid touch + external keyboard; never assume `max-width` implies touch or wide screen implies mouse                |
 
 ### 2.2 Viewport & Responsive Layout Contract
 
@@ -64,7 +64,8 @@ Every Cognotik game is a zero-install browser game that must work reliably acros
    ```
 
    - **Never** include `user-scalable=no` or `maximum-scale=1` (currently present in `mineminer`, `arithmatic-dynamics`, `squirrely`, and `tomb-crawler`). Blocking browser zoom violates WCAG 2.1 SC 1.4.4 and is ignored by modern iOS Safari anyway.
-   - Instead, prevent accidental zoom and scroll *only on the interactive game surface* using CSS `touch-action: none; user-select: none; -webkit-user-select: none;`.
+   - Instead, prevent accidental zoom and scroll _only on the interactive game surface_ using CSS `touch-action: none; user-select: none; -webkit-user-select: none;`.
+
 2. **Dynamic Viewport Height (`100dvh`):**
    - Always pair `100vh` fallback with `100dvh` and subtract `--cognotik-bar-height`:
 
@@ -100,7 +101,7 @@ Every Cognotik game is a zero-install browser game that must work reliably acros
 
 1. **Strict Audio Unlock (iOS Safari / Chrome Autoplay Policy):**
    - Create or `resume()` `AudioContext` strictly inside a synchronous user gesture (`pointerdown`, `keydown`, or `click` on the Welcome Screen's **Play** button).
-   - Check `cognotik:audio` *before* starting any music or SFX: if `muted === true` (or `?mute=1` / `?sound=0`), keep audio silent until the user explicitly unmutes.
+   - Check `cognotik:audio` _before_ starting any music or SFX: if `muted === true` (or `?mute=1` / `?sound=0`), keep audio silent until the user explicitly unmutes.
 2. **Prevent Accidental Browser Gestures on the Playfield:**
    - Apply `touch-action: none` and `overscroll-behavior: none` to the playfield container so swiping down doesn't trigger pull-to-refresh and swiping horizontally doesn't trigger Safari/Chrome edge-back navigation.
    - Keep `touch-action: pan-y` inside scrollable modals, settings drawers, and word lists so scrolling remains natural.
@@ -123,19 +124,19 @@ Every Cognotik game is a zero-install browser game that must work reliably acros
 
 Every game that supports keyboard input must adopt the following canonical bindings so muscle memory transfers seamlessly across all 20 games.
 
-| Key(s) | Canonical Action | Required? | Notes |
-| :--- | :--- | :--- | :--- |
-| **`Escape`** | Close topmost modal/drawer; otherwise toggle **Pause** | **Required** | Must never do nothing when a modal is open or a timed game is running. |
-| **`P`** | Toggle **Pause** | Recommended | For real-time or timed games; mirrors `Escape` during active play. |
-| **`R`** | **Restart** / New Round | Recommended | Require confirmation (or 2nd press / undoable) if mid-run progress > 15 seconds in long puzzle games. |
-| **`?`** (or **`F1`**) | Toggle **Help & Keyboard Shortcuts** modal | **Required** | Exemplar: `0x800`. |
-| **`M`** | Toggle **Mute** (syncs to `cognotik:audio`) | Recommended | For all games with sound. |
-| **`Z`** / **`Ctrl+Z`** / **`Cmd+Z`** | **Undo** last move | Where applicable | Board/puzzle games (`mineminer`, `3d-checkers`, `0x800`, `bridges`, `arithmatic-dynamics`, `angry-cannons`). |
-| **`Enter`** / **`Space`** | Primary CTA on Welcome/Game Over; primary action in-game | **Required** | Starting from the welcome screen via `Enter`/`Space` should always work. |
-| **`Arrow` keys** & **`WASD`** | Directional movement / grid cursor / camera pan | Where applicable | Always support **both** `Arrow` keys and `WASD` (never only one) unless WASD is dedicated to a second axis (e.g., 3D camera vs action). |
-| **`Q` / `E`** | Rotate counter-clockwise / clockwise (or camera roll/layer up-down) | Where applicable | Standard for 3D games and rotation puzzles. |
-| **`1`–`9`** | Quick-select tool, shell, item, or camera preset | Where applicable | Exemplars: `tomb-crawler` (items), `troggle` (camera presets), `angry-cannons` (ammo). |
-| **`Alt+G`** | **Reserved by `<cognotik-game-bar>`** (Game Switcher) | **Do not bind** | Never intercept `Alt+G`. |
+| Key(s)                               | Canonical Action                                                    | Required?        | Notes                                                                                                                                   |
+| :----------------------------------- | :------------------------------------------------------------------ | :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Escape`**                         | Close topmost modal/drawer; otherwise toggle **Pause**              | **Required**     | Must never do nothing when a modal is open or a timed game is running.                                                                  |
+| **`P`**                              | Toggle **Pause**                                                    | Recommended      | For real-time or timed games; mirrors `Escape` during active play.                                                                      |
+| **`R`**                              | **Restart** / New Round                                             | Recommended      | Require confirmation (or 2nd press / undoable) if mid-run progress > 15 seconds in long puzzle games.                                   |
+| **`?`** (or **`F1`**)                | Toggle **Help & Keyboard Shortcuts** modal                          | **Required**     | Exemplar: `0x800`.                                                                                                                      |
+| **`M`**                              | Toggle **Mute** (syncs to `cognotik:audio`)                         | Recommended      | For all games with sound.                                                                                                               |
+| **`Z`** / **`Ctrl+Z`** / **`Cmd+Z`** | **Undo** last move                                                  | Where applicable | Board/puzzle games (`mineminer`, `3d-checkers`, `0x800`, `bridges`, `arithmatic-dynamics`, `angry-cannons`).                            |
+| **`Enter`** / **`Space`**            | Primary CTA on Welcome/Game Over; primary action in-game            | **Required**     | Starting from the welcome screen via `Enter`/`Space` should always work.                                                                |
+| **`Arrow` keys** & **`WASD`**        | Directional movement / grid cursor / camera pan                     | Where applicable | Always support **both** `Arrow` keys and `WASD` (never only one) unless WASD is dedicated to a second axis (e.g., 3D camera vs action). |
+| **`Q` / `E`**                        | Rotate counter-clockwise / clockwise (or camera roll/layer up-down) | Where applicable | Standard for 3D games and rotation puzzles.                                                                                             |
+| **`1`–`9`**                          | Quick-select tool, shell, item, or camera preset                    | Where applicable | Exemplars: `tomb-crawler` (items), `troggle` (camera presets), `angry-cannons` (ammo).                                                  |
+| **`Alt+G`**                          | **Reserved by `<cognotik-game-bar>`** (Game Switcher)               | **Do not bind**  | Never intercept `Alt+G`.                                                                                                                |
 
 #### Keyboard Hygiene Rules
 
@@ -207,7 +208,7 @@ Every game **must** present a lightweight, non-jarring **Welcome Overlay** on in
 
 1. **Live Visual Backdrop:** Render an attractive live preview, idle demo, or softly dimmed/blurred initial board behind the centered welcome card — never a flat blank black/white void.
 2. **Card Anatomy (Top to Bottom):**
-   - **Title (`<h1>` or `<h2>`):** Allowed *only* inside this welcome overlay (and hidden completely once gameplay begins, complying with `docs/game-standards.md` Standard 5).
+   - **Title (`<h1>` or `<h2>`):** Allowed _only_ inside this welcome overlay (and hidden completely once gameplay begins, complying with `docs/game-standards.md` Standard 5).
    - **One-Line Hook:** A single plain-English sentence explaining what you do (no math/CS jargon).
    - **Primary Setup Controls (at most 2–3 compact rows):**
      - **Mode / Variant Switcher:** e.g. **`Signature`** vs **`Classic`** segmented pill (see Section 6), plus `Daily` if supported.
@@ -283,10 +284,10 @@ To eliminate visual collisions with `<cognotik-game-bar>` and give players predi
      - **`Expert`** (or **`Master`**) — optional 4th tier for puzzle/strategy veterans (e.g., `mineminer` Expert, `3d-checkers` Master AI).
      - **`Custom`** — automatically selected whenever a user edits an individual underlying parameter (width, height, mine count, timer, ruleset) away from a named preset.
 2. **Transparent Parameter Disclosure:**
-   - Always display a compact 1-line summary of *what* the selected difficulty changes right beneath or inside the selector — e.g., `9×9 · 10 mines`, `AI depth 4 · Undo off`, `1.25× speed · 3 lives`. Never force players to guess the difference between "Medium" and "Hard".
+   - Always display a compact 1-line summary of _what_ the selected difficulty changes right beneath or inside the selector — e.g., `9×9 · 10 mines`, `AI depth 4 · Undo off`, `1.25× speed · 3 lives`. Never force players to guess the difference between "Medium" and "Hard".
 3. **Separate Difficulty from Variant / Mode:**
-   - **Difficulty** controls *challenge intensity* (`Easy` / `Normal` / `Hard`).
-   - **Mode / Variant** controls *structural ruleset* (`Signature` vs `Classic`, `Endless` vs `Campaign`, `Daily`, `Collapse`).
+   - **Difficulty** controls _challenge intensity_ (`Easy` / `Normal` / `Hard`).
+   - **Mode / Variant** controls _structural ruleset_ (`Signature` vs `Classic`, `Endless` vs `Campaign`, `Daily`, `Collapse`).
    - Both must compose cleanly (e.g., `Classic` + `Hard`, or `Signature` + `Easy`).
 4. **Mid-Game Difficulty Changes:**
    - If the player changes difficulty or board dimensions while a round is already in progress, **never silently wipe their board**. Either show a clear `"Apply & New Game"` confirmation button (exemplar: `wordsearch`) or apply the change immediately only if 0 moves have been made.
@@ -298,11 +299,11 @@ To eliminate visual collisions with `<cognotik-game-bar>` and give players predi
 
 Organize every Settings modal into at most **three clear sections** (omitting empty sections):
 
-| Section | Contents | Persistence Target |
-| :--- | :--- | :--- |
-| **1. Gameplay & Rules** | Variant (`Signature` / `Classic`), Difficulty tier, board dimensions, ruleset/generator, seed, timer | **URL query/hash params** (for sharing) + `localStorage` (`cognotik:<game>:prefs`) for last-used defaults |
+| Section                   | Contents                                                                                                    | Persistence Target                                                                                               |
+| :------------------------ | :---------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| **1. Gameplay & Rules**   | Variant (`Signature` / `Classic`), Difficulty tier, board dimensions, ruleset/generator, seed, timer        | **URL query/hash params** (for sharing) + `localStorage` (`cognotik:<game>:prefs`) for last-used defaults        |
 | **2. Controls & Comfort** | Touch controls (`Auto` / `On` / `Off`), camera sensitivity, invert Y-axis, haptics, reduced motion override | **`localStorage` only** (`cognotik:<game>:prefs`) — never pollute shareable URLs with device-local control prefs |
-| **3. Audio & Visuals** | Mute / Music / SFX / Volume, Theme picker (plus any game-specific visual toggles like X-ray/hints) | **Site-wide shared keys** (`cognotik:audio`, `cognotik:theme`) per `docs/game-standards.md` Standard 7 |
+| **3. Audio & Visuals**    | Mute / Music / SFX / Volume, Theme picker (plus any game-specific visual toggles like X-ray/hints)          | **Site-wide shared keys** (`cognotik:audio`, `cognotik:theme`) per `docs/game-standards.md` Standard 7           |
 
 #### Additional Settings Rules
 
@@ -330,7 +331,7 @@ Most games in Cognotik Games take a beloved, instantly recognizable genre and in
 
 Why Classic Mode is a cornerstone UX standard:
 
-1. **Zero-Friction Onboarding:** New visitors can start with a ruleset they already know in 2 seconds, then flip to **Signature Mode** and immediately appreciate *why* the 3D depth, hex grid, or chromatic twist is exciting.
+1. **Zero-Friction Onboarding:** New visitors can start with a ruleset they already know in 2 seconds, then flip to **Signature Mode** and immediately appreciate _why_ the 3D depth, hex grid, or chromatic twist is exciting.
 2. **Mobile & One-Handed Ergonomics:** A flat 2D square board (`depth = 1`) eliminates 3D camera orbiting and 6-way hex ambiguity, making complex 3D/hex games effortlessly playable one-handed on a phone.
 3. **Accessibility:** Players who struggle with 3D spatial slicing, autostereogram eye-fusion (`stereo-arcade`), or microphone input (`vocal_parkour`) gain an immediately playable mode.
 4. **Timeless Replayability:** Gives players a clean, ad-free, themed, offline-capable home for classic puzzle and arcade staples.
@@ -341,7 +342,7 @@ Why Classic Mode is a cornerstone UX standard:
    - Activate Classic Mode via **`?classic=1`** (omitted when in the game's default Signature Mode).
    - Games that already expose a `?mode=` parameter may also accept `?mode=classic` as a friendly alias, normalizing internally to the same Classic state so `?classic=1&diff=hard` and `?classic=1&mode=daily` compose cleanly.
 2. **UI Placement (Two Surfaces + HUD Indicator):**
-   - **Welcome Screen:** Prominent 2-way segmented control (`Signature` | `Classic`) or `Classic Mode` toggle right above the `Play` button, with a short subtitle explaining the difference (e.g., *"Flat 2D square board · 8 neighbors"* vs *"3D stone vault · 26 neighbors"*).
+   - **Welcome Screen:** Prominent 2-way segmented control (`Signature` | `Classic`) or `Classic Mode` toggle right above the `Play` button, with a short subtitle explaining the difference (e.g., _"Flat 2D square board · 8 neighbors"_ vs _"3D stone vault · 26 neighbors"_).
    - **Settings → Gameplay:** Matching toggle (`Classic Mode`) so players can switch between rounds.
    - **Active Gameplay HUD:** Display a subtle, crisp **`CLASSIC`** pill in the Top-Center telemetry strip whenever Classic Mode is active so screenshots, shared links, and players always know which ruleset is running.
 3. **What Classic Mode Strips vs. Keeps:**
@@ -359,37 +360,37 @@ Every game in the catalog falls into one of three tiers:
 
 #### Tier A — Structural Twist Removal (3D → 2D Single-Layer, Hex → Square Grid, Multi-Board → Single-Board)
 
-| Game | Signature Twist | Classic Mode Specification (`?classic=1`) |
-| :--- | :--- | :--- |
-| **`mineminer`** | 3D voxel vault (`W×H×D`, 26 neighbors, tunnel camera) | **Classic 2D Minesweeper:** Single-layer `depth = 1` top-down square board, 8-neighbor counts, standard Beginner (`9×9`, 10 mines), Intermediate (`16×16`, 40 mines), and Expert (`30×16`, 99 mines) presets. |
-| **`3d-checkers`** | Multi-layer 3D stack (`N×N×L`, 3D diagonal jumps, slice/X-ray views) | **Classic 2D Checkers:** Single `8×8×1` flat board, locked top-down/angled camera, standard 2D diagonal moves, forced captures, and kinging. |
-| **`troggle`** | 3D floating letter cube (peeling layers, 26-neighbor paths) | **Classic 2D Boggle:** Single `4×4×1` (or `5×5×1` Big Boggle) flat square letter tray, locked overhead view, standard 8-neighbor word tracing, 3-minute timer. |
-| **`0x800`** | Hexagonal 6-direction board + hexadecimal (`0x1`…`0x800`) values | **Classic 2048:** Standard `4×4` square grid, 4-direction Arrow/WASD/swipe sliding, decimal tile labels (`2, 4, 8 … 2048`) with optional hex-label preference. |
-| **`wordsearch`** | Honeycomb hex lattice + Markov-chain language camouflage filler | **Classic Wordsearch:** Square grid + uniform-random letter filler (Markov camouflage off), standard 8-direction hidden words, 1-click Classic preset. |
-| **`number-crush`** | Honeycomb 6-neighbor grid + 10 experimental math rules | **Classic Square Grid:** Orthogonal square tile grid with straightforward sum-to-target / match-chain classic ruleset. |
-| **`tomb-crawler`** | Honeycomb 6-way movement in torch-lit tomb | **Classic 4-Way Square Dungeon:** Orthogonal 4-direction square-grid maze (`Arrow`/`WASD` N/S/E/W) with classic corridor walls, gold pellets, and patrolling guardians. |
-| **`bridges`** | 3D arched overpasses + exotic non-hex tessellations | **Classic 2D Hex:** Flat `11×11` (or `7×7` / `9×9`) hexagonal connection board with zero 3D overpass bridges — pure planar Hex connection rules. |
-| **`tic-tac-mole`** | 4, 9, or 16 simultaneous timed boards | **Classic Single-Board Tic-Tac-Toe:** Single `3×3` board (`1×1` grid) vs AI (Easy / Normal / Unbeatable) with optional relaxed/no countdown. |
+| Game               | Signature Twist                                                      | Classic Mode Specification (`?classic=1`)                                                                                                                                                                     |
+| :----------------- | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`mineminer`**    | 3D voxel vault (`W×H×D`, 26 neighbors, tunnel camera)                | **Classic 2D Minesweeper:** Single-layer `depth = 1` top-down square board, 8-neighbor counts, standard Beginner (`9×9`, 10 mines), Intermediate (`16×16`, 40 mines), and Expert (`30×16`, 99 mines) presets. |
+| **`3d-checkers`**  | Multi-layer 3D stack (`N×N×L`, 3D diagonal jumps, slice/X-ray views) | **Classic 2D Checkers:** Single `8×8×1` flat board, locked top-down/angled camera, standard 2D diagonal moves, forced captures, and kinging.                                                                  |
+| **`troggle`**      | 3D floating letter cube (peeling layers, 26-neighbor paths)          | **Classic 2D Boggle:** Single `4×4×1` (or `5×5×1` Big Boggle) flat square letter tray, locked overhead view, standard 8-neighbor word tracing, 3-minute timer.                                                |
+| **`0x800`**        | Hexagonal 6-direction board + hexadecimal (`0x1`…`0x800`) values     | **Classic 2048:** Standard `4×4` square grid, 4-direction Arrow/WASD/swipe sliding, decimal tile labels (`2, 4, 8 … 2048`) with optional hex-label preference.                                                |
+| **`wordsearch`**   | Honeycomb hex lattice + Markov-chain language camouflage filler      | **Classic Wordsearch:** Square grid + uniform-random letter filler (Markov camouflage off), standard 8-direction hidden words, 1-click Classic preset.                                                        |
+| **`number-crush`** | Honeycomb 6-neighbor grid + 10 experimental math rules               | **Classic Square Grid:** Orthogonal square tile grid with straightforward sum-to-target / match-chain classic ruleset.                                                                                        |
+| **`tomb-crawler`** | Honeycomb 6-way movement in torch-lit tomb                           | **Classic 4-Way Square Dungeon:** Orthogonal 4-direction square-grid maze (`Arrow`/`WASD` N/S/E/W) with classic corridor walls, gold pellets, and patrolling guardians.                                       |
+| **`bridges`**      | 3D arched overpasses + exotic non-hex tessellations                  | **Classic 2D Hex:** Flat `11×11` (or `7×7` / `9×9`) hexagonal connection board with zero 3D overpass bridges — pure planar Hex connection rules.                                                              |
+| **`tic-tac-mole`** | 4, 9, or 16 simultaneous timed boards                                | **Classic Single-Board Tic-Tac-Toe:** Single `3×3` board (`1×1` grid) vs AI (Easy / Normal / Unbeatable) with optional relaxed/no countdown.                                                                  |
 
 #### Tier B — Genre Modifier / Twist Removal (Pure Classic Arcade Ruleset)
 
-| Game | Signature Twist | Classic Mode Specification (`?classic=1`) |
-| :--- | :--- | :--- |
-| **`chromatic-tetris`** | Wrap-around portals, cascade gravity, prism tiles, rising rows | **Classic Marathon Tetris:** Standard `10×20` solid-wall well, 7-bag tetrominoes, standard line-clear gravity, progressive speed levels, no portals/prisms/rising rows. |
-| **`chromatic-breakout`** | Curving gravity wells, wrap portals, marching brick waves | **Classic Breakout:** Static horizontal brick rows, standard flat paddle & straight-line ball reflection physics, classic lives & speed progression. |
-| **`chromatic-dash`** | Form-shifting portals, gravity flips, multi-mode obstacles | **Classic Single-Form Runner:** Standard cube jumper on flat/stepped geometry — single-button tap/hold jumping over spikes without form-shift or gravity-flip portals. |
-| **`angry-cannons`** | 3D voxel fortresses + trick shells + lateral 3D aiming | **Classic 2D Side-View Artillery:** Single-slab `depth = 1` side-on structures, locked orthographic/side camera, 2D angle + power aiming, standard cannonballs only. |
-| **`squirrely`** | 3D angled highway + unpredictable driver AI personalities | **Classic Frogger-Style Crossing:** Locked top-down/fixed 2D lane view with predictable constant-speed traffic lanes and classic safe medians. |
-| **`marching-orders`** | 3D multi-level block fortresses + gear crates & guards | **Classic 2D Pathing:** Single-plane (`depth = 1`) flat/side-view puzzle levels using core directional signposts/blockers only. |
-| **`arcade-of-life`** | 50+ exotic CA rulesets + wave-defense missile arcade | **Classic Conway's Game of Life:** Instant 1-click entry into pure `B3/S23` orthogonal square-grid Conway's Life (both Classic Arcade & Classic Sandbox presets). |
-| **`stereo-arcade`** | Autostereogram ("Magic Eye") hidden-3D depth rendering | **Classic Visible 2D Arcade:** Direct high-contrast 2D rendering of all 8 mini-games (Pong, Maze, Tic-Tac-Toe, Wordsearch, etc.) with stereogram static turned off — a major accessibility win. |
+| Game                     | Signature Twist                                                | Classic Mode Specification (`?classic=1`)                                                                                                                                                       |
+| :----------------------- | :------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`chromatic-tetris`**   | Wrap-around portals, cascade gravity, prism tiles, rising rows | **Classic Marathon Tetris:** Standard `10×20` solid-wall well, 7-bag tetrominoes, standard line-clear gravity, progressive speed levels, no portals/prisms/rising rows.                         |
+| **`chromatic-breakout`** | Curving gravity wells, wrap portals, marching brick waves      | **Classic Breakout:** Static horizontal brick rows, standard flat paddle & straight-line ball reflection physics, classic lives & speed progression.                                            |
+| **`chromatic-dash`**     | Form-shifting portals, gravity flips, multi-mode obstacles     | **Classic Single-Form Runner:** Standard cube jumper on flat/stepped geometry — single-button tap/hold jumping over spikes without form-shift or gravity-flip portals.                          |
+| **`angry-cannons`**      | 3D voxel fortresses + trick shells + lateral 3D aiming         | **Classic 2D Side-View Artillery:** Single-slab `depth = 1` side-on structures, locked orthographic/side camera, 2D angle + power aiming, standard cannonballs only.                            |
+| **`squirrely`**          | 3D angled highway + unpredictable driver AI personalities      | **Classic Frogger-Style Crossing:** Locked top-down/fixed 2D lane view with predictable constant-speed traffic lanes and classic safe medians.                                                  |
+| **`marching-orders`**    | 3D multi-level block fortresses + gear crates & guards         | **Classic 2D Pathing:** Single-plane (`depth = 1`) flat/side-view puzzle levels using core directional signposts/blockers only.                                                                 |
+| **`arcade-of-life`**     | 50+ exotic CA rulesets + wave-defense missile arcade           | **Classic Conway's Game of Life:** Instant 1-click entry into pure `B3/S23` orthogonal square-grid Conway's Life (both Classic Arcade & Classic Sandbox presets).                               |
+| **`stereo-arcade`**      | Autostereogram ("Magic Eye") hidden-3D depth rendering         | **Classic Visible 2D Arcade:** Direct high-contrast 2D rendering of all 8 mini-games (Pong, Maze, Tic-Tac-Toe, Wordsearch, etc.) with stereogram static turned off — a major accessibility win. |
 
 #### Tier C — Original / Non-Derivative Genres (Baseline Accessibility Mode)
 
-| Game | Original Concept | Classic / Baseline Mode Specification (`?classic=1`) |
-| :--- | :--- | :--- |
-| **`vocal_parkour`** | Microphone DSP voice-controlled rhythm track | **Classic Tap/Key Rhythm Mode:** Play the scrolling rhythm track with `1–4` / `ASDF` keys or on-screen tap pads — makes the game playable without a mic or in quiet spaces. |
-| **`arithmatic-dynamics`** | Original algebraic expression-tile manipulation | **Classic Basics Mode:** Positive integers with `+` and `×` only (hides negative numbers, fractions, and advanced algebraic transforms) for approachable onboarding. |
+| Game                      | Original Concept                                      | Classic / Baseline Mode Specification (`?classic=1`)                                                                                                                         |
+| :------------------------ | :---------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`vocal_parkour`**       | Microphone DSP voice-controlled rhythm track          | **Classic Tap/Key Rhythm Mode:** Play the scrolling rhythm track with `1–4` / `ASDF` keys or on-screen tap pads — makes the game playable without a mic or in quiet spaces.  |
+| **`arithmatic-dynamics`** | Original algebraic expression-tile manipulation       | **Classic Basics Mode:** Positive integers with `+` and `×` only (hides negative numbers, fractions, and advanced algebraic transforms) for approachable onboarding.         |
 | **`labrek-space-mining`** | Original 3D structural voxel-asteroid physics sandbox | **Classic 2D Cross-Section Mode** (`depth = 1` planar asteroid slice with locked top-down camera and simple thrust/impact controls) — or exempt if kept as a 3D physics lab. |
 
 ---
@@ -417,15 +418,15 @@ Before marking any game compliant with `ux-standards.md`, verify across four vie
 
 To enforce these UX standards automatically alongside the existing 10 site-integration rules, extend `scripts/check-game-standards.ts` with static UX checks:
 
-| New Rule ID | Static Check | Severity |
-| :--- | :--- | :--- |
-| `viewport-accessible` | `<meta name="viewport">` exists, includes `viewport-fit=cover`, and does **not** set `user-scalable=no` or `maximum-scale=1` | Error |
-| `safe-area-insets` | CSS references `env(safe-area-inset-` for notched/PWA edge clearance | Warning → Error |
-| `touch-action` | Interactive canvas/playfield CSS sets `touch-action` | Warning → Error |
-| `escape-handler` | JS handles `Escape` key for modal dismiss / pause | Warning → Error |
-| `reduced-motion` | CSS or JS checks `prefers-reduced-motion` | Warning → Error |
-| `focus-visible` | CSS styles `:focus-visible` | Warning → Error |
-| `classic-mode` | Game parses `classic` URL parameter (`?classic=1`) and exposes Classic Mode UI | Warning → Error (per rollout phase) |
+| New Rule ID           | Static Check                                                                                                                 | Severity                            |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| `viewport-accessible` | `<meta name="viewport">` exists, includes `viewport-fit=cover`, and does **not** set `user-scalable=no` or `maximum-scale=1` | Error                               |
+| `safe-area-insets`    | CSS references `env(safe-area-inset-` for notched/PWA edge clearance                                                         | Warning → Error                     |
+| `touch-action`        | Interactive canvas/playfield CSS sets `touch-action`                                                                         | Warning → Error                     |
+| `escape-handler`      | JS handles `Escape` key for modal dismiss / pause                                                                            | Warning → Error                     |
+| `reduced-motion`      | CSS or JS checks `prefers-reduced-motion`                                                                                    | Warning → Error                     |
+| `focus-visible`       | CSS styles `:focus-visible`                                                                                                  | Warning → Error                     |
+| `classic-mode`        | Game parses `classic` URL parameter (`?classic=1`) and exposes Classic Mode UI                                               | Warning → Error (per rollout phase) |
 
 ### 7.3 Recommended Rollout Phases
 

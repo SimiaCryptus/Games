@@ -16,6 +16,7 @@ game under `games/<game>/`, built directly on **`@cognotik/e2e-demo-kit`**
 [Cognotik E2E Narrated Demo Standard](../../../docs/e2e-demo-standard.md).
 
 Consult:
+
 - [`references/authoring-guide.md`](./references/authoring-guide.md) for
   narration writing rules, deterministic gameplay helper patterns, and pacing
   guidelines.
@@ -61,15 +62,16 @@ Inspect `games/<game>/` before writing a single line of demo code:
 
 Break the game into **4 to 5 focused episodes** (each 35–75 seconds, 4–7 narration beats, 3–6 screenshots). Standard arc:
 
-| Episode | Slug Pattern | Focus |
-| :--- | :--- | :--- |
-| **Episode 1** | `01-<core-basics>.spec.ts` | Title screen, core gameplay loop, primary controls, scoring, pause/reset |
-| **Episode 2** | `02-<signature-mechanics>.spec.ts` | The game's standout mechanics (physics, combos, rulesets, camera views, special moves) |
-| **Episode 3** | `03-<modes-or-levels>.spec.ts` | Additional modes, levels, difficulty presets, constraints, or AI/autoplay |
-| **Episode 4** | `04-<tools-or-themes-audio>.spec.ts` | Level editor/customizer, ThemeCAD themes, Tartlet adaptive audio / Synth drawer, victory/endgame flow |
-| *(Optional)* **Episode 5** | `05-<deep-dive>.spec.ts` | Extra showcase if the game has both a deep editor AND rich theme/audio systems |
+| Episode                    | Slug Pattern                         | Focus                                                                                                 |
+| :------------------------- | :----------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| **Episode 1**              | `01-<core-basics>.spec.ts`           | Title screen, core gameplay loop, primary controls, scoring, pause/reset                              |
+| **Episode 2**              | `02-<signature-mechanics>.spec.ts`   | The game's standout mechanics (physics, combos, rulesets, camera views, special moves)                |
+| **Episode 3**              | `03-<modes-or-levels>.spec.ts`       | Additional modes, levels, difficulty presets, constraints, or AI/autoplay                             |
+| **Episode 4**              | `04-<tools-or-themes-audio>.spec.ts` | Level editor/customizer, ThemeCAD themes, Tartlet adaptive audio / Synth drawer, victory/endgame flow |
+| _(Optional)_ **Episode 5** | `05-<deep-dive>.spec.ts`             | Extra showcase if the game has both a deep editor AND rich theme/audio systems                        |
 
 For each episode, draft:
+
 - `slug`, `title`, and intro splash `badge` / `subtitle` / `commands` chips.
 - A `const NARRATION = { ... } as const` map of spoken beats (see `references/authoring-guide.md` for TTS-friendly prose rules).
 - The exact UI/gameplay actions synchronized with each beat (`narrator.say` vs `narrator.speakDuring`) and screenshot slugs (`demo.capture`).
@@ -121,6 +123,7 @@ npm run demo:series:fast
 ```
 
 Verify:
+
 1. Every episode spec passes cleanly with `DEMO_VIDEO=0`.
 2. `buildSeriesIndex.ts` succeeds and writes:
    - `games/<game>/demo/demo.css`
@@ -128,4 +131,4 @@ Verify:
    - `games/<game>/demo/series/index.html` and `games/<game>/demo/series/series.json`
    - `games/<game>/demo/series/<slug>/index.html`, `episode.json`, and `screenshots/*.png` for every episode
 3. Inspect at least one generated screenshot per episode (or `episode.json` screenshot count & section statuses) to confirm no broken layouts, blank canvases, or stuck overlays.
-4. *(When TTS credentials or a local TTS engine are available)* Run `npm run demo:ep -- demos/01-*.spec.ts` (or `npm run demo:series`) and confirm `video.mp4`, `video.srt`, `video.vtt`, and `.tts-cache/` clips are generated cleanly.
+4. _(When TTS credentials or a local TTS engine are available)_ Run `npm run demo:ep -- demos/01-*.spec.ts` (or `npm run demo:series`) and confirm `video.mp4`, `video.srt`, `video.vtt`, and `.tts-cache/` clips are generated cleanly.

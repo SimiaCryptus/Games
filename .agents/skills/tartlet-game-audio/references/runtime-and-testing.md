@@ -20,12 +20,8 @@ Add Mute + Synth drawer buttons in the HUD header and a collapsible drawer with
 `<tartlet-player>` using stable `document-id` and `blob-index` attributes:
 
 ```html
-<button id="btn-mute" type="button" class="btn-subtle" aria-pressed="false">
-  Sound: On
-</button>
-<button id="btn-audio-drawer" type="button" class="btn-subtle" aria-expanded="false">
-  Synth
-</button>
+<button id="btn-mute" type="button" class="btn-subtle" aria-pressed="false">Sound: On</button>
+<button id="btn-audio-drawer" type="button" class="btn-subtle" aria-expanded="false">Synth</button>
 
 <section id="audio-drawer" class="audio-drawer" hidden>
   <div class="drawer-header">
@@ -196,7 +192,9 @@ test('Tartlet soundtrack loads cleanly, Synth drawer and Mute toggle work', asyn
   expect(failedResponses).toEqual([]);
 });
 
-test('AudioManager batches steady-state params and SfxEngine handles bursts cleanly', async ({ page }) => {
+test('AudioManager batches steady-state params and SfxEngine handles bursts cleanly', async ({
+  page,
+}) => {
   const { pageErrors, consoleErrors, failedResponses } = attachAudioErrorTrackers(page);
   await page.goto('/');
   await page.locator('#btn-primary').click();

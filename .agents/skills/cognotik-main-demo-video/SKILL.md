@@ -13,6 +13,7 @@ description: >-
 
 Build a **main showcase / trailer video** (`demo/demo.mp4` and/or
 `videos/demo_<slug>.mp4`) for any Cognotik game by combining:
+
 1. **Source footage & timing metadata** from `@cognotik/e2e-demo-kit`
    (`demo/series/series.json`, each episode's `video.mp4`, `video.vtt`,
    `episode.json`, and `timeline.json`).
@@ -40,6 +41,7 @@ for the complete `trailer.config.json`, `build-composition.mjs`,
 ## Architecture: Why Build-Time Generation?
 
 HyperFrames requires **static, deterministic HTML**:
+
 - Timed elements (`class="clip"`, `data-start`, `data-duration`,
   `data-media-start`) must be written in the HTML, not created at runtime via
   `fetch()`.
