@@ -83,3 +83,7 @@
 	path = games/tic-tac-mole
 	url = https://github.com/Simiacryptus/tic-tac-mole.git
 	branch = main
+[submodule "games/angry-cannons"]
+	path = games/angry-cannons
+	url = https://github.com/Simiacryptus/angry-cannons.git
+	branch = main
