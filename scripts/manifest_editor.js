@@ -929,7 +929,7 @@ function newEntry() {
         icon: '??',
         title: 'New entry',
         href: 'index.html',
-        readme: 'README.md',
+        readme: 'COGNOTIK.md',
         dir,
         source: joinPosix(dir, ENTRY_FILENAME),
     };

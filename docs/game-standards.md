@@ -45,17 +45,17 @@ Every game with configurable settings (difficulty, mode, board dimensions, rules
 
 ---
 
-## 3. Standard 2 — Game Names, Accurate Descriptions & Player-Facing READMEs
+## 3. Standard 2 — Game Names, Accurate Descriptions & Player-Facing `COGNOTIK.md`
 
-Game titles, descriptions, and READMEs are **arcade-first and player-facing** (not academic abstracts or developer setup guides). They are rendered directly on the hub browse cards (`index.html`), in the `<cognotik-game-bar>` game switcher drawer, and on generated SEO companion pages (`scripts/generate-seo-pages.cjs`).
+Game titles, descriptions, and `COGNOTIK.md` files (referenced via `"readme": "COGNOTIK.md"` in `entry.json`) are **arcade-first and player-facing** (not academic abstracts or developer setup guides). They are rendered directly on the hub browse cards (`index.html`), in the `<cognotik-game-bar>` game switcher drawer, and on generated SEO companion pages (`scripts/generate-seo-pages.cjs`). Developer setup, local build scripts, and fork instructions live in the repository's GitHub-facing `README.md` (see [`dev-experience.md`](../dev-experience.md)).
 
-### Game Naming Rules (`title` in `entry.json`, `README.md` H1, `<title>`)
+### Game Naming Rules (`title` in `entry.json`, `COGNOTIK.md` H1, `<title>`)
 
 - **Short, inviting, and plain:** Pick a name that sounds like a game on an arcade shelf — typically 1–3 words, memorable, and easy to say aloud.
 - **Drop math/CS qualifiers:** Titles that made sense in a math lab often feel intimidating in an arcade. Rename technical titles to plain game names (e.g., `"Predictive Markov Wordsearch"` → **`"Wordsearch"`**).
-- **Consistent everywhere:** `entry.json`'s `title`, the `README.md` top `# <Title>` heading, and `<title>` in `index.html` must agree.
+- **Consistent everywhere:** `entry.json`'s `title`, the `COGNOTIK.md` top `# <Title>` heading, and `<title>` in `index.html` must agree.
 
-### Zero Assumed Prior Knowledge (`pitch` & `README.md`)
+### Zero Assumed Prior Knowledge (`pitch` & `COGNOTIK.md`)
 
 Write for a curious everyday player who has never studied computer science, higher math, audio engineering, or obscure tabletop games.
 
@@ -77,17 +77,17 @@ Write for a curious everyday player who has never studied computer science, high
 
 Every game under `games/<game>/` must have an `entry.json` sidecar conforming to `scripts/manifest_schema.ts`:
 
-- Required fields: `id`, `title`, `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"README.md"` or `"INTRO.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
+- Required fields: `id`, `title`, `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"COGNOTIK.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
 - Optional catalog display fields:
   - `screenshots`: Array of relative image paths (or `{ "src", "caption"?, "episode"? }` objects) specifying the curated screenshots to showcase in the main catalog. When omitted, `build-media-index.cjs` falls back to autodiscovering screenshots from `demo/series/` and `screenshots/`.
   - `display`: Relative path to an ES module JS script (e.g. `"catalog-display.js"`) exporting `createCatalogDisplay(ctx)` that renders a custom 3D background decoration in the main arcade catalog when the game is focused.
 - **`pitch` style:** 1–2 crisp, plain-English sentences (60–240 characters), plain text (avoid inline HTML unless linking a sister subdomain), zero jargon, accurately describing what the player actually does and what makes the game fun. No filler ("This is a fun game where..."), no stale features.
 
-### `README.md` Structure, Tone & GitHub Community Invitation
+### `COGNOTIK.md` Structure, Tone & GitHub Community Invitation
 
-Reference exemplars: [`games/mineminer/README.md`](../games/mineminer/README.md), [`games/bridges/README.md`](../games/bridges/README.md).
+Reference exemplars: [`games/mineminer/COGNOTIK.md`](../games/mineminer/COGNOTIK.md), [`games/bridges/COGNOTIK.md`](../games/bridges/COGNOTIK.md).
 
-- **Tone:** Warm, curious, inviting, and plain-spoken. Write as if introducing a friend to a favorite table game — never assume background knowledge and never turn the primary `README.md` into a developer build guide (move technical architecture or build notes to `docs/`).
+- **Tone:** Warm, curious, inviting, and plain-spoken. Write as if introducing a friend to a favorite table game — never assume background knowledge and never turn `COGNOTIK.md` into a developer build guide (developer setup and fork guides live in `README.md` per [`dev-experience.md`](../dev-experience.md)).
 - **Length:** Target **60–180 lines**.
 - **Heading consistency:** The top `# <Title>` heading **must match** `entry.json`'s `title` (plain text, no image tags or emoji prefixes in the H1).
 - **Required sections (in order):**

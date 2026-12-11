@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-11T10:00:34.885Z",
+    "generatedAt": "2026-12-11T10:58:53.653Z",
     "counts": {
         "game": 21
     },
@@ -10,7 +10,7 @@
             "title": "The Arcade of Life",
             "category": "game",
             "href": "https://aol.cognotik.com",
-            "readme": "INTRO.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -26,7 +26,6 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "064a40fd3266382cd86cc897492dcb00570794cd",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -42,7 +41,7 @@
             "title": "Vocal Parkour",
             "category": "game",
             "href": "https://vp.cognotik.com",
-            "readme": "INTRO.md",
+            "readme": "COGNOTIK.md",
             "video": "/videos/demo_vp.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
@@ -75,7 +74,6 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "6efeab3093880a589ca7d9d4f704ac6234d8dc10",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -91,7 +89,7 @@
             "title": "MineMiner",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -108,7 +106,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "0a1cbe3c0f5b0e376139130587d4196f25e785ed",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -124,7 +121,7 @@
             "title": "Wordsearch",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -141,7 +138,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "4415ff17e75263f609bc2cd4beadcce52aa0b9f6",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -157,7 +153,7 @@
             "title": "3D Checkers",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -174,7 +170,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "c16dee6349169b7c8a738b84667af9b51b4b79b5",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -190,7 +185,7 @@
             "title": "Arithmetic Dynamics",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
@@ -206,7 +201,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
                 "branch": "main",
-                "commit": "22f0837adbcc52fcdf0bd9291f24be913fc3babd",
                 "path": "games/arithmatic-dynamics",
                 "submodule": true
             },
@@ -222,7 +216,7 @@
             "title": "Bridges",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "/videos/Demo_Bridges.mp4",
             "thumbnail": "logo.svg",
@@ -239,7 +233,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "d24382c979a751ae2ad5117901d1f182f1968f92",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -255,7 +248,7 @@
             "title": "Marching Orders",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -272,7 +265,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "4c891a28b127b3e07d88f06c9a4fbcdfc7102441",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -288,7 +280,7 @@
             "title": "Number Crush",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -305,7 +297,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "afb18b34ce3287d27e056549653650e5009b1ad2",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -321,7 +312,7 @@
             "title": "0x800",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -338,7 +329,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "17271d10f2ee12843c740613e0199a781d15bbde",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -354,7 +344,7 @@
             "title": "Troggle",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -371,7 +361,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "de0f4730e840885fb7f0dd57892b0b82ffbfee68",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -387,7 +376,7 @@
             "title": "Squirrely",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_squirrely.mp4",
             "thumbnail": "logo.svg",
@@ -404,7 +393,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/squirrely.git",
                 "branch": "main",
-                "commit": "eafae6d5eb36ed139430bf7db1ef104a369af562",
                 "path": "games/squirrely",
                 "submodule": true
             },
@@ -420,7 +408,7 @@
             "title": "Tomb Crawler",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "/videos/demo_tomb.mp4",
             "thumbnail": "logo.svg",
@@ -437,7 +425,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "f36dbff4b2222cae4f6ad7eed3742c13f2102d8b",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -453,7 +440,7 @@
             "title": "Stereo Arcade",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -470,7 +457,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "73691fb02334d1a902e92c27db764ed16d56f760",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -486,7 +472,7 @@
             "title": "Chromatic Breakout",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -502,7 +488,6 @@
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
-                "commit": "eb50b56aa0cf43accc9a29b97cdd5759852bcd52",
                 "path": "games/chromatic-breakout",
                 "submodule": true
             },
@@ -518,7 +503,7 @@
             "title": "Chromatic Dash",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
@@ -534,7 +519,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-dash.git",
                 "branch": "main",
-                "commit": "e9ed7c4eab32c70c5110342d085a95828c9c7c9a",
                 "path": "games/chromatic-dash",
                 "submodule": true
             },
@@ -550,7 +534,7 @@
             "title": "Chromatic Tetris",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
@@ -566,7 +550,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
                 "branch": "main",
-                "commit": "21826b531cb40b30cbc0a478ac8fdb5f542418f7",
                 "path": "games/chromatic-tetris",
                 "submodule": true
             },
@@ -582,7 +565,7 @@
             "title": "Angry Cannons",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -596,10 +579,6 @@
             ],
             "display": "catalog-display.js",
             "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/angry-cannons"
-            },
             "dir": "games/angry-cannons",
             "source": "games/angry-cannons/entry.json",
             "section": "games",
@@ -612,7 +591,7 @@
             "title": "Labrek Space Mining",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
@@ -628,7 +607,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
                 "branch": "main",
-                "commit": "4e0c4b14ad2be237b14ea62b531edeaca921a0c5",
                 "path": "games/labrek-space-mining",
                 "submodule": true
             },
@@ -644,7 +622,7 @@
             "title": "Tic-Tac-Mole",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -661,7 +639,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "abb04f177a4976eeda36c18b8b52e5297f31436e",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -677,7 +654,7 @@
             "title": "Xmas Cookies",
             "category": "game",
             "href": "index.html",
-            "readme": "README.md",
+            "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
@@ -688,10 +665,6 @@
                 "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
             ],
             "order": 9007199254740991,
-            "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/xmas-cookies"
-            },
             "dir": "games/xmas-cookies",
             "source": "games/xmas-cookies/entry.json",
             "section": "games",

@@ -26,6 +26,8 @@
     "standards:check": "tsx scripts/check-game-standards.ts",
     "standards:check:strict": "tsx scripts/check-game-standards.ts --strict",
     "standards:report": "tsx scripts/check-game-standards.ts --json",
+    "dx:check": "tsx scripts/check-dev-experience.ts",
+    "dx:check:strict": "tsx scripts/check-dev-experience.ts --strict",
     "split:list": "node split_repo.js --list",
     "split:dry": "node split_repo.js --dry-run",
     "split": "node split_repo.js",

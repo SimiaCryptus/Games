@@ -284,9 +284,9 @@ async function auditGame(gameName: string): Promise<GameReport> {
 
   const external = isExternalHref(entry?.href);
 
-  // 2. README.md (or configured readme)
+  // 2. COGNOTIK.md (or configured readme)
   const readmeRel =
-    typeof entry?.readme === 'string' && entry.readme.trim() ? entry.readme : 'README.md';
+    typeof entry?.readme === 'string' && entry.readme.trim() ? entry.readme : 'COGNOTIK.md';
   const readmePath = path.join(gameDir, readmeRel);
   const readmeText = await readText(readmePath);
   const readmeMsgs: string[] = [];
