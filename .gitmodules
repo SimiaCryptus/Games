@@ -87,3 +87,7 @@
 	path = games/angry-cannons
 	url = https://github.com/Simiacryptus/angry-cannons.git
 	branch = main
+[submodule "games/xmas-cookies"]
+	path = games/xmas-cookies
+	url = https://github.com/Simiacryptus/xmas-cookies.git
+	branch = main
