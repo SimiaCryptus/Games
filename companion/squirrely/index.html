@@ -1,97 +1,93 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-
-  <meta name="description"
-    content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
-  <title>Squirrely — Cognotik Games</title>
-  <link rel="canonical" href="https://games.cognotik.com/companion/squirrely/index.html" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="icon" type="image/png" href="../../icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Cognotik Games" />
-  <meta property="og:title" content="Squirrely — Cognotik Games" />
-  <meta property="og:description"
-    content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
-  <meta property="og:url" content="https://games.cognotik.com/companion/squirrely/index.html" />
-  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Squirrely — Cognotik Games" />
-  <meta name="twitter:description"
-    content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
-  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <script>
-    (() => {
-      try {
-        const choice = localStorage.getItem('cognotik:theme') || 'auto';
-        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-        const root = document.documentElement;
-        root.setAttribute('data-theme', resolved);
-        root.dataset.themeChoice = choice;
-        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'mainMenu');
-        document.documentElement.dataset.themeScheme = 'dark';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="../../css/themes.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/home.css" />
-  <link rel="stylesheet" href="../../css/videos.css" />
-  <link rel="stylesheet" href="../../css/browse.css" />
-  <link rel="stylesheet" href="../../css/theme-bridge.css" />
-  <link rel="stylesheet" href="../../css/theme-picker.css" />
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Squirrely","headline":"Squirrely","description":"Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.","url":"https://games.cognotik.com/companion/squirrely/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/squirrely/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/squirrely/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Squirrely","item":"https://games.cognotik.com/companion/squirrely/index.html"}]},{"@type":"VideoObject","name":"Squirrely — demonstration","description":"Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_squirrely.mp4","uploadDate":"2026-12-10"}]}</script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
+    <title>Squirrely — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/squirrely/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Squirrely — Cognotik Games" />
+    <meta property="og:description" content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/squirrely/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Squirrely — Cognotik Games" />
+    <meta name="twitter:description" content="Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Squirrely","headline":"Squirrely","description":"Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.","url":"https://games.cognotik.com/companion/squirrely/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/squirrely/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/squirrely/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Squirrely","item":"https://games.cognotik.com/companion/squirrely/index.html"}]},{"@type":"VideoObject","name":"Squirrely — demonstration","description":"Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/videos/demo_squirrely.mp4","uploadDate":"2026-12-11"}]}</script>
+    
 </head>
-
 <body>
   <div class="aurora" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <nav>
-    <a class="brand" href="../../index.html">
-      <span class="brand-glyph">⚄</span>
-      <span class="brand-text">Cognotik Games</span>
-    </a>
-    <span class="spacer"></span>
-    <a class="nav-link" href="../../index.html">Arcade</a>
-    <a class="nav-link" href="../index.html">All pages</a>
-    <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span
-        class="arrow">↗</span></a>
-    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span
-        class="arrow">↗</span></a>
-    <div class="theme-picker">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
-        aria-controls="themeMenu" title="Colour theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="theme-toggle-label">Theme</span>
-        <span class="arrow" aria-hidden="true">▾</span>
-      </button>
-      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
     </div>
-    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
-        class="arrow">↗</span></a>
-  </nav>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -100,270 +96,228 @@
       <span aria-hidden="true">›</span>
       <span>Squirrely</span>
     </nav>
-
-    <div class="pv-page-card" data-entry-id="squirrely" data-entry-title="Squirrely"
-      data-entry-href="../../games/squirrely/index.html">
-      <div class="modal-header pv-page-header">
-        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-            src="../../games/squirrely/logo.svg" alt="" loading="lazy" decoding="async" /></div>
-        <div class="modal-heads">
-          <h1 class="modal-title">Squirrely</h1>
-
+    
+      <div class="pv-page-card" data-entry-id="squirrely"
+           data-entry-title="Squirrely"
+           data-entry-href="../../games/squirrely/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/squirrely/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Squirrely</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/squirrely/index.html"
+             aria-label="Open Squirrely">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="squirrely"
+                  aria-label="Share Squirrely" title="Share Squirrely">
+            <span aria-hidden="true">⇪</span>
+          </button>
         </div>
-        <a class="modal-launch" href="../../games/squirrely/index.html" aria-label="Open Squirrely">
-          <span class="play-glyph" aria-hidden="true">▶</span> Play
-        </a>
-        <button type="button" class="modal-share" data-share="squirrely" aria-label="Share Squirrely"
-          title="Share Squirrely">
-          <span aria-hidden="true">⇪</span>
-        </button>
-      </div>
-      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤
-          Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/squirrely" target="_blank"
-          rel="noopener">
-          Simiacryptus/squirrely @ eafae6d ↗
-        </a></div>
-      <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline aria-label="Squirrely demonstration video">
-          <source src="../../videos/demo_squirrely.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="modal-body">
-
-        <div class="modal-pitch">Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting
-          drivers whose personalities range from cautious to road-raging.</div>
-        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
-            href="../../games/squirrely/index.html" aria-label="Open Squirrely">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play now
-          </a><button type="button" class="entry-share is-wide" data-share="squirrely">
-            <span aria-hidden="true">⇪</span> Share
-          </button><a class="pv-action-link" href="./video.html">
-            Watch video page <span aria-hidden="true">→</span>
-          </a></div>
-        <section class="pv-tabs" data-pv-root="squirrely">
-          <div class="pv-tablist" role="tablist" aria-label="Squirrely sections">
-            <button type="button" class="pv-tab" role="tab" id="pv-squirrely-tab-overview"
-              aria-controls="pv-squirrely-panel-overview" aria-selected="true" data-pv-tab="overview">
-              Overview
-            </button><button type="button" class="pv-tab" role="tab" id="pv-squirrely-tab-demo-series"
-              aria-controls="pv-squirrely-panel-demo-series" aria-selected="false" data-pv-tab="demo-series">
-              Demo Series
-            </button>
-          </div>
-          <div class="pv-panels">
-            <div class="pv-tabpanel" role="tabpanel" id="pv-squirrely-panel-overview"
-              aria-labelledby="pv-squirrely-tab-overview" data-pv-panel="overview">
-              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/squirrely/README.md">
-                <h1>Squirrely</h1>
-                <p><strong>Cross a living 3D highway where every driver has a personality, an opinion about traffic, and
-                    a very different reaction to a squirrel.</strong></p>
-                <h2>What is this?</h2>
-                <p>Squirrely is an arcade road-crossing game set on a multi-lane 3D highway. Your goal is easy to
-                  picture and tricky to pull off: hop across oncoming lanes of traffic, snag acorns and smoke bombs off
-                  the asphalt, and reach all four tree hollows on the far side before the clock runs out.</p>
-                <p>Unlike classic road-crossing games where cars glide along on fixed invisible tracks, every vehicle in
-                  Squirrely actually responds to the road around it. Drivers speed up, brake for slower cars ahead,
-                  change lanes to pass, honk at each other, and even pile into wrecks when someone panics.</p>
-                <p>You can play from an overhead angled camera or flip into first-person &quot;1st-Squirrel&quot; view
-                  right down at bumper height. Work your way through handcrafted levels—each introducing new driver
-                  personalities, wider highways, and harsher weather—and push into an endless highway beyond, or open
-                  the Settings panel to build your own custom road.</p>
-                <h2>The idea in brief</h2>
-                <p>Traditional road-crossing games are pure rhythm puzzles: wait for an opening, then tap forward on the
-                  beat. Squirrely keeps that snappy hop-by-hop feel, then replaces predictable traffic with six distinct
-                  driver temperaments—each marked by a paint color so you can read the road at a glance:</p>
-                <ul>
-                  <li><strong>White (Steady)</strong> drives by the book and holds a predictable line.</li>
-                  <li><strong>Purple (Distracted)</strong> barely notices you&#39;re there until it&#39;s too late.</li>
-                  <li><strong>Yellow (Panicked)</strong> overreacts and swerves erratically when startled.</li>
-                  <li><strong>Green (Road-Rager)</strong> loses patience in traffic jams and charges aggressively.</li>
-                  <li><strong>Blue (Good Samaritan)</strong> tries to swerve out of your way—which can save you or
-                    accidentally box you in.</li>
-                  <li><strong>Red (Hunter)</strong> actively locks onto you and tries to run you down.</li>
-                </ul>
-                <p>Every hop spends stamina, so you can&#39;t sprint blindly forever. Pause or hold crouch to catch your
-                  breath, snack on road acorns to refill energy and build your score multiplier, or carry smoke bombs
-                  and drop them on the asphalt to throw up a thick cloud that brings approaching traffic to a halt.</p>
-                <h2>Why it&#39;s interesting</h2>
-                <ul>
-                  <li><strong>Readable drivers instead of fixed patterns.</strong> Once you learn what each paint color
-                    means, you stop counting beats and start reading intentions. You can bait a Red hunter into braking
-                    late, step aside as a Blue driver swerves around you, or watch impatient Green drivers trigger a
-                    chain-reaction pileup that clears a gap across three lanes.</li>
-                  <li><strong>Risk-and-reward stamina, foraging, and near misses.</strong> Dashing leaps two rows at
-                    once for clutch escapes, while crouching recovers stamina faster and keeps you low. Venturing into
-                    busy lanes for acorns boosts your score multiplier and energy, grazing past fast cars triggers brief
-                    slow-motion near-miss combos, and carrying a smoke bomb gives you an emergency reset when you&#39;re
-                    cornered.</li>
-                  <li><strong>Escalating hazards and road conditions.</strong> Early crossings start calm so you can
-                    meet each driver type one by one. Later levels layer in fast motorcycles that weave inside their
-                    lane, shoulders and medians, night visibility, rain, rush-hour gridlock, and icy winter roads where
-                    nobody stops in time.</li>
-                  <li><strong>A deeply tunable sandbox.</strong> Open the Settings panel to tweak speeds, driver habits,
-                    scoring rules, and camera angles, or spin up a Custom Game with your own lane count, speed limits,
-                    weather, and mix of drivers.</li>
-                </ul>
-                <h2>Who might enjoy this</h2>
-                <ul>
-                  <li>Players who love quick, arcade-style dodgers—whether you grew up on classic road-crossing games or
-                    are trying one for the first time.</li>
-                  <li>Score chasers who enjoy short, replayable runs with a high skill ceiling, chaining near-miss
-                    slow-motion combos and clean crossings.</li>
-                  <li>Anyone who gets a kick out of watching realistic traffic jams, swerves, and pileups unfold from a
-                    handful of simple driver habits.</li>
-                  <li>Tinkerers who like building absurd custom challenges—like a brutally icy, all-Red highway—and
-                    sending the link to friends.</li>
-                </ul>
-                <h2>Playing a game</h2>
-                <p><strong>Desktop controls:</strong></p>
-                <ul>
-                  <li><strong>Arrow keys</strong> or <strong>WASD</strong> — Hop lane to lane</li>
-                  <li><strong>Space</strong> — Dash two rows forward</li>
-                  <li><strong>Hold Shift</strong> — Crouch to recover stamina faster</li>
-                  <li><strong>T</strong> — Taunt nearby drivers</li>
-                  <li><strong>E</strong> — Drop a smoke bomb</li>
-                  <li><strong>V</strong> — Toggle first-person &quot;1st-Squirrel&quot; view</li>
-                  <li><strong>Esc</strong> — Pause</li>
-                </ul>
-                <p><strong>Touchscreen controls:</strong></p>
-                <ul>
-                  <li>Swipe to hop, double-tap to dash, tap to taunt, long-press to drop smoke, and hold with two
-                    fingers to crouch.</li>
-                </ul>
-                <p>Squirrely plays right in your browser with no installs and no accounts, complete with a live
-                  soundtrack that reacts to the action and synced color themes. Your starting level, camera view, seed,
-                  and custom road choices stay encoded in the URL, so you can bookmark or share any setup with a single
-                  link.</p>
-                <h2>Have an idea? Make it real on GitHub</h2>
-                <p>Squirrely is open source on <a href="https://github.com/Simiacryptus/squirrely">GitHub</a>. Whether
-                  you spotted a bug, have feedback on a level, want to pitch a wild new driver personality or weather
-                  hazard, or feel like forking the project to bring your own twist to life, you&#39;re warmly invited to
-                  jump in—opening an issue with a rough idea (no coding required!) is just as welcome as a pull request.
-                </p>
-              </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/squirrely" target="_blank" rel="noopener">
+           Simiacryptus/squirrely @ eafae6d ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Squirrely demonstration video">
+             <source src="../../videos/demo_squirrely.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/squirrely/index.html"
+          aria-label="Open Squirrely">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="squirrely">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="squirrely">
+      <div class="pv-tablist" role="tablist" aria-label="Squirrely sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-squirrely-tab-overview"
+                        aria-controls="pv-squirrely-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-squirrely-tab-demo-series"
+                        aria-controls="pv-squirrely-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-squirrely-panel-overview"
+                  aria-labelledby="pv-squirrely-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/squirrely/README.md"><h1>Squirrely</h1>
+<p><strong>Cross a living 3D highway where every driver has a personality, an opinion about traffic, and a very different reaction to a squirrel.</strong></p>
+<h2>What is this?</h2>
+<p>Squirrely is an arcade road-crossing game set on a multi-lane 3D highway. Your goal is easy to picture and tricky to pull off: hop across oncoming lanes of traffic, snag acorns and smoke bombs off the asphalt, and reach all four tree hollows on the far side before the clock runs out.</p>
+<p>Unlike classic road-crossing games where cars glide along on fixed invisible tracks, every vehicle in Squirrely actually responds to the road around it. Drivers speed up, brake for slower cars ahead, change lanes to pass, honk at each other, and even pile into wrecks when someone panics.</p>
+<p>You can play from an overhead angled camera or flip into first-person &quot;1st-Squirrel&quot; view right down at bumper height. Work your way through handcrafted levels—each introducing new driver personalities, wider highways, and harsher weather—and push into an endless highway beyond, or open the Settings panel to build your own custom road.</p>
+<h2>The idea in brief</h2>
+<p>Traditional road-crossing games are pure rhythm puzzles: wait for an opening, then tap forward on the beat. Squirrely keeps that snappy hop-by-hop feel, then replaces predictable traffic with six distinct driver temperaments—each marked by a paint color so you can read the road at a glance:</p>
+<ul>
+<li><strong>White (Steady)</strong> drives by the book and holds a predictable line.</li>
+<li><strong>Purple (Distracted)</strong> barely notices you&#39;re there until it&#39;s too late.</li>
+<li><strong>Yellow (Panicked)</strong> overreacts and swerves erratically when startled.</li>
+<li><strong>Green (Road-Rager)</strong> loses patience in traffic jams and charges aggressively.</li>
+<li><strong>Blue (Good Samaritan)</strong> tries to swerve out of your way—which can save you or accidentally box you in.</li>
+<li><strong>Red (Hunter)</strong> actively locks onto you and tries to run you down.</li>
+</ul>
+<p>Every hop spends stamina, so you can&#39;t sprint blindly forever. Pause or hold crouch to catch your breath, snack on road acorns to refill energy and build your score multiplier, or carry smoke bombs and drop them on the asphalt to throw up a thick cloud that brings approaching traffic to a halt.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Readable drivers instead of fixed patterns.</strong> Once you learn what each paint color means, you stop counting beats and start reading intentions. You can bait a Red hunter into braking late, step aside as a Blue driver swerves around you, or watch impatient Green drivers trigger a chain-reaction pileup that clears a gap across three lanes.</li>
+<li><strong>Risk-and-reward stamina, foraging, and near misses.</strong> Dashing leaps two rows at once for clutch escapes, while crouching recovers stamina faster and keeps you low. Venturing into busy lanes for acorns boosts your score multiplier and energy, grazing past fast cars triggers brief slow-motion near-miss combos, and carrying a smoke bomb gives you an emergency reset when you&#39;re cornered.</li>
+<li><strong>Escalating hazards and road conditions.</strong> Early crossings start calm so you can meet each driver type one by one. Later levels layer in fast motorcycles that weave inside their lane, shoulders and medians, night visibility, rain, rush-hour gridlock, and icy winter roads where nobody stops in time.</li>
+<li><strong>A deeply tunable sandbox.</strong> Open the Settings panel to tweak speeds, driver habits, scoring rules, and camera angles, or spin up a Custom Game with your own lane count, speed limits, weather, and mix of drivers.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Players who love quick, arcade-style dodgers—whether you grew up on classic road-crossing games or are trying one for the first time.</li>
+<li>Score chasers who enjoy short, replayable runs with a high skill ceiling, chaining near-miss slow-motion combos and clean crossings.</li>
+<li>Anyone who gets a kick out of watching realistic traffic jams, swerves, and pileups unfold from a handful of simple driver habits.</li>
+<li>Tinkerers who like building absurd custom challenges—like a brutally icy, all-Red highway—and sending the link to friends.</li>
+</ul>
+<h2>Playing a game</h2>
+<p><strong>Desktop controls:</strong></p>
+<ul>
+<li><strong>Arrow keys</strong> or <strong>WASD</strong> — Hop lane to lane</li>
+<li><strong>Space</strong> — Dash two rows forward</li>
+<li><strong>Hold Shift</strong> — Crouch to recover stamina faster</li>
+<li><strong>T</strong> — Taunt nearby drivers</li>
+<li><strong>E</strong> — Drop a smoke bomb</li>
+<li><strong>V</strong> — Toggle first-person &quot;1st-Squirrel&quot; view</li>
+<li><strong>Esc</strong> — Pause</li>
+</ul>
+<p><strong>Touchscreen controls:</strong></p>
+<ul>
+<li>Swipe to hop, double-tap to dash, tap to taunt, long-press to drop smoke, and hold with two fingers to crouch.</li>
+</ul>
+<p>Squirrely plays right in your browser with no installs and no accounts, complete with a live soundtrack that reacts to the action and synced color themes. Your starting level, camera view, seed, and custom road choices stay encoded in the URL, so you can bookmark or share any setup with a single link.</p>
+<h2>Have an idea? Make it real on GitHub</h2>
+<p>Squirrely is open source on <a href="https://github.com/Simiacryptus/squirrely">GitHub</a>. Whether you spotted a bug, have feedback on a level, want to pitch a wild new driver personality or weather hazard, or feel like forking the project to bring your own twist to life, you&#39;re warmly invited to jump in—opening an issue with a rough idea (no coding required!) is just as welcome as a pull request.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-squirrely-panel-demo-series"
+                  aria-labelledby="pv-squirrely-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/squirrely/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div class="pv-tabpanel" role="tabpanel" id="pv-squirrely-panel-demo-series"
-              aria-labelledby="pv-squirrely-tab-demo-series" data-pv-panel="demo-series" hidden>
-
-              <div class="pv-embed-bar">
-                <span class="pv-embed-label">Demo Series</span>
-                <a class="pv-embed-external" href="../../games/squirrely/demo/series/index.html" target="_blank"
-                  rel="noopener">
-                  Open in new tab <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <iframe class="pv-embed-frame" title="Squirrely — Narrated Demo Series"
-                data-src="../../games/squirrely/demo/series/index.html" loading="lazy"></iframe>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <section class="pv-related">
-      <h2>More from Cognotik Games</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="../arcade-of-life/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>The Arcade of Life</h3>
-          </div>
-          <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of
-            incoming…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../vocal-parkour/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Vocal Parkour</h3>
-          </div>
-          <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming
-            targets. It…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-
-
-          </div>
-        </a>
-        <a class="hub-card" href="../mineminer/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>MineMiner</h3>
-          </div>
-          <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and
-            defuse…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../wordsearch/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Wordsearch</h3>
-          </div>
-          <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake
-            word…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../3d-checkers/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>3D Checkers</h3>
-          </div>
-          <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or
-            X-ray the…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../arithmatic-dynamics/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Arithmetic Dynamics</h3>
-          </div>
-          <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single
-            answer. Every…</p>
-          <div class="hub-card-badges">
-
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-      </div>
+            <iframe class="pv-embed-frame"
+              title="Squirrely — Narrated Demo Series"
+              data-src="../../games/squirrely/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
     </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
   </main>
   <footer>
-    <div class="footer-divider" aria-hidden="true"></div>
-    <p>
-      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-      <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
-      &middot;
-      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-      &middot;
-      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
-    </p>
-    <p class="footer-mark">⚄</p>
-  </footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
   <script src="../../js/project-view.js"></script>
-  <script src="../../js/theme-registry.js"></script>
-  <script src="../../js/themes.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
 </body>
-
 </html>

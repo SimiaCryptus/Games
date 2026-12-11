@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-10T23:13:39.419Z",
+    "generatedAt": "2026-12-11T10:00:34.885Z",
     "counts": {
-        "game": 20
+        "game": 21
     },
     "entries": [
         {
@@ -141,7 +141,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "694fcb5e564941c90e3969ef37a4e81f129d353b",
+                "commit": "4415ff17e75263f609bc2cd4beadcce52aa0b9f6",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -239,7 +239,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "717e1c597e64015948a893357ef193a68947eef8",
+                "commit": "d24382c979a751ae2ad5117901d1f182f1968f92",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -305,7 +305,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "a5593aa7fa00886f21022a544b8922a01e856ee4",
+                "commit": "afb18b34ce3287d27e056549653650e5009b1ad2",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -371,7 +371,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "02f6df5f3cff9daa39733e13add1857006b6cd59",
+                "commit": "de0f4730e840885fb7f0dd57892b0b82ffbfee68",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -661,7 +661,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "961872a331a4a5a9fc4db6f98fc1f59b3d53f4a3",
+                "commit": "abb04f177a4976eeda36c18b8b52e5297f31436e",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -671,6 +671,33 @@
             "icon": "TM",
             "launchLabel": "Play Tic-Tac-Mole",
             "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
+        },
+        {
+            "id": "xmas-cookies",
+            "title": "Xmas Cookies",
+            "category": "game",
+            "href": "index.html",
+            "readme": "README.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
+                "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
+                "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
+                "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
+            ],
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/xmas-cookies"
+            },
+            "dir": "games/xmas-cookies",
+            "source": "games/xmas-cookies/entry.json",
+            "section": "games",
+            "icon": "🍪",
+            "launchLabel": "Open Xmas Cookies",
+            "pitch": "Scoop glossy marshmallow-coated cornflakes onto waxed paper, sculpt wreaths, trees, or letters with your fingers, and decorate them with cinnamon red hots, M&M's, sprinkles, and piped icing."
         }
     ]
 }

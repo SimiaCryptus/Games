@@ -1,97 +1,93 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-
-  <meta name="description"
-    content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
-  <title>Tic-Tac-Mole — Cognotik Games</title>
-  <link rel="canonical" href="https://games.cognotik.com/companion/tic-tac-mole/index.html" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="icon" type="image/png" href="../../icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Cognotik Games" />
-  <meta property="og:title" content="Tic-Tac-Mole — Cognotik Games" />
-  <meta property="og:description"
-    content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
-  <meta property="og:url" content="https://games.cognotik.com/companion/tic-tac-mole/index.html" />
-  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tic-Tac-Mole — Cognotik Games" />
-  <meta name="twitter:description"
-    content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
-  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <script>
-    (() => {
-      try {
-        const choice = localStorage.getItem('cognotik:theme') || 'auto';
-        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-        const root = document.documentElement;
-        root.setAttribute('data-theme', resolved);
-        root.dataset.themeChoice = choice;
-        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'mainMenu');
-        document.documentElement.dataset.themeScheme = 'dark';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="../../css/themes.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/home.css" />
-  <link rel="stylesheet" href="../../css/videos.css" />
-  <link rel="stylesheet" href="../../css/browse.css" />
-  <link rel="stylesheet" href="../../css/theme-bridge.css" />
-  <link rel="stylesheet" href="../../css/theme-picker.css" />
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Tic-Tac-Mole","headline":"Tic-Tac-Mole","description":"Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you.","url":"https://games.cognotik.com/companion/tic-tac-mole/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/tic-tac-mole/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/tic-tac-mole/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Tic-Tac-Mole","item":"https://games.cognotik.com/companion/tic-tac-mole/index.html"}]},{"@type":"VideoObject","name":"Tic-Tac-Mole — demonstration","description":"Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/games/tic-tac-mole/demo/demo.mp4","uploadDate":"2026-12-10"}]}</script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
+    <title>Tic-Tac-Mole — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/tic-tac-mole/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Tic-Tac-Mole — Cognotik Games" />
+    <meta property="og:description" content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/tic-tac-mole/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tic-Tac-Mole — Cognotik Games" />
+    <meta name="twitter:description" content="Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Tic-Tac-Mole","headline":"Tic-Tac-Mole","description":"Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you.","url":"https://games.cognotik.com/companion/tic-tac-mole/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/tic-tac-mole/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/tic-tac-mole/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Tic-Tac-Mole","item":"https://games.cognotik.com/companion/tic-tac-mole/index.html"}]},{"@type":"VideoObject","name":"Tic-Tac-Mole — demonstration","description":"Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/games/tic-tac-mole/demo/demo.mp4","uploadDate":"2026-12-11"}]}</script>
+    
 </head>
-
 <body>
   <div class="aurora" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <nav>
-    <a class="brand" href="../../index.html">
-      <span class="brand-glyph">⚄</span>
-      <span class="brand-text">Cognotik Games</span>
-    </a>
-    <span class="spacer"></span>
-    <a class="nav-link" href="../../index.html">Arcade</a>
-    <a class="nav-link" href="../index.html">All pages</a>
-    <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span
-        class="arrow">↗</span></a>
-    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span
-        class="arrow">↗</span></a>
-    <div class="theme-picker">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
-        aria-controls="themeMenu" title="Colour theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="theme-toggle-label">Theme</span>
-        <span class="arrow" aria-hidden="true">▾</span>
-      </button>
-      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
     </div>
-    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
-        class="arrow">↗</span></a>
-  </nav>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -100,305 +96,229 @@
       <span aria-hidden="true">›</span>
       <span>Tic-Tac-Mole</span>
     </nav>
-
-    <div class="pv-page-card" data-entry-id="tic-tac-mole" data-entry-title="Tic-Tac-Mole"
-      data-entry-href="../../games/tic-tac-mole/index.html">
-      <div class="modal-header pv-page-header">
-        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-            src="../../games/tic-tac-mole/logo.svg" alt="" loading="lazy" decoding="async" /></div>
-        <div class="modal-heads">
-          <h1 class="modal-title">Tic-Tac-Mole</h1>
-
+    
+      <div class="pv-page-card" data-entry-id="tic-tac-mole"
+           data-entry-title="Tic-Tac-Mole"
+           data-entry-href="../../games/tic-tac-mole/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/tic-tac-mole/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Tic-Tac-Mole</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/tic-tac-mole/index.html"
+             aria-label="Play Tic-Tac-Mole">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="tic-tac-mole"
+                  aria-label="Share Tic-Tac-Mole" title="Share Tic-Tac-Mole">
+            <span aria-hidden="true">⇪</span>
+          </button>
         </div>
-        <a class="modal-launch" href="../../games/tic-tac-mole/index.html" aria-label="Play Tic-Tac-Mole">
-          <span class="play-glyph" aria-hidden="true">▶</span> Play
-        </a>
-        <button type="button" class="modal-share" data-share="tic-tac-mole" aria-label="Share Tic-Tac-Mole"
-          title="Share Tic-Tac-Mole">
-          <span aria-hidden="true">⇪</span>
-        </button>
-      </div>
-      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤
-          Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/tic-tac-mole" target="_blank"
-          rel="noopener">
-          Simiacryptus/tic-tac-mole @ 961872a ↗
-        </a></div>
-      <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline aria-label="Tic-Tac-Mole demonstration video">
-          <source src="../../games/tic-tac-mole/demo/demo.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="modal-body">
-
-        <div class="modal-pitch">Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops
-          up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random
-          square for you.</div>
-        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
-            href="../../games/tic-tac-mole/index.html" aria-label="Play Tic-Tac-Mole">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play now
-          </a><button type="button" class="entry-share is-wide" data-share="tic-tac-mole">
-            <span aria-hidden="true">⇪</span> Share
-          </button><a class="pv-action-link" href="./video.html">
-            Watch video page <span aria-hidden="true">→</span>
-          </a></div>
-        <section class="pv-tabs" data-pv-root="tic-tac-mole">
-          <div class="pv-tablist" role="tablist" aria-label="Tic-Tac-Mole sections">
-            <button type="button" class="pv-tab" role="tab" id="pv-tic-tac-mole-tab-overview"
-              aria-controls="pv-tic-tac-mole-panel-overview" aria-selected="true" data-pv-tab="overview">
-              Overview
-            </button><button type="button" class="pv-tab" role="tab" id="pv-tic-tac-mole-tab-demo-series"
-              aria-controls="pv-tic-tac-mole-panel-demo-series" aria-selected="false" data-pv-tab="demo-series">
-              Demo Series
-            </button>
-          </div>
-          <div class="pv-panels">
-            <div class="pv-tabpanel" role="tabpanel" id="pv-tic-tac-mole-panel-overview"
-              aria-labelledby="pv-tic-tac-mole-tab-overview" data-pv-panel="overview">
-              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/tic-tac-mole/README.md">
-                <h1>Tic-Tac-Mole</h1>
-                <p><strong>Defend 4, 9, or 16 Tic-Tac-Toe boards at once against an unbeatable computer opponent that
-                    pops up wherever you least expect it.</strong></p>
-                <h2>What is this?</h2>
-                <p>Tic-Tac-Mole puts a whole grid of 3×3 Tic-Tac-Toe boards in front of you — choose a <strong>2×2 (4
-                    boards)</strong>, <strong>3×3 (9 boards)</strong>, or <strong>4×4 (16 boards)</strong> arena. On
-                  each board, the familiar goal applies: line up three marks in a row and keep your opponent from doing
-                  the same. The moment a match starts, your opening <code>X</code> drops onto a random square of every
-                  board.</p>
-                <p>Then the pop-up pressure begins. An unbeatable computer opponent jumps onto one active board at
-                  random, places its mark, and lights up a glowing countdown fuse around that board&#39;s border. You
-                  have until the clock runs out — anywhere from a relaxed <strong>10.0 seconds</strong> down to a
-                  frantic <strong>1.0-second</strong> blitz — to click an empty square or tap a key and answer the
-                  threat.</p>
-                <p>If the fuse reaches zero before you move, the game fires a random reply (<code>AUTO!</code>) on your
-                  behalf. Against a flawless opponent, a random square almost always leaves an opening for the computer
-                  to win that board.</p>
-                <p>Because the computer never slips up, you cannot beat it outright. Instead, your goal is to
-                  <strong>Hold</strong> every board to a tie — the best possible result against perfect play — while
-                  chaining sharp, fast replies for streak multipliers and a <strong>Perfect Hold</strong> match bonus.
-                </p>
-                <h2>The idea in brief</h2>
-                <p>On a single 3×3 board, once you learn the basics of Tic-Tac-Toe, two careful players will always tie.
-                  Tic-Tac-Mole keeps those simple three-in-a-row rules completely intact, pits you against a computer
-                  that never misses a trick, and tests your <em>attention</em> instead.</p>
-                <p>Jumping across up to sixteen simultaneous boards turns a familiar pencil-and-paper game into a
-                  fast-paced reflex test. Every board starts from a different random opening <code>X</code>, every
-                  pop-up forces a fresh read of immediate threats and double-attack traps, and the turn clock tightens
-                  slightly as the match goes on.</p>
-                <h2>Why it&#39;s interesting</h2>
-                <ul>
-                  <li>
-                    <p><strong>Simple rules, relentless pressure.</strong> Every move you make is judged on the spot.
-                      Find a safe, sharp reply to build your streak and earn <code>FLASH!</code> speed bonuses; slip up
-                      with a <code>BLUNDER</code> and watch the opponent immediately punish the opening.</p>
-                  </li>
-                  <li>
-                    <p><strong>A finely tunable countdown clock.</strong> Instead of rigid easy, medium, and hard
-                      presets, a smooth <strong>Timing Difficulty</strong> slider lets you tune the turn fuse in
-                      0.1-second steps — from <strong>10.0s (Relaxed)</strong> through <strong>Casual</strong>,
-                      <strong>Standard (3.0s)</strong>, and <strong>Fast</strong>, all the way down to <strong>1.0s
-                        (Blitz)</strong>.
-                    </p>
-                  </li>
-                  <li>
-                    <p><strong>Classic or Random opponent shapes.</strong> Play with traditional <code>○</code> marks,
-                      or switch <strong>Opponent Glyph</strong> mode to <strong>Random (<code>○ △ □</code>)</strong> so
-                      each computer move picks a different geometric shape. The rules stay identical, but scanning a 4×4
-                      wall of boards becomes a fresh visual recognition challenge.</p>
-                  </li>
-                  <li>
-                    <p><strong>Colors and music that react to your play.</strong> Hot streaks, saved boards, and
-                      low-clock urgency smoothly shift the arena&#39;s color palette across curated themes while driving
-                      a live soundtrack whose pitch and left-to-right stereo sound track whichever board just popped up.
-                    </p>
-                  </li>
-                </ul>
-                <h2>Who might enjoy this</h2>
-                <ul>
-                  <li>
-                    <p>Players who think Tic-Tac-Toe is &quot;too easy&quot; and want to see how their pattern
-                      recognition holds up across 16 simultaneous boards at 1.5 seconds per move.</p>
-                  </li>
-                  <li>
-                    <p>Fans of fast-clock board games, rhythm-like arcade action, and multitasking reflex challenges.
-                    </p>
-                  </li>
-                  <li>
-                    <p>Quick-session players chasing a clean 100% accuracy <strong>Perfect Hold</strong>, a high streak
-                      multiplier, and a new personal best in just a couple of minutes.</p>
-                  </li>
-                  <li>
-                    <p>Anyone who enjoys dialing in custom difficulty settings and sending a specific challenge link to
-                      friends.</p>
-                  </li>
-                </ul>
-                <h2>Playing a game</h2>
-                <p>Before pressing <strong>Start Match</strong> (or <code>Enter</code> / <code>Space</code>), pick your
-                  board count (<strong>4</strong>, <strong>9</strong>, or <strong>16</strong>), dial in the
-                  <strong>Timing Difficulty</strong> slider (<strong>10.0s</strong> to <strong>1.0s</strong>), and
-                  choose <strong>Classic (<code>○</code>)</strong> or <strong>Random (<code>○ △ □</code>)</strong>
-                  opponent glyphs.
-                </p>
-                <ul>
-                  <li>
-                    <p><strong>Mouse or Touch:</strong> Click or tap any empty cell on the highlighted active board
-                      before the perimeter fuse runs out.</p>
-                  </li>
-                  <li>
-                    <p><strong>Keyboard:</strong> Press <code>1–9</code> or the 3×3 grid cluster <code>QWE</code> /
-                      <code>ASD</code> / <code>ZXC</code> to play directly into the matching cell of the active board.
-                    </p>
-                  </li>
-                  <li>
-                    <p><strong>Pause &amp; Restart:</strong> Press <code>P</code> or <code>Esc</code> (or click
-                      <strong>Pause</strong> in the top bar) at any time to pause and resume a run.
-                    </p>
-                  </li>
-                  <li>
-                    <p><strong>Scoring &amp; Callouts:</strong> Optimal moves build your streak multiplier (with
-                      <code>FLASH!</code> bonuses for fast replies). Holding a board to a tie awards
-                      <strong>+300</strong>, and holding every board in the arena without a single breach awards a
-                      <strong>Perfect Hold</strong> bonus.
-                    </p>
-                  </li>
-                  <li>
-                    <p><strong>Sound &amp; Spectrum:</strong> Use <strong>Sound</strong> in the top bar to mute or
-                      unmute, <strong>Synth</strong> to open the live soundtrack drawer, and <strong>Spectrum</strong>
-                      to switch palettes or lock automatic color drift.</p>
-                  </li>
-                </ul>
-                <p>Your board count, timing clock, glyph mode, and theme-lock settings are stored directly in the URL,
-                  so any challenge setup can be bookmarked or shared in a single click. Everything runs right in your
-                  browser with no installs or accounts.</p>
-                <h2>Have an idea? Make it real on GitHub</h2>
-                <p>Tic-Tac-Mole is open source on <a href="https://github.com/Simiacryptus/tic-tac-mole">GitHub</a>.
-                  Whether you want to share feedback, report a bug, or pitch a new twist or game mode, we would love to
-                  hear from you.</p>
-                <p>You do not need to be a programmer to shape the game — opening an issue with a rough idea is just as
-                  welcome as forking the repository and sending a pull request to bring your own version to life.</p>
-              </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/tic-tac-mole" target="_blank" rel="noopener">
+           Simiacryptus/tic-tac-mole @ abb04f1 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Tic-Tac-Mole demonstration video">
+             <source src="../../games/tic-tac-mole/demo/demo.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/tic-tac-mole/index.html"
+          aria-label="Play Tic-Tac-Mole">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="tic-tac-mole">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="tic-tac-mole">
+      <div class="pv-tablist" role="tablist" aria-label="Tic-Tac-Mole sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-tic-tac-mole-tab-overview"
+                        aria-controls="pv-tic-tac-mole-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-tic-tac-mole-tab-demo-series"
+                        aria-controls="pv-tic-tac-mole-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-tic-tac-mole-panel-overview"
+                  aria-labelledby="pv-tic-tac-mole-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/tic-tac-mole/README.md"><h1>Tic-Tac-Mole</h1>
+<p><strong>Defend 4, 9, or 16 Tic-Tac-Toe boards at once against an unbeatable computer opponent that pops up wherever you least expect it.</strong></p>
+<h2>What is this?</h2>
+<p>Tic-Tac-Mole puts a whole grid of 3×3 Tic-Tac-Toe boards in front of you — choose a <strong>2×2 (4 boards)</strong>, <strong>3×3 (9 boards)</strong>, or <strong>4×4 (16 boards)</strong> arena. On each board, the familiar goal applies: line up three marks in a row and keep your opponent from doing the same. The moment a match starts, your opening <code>X</code> drops onto a random square of every board.</p>
+<p>Then the pop-up pressure begins. An unbeatable computer opponent jumps onto one active board at random, places its mark, and lights up a glowing countdown fuse around that board&#39;s border. You have until the clock runs out — anywhere from a relaxed <strong>10.0 seconds</strong> down to a frantic <strong>1.0-second</strong> blitz — to click an empty square or tap a key and answer the threat.</p>
+<p>If the fuse reaches zero before you move, the game fires a random reply (<code>AUTO!</code>) on your behalf. Against a flawless opponent, a random square almost always leaves an opening for the computer to win that board.</p>
+<p>Because the computer never slips up, you cannot beat it outright. Instead, your goal is to <strong>Hold</strong> every board to a tie — the best possible result against perfect play — while chaining sharp, fast replies for streak multipliers and a <strong>Perfect Hold</strong> match bonus.</p>
+<h2>The idea in brief</h2>
+<p>On a single 3×3 board, once you learn the basics of Tic-Tac-Toe, two careful players will always tie. Tic-Tac-Mole keeps those simple three-in-a-row rules completely intact, pits you against a computer that never misses a trick, and tests your <em>attention</em> instead.</p>
+<p>Jumping across up to sixteen simultaneous boards turns a familiar pencil-and-paper game into a fast-paced reflex test. Every board starts from a different random opening <code>X</code>, every pop-up forces a fresh read of immediate threats and double-attack traps, and the turn clock tightens slightly as the match goes on.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><p><strong>Simple rules, relentless pressure.</strong> Every move you make is judged on the spot. Find a safe, sharp reply to build your streak and earn <code>FLASH!</code> speed bonuses; slip up with a <code>BLUNDER</code> and watch the opponent immediately punish the opening.</p>
+</li>
+<li><p><strong>A finely tunable countdown clock.</strong> Instead of rigid easy, medium, and hard presets, a smooth <strong>Timing Difficulty</strong> slider lets you tune the turn fuse in 0.1-second steps — from <strong>10.0s (Relaxed)</strong> through <strong>Casual</strong>, <strong>Standard (3.0s)</strong>, and <strong>Fast</strong>, all the way down to <strong>1.0s (Blitz)</strong>.</p>
+</li>
+<li><p><strong>Classic or Random opponent shapes.</strong> Play with traditional <code>○</code> marks, or switch <strong>Opponent Glyph</strong> mode to <strong>Random (<code>○ △ □</code>)</strong> so each computer move picks a different geometric shape. The rules stay identical, but scanning a 4×4 wall of boards becomes a fresh visual recognition challenge.</p>
+</li>
+<li><p><strong>Colors and music that react to your play.</strong> Hot streaks, saved boards, and low-clock urgency smoothly shift the arena&#39;s color palette across curated themes while driving a live soundtrack whose pitch and left-to-right stereo sound track whichever board just popped up.</p>
+</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li><p>Players who think Tic-Tac-Toe is &quot;too easy&quot; and want to see how their pattern recognition holds up across 16 simultaneous boards at 1.5 seconds per move.</p>
+</li>
+<li><p>Fans of fast-clock board games, rhythm-like arcade action, and multitasking reflex challenges.</p>
+</li>
+<li><p>Quick-session players chasing a clean 100% accuracy <strong>Perfect Hold</strong>, a high streak multiplier, and a new personal best in just a couple of minutes.</p>
+</li>
+<li><p>Anyone who enjoys dialing in custom difficulty settings and sending a specific challenge link to friends.</p>
+</li>
+</ul>
+<h2>Playing a game</h2>
+<p>Before pressing <strong>Start Match</strong> (or <code>Enter</code> / <code>Space</code>), pick your board count (<strong>4</strong>, <strong>9</strong>, or <strong>16</strong>), dial in the <strong>Timing Difficulty</strong> slider (<strong>10.0s</strong> to <strong>1.0s</strong>), and choose <strong>Classic (<code>○</code>)</strong> or <strong>Random (<code>○ △ □</code>)</strong> opponent glyphs.</p>
+<ul>
+<li><p><strong>Mouse or Touch:</strong> Click or tap any empty cell on the highlighted active board before the perimeter fuse runs out.</p>
+</li>
+<li><p><strong>Keyboard:</strong> Press <code>1–9</code> or the 3×3 grid cluster <code>QWE</code> / <code>ASD</code> / <code>ZXC</code> to play directly into the matching cell of the active board.</p>
+</li>
+<li><p><strong>Pause &amp; Restart:</strong> Press <code>P</code> or <code>Esc</code> (or click <strong>Pause</strong> in the top bar) at any time to pause and resume a run.</p>
+</li>
+<li><p><strong>Scoring &amp; Callouts:</strong> Optimal moves build your streak multiplier (with <code>FLASH!</code> bonuses for fast replies). Holding a board to a tie awards <strong>+300</strong>, and holding every board in the arena without a single breach awards a <strong>Perfect Hold</strong> bonus.</p>
+</li>
+<li><p><strong>Sound &amp; Spectrum:</strong> Use <strong>Sound</strong> in the top bar to mute or unmute, <strong>Synth</strong> to open the live soundtrack drawer, and <strong>Spectrum</strong> to switch palettes or lock automatic color drift.</p>
+</li>
+</ul>
+<p>Your board count, timing clock, glyph mode, and theme-lock settings are stored directly in the URL, so any challenge setup can be bookmarked or shared in a single click. Everything runs right in your browser with no installs or accounts.</p>
+<h2>Have an idea? Make it real on GitHub</h2>
+<p>Tic-Tac-Mole is open source on <a href="https://github.com/Simiacryptus/tic-tac-mole">GitHub</a>. Whether you want to share feedback, report a bug, or pitch a new twist or game mode, we would love to hear from you.</p>
+<p>You do not need to be a programmer to shape the game — opening an issue with a rough idea is just as welcome as forking the repository and sending a pull request to bring your own version to life.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-tic-tac-mole-panel-demo-series"
+                  aria-labelledby="pv-tic-tac-mole-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/tic-tac-mole/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div class="pv-tabpanel" role="tabpanel" id="pv-tic-tac-mole-panel-demo-series"
-              aria-labelledby="pv-tic-tac-mole-tab-demo-series" data-pv-panel="demo-series" hidden>
-
-              <div class="pv-embed-bar">
-                <span class="pv-embed-label">Demo Series</span>
-                <a class="pv-embed-external" href="../../games/tic-tac-mole/demo/series/index.html" target="_blank"
-                  rel="noopener">
-                  Open in new tab <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <iframe class="pv-embed-frame" title="Tic-Tac-Mole — Narrated Demo Series"
-                data-src="../../games/tic-tac-mole/demo/series/index.html" loading="lazy"></iframe>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <section class="pv-related">
-      <h2>More from Cognotik Games</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="../arcade-of-life/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>The Arcade of Life</h3>
-          </div>
-          <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of
-            incoming…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../vocal-parkour/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Vocal Parkour</h3>
-          </div>
-          <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming
-            targets. It…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-
-
-          </div>
-        </a>
-        <a class="hub-card" href="../mineminer/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>MineMiner</h3>
-          </div>
-          <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and
-            defuse…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../wordsearch/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Wordsearch</h3>
-          </div>
-          <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake
-            word…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../3d-checkers/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>3D Checkers</h3>
-          </div>
-          <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or
-            X-ray the…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../arithmatic-dynamics/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Arithmetic Dynamics</h3>
-          </div>
-          <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single
-            answer. Every…</p>
-          <div class="hub-card-badges">
-
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-      </div>
+            <iframe class="pv-embed-frame"
+              title="Tic-Tac-Mole — Narrated Demo Series"
+              data-src="../../games/tic-tac-mole/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
     </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
   </main>
   <footer>
-    <div class="footer-divider" aria-hidden="true"></div>
-    <p>
-      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-      <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
-      &middot;
-      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-      &middot;
-      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
-    </p>
-    <p class="footer-mark">⚄</p>
-  </footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
   <script src="../../js/project-view.js"></script>
-  <script src="../../js/theme-registry.js"></script>
-  <script src="../../js/themes.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
 </body>
-
 </html>

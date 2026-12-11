@@ -1,97 +1,93 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="SimiaCryptus" />
-
-  <meta name="description"
-    content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
-  <title>Marching Orders — Cognotik Games</title>
-  <link rel="canonical" href="https://games.cognotik.com/companion/marching-orders/index.html" />
-  <meta name="theme-color" content="#0a0a14" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="icon" type="image/png" href="../../icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Cognotik Games" />
-  <meta property="og:title" content="Marching Orders — Cognotik Games" />
-  <meta property="og:description"
-    content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
-  <meta property="og:url" content="https://games.cognotik.com/companion/marching-orders/index.html" />
-  <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Marching Orders — Cognotik Games" />
-  <meta name="twitter:description"
-    content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
-  <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <script>
-    (() => {
-      try {
-        const choice = localStorage.getItem('cognotik:theme') || 'auto';
-        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
-        const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
-        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
-        const root = document.documentElement;
-        root.setAttribute('data-theme', resolved);
-        root.dataset.themeChoice = choice;
-        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'mainMenu');
-        document.documentElement.dataset.themeScheme = 'dark';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="../../css/themes.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/home.css" />
-  <link rel="stylesheet" href="../../css/videos.css" />
-  <link rel="stylesheet" href="../../css/browse.css" />
-  <link rel="stylesheet" href="../../css/theme-bridge.css" />
-  <link rel="stylesheet" href="../../css/theme-picker.css" />
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Marching Orders","headline":"Marching Orders","description":"Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.","url":"https://games.cognotik.com/companion/marching-orders/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/marching-orders/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/marching-orders/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Marching Orders","item":"https://games.cognotik.com/companion/marching-orders/index.html"}]},{"@type":"VideoObject","name":"Marching Orders — demonstration","description":"Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/games/marching-orders/demo/demo.mp4","uploadDate":"2026-12-10"}]}</script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
+    <title>Marching Orders — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/marching-orders/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Marching Orders — Cognotik Games" />
+    <meta property="og:description" content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/marching-orders/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marching Orders — Cognotik Games" />
+    <meta name="twitter:description" content="Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Marching Orders","headline":"Marching Orders","description":"Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.","url":"https://games.cognotik.com/companion/marching-orders/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/marching-orders/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/marching-orders/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Marching Orders","item":"https://games.cognotik.com/companion/marching-orders/index.html"}]},{"@type":"VideoObject","name":"Marching Orders — demonstration","description":"Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/games/marching-orders/demo/demo.mp4","uploadDate":"2026-12-11"}]}</script>
+    
 </head>
-
 <body>
   <div class="aurora" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <nav>
-    <a class="brand" href="../../index.html">
-      <span class="brand-glyph">⚄</span>
-      <span class="brand-text">Cognotik Games</span>
-    </a>
-    <span class="spacer"></span>
-    <a class="nav-link" href="../../index.html">Arcade</a>
-    <a class="nav-link" href="../index.html">All pages</a>
-    <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span
-        class="arrow">↗</span></a>
-    <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span
-        class="arrow">↗</span></a>
-    <div class="theme-picker">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false"
-        aria-controls="themeMenu" title="Colour theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span class="theme-toggle-label">Theme</span>
-        <span class="arrow" aria-hidden="true">▾</span>
-      </button>
-      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
     </div>
-    <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span
-        class="arrow">↗</span></a>
-  </nav>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
       <a href="../../index.html">Cognotik Games</a>
@@ -100,269 +96,260 @@
       <span aria-hidden="true">›</span>
       <span>Marching Orders</span>
     </nav>
-
-    <div class="pv-page-card" data-entry-id="marching-orders" data-entry-title="Marching Orders"
-      data-entry-href="../../games/marching-orders/index.html">
-      <div class="modal-header pv-page-header">
-        <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-            src="../../games/marching-orders/logo.svg" alt="" loading="lazy" decoding="async" /></div>
-        <div class="modal-heads">
-          <h1 class="modal-title">Marching Orders</h1>
-
+    
+      <div class="pv-page-card" data-entry-id="marching-orders"
+           data-entry-title="Marching Orders"
+           data-entry-href="../../games/marching-orders/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/marching-orders/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Marching Orders</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/marching-orders/index.html"
+             aria-label="Open Marching Orders">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="marching-orders"
+                  aria-label="Share Marching Orders" title="Share Marching Orders">
+            <span aria-hidden="true">⇪</span>
+          </button>
         </div>
-        <a class="modal-launch" href="../../games/marching-orders/index.html" aria-label="Open Marching Orders">
-          <span class="play-glyph" aria-hidden="true">▶</span> Play
-        </a>
-        <button type="button" class="modal-share" data-share="marching-orders" aria-label="Share Marching Orders"
-          title="Share Marching Orders">
-          <span aria-hidden="true">⇪</span>
-        </button>
-      </div>
-      <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤
-          Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/marching-orders"
-          target="_blank" rel="noopener">
-          Simiacryptus/marching-orders @ 4c891a2 ↗
-        </a></div>
-      <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline aria-label="Marching Orders demonstration video">
-          <source src="../../games/marching-orders/demo/demo.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="modal-body">
-
-        <div class="modal-pitch">Steer a relentless column of marching troops through 3D block fortresses without
-          controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to
-          reach the vault.</div>
-        <div class="modal-actions"><a class="entry-play is-large" data-entry-launch
-            href="../../games/marching-orders/index.html" aria-label="Open Marching Orders">
-            <span class="play-glyph" aria-hidden="true">▶</span> Play now
-          </a><button type="button" class="entry-share is-wide" data-share="marching-orders">
-            <span aria-hidden="true">⇪</span> Share
-          </button><a class="pv-action-link" href="./video.html">
-            Watch video page <span aria-hidden="true">→</span>
-          </a></div>
-        <section class="pv-tabs" data-pv-root="marching-orders">
-          <div class="pv-tablist" role="tablist" aria-label="Marching Orders sections">
-            <button type="button" class="pv-tab" role="tab" id="pv-marching-orders-tab-overview"
-              aria-controls="pv-marching-orders-panel-overview" aria-selected="true" data-pv-tab="overview">
-              Overview
-            </button><button type="button" class="pv-tab" role="tab" id="pv-marching-orders-tab-demo-series"
-              aria-controls="pv-marching-orders-panel-demo-series" aria-selected="false" data-pv-tab="demo-series">
-              Demo Series
-            </button>
-          </div>
-          <div class="pv-panels">
-            <div class="pv-tabpanel" role="tabpanel" id="pv-marching-orders-panel-overview"
-              aria-labelledby="pv-marching-orders-tab-overview" data-pv-panel="overview">
-              <div class="pv-prose" data-pv-prose="overview" data-src="../../games/marching-orders/README.md">
-                <h1>Marching Orders</h1>
-                <p><strong>A 3D siege you don&#39;t fight — you steer.</strong></p>
-                <h2>What is this?</h2>
-                <p>Marching Orders is a 3D puzzle game about guiding a column of alien soldiers
-                  into a fortified tower. Your troops pour out of a drop pod at a steady pace and
-                  march forward on their own — stepping over low ledges, turning around at tall
-                  walls, falling off high drops, and fighting any guard or rival soldier they bump
-                  into. You never move a single trooper directly.</p>
-                <p>Instead, you shape the battlefield around them. You plant directional signs to
-                  bend or split the marching crowd, drop equipment crates for the first passing
-                  troops to grab, and pull individual soldiers aside for special jobs like
-                  building stairs. Every small change ripples through the whole column.</p>
-                <p>Your goal is to get enough troops past traps, enemy patrols, and tower defenses
-                  into the marked vault before your reinforcements or the clock run out.</p>
-                <h2>The idea in brief</h2>
-                <p>Most strategy games ask you to click a character and tell it exactly where to
-                  go. Marching Orders flips that around: your soldiers only know a few simple
-                  habits, so you win by setting up the rules of the world around them.</p>
-                <p>Everything plays out on a chunky, blocky 3D diorama that you can spin, pan, and
-                  zoom like a tabletop model — and unlike a flat board, the terrain itself can
-                  change mid-siege. Dirt walls can be tunneled through, bridges and ladders can
-                  cross gaps, and a handful of well-placed signs can turn a mindless stampede into
-                  a coordinated assault.</p>
-                <h2>Why it&#39;s interesting</h2>
-                <ul>
-                  <li><strong>Puzzles about crowds, not individuals.</strong> Instead of micromanaging one hero,
-                    you think in terms of flow, timing, and chokepoints. Arrow signs redirect the
-                    column, fan signs split it across three lanes (or funnel it back into one),
-                    forward signs straighten sideways traffic, and blockers turn troops around.</li>
-                  <li><strong>Gear that transforms passing troops.</strong> Drop crates on the ground and the
-                    first soldiers to walk over them grab rifles, pickaxes, ladders, bridges,
-                    medics, grenades, armor, or parachutes. Most gear fills a troop&#39;s main slot,
-                    while armor and parachutes stack on top — letting your column dig through
-                    dirt, climb vertical faces, cross trenches, heal on the move, or turn a fatal
-                    drop into a soft landing.</li>
-                  <li><strong>A live, destructible 3D battlefield.</strong> Stone blocks hold firm while dirt
-                    gives way to pickaxes, mud slows every troop wading through it, spikes punish
-                    careless routes, and turrets, sentries, grenadiers, and rival drop pods push
-                    back against your advance.</li>
-                  <li><strong>Built-in campaign and level designer.</strong> Play through a twelve-level campaign
-                    that steadily ramps up the challenge, or open the level designer to craft your
-                    own towers, open arenas, and twisting mazes — then send a friend a single link
-                    to see if they can crack your fortress.</li>
-                </ul>
-                <h2>Who might enjoy this</h2>
-                <ul>
-                  <li>Players who enjoy clever spatial puzzles where planning and timing matter more
-                    than fast reflexes.</li>
-                  <li>Anyone who likes watching a few simple rules turn a chaotic crowd into a
-                    neatly orchestrated plan.</li>
-                  <li>Tinkerers and builders who love crafting custom fortresses, tweaking game
-                    rules, and challenging friends with homemade levels.</li>
-                  <li>Folks looking for a compact, tactile 3D puzzle game they can open and play in
-                    a few minutes.</li>
-                </ul>
-                <h2>Playing a game</h2>
-                <p>Play right in your browser with no installs or accounts. Orbit, pan, and zoom
-                  the 3D camera freely, or snap to a crisp angled board view when you want to plan
-                  your route cleanly.</p>
-                <ul>
-                  <li><strong>Signs &amp; crates:</strong> Select a sign, aim its ground preview, and rotate it with
-                    <code>Q</code>, the mouse wheel, or the rotate button. Drop equipment crates anywhere
-                    along the route for the first passing troops to pick up.
-                  </li>
-                  <li><strong>Builders:</strong> Assign a soldier as a builder to raise stairs up to higher
-                    ledges. Right-click a builder to pause it and save its planks for later, and
-                    right-click again to resume.</li>
-                  <li><strong>Campaign &amp; designer:</strong> Press <code>C</code> (or open <code>?campaign=1</code>
-                    through
-                    <code>?campaign=12</code>) to play the twelve-level campaign, and press <code>N</code> after a win
-                    to jump straight to the next level. In the built-in level designer, you can
-                    paint terrain, place guards and rival drop pods, generate fresh corridor,
-                    arena, or maze layouts, and tune rules like health, tool charges, and time
-                    limits.
-                  </li>
-                </ul>
-                <p>Your active level, campaign stage, and custom fortress settings live right in
-                  the URL, so any setup can be bookmarked or shared with a single click.</p>
-                <h2>Have an idea? Make it real on GitHub</h2>
-                <p>This game is open source on <a href="https://github.com/Simiacryptus/marching-orders">GitHub</a>.
-                  Whether you spotted a bug, want to share feedback, have an idea for a new sign,
-                  gear crate, or game mode, or want to fork the repository and build your own
-                  twist on the siege, you&#39;re warmly invited to jump in — opening an issue with a
-                  rough idea is just as welcome as a pull request.</p>
-              </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/Simiacryptus/marching-orders" target="_blank" rel="noopener">
+           Simiacryptus/marching-orders @ 4c891a2 ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Marching Orders demonstration video">
+             <source src="../../games/marching-orders/demo/demo.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/marching-orders/index.html"
+          aria-label="Open Marching Orders">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="marching-orders">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="marching-orders">
+      <div class="pv-tablist" role="tablist" aria-label="Marching Orders sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-marching-orders-tab-overview"
+                        aria-controls="pv-marching-orders-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-marching-orders-tab-demo-series"
+                        aria-controls="pv-marching-orders-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-marching-orders-panel-overview"
+                  aria-labelledby="pv-marching-orders-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/marching-orders/README.md"><h1>Marching Orders</h1>
+<p><strong>A 3D siege you don&#39;t fight — you steer.</strong></p>
+<h2>What is this?</h2>
+<p>Marching Orders is a 3D puzzle game about guiding a column of alien soldiers
+into a fortified tower. Your troops pour out of a drop pod at a steady pace and
+march forward on their own — stepping over low ledges, turning around at tall
+walls, falling off high drops, and fighting any guard or rival soldier they bump
+into. You never move a single trooper directly.</p>
+<p>Instead, you shape the battlefield around them. You plant directional signs to
+bend or split the marching crowd, drop equipment crates for the first passing
+troops to grab, and pull individual soldiers aside for special jobs like
+building stairs. Every small change ripples through the whole column.</p>
+<p>Your goal is to get enough troops past traps, enemy patrols, and tower defenses
+into the marked vault before your reinforcements or the clock run out.</p>
+<h2>The idea in brief</h2>
+<p>Most strategy games ask you to click a character and tell it exactly where to
+go. Marching Orders flips that around: your soldiers only know a few simple
+habits, so you win by setting up the rules of the world around them.</p>
+<p>Everything plays out on a chunky, blocky 3D diorama that you can spin, pan, and
+zoom like a tabletop model — and unlike a flat board, the terrain itself can
+change mid-siege. Dirt walls can be tunneled through, bridges and ladders can
+cross gaps, and a handful of well-placed signs can turn a mindless stampede into
+a coordinated assault.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Puzzles about crowds, not individuals.</strong> Instead of micromanaging one hero,
+you think in terms of flow, timing, and chokepoints. Arrow signs redirect the
+column, fan signs split it across three lanes (or funnel it back into one),
+forward signs straighten sideways traffic, and blockers turn troops around.</li>
+<li><strong>Gear that transforms passing troops.</strong> Drop crates on the ground and the
+first soldiers to walk over them grab rifles, pickaxes, ladders, bridges,
+medics, grenades, armor, or parachutes. Most gear fills a troop&#39;s main slot,
+while armor and parachutes stack on top — letting your column dig through
+dirt, climb vertical faces, cross trenches, heal on the move, or turn a fatal
+drop into a soft landing.</li>
+<li><strong>A live, destructible 3D battlefield.</strong> Stone blocks hold firm while dirt
+gives way to pickaxes, mud slows every troop wading through it, spikes punish
+careless routes, and turrets, sentries, grenadiers, and rival drop pods push
+back against your advance.</li>
+<li><strong>Built-in campaign and level designer.</strong> Play through a twelve-level campaign
+that steadily ramps up the challenge, or open the level designer to craft your
+own towers, open arenas, and twisting mazes — then send a friend a single link
+to see if they can crack your fortress.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Players who enjoy clever spatial puzzles where planning and timing matter more
+than fast reflexes.</li>
+<li>Anyone who likes watching a few simple rules turn a chaotic crowd into a
+neatly orchestrated plan.</li>
+<li>Tinkerers and builders who love crafting custom fortresses, tweaking game
+rules, and challenging friends with homemade levels.</li>
+<li>Folks looking for a compact, tactile 3D puzzle game they can open and play in
+a few minutes.</li>
+</ul>
+<h2>Playing a game</h2>
+<p>Play right in your browser with no installs or accounts. Orbit, pan, and zoom
+the 3D camera freely, or snap to a crisp angled board view when you want to plan
+your route cleanly.</p>
+<ul>
+<li><strong>Signs &amp; crates:</strong> Select a sign, aim its ground preview, and rotate it with
+<code>Q</code>, the mouse wheel, or the rotate button. Drop equipment crates anywhere
+along the route for the first passing troops to pick up.</li>
+<li><strong>Builders:</strong> Assign a soldier as a builder to raise stairs up to higher
+ledges. Right-click a builder to pause it and save its planks for later, and
+right-click again to resume.</li>
+<li><strong>Campaign &amp; designer:</strong> Press <code>C</code> (or open <code>?campaign=1</code> through
+<code>?campaign=12</code>) to play the twelve-level campaign, and press <code>N</code> after a win
+to jump straight to the next level. In the built-in level designer, you can
+paint terrain, place guards and rival drop pods, generate fresh corridor,
+arena, or maze layouts, and tune rules like health, tool charges, and time
+limits.</li>
+</ul>
+<p>Your active level, campaign stage, and custom fortress settings live right in
+the URL, so any setup can be bookmarked or shared with a single click.</p>
+<h2>Have an idea? Make it real on GitHub</h2>
+<p>This game is open source on <a href="https://github.com/Simiacryptus/marching-orders">GitHub</a>.
+Whether you spotted a bug, want to share feedback, have an idea for a new sign,
+gear crate, or game mode, or want to fork the repository and build your own
+twist on the siege, you&#39;re warmly invited to jump in — opening an issue with a
+rough idea is just as welcome as a pull request.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-marching-orders-panel-demo-series"
+                  aria-labelledby="pv-marching-orders-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/marching-orders/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div class="pv-tabpanel" role="tabpanel" id="pv-marching-orders-panel-demo-series"
-              aria-labelledby="pv-marching-orders-tab-demo-series" data-pv-panel="demo-series" hidden>
-
-              <div class="pv-embed-bar">
-                <span class="pv-embed-label">Demo Series</span>
-                <a class="pv-embed-external" href="../../games/marching-orders/demo/series/index.html" target="_blank"
-                  rel="noopener">
-                  Open in new tab <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <iframe class="pv-embed-frame" title="Marching Orders — Narrated Demo Series"
-                data-src="../../games/marching-orders/demo/series/index.html" loading="lazy"></iframe>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <section class="pv-related">
-      <h2>More from Cognotik Games</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="../arcade-of-life/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>The Arcade of Life</h3>
-          </div>
-          <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of
-            incoming…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../vocal-parkour/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Vocal Parkour</h3>
-          </div>
-          <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming
-            targets. It…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-
-
-          </div>
-        </a>
-        <a class="hub-card" href="../mineminer/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>MineMiner</h3>
-          </div>
-          <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and
-            defuse…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../wordsearch/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Wordsearch</h3>
-          </div>
-          <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake
-            word…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../3d-checkers/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>3D Checkers</h3>
-          </div>
-          <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or
-            X-ray the…</p>
-          <div class="hub-card-badges">
-            <span class="entry-badge is-media">▶ demo</span>
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-        <a class="hub-card" href="../arithmatic-dynamics/index.html">
-          <div class="hub-card-top">
-            <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img"
-                src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
-            <h3>Arithmetic Dynamics</h3>
-          </div>
-          <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single
-            answer. Every…</p>
-          <div class="hub-card-badges">
-
-            <span class="entry-badge is-series">▤ series</span>
-
-          </div>
-        </a>
-      </div>
+            <iframe class="pv-embed-frame"
+              title="Marching Orders — Narrated Demo Series"
+              data-src="../../games/marching-orders/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
     </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
   </main>
   <footer>
-    <div class="footer-divider" aria-hidden="true"></div>
-    <p>
-      Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
-      <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
-      &middot;
-      <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
-      &middot;
-      <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
-    </p>
-    <p class="footer-mark">⚄</p>
-  </footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
   <script src="../../js/project-view.js"></script>
-  <script src="../../js/theme-registry.js"></script>
-  <script src="../../js/themes.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
 </body>
-
 </html>
