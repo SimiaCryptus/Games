@@ -1,709 +1,709 @@
 {
-  "version": 1,
-  "generatedAt": "2026-12-11T11:08:10.771Z",
-  "counts": {
-    "game": 21
-  },
-  "entries": [
-    {
-      "id": "arcade-of-life",
-      "title": "The Arcade of Life",
-      "category": "game",
-      "href": "https://aol.cognotik.com",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
-        "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
-        "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
-        "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
-        "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
-        "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 0,
-      "repo": {
-        "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-        "commit": "0955949540d25fe2ffad7a824966f9b092cb9396",
-        "path": "games/aol",
-        "submodule": true
-      },
-      "dir": "games/aol",
-      "source": "games/aol/entry.json",
-      "section": "games",
-      "icon": "AL",
-      "launchLabel": "Open The Arcade of Life",
-      "pitch": "Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ rule variations, or experiment in the open sandbox."
+    "version": 1,
+    "generatedAt": "2026-12-11T12:18:04.503Z",
+    "counts": {
+        "game": 21
     },
-    {
-      "id": "vocal-parkour",
-      "title": "Vocal Parkour",
-      "category": "game",
-      "href": "https://vp.cognotik.com",
-      "readme": "COGNOTIK.md",
-      "video": "/videos/demo_vp.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
+    "entries": [
         {
-          "src": "web/public/images/hero.png",
-          "caption": "Vocal Parkour rhythm track and live vocal meter."
+            "id": "arcade-of-life",
+            "title": "The Arcade of Life",
+            "category": "game",
+            "href": "https://aol.cognotik.com",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
+                "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
+                "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
+                "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
+                "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
+                "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 0,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
+                "commit": "94b3206ded186d6754d1ab7ed2277374c4ab9de5",
+                "path": "games/aol",
+                "submodule": true
+            },
+            "dir": "games/aol",
+            "source": "games/aol/entry.json",
+            "section": "games",
+            "icon": "AL",
+            "launchLabel": "Open The Arcade of Life",
+            "pitch": "Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes, test 50+ rule variations, or experiment in the open sandbox."
         },
         {
-          "src": "web/public/images/playfield-combo.png",
-          "caption": "Active combo chain on the scrolling vocal track."
+            "id": "vocal-parkour",
+            "title": "Vocal Parkour",
+            "category": "game",
+            "href": "https://vp.cognotik.com",
+            "readme": "COGNOTIK.md",
+            "video": "/videos/demo_vp.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                {
+                    "src": "web/public/images/hero.png",
+                    "caption": "Vocal Parkour rhythm track and live vocal meter."
+                },
+                {
+                    "src": "web/public/images/playfield-combo.png",
+                    "caption": "Active combo chain on the scrolling vocal track."
+                },
+                {
+                    "src": "web/public/images/combo-bloom.png",
+                    "caption": "Combo bloom burst on synchronized vocal hits."
+                },
+                {
+                    "src": "web/public/images/playfield.png",
+                    "caption": "Live playfield with incoming hiss, pop, hum, and trill targets."
+                },
+                {
+                    "src": "web/public/images/designer.png",
+                    "caption": "Built-in level designer for custom vocal tracks."
+                },
+                {
+                    "src": "web/public/images/quickcal.png",
+                    "caption": "On-device quick voice calibration."
+                }
+            ],
+            "display": "catalog-display.js",
+            "order": 1,
+            "repo": {
+                "url": "git@github.com:SimiaCryptus/SonicParkour.git",
+                "commit": "f93b0ac6831b97d99c20f7e78a521cc15072b3e7",
+                "path": "games/vocal_parkour",
+                "submodule": true
+            },
+            "dir": "games/vocal_parkour",
+            "source": "games/vocal_parkour/entry.json",
+            "section": "games",
+            "icon": "VP",
+            "launchLabel": "Open Vocal Parkour",
+            "pitch": "A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It learns your own voice right in your browser, with no audio ever leaving your device."
         },
         {
-          "src": "web/public/images/combo-bloom.png",
-          "caption": "Combo bloom burst on synchronized vocal hits."
+            "id": "mineminer",
+            "title": "MineMiner",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
+                "demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
+                "demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
+                "demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
+                "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.png",
+                "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 2,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/mineminer.git",
+                "branch": "main",
+                "commit": "dcf695d5894c0ddf13b602b271fa289e328e0761",
+                "path": "games/mineminer",
+                "submodule": true
+            },
+            "dir": "games/mineminer",
+            "source": "games/mineminer/entry.json",
+            "section": "games",
+            "icon": "MM",
+            "launchLabel": "Open MineMiner",
+            "pitch": "Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse hidden mines — from above or right inside the tunnels you carve."
         },
         {
-          "src": "web/public/images/playfield.png",
-          "caption": "Live playfield with incoming hiss, pop, hum, and trill targets."
+            "id": "wordsearch",
+            "title": "Wordsearch",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
+                "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
+                "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
+                "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
+                "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
+                "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 2,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/wordsearch.git",
+                "branch": "main",
+                "commit": "ddab4c355263b64f05343cac10cebfd2caecc541",
+                "path": "games/wordsearch",
+                "submodule": true
+            },
+            "dir": "games/wordsearch",
+            "source": "games/wordsearch/entry.json",
+            "section": "games",
+            "icon": "WS",
+            "launchLabel": "Open Wordsearch",
+            "pitch": "Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode."
         },
         {
-          "src": "web/public/images/designer.png",
-          "caption": "Built-in level designer for custom vocal tracks."
+            "id": "3d-checkers",
+            "title": "3D Checkers",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
+                "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
+                "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
+                "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
+                "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
+                "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 3,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/3d-checkers.git",
+                "branch": "main",
+                "commit": "96782711c6bad7e7402a7b08af26ba970f47b046",
+                "path": "games/3d-checkers",
+                "submodule": true
+            },
+            "dir": "games/3d-checkers",
+            "source": "games/3d-checkers/entry.json",
+            "section": "games",
+            "icon": "3D",
+            "launchLabel": "Open 3D Checkers",
+            "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
         },
         {
-          "src": "web/public/images/quickcal.png",
-          "caption": "On-device quick voice calibration."
+            "id": "arithmatic-dynamics",
+            "title": "Arithmetic Dynamics",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-split-and-history/screenshots/03-round-twenty.png",
+                "demo/series/02-split-and-history/screenshots/02-split-chooser.png",
+                "demo/series/03-multiply-and-custom/screenshots/02-distributed.png",
+                "demo/series/03-multiply-and-custom/screenshots/04-factorized.png",
+                "demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
+                "demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 4,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
+                "branch": "main",
+                "commit": "8763c5b72a55c98fd82f25fc48d9a8be46232cc8",
+                "path": "games/arithmatic-dynamics",
+                "submodule": true
+            },
+            "dir": "games/arithmatic-dynamics",
+            "source": "games/arithmatic-dynamics/entry.json",
+            "section": "games",
+            "icon": "AD",
+            "launchLabel": "Open Arithmetic Dynamics",
+            "pitch": "Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every move keeps the total the same, so you can never break a puzzle—just experiment and find the cleanest path."
+        },
+        {
+            "id": "bridges",
+            "title": "Bridges",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "/videos/Demo_Bridges.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
+                "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.png",
+                "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.png",
+                "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 4,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/bridges.git",
+                "branch": "main",
+                "commit": "f5cd9c69f19346c19d44de026dcb2cb105866ac1",
+                "path": "games/bridges",
+                "submodule": true
+            },
+            "dir": "games/bridges",
+            "source": "games/bridges/entry.json",
+            "section": "games",
+            "icon": "BR",
+            "launchLabel": "Play Bridges",
+            "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges."
+        },
+        {
+            "id": "marching-orders",
+            "title": "Marching Orders",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
+                "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
+                "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
+                "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
+                "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
+                "demo/series/04-level-designer/screenshots/03-generated-maze.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 5,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/marching-orders.git",
+                "branch": "main",
+                "commit": "f2d6600a22d15fd6e724fe38c388335692cae9db",
+                "path": "games/marching-orders",
+                "submodule": true
+            },
+            "dir": "games/marching-orders",
+            "source": "games/marching-orders/entry.json",
+            "section": "games",
+            "icon": "MO",
+            "launchLabel": "Open Marching Orders",
+            "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
+        },
+        {
+            "id": "number-crush",
+            "title": "Number Crush",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
+                "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
+                "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
+                "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
+                "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
+                "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 5,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/number-crush.git",
+                "branch": "main",
+                "commit": "ac5355d758ae56a9a112fa12861685988fecd9a1",
+                "path": "games/number-crush",
+                "submodule": true
+            },
+            "dir": "games/number-crush",
+            "source": "games/number-crush/entry.json",
+            "section": "games",
+            "icon": "NC",
+            "launchLabel": "Open Number Crush",
+            "pitch": "Drag across connected number tiles on a honeycomb board to make chains that add up, multiply, or follow a pattern. Clear tiles, watch fresh numbers drop in, and build fast-paced combos across ten playful rules."
+        },
+        {
+            "id": "0x800",
+            "title": "0x800",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
+                "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
+                "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
+                "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.png",
+                "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
+                "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 6,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/0x800.git",
+                "branch": "main",
+                "commit": "a2972670545a06ced4264d1f9b1994ec35fdf45d",
+                "path": "games/0x800",
+                "submodule": true
+            },
+            "dir": "games/0x800",
+            "source": "games/0x800/entry.json",
+            "section": "games",
+            "icon": "800",
+            "launchLabel": "Play 0x800",
+            "pitch": "Slide numbered tiles in six directions across a honeycomb board, merging matching pairs to double their value. Climb a clean, repeating number ladder—1, 2, 4, 8, 10, 20—all the way to the golden 800 tile."
+        },
+        {
+            "id": "troggle",
+            "title": "Troggle",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
+                "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
+                "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
+                "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
+                "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
+                "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 8,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/troggle.git",
+                "branch": "main",
+                "commit": "57eee3454f82799b501e89f01316caf8e4849d8a",
+                "path": "games/troggle",
+                "submodule": true
+            },
+            "dir": "games/troggle",
+            "source": "games/troggle/entry.json",
+            "section": "games",
+            "icon": "TT",
+            "launchLabel": "Open Troggle",
+            "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
+        },
+        {
+            "id": "squirrely",
+            "title": "Squirrely",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "/videos/demo_squirrely.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
+                "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
+                "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
+                "demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
+                "demo/series/03-levels-settings-pause/screenshots/02-black-ice.png",
+                "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 10,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/squirrely.git",
+                "branch": "main",
+                "commit": "12e2e159138caf86d9b51eb7ba077065d271903d",
+                "path": "games/squirrely",
+                "submodule": true
+            },
+            "dir": "games/squirrely",
+            "source": "games/squirrely/entry.json",
+            "section": "games",
+            "icon": "SQ",
+            "launchLabel": "Open Squirrely",
+            "pitch": "Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging."
+        },
+        {
+            "id": "tomb-crawler",
+            "title": "Tomb Crawler",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "/videos/demo_tomb.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
+                "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
+                "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
+                "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
+                "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
+                "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 11,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/tomb-crawler.git",
+                "branch": "main",
+                "commit": "77e23afdb1792a8b1af8f84c0df6ab8a5ef2ca6a",
+                "path": "games/tomb-crawler",
+                "submodule": true
+            },
+            "dir": "games/tomb-crawler",
+            "source": "games/tomb-crawler/entry.json",
+            "section": "games",
+            "icon": "TC",
+            "launchLabel": "Open Tomb Crawler",
+            "pitch": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep up gold, dodge roaming guardians, and blast shortcuts through cracked sandstone walls with bombs and fire."
+        },
+        {
+            "id": "stereo-arcade",
+            "title": "Stereo Arcade",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
+                "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
+                "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
+                "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
+                "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
+                "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 12,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
+                "branch": "main",
+                "commit": "22aceeb97c1fc2217de8e2a5a05c99d0bc276f83",
+                "path": "games/stereo-arcade",
+                "submodule": true
+            },
+            "dir": "games/stereo-arcade",
+            "source": "games/stereo-arcade/entry.json",
+            "section": "games",
+            "icon": "ST",
+            "launchLabel": "Open Stereo Arcade",
+            "pitch": "Relax your eyes to see hidden 3D boards pop out of Magic Eye–style static, then play eight live classics—bounce paddles in Pong, navigate mazes, match shapes, hunt hidden words, and play Tic-Tac-Toe."
+        },
+        {
+            "id": "chromatic-breakout",
+            "title": "Chromatic Breakout",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-first-light/screenshots/03-live-rally.png",
+                "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
+                "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
+                "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
+                "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
+                "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 15,
+            "repo": {
+                "url": "https://github.com/acharneski/chromatic-breakout.git",
+                "commit": "68184950b2522f09f1bba4243fadd6eb6d899099",
+                "path": "games/chromatic-breakout",
+                "submodule": true
+            },
+            "dir": "games/chromatic-breakout",
+            "source": "games/chromatic-breakout/entry.json",
+            "section": "games",
+            "icon": "CB",
+            "launchLabel": "Play Chromatic Breakout",
+            "pitch": "Bounce a glowing ball off your paddle to smash walls of bricks while live colors and music shift with your combos, curving gravity fields, wrap-around portals, and marching brick waves."
+        },
+        {
+            "id": "chromatic-dash",
+            "title": "Chromatic Dash",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
+                "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
+                "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
+                "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
+                "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
+                "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 16,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/chromatic-dash.git",
+                "branch": "main",
+                "commit": "576d24e792e1f6546eeba2488702d02f2bdfd811",
+                "path": "games/chromatic-dash",
+                "submodule": true
+            },
+            "dir": "games/chromatic-dash",
+            "source": "games/chromatic-dash/entry.json",
+            "section": "games",
+            "icon": "CD",
+            "launchLabel": "Play Chromatic Dash",
+            "pitch": "Tap or hold one button to leap spikes, fly through tight tunnels, and flip gravity across six rhythm-synced obstacle courses. Every portal shifts your movement, colors, and music on the fly."
+        },
+        {
+            "id": "chromatic-tetris",
+            "title": "Chromatic Tetris",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
+                "demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png",
+                "demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.png",
+                "demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.png",
+                "demo/series/03-campaign-stages-and-flow/screenshots/03-chromatic-apex-all-rules.png",
+                "demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 16,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
+                "branch": "main",
+                "commit": "033e2a117f415a97e4dc23dd79f610a9b4580c52",
+                "path": "games/chromatic-tetris",
+                "submodule": true
+            },
+            "dir": "games/chromatic-tetris",
+            "source": "games/chromatic-tetris/entry.json",
+            "section": "games",
+            "icon": "CT",
+            "launchLabel": "Play Chromatic Tetris",
+            "pitch": "Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows."
+        },
+        {
+            "id": "angry-cannons",
+            "title": "Angry Cannons",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
+                "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
+                "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
+                "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
+                "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
+                "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/angry-cannons.git",
+                "branch": "main",
+                "commit": "9ee5f550910c1ea76eec3ddd1b6b43d063effd4c",
+                "path": "games/angry-cannons",
+                "submodule": true
+            },
+            "dir": "games/angry-cannons",
+            "source": "games/angry-cannons/entry.json",
+            "section": "games",
+            "icon": "AC",
+            "launchLabel": "Play Angry Cannons",
+            "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
+        },
+        {
+            "id": "labrek-space-mining",
+            "title": "Labrek Space Mining",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
+                "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
+                "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
+                "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
+                "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
+                "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
+                "branch": "main",
+                "commit": "836713f9d0472b6ecd74b9a68fd152ce85098df3",
+                "path": "games/labrek-space-mining",
+                "submodule": true
+            },
+            "dir": "games/labrek-space-mining",
+            "source": "games/labrek-space-mining/entry.json",
+            "section": "games",
+            "icon": "LS",
+            "launchLabel": "Play Labrek Space Mining",
+            "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
+        },
+        {
+            "id": "tic-tac-mole",
+            "title": "Tic-Tac-Mole",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
+                "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
+                "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
+                "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
+                "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
+                "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
+                "branch": "main",
+                "commit": "22d39ccf885f55db6fa4db51efd0a0c5cd6fe41d",
+                "path": "games/tic-tac-mole",
+                "submodule": true
+            },
+            "dir": "games/tic-tac-mole",
+            "source": "games/tic-tac-mole/entry.json",
+            "section": "games",
+            "icon": "TM",
+            "launchLabel": "Play Tic-Tac-Mole",
+            "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
+        },
+        {
+            "id": "xmas-cookies",
+            "title": "Xmas Cookies",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
+                "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
+                "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
+                "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
+            ],
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/xmas-cookies.git",
+                "branch": "main",
+                "commit": "927f14b85a016d9769aff04248edefa5c563f7f0",
+                "path": "games/xmas-cookies",
+                "submodule": true
+            },
+            "dir": "games/xmas-cookies",
+            "source": "games/xmas-cookies/entry.json",
+            "section": "games",
+            "icon": "🍪",
+            "launchLabel": "Open Xmas Cookies",
+            "pitch": "Scoop glossy marshmallow-coated cornflakes onto waxed paper, sculpt wreaths, trees, or letters with your fingers, and decorate them with cinnamon red hots, M&M's, sprinkles, and piped icing."
         }
-      ],
-      "display": "catalog-display.js",
-      "order": 1,
-      "repo": {
-        "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-        "commit": "ec612daff1023d363c1e385f486226d6ae3661a8",
-        "path": "games/vocal_parkour",
-        "submodule": true
-      },
-      "dir": "games/vocal_parkour",
-      "source": "games/vocal_parkour/entry.json",
-      "section": "games",
-      "icon": "VP",
-      "launchLabel": "Open Vocal Parkour",
-      "pitch": "A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It learns your own voice right in your browser, with no audio ever leaving your device."
-    },
-    {
-      "id": "mineminer",
-      "title": "MineMiner",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
-        "demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
-        "demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
-        "demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
-        "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.png",
-        "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 2,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/mineminer.git",
-        "branch": "main",
-        "commit": "3f669a8d940c2c0b54014f7b8480711ff17c5968",
-        "path": "games/mineminer",
-        "submodule": true
-      },
-      "dir": "games/mineminer",
-      "source": "games/mineminer/entry.json",
-      "section": "games",
-      "icon": "MM",
-      "launchLabel": "Open MineMiner",
-      "pitch": "Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse hidden mines — from above or right inside the tunnels you carve."
-    },
-    {
-      "id": "wordsearch",
-      "title": "Wordsearch",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
-        "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
-        "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
-        "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
-        "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
-        "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 2,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/wordsearch.git",
-        "branch": "main",
-        "commit": "75b399d499167f1146735598c07a838e402014b4",
-        "path": "games/wordsearch",
-        "submodule": true
-      },
-      "dir": "games/wordsearch",
-      "source": "games/wordsearch/entry.json",
-      "section": "games",
-      "icon": "WS",
-      "launchLabel": "Open Wordsearch",
-      "pitch": "Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode."
-    },
-    {
-      "id": "3d-checkers",
-      "title": "3D Checkers",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
-        "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
-        "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
-        "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
-        "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
-        "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 3,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/3d-checkers.git",
-        "branch": "main",
-        "commit": "b878736ca69a1b0b253cb481dd3f51516b17ba5d",
-        "path": "games/3d-checkers",
-        "submodule": true
-      },
-      "dir": "games/3d-checkers",
-      "source": "games/3d-checkers/entry.json",
-      "section": "games",
-      "icon": "3D",
-      "launchLabel": "Open 3D Checkers",
-      "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
-    },
-    {
-      "id": "arithmatic-dynamics",
-      "title": "Arithmetic Dynamics",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/02-split-and-history/screenshots/03-round-twenty.png",
-        "demo/series/02-split-and-history/screenshots/02-split-chooser.png",
-        "demo/series/03-multiply-and-custom/screenshots/02-distributed.png",
-        "demo/series/03-multiply-and-custom/screenshots/04-factorized.png",
-        "demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
-        "demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 4,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
-        "branch": "main",
-        "commit": "b669709e40de34c3f9d1c1fac3fc48dda0631816",
-        "path": "games/arithmatic-dynamics",
-        "submodule": true
-      },
-      "dir": "games/arithmatic-dynamics",
-      "source": "games/arithmatic-dynamics/entry.json",
-      "section": "games",
-      "icon": "AD",
-      "launchLabel": "Open Arithmetic Dynamics",
-      "pitch": "Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every move keeps the total the same, so you can never break a puzzle—just experiment and find the cleanest path."
-    },
-    {
-      "id": "bridges",
-      "title": "Bridges",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "/videos/Demo_Bridges.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
-        "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
-        "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
-        "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.png",
-        "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.png",
-        "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 4,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/bridges.git",
-        "branch": "main",
-        "commit": "8727987125ec18a072fc07d659dab8a8b77f249d",
-        "path": "games/bridges",
-        "submodule": true
-      },
-      "dir": "games/bridges",
-      "source": "games/bridges/entry.json",
-      "section": "games",
-      "icon": "BR",
-      "launchLabel": "Play Bridges",
-      "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges."
-    },
-    {
-      "id": "marching-orders",
-      "title": "Marching Orders",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
-        "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
-        "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
-        "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
-        "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
-        "demo/series/04-level-designer/screenshots/03-generated-maze.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 5,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/marching-orders.git",
-        "branch": "main",
-        "commit": "d17e65bce8c86b2967057b01cab59bd240a7ee54",
-        "path": "games/marching-orders",
-        "submodule": true
-      },
-      "dir": "games/marching-orders",
-      "source": "games/marching-orders/entry.json",
-      "section": "games",
-      "icon": "MO",
-      "launchLabel": "Open Marching Orders",
-      "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
-    },
-    {
-      "id": "number-crush",
-      "title": "Number Crush",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
-        "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
-        "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
-        "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
-        "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
-        "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 5,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/number-crush.git",
-        "branch": "main",
-        "commit": "91b3169791aaac339bd33f782371824bfa9e4b25",
-        "path": "games/number-crush",
-        "submodule": true
-      },
-      "dir": "games/number-crush",
-      "source": "games/number-crush/entry.json",
-      "section": "games",
-      "icon": "NC",
-      "launchLabel": "Open Number Crush",
-      "pitch": "Drag across connected number tiles on a honeycomb board to make chains that add up, multiply, or follow a pattern. Clear tiles, watch fresh numbers drop in, and build fast-paced combos across ten playful rules."
-    },
-    {
-      "id": "0x800",
-      "title": "0x800",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
-        "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
-        "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
-        "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.png",
-        "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
-        "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 6,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/0x800.git",
-        "branch": "main",
-        "commit": "eef761ace1520a96b97a8e6a21dcc1b9357a1a99",
-        "path": "games/0x800",
-        "submodule": true
-      },
-      "dir": "games/0x800",
-      "source": "games/0x800/entry.json",
-      "section": "games",
-      "icon": "800",
-      "launchLabel": "Play 0x800",
-      "pitch": "Slide numbered tiles in six directions across a honeycomb board, merging matching pairs to double their value. Climb a clean, repeating number ladder—1, 2, 4, 8, 10, 20—all the way to the golden 800 tile."
-    },
-    {
-      "id": "troggle",
-      "title": "Troggle",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
-        "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
-        "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
-        "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
-        "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
-        "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 8,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/troggle.git",
-        "branch": "main",
-        "commit": "d5ee747181766999c49596f51d23d3e3ee8cafca",
-        "path": "games/troggle",
-        "submodule": true
-      },
-      "dir": "games/troggle",
-      "source": "games/troggle/entry.json",
-      "section": "games",
-      "icon": "TT",
-      "launchLabel": "Open Troggle",
-      "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
-    },
-    {
-      "id": "squirrely",
-      "title": "Squirrely",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "/videos/demo_squirrely.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
-        "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
-        "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
-        "demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
-        "demo/series/03-levels-settings-pause/screenshots/02-black-ice.png",
-        "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 10,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/squirrely.git",
-        "branch": "main",
-        "commit": "b02419dbb17d15c4df4979ede8a92017cab648ee",
-        "path": "games/squirrely",
-        "submodule": true
-      },
-      "dir": "games/squirrely",
-      "source": "games/squirrely/entry.json",
-      "section": "games",
-      "icon": "SQ",
-      "launchLabel": "Open Squirrely",
-      "pitch": "Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging."
-    },
-    {
-      "id": "tomb-crawler",
-      "title": "Tomb Crawler",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "/videos/demo_tomb.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
-        "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
-        "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
-        "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
-        "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
-        "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 11,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/tomb-crawler.git",
-        "branch": "main",
-        "commit": "8b223ea8db52d13fbe5e33586ad111f0ff62f780",
-        "path": "games/tomb-crawler",
-        "submodule": true
-      },
-      "dir": "games/tomb-crawler",
-      "source": "games/tomb-crawler/entry.json",
-      "section": "games",
-      "icon": "TC",
-      "launchLabel": "Open Tomb Crawler",
-      "pitch": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep up gold, dodge roaming guardians, and blast shortcuts through cracked sandstone walls with bombs and fire."
-    },
-    {
-      "id": "stereo-arcade",
-      "title": "Stereo Arcade",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
-        "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
-        "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
-        "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
-        "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
-        "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 12,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
-        "branch": "main",
-        "commit": "fca875beb96b2314a39898b1cb5f16171d664ebe",
-        "path": "games/stereo-arcade",
-        "submodule": true
-      },
-      "dir": "games/stereo-arcade",
-      "source": "games/stereo-arcade/entry.json",
-      "section": "games",
-      "icon": "ST",
-      "launchLabel": "Open Stereo Arcade",
-      "pitch": "Relax your eyes to see hidden 3D boards pop out of Magic Eye–style static, then play eight live classics—bounce paddles in Pong, navigate mazes, match shapes, hunt hidden words, and play Tic-Tac-Toe."
-    },
-    {
-      "id": "chromatic-breakout",
-      "title": "Chromatic Breakout",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-first-light/screenshots/03-live-rally.png",
-        "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
-        "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
-        "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
-        "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
-        "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 15,
-      "repo": {
-        "url": "https://github.com/acharneski/chromatic-breakout.git",
-        "commit": "5f2606e1d808000470a720ed55354ce08a0dda90",
-        "path": "games/chromatic-breakout",
-        "submodule": true
-      },
-      "dir": "games/chromatic-breakout",
-      "source": "games/chromatic-breakout/entry.json",
-      "section": "games",
-      "icon": "CB",
-      "launchLabel": "Play Chromatic Breakout",
-      "pitch": "Bounce a glowing ball off your paddle to smash walls of bricks while live colors and music shift with your combos, curving gravity fields, wrap-around portals, and marching brick waves."
-    },
-    {
-      "id": "chromatic-dash",
-      "title": "Chromatic Dash",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
-        "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
-        "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
-        "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
-        "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
-        "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 16,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/chromatic-dash.git",
-        "branch": "main",
-        "commit": "fff086bd8012b35d92bc5645f6d54f57e7c07f43",
-        "path": "games/chromatic-dash",
-        "submodule": true
-      },
-      "dir": "games/chromatic-dash",
-      "source": "games/chromatic-dash/entry.json",
-      "section": "games",
-      "icon": "CD",
-      "launchLabel": "Play Chromatic Dash",
-      "pitch": "Tap or hold one button to leap spikes, fly through tight tunnels, and flip gravity across six rhythm-synced obstacle courses. Every portal shifts your movement, colors, and music on the fly."
-    },
-    {
-      "id": "chromatic-tetris",
-      "title": "Chromatic Tetris",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
-        "demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png",
-        "demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.png",
-        "demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.png",
-        "demo/series/03-campaign-stages-and-flow/screenshots/03-chromatic-apex-all-rules.png",
-        "demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 16,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
-        "branch": "main",
-        "commit": "522ad3d90c44606889d07560077a984de18a60ae",
-        "path": "games/chromatic-tetris",
-        "submodule": true
-      },
-      "dir": "games/chromatic-tetris",
-      "source": "games/chromatic-tetris/entry.json",
-      "section": "games",
-      "icon": "CT",
-      "launchLabel": "Play Chromatic Tetris",
-      "pitch": "Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows."
-    },
-    {
-      "id": "angry-cannons",
-      "title": "Angry Cannons",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
-        "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
-        "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
-        "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
-        "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
-        "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 9007199254740991,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/angry-cannons.git",
-        "branch": "main",
-        "commit": "4e6229cbc62f6c2a745c176d49c58ec840450c40",
-        "path": "games/angry-cannons",
-        "submodule": true
-      },
-      "dir": "games/angry-cannons",
-      "source": "games/angry-cannons/entry.json",
-      "section": "games",
-      "icon": "AC",
-      "launchLabel": "Play Angry Cannons",
-      "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
-    },
-    {
-      "id": "labrek-space-mining",
-      "title": "Labrek Space Mining",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
-        "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
-        "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
-        "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
-        "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
-        "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 9007199254740991,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
-        "branch": "main",
-        "commit": "a924feb76b146fc9e1b469cfc7c2ed80fc4aedfd",
-        "path": "games/labrek-space-mining",
-        "submodule": true
-      },
-      "dir": "games/labrek-space-mining",
-      "source": "games/labrek-space-mining/entry.json",
-      "section": "games",
-      "icon": "LS",
-      "launchLabel": "Play Labrek Space Mining",
-      "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
-    },
-    {
-      "id": "tic-tac-mole",
-      "title": "Tic-Tac-Mole",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
-        "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
-        "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
-        "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
-        "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
-        "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
-      ],
-      "display": "catalog-display.js",
-      "order": 9007199254740991,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
-        "branch": "main",
-        "commit": "01cf482ca18e980a32923119470b505a1d9d5868",
-        "path": "games/tic-tac-mole",
-        "submodule": true
-      },
-      "dir": "games/tic-tac-mole",
-      "source": "games/tic-tac-mole/entry.json",
-      "section": "games",
-      "icon": "TM",
-      "launchLabel": "Play Tic-Tac-Mole",
-      "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
-    },
-    {
-      "id": "xmas-cookies",
-      "title": "Xmas Cookies",
-      "category": "game",
-      "href": "index.html",
-      "readme": "COGNOTIK.md",
-      "demoSeries": "demo/series/index.html",
-      "video": "demo/demo.mp4",
-      "thumbnail": "logo.svg",
-      "screenshots": [
-        "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
-        "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
-        "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
-        "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
-      ],
-      "order": 9007199254740991,
-      "repo": {
-        "url": "https://github.com/Simiacryptus/xmas-cookies.git",
-        "branch": "main",
-        "commit": "e66eaf89ba6cb2422b37c20a1a20cefa717e8a49",
-        "path": "games/xmas-cookies",
-        "submodule": true
-      },
-      "dir": "games/xmas-cookies",
-      "source": "games/xmas-cookies/entry.json",
-      "section": "games",
-      "icon": "🍪",
-      "launchLabel": "Open Xmas Cookies",
-      "pitch": "Scoop glossy marshmallow-coated cornflakes onto waxed paper, sculpt wreaths, trees, or letters with your fingers, and decorate them with cinnamon red hots, M&M's, sprinkles, and piped icing."
-    }
-  ]
+    ]
 }

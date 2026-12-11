@@ -1195,6 +1195,76 @@ body {
   flex-shrink: 0;
 }
 
+.btn-fork-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font:
+    700 0.82rem/1 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--game-accent, var(--color-brand)) 72%, #0f172a) 0%,
+    #161b22 52%,
+    color-mix(in oklab, var(--color-accent, #a855f7) 68%, #0f172a) 100%
+  );
+  border: 1.5px solid color-mix(in oklab, var(--game-accent, var(--color-brand)) 70%, #fff);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 4px 16px color-mix(in oklab, var(--game-accent, var(--color-brand)) 34%, rgba(0, 0, 0, 0.35));
+  white-space: nowrap;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.18s ease,
+    filter 0.15s ease;
+}
+
+.btn-fork-ribbon::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.btn-fork-ribbon:hover,
+.btn-fork-ribbon:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    0 6px 22px color-mix(in oklab, var(--game-accent, var(--color-brand)) 52%, rgba(0, 0, 0, 0.4));
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.btn-fork-ribbon:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-fork-ribbon[hidden] {
+  display: none;
+}
+
+.fork-gh-icon {
+  flex-shrink: 0;
+}
+
+.fork-ribbon-arrow {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
 .showcase-tabs {
   display: flex;
   gap: 6px;
@@ -1612,6 +1682,16 @@ body {
     min-width: 96px;
     padding: 0 14px;
     font-size: 0.84rem;
+  }
+
+  .btn-fork-ribbon {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .fork-ribbon-sub {
+    display: none;
   }
 
   .showcase-body {
