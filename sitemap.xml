@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/0x800/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -405,6 +405,12 @@
   <url>
     <loc>https://games.cognotik.com/games/0x800/demo/series/04-themes-and-endgame/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/0x800/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -543,6 +549,24 @@
   <url>
     <loc>https://games.cognotik.com/games/3d-checkers/demo/series/04-themes-and-style/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/3d-checkers/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/3d-checkers/dist/src/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/3d-checkers/dist/styles/theme_design.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -698,13 +722,13 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/angry-cannons/dist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://games.cognotik.com/games/aol/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -854,7 +878,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/arithmatic-dynamics/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -975,6 +999,12 @@
   <url>
     <loc>https://games.cognotik.com/games/arithmatic-dynamics/demo/series/04-difficulty-and-themes/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/arithmatic-dynamics/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1105,8 +1135,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/bridges/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/chromatic-breakout/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1231,6 +1267,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/chromatic-breakout/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/chromatic-breakout/docs/tartlet-and-themecad.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1238,7 +1280,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/chromatic-dash/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1351,8 +1393,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/chromatic-dash/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/chromatic-tetris/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1449,6 +1497,12 @@
   <url>
     <loc>https://games.cognotik.com/games/chromatic-tetris/demo/series/04-themecad-spectrum-and-synth/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/chromatic-tetris/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1597,6 +1651,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/marching-orders/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/mineminer/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -1699,6 +1759,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/mineminer/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/mineminer/dist/styles/theme_design.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/mineminer/styles/theme_design.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1706,7 +1778,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/number-crush/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1803,6 +1875,18 @@
   <url>
     <loc>https://games.cognotik.com/games/number-crush/demo/series/04-themes-and-synth-audio/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/number-crush/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/number-crush/dist/src/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1927,8 +2011,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/squirrely/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/stereo-arcade/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2053,8 +2143,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/stereo-arcade/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/tic-tac-mole/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2191,6 +2287,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/tic-tac-mole/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/tomb-crawler/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -2300,7 +2402,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/tomb-crawler/dist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2437,6 +2539,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/troggle/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/games/troggle/dist/css/theme_design.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/vocal_parkour/web/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2563,8 +2677,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/games/wheres-wordy/dist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/games/wordsearch/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2702,13 +2822,13 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/wordsearch/dist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://games.cognotik.com/games/xmas-cookies/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2840,7 +2960,7 @@
   </url>
   <url>
     <loc>https://games.cognotik.com/games/xmas-cookies/dist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
