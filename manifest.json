@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-12T13:34:11.219Z",
+    "generatedAt": "2026-12-12T14:24:01.157Z",
     "counts": {
         "game": 22
     },
@@ -32,7 +32,6 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "cb96fb9ff10f168c33b242e7d2e86adecee29a88",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -84,7 +83,6 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "93675f106de79a5afc494a34608169b508134990",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -121,7 +119,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "dcf695d5894c0ddf13b602b271fa289e328e0761",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -159,7 +156,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "192974b11adcb8fea85b24d4f4fbbb0a3a84407c",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -196,7 +192,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "96782711c6bad7e7402a7b08af26ba970f47b046",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -205,7 +200,20 @@
             "section": "games",
             "icon": "3D",
             "launchLabel": "Open 3D Checkers",
-            "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend."
+            "pitch": "Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the stack to spot multi-level jump chains against a computer opponent or a friend.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "arithmatic-dynamics",
@@ -232,7 +240,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
                 "branch": "main",
-                "commit": "8763c5b72a55c98fd82f25fc48d9a8be46232cc8",
                 "path": "games/arithmatic-dynamics",
                 "submodule": true
             },
@@ -269,7 +276,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "f5cd9c69f19346c19d44de026dcb2cb105866ac1",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -278,7 +284,20 @@
             "section": "games",
             "icon": "BR",
             "launchLabel": "Play Bridges",
-            "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges."
+            "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "marching-orders",
@@ -306,7 +325,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "f2d6600a22d15fd6e724fe38c388335692cae9db",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -315,7 +333,20 @@
             "section": "games",
             "icon": "MO",
             "launchLabel": "Open Marching Orders",
-            "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault."
+            "pitch": "Steer a relentless column of marching troops through 3D block fortresses without controlling any soldier directly. Plant directional signs, drop gear crates, and carve paths past guards to reach the vault.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "number-crush",
@@ -343,7 +374,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "ac5355d758ae56a9a112fa12861685988fecd9a1",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -380,7 +410,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "a2972670545a06ced4264d1f9b1994ec35fdf45d",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -419,7 +448,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "57eee3454f82799b501e89f01316caf8e4849d8a",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -428,7 +456,20 @@
             "section": "games",
             "icon": "TT",
             "launchLabel": "Open Troggle",
-            "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
+            "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "squirrely",
@@ -456,7 +497,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/squirrely.git",
                 "branch": "main",
-                "commit": "12e2e159138caf86d9b51eb7ba077065d271903d",
                 "path": "games/squirrely",
                 "submodule": true
             },
@@ -494,7 +534,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "083bbace3c35e01a559c6118c0528c6a4ee49bce",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -531,7 +570,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "22aceeb97c1fc2217de8e2a5a05c99d0bc276f83",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -566,7 +604,6 @@
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
-                "commit": "68184950b2522f09f1bba4243fadd6eb6d899099",
                 "path": "games/chromatic-breakout",
                 "submodule": true
             },
@@ -601,7 +638,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-dash.git",
                 "branch": "main",
-                "commit": "576d24e792e1f6546eeba2488702d02f2bdfd811",
                 "path": "games/chromatic-dash",
                 "submodule": true
             },
@@ -637,7 +673,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
                 "branch": "main",
-                "commit": "033e2a117f415a97e4dc23dd79f610a9b4580c52",
                 "path": "games/chromatic-tetris",
                 "submodule": true
             },
@@ -670,10 +705,6 @@
                 "demo/series/04-themes-and-adaptive-audio/screenshots/03-03-questlog-and-synth.png"
             ],
             "order": 22,
-            "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/wheres-wordy"
-            },
             "dir": "games/wheres-wordy",
             "source": "games/wheres-wordy/entry.json",
             "section": "games",
@@ -708,7 +739,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/angry-cannons.git",
                 "branch": "main",
-                "commit": "e3a7042a6b65c00325a89df911bded15f8933eac",
                 "path": "games/angry-cannons",
                 "submodule": true
             },
@@ -717,7 +747,20 @@
             "section": "games",
             "icon": "AC",
             "launchLabel": "Play Angry Cannons",
-            "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
+            "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "labrek-space-mining",
@@ -745,7 +788,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/labrek-space-mining.git",
                 "branch": "main",
-                "commit": "836713f9d0472b6ecd74b9a68fd152ce85098df3",
                 "path": "games/labrek-space-mining",
                 "submodule": true
             },
@@ -754,7 +796,20 @@
             "section": "games",
             "icon": "LS",
             "launchLabel": "Play Labrek Space Mining",
-            "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
+            "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-ar",
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "hand-tracking",
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "comfortable"
+            }
         },
         {
             "id": "tic-tac-mole",
@@ -782,7 +837,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "d89def16c2afc1595909d0f3c10f008dfd9e657f",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -815,7 +869,6 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/xmas-cookies.git",
                 "branch": "main",
-                "commit": "3cea95acc3920622e290c5d7af88a18c49db760b",
                 "path": "games/xmas-cookies",
                 "submodule": true
             },

@@ -315,6 +315,17 @@
           <div class="cg-right">
             <button
               type="button"
+              class="cg-btn cg-btn-muted cg-xr-btn"
+              id="cgXR"
+              aria-pressed="false"
+              title="Enter WebXR"
+              hidden
+            >
+              <span aria-hidden="true">🥽</span>
+              <span class="cg-btn-label" id="cgXRLabel">Enter XR</span>
+            </button>
+            <button
+              type="button"
               class="cg-btn cg-btn-muted cg-audio-btn"
               id="cgAudioBtn"
               aria-pressed="false"
@@ -487,6 +498,8 @@
         audioBtn: q('cgAudioBtn'),
         audioIcon: q('cgAudioIcon'),
         audioLabel: q('cgAudioLabel'),
+        xrBtn: q('cgXR'),
+        xrLabel: q('cgXRLabel'),
         themeBtn: q('cgThemeBtn'),
         themeMenu: q('cgThemeMenu'),
         random: q('cgRandom'),
@@ -518,7 +531,106 @@
         this._els.fullscreen.hidden = false;
       }
 
+      this._xrHandler = null;
+      this._xrActive = false;
+      this._xrCapabilities = { ar: false, vr: false, sim: false };
+      this._initXR();
+
       this._buildThemeMenu();
+    }
+
+    async _initXR() {
+      const params = new URLSearchParams(window.location.search);
+      const xrParam = (params.get('xr') || '').toLowerCase();
+      this._xrCapabilities.sim = xrParam === 'sim';
+
+      if (navigator.xr && typeof navigator.xr.isSessionSupported === 'function') {
+        try {
+          const [ar, vr] = await Promise.all([
+            navigator.xr.isSessionSupported('immersive-ar').catch(() => false),
+            navigator.xr.isSessionSupported('immersive-vr').catch(() => false),
+          ]);
+          this._xrCapabilities.ar = Boolean(ar);
+          this._xrCapabilities.vr = Boolean(vr);
+        } catch {
+          /* WebXR capability check failed */
+        }
+      }
+      this._syncXRButton();
+    }
+
+    registerXR(handler) {
+      this._xrHandler = handler || null;
+      this._syncXRButton();
+    }
+
+    _syncXRButton() {
+      const btn = this._els && this._els.xrBtn;
+      const label = this._els && this._els.xrLabel;
+      if (!btn || !label) return;
+      const meta = document.querySelector('meta[name="cognotik-xr"]');
+      const gameSupportsXR = Boolean(
+        this._xrHandler || (meta && meta.content && meta.content !== 'none')
+      );
+      const caps = this._xrCapabilities || { ar: false, vr: false, sim: false };
+      const deviceSupportsXR = Boolean(caps.ar || caps.vr || caps.sim);
+
+      btn.hidden = !(gameSupportsXR && deviceSupportsXR);
+      btn.setAttribute('aria-pressed', String(this._xrActive));
+      if (this._xrActive) {
+        label.textContent = 'Exit XR';
+        btn.title = 'Exit WebXR session';
+      } else if (caps.sim && !caps.ar && !caps.vr) {
+        label.textContent = 'XR Sim';
+        btn.title = 'Launch WebXR Desktop Simulator';
+      } else if (caps.ar) {
+        label.textContent = 'Enter XR';
+        btn.title = 'Enter Mixed Reality (AR / VR)';
+      } else {
+        label.textContent = 'Enter VR';
+        btn.title = 'Enter Virtual Reality';
+      }
+    }
+
+    async _toggleXR() {
+      const btn = this._els.xrBtn;
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      try {
+        if (this._xrActive) {
+          if (this._xrHandler && typeof this._xrHandler.exit === 'function') {
+            await this._xrHandler.exit();
+          } else {
+            document.dispatchEvent(new CustomEvent('cognotik:xrexit'));
+          }
+        } else if (this._xrHandler && typeof this._xrHandler.enter === 'function') {
+          await this._xrHandler.enter({
+            capabilities: { ...this._xrCapabilities },
+            simulator:
+              this._xrCapabilities.sim && !this._xrCapabilities.ar && !this._xrCapabilities.vr,
+          });
+        } else if (typeof this._xrHandler === 'function') {
+          await this._xrHandler({
+            capabilities: { ...this._xrCapabilities },
+            simulator:
+              this._xrCapabilities.sim && !this._xrCapabilities.ar && !this._xrCapabilities.vr,
+          });
+        } else {
+          document.dispatchEvent(
+            new CustomEvent('cognotik:xrrequest', {
+              detail: {
+                capabilities: { ...this._xrCapabilities },
+                simulator:
+                  this._xrCapabilities.sim && !this._xrCapabilities.ar && !this._xrCapabilities.vr,
+              },
+            })
+          );
+        }
+      } catch (err) {
+        this._showShareToast((err && err.message) || 'Unable to start WebXR session');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     _buildThemeMenu() {
@@ -969,6 +1081,16 @@
         this._toggleAudioMute();
       });
 
+      e.xrBtn.addEventListener('click', () => {
+        this._toggleXR();
+      });
+
+      document.addEventListener('cognotik:xrstatechange', (ev) => {
+        const detail = (ev && ev.detail) || {};
+        this._xrActive = Boolean(detail.active);
+        this._syncXRButton();
+      });
+
       e.themeBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         this._closeDrawer(false);
@@ -1193,14 +1315,31 @@
     }
   }
 
+  const pendingXRHandlers = [];
+
+  window.CognotikGameBar = {
+    registerXR(handler) {
+      const bar = document.querySelector('cognotik-game-bar');
+      if (bar && typeof bar.registerXR === 'function') {
+        bar.registerXR(handler);
+      } else {
+        pendingXRHandlers.push(handler);
+      }
+    },
+  };
+
   function mount() {
     ensureHostStylesheet();
     if (!customElements.get('cognotik-game-bar')) {
       customElements.define('cognotik-game-bar', CognotikGameBar);
     }
-    if (!document.querySelector('cognotik-game-bar')) {
-      const el = document.createElement('cognotik-game-bar');
+    let el = document.querySelector('cognotik-game-bar');
+    if (!el) {
+      el = document.createElement('cognotik-game-bar');
       document.body.prepend(el);
+    }
+    while (pendingXRHandlers.length) {
+      el.registerXR(pendingXRHandlers.shift());
     }
   }
 

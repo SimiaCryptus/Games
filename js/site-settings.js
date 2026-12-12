@@ -14,6 +14,7 @@
 
   const AUDIO_KEY = 'cognotik:audio';
   const THEME_KEY = 'cognotik:theme';
+  const XR_KEY = 'cognotik:xr';
 
   const DEFAULT_AUDIO = Object.freeze({
     muted: false,
@@ -21,6 +22,80 @@
     sfxMuted: false,
     volume: 1,
   });
+
+  const DEFAULT_XR = Object.freeze({
+    preferredMode: 'auto',
+    tabletopScale: 1,
+    snapTurnDegrees: 30,
+    locomotion: 'teleport',
+    comfortVignette: true,
+    handedness: 'right',
+    spatialAudio: true,
+  });
+
+  function clampScale(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 1;
+    return Math.min(1.5, Math.max(0.5, Math.round(n * 100) / 100));
+  }
+
+  function normalizeXR(raw) {
+    if (!raw || typeof raw !== 'object') return { ...DEFAULT_XR };
+    const mode =
+      raw.preferredMode === 'ar' || raw.preferredMode === 'vr' || raw.preferredMode === 'auto'
+        ? raw.preferredMode
+        : 'auto';
+    const snap = [15, 30, 45, 60].includes(Number(raw.snapTurnDegrees))
+      ? Number(raw.snapTurnDegrees)
+      : 30;
+    const loco = raw.locomotion === 'smooth' ? 'smooth' : 'teleport';
+    const hand = raw.handedness === 'left' ? 'left' : 'right';
+    return {
+      preferredMode: mode,
+      tabletopScale: raw.tabletopScale === undefined ? 1 : clampScale(raw.tabletopScale),
+      snapTurnDegrees: snap,
+      locomotion: loco,
+      comfortVignette: raw.comfortVignette === undefined ? true : Boolean(raw.comfortVignette),
+      handedness: hand,
+      spatialAudio: raw.spatialAudio === undefined ? true : Boolean(raw.spatialAudio),
+    };
+  }
+
+  function readXR() {
+    try {
+      const raw = localStorage.getItem(XR_KEY);
+      if (!raw) return { ...DEFAULT_XR };
+      return normalizeXR(JSON.parse(raw));
+    } catch {
+      return { ...DEFAULT_XR };
+    }
+  }
+
+  function writeXR(next) {
+    try {
+      localStorage.setItem(XR_KEY, JSON.stringify(next));
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
+  function applyUrlXROverride() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const xrParam = (params.get('xr') || '').toLowerCase();
+      if (xrParam === 'ar' || xrParam === 'vr' || xrParam === 'auto') {
+        const cur = readXR();
+        if (cur.preferredMode !== xrParam) {
+          const next = { ...cur, preferredMode: xrParam };
+          writeXR(next);
+          return next;
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+    return readXR();
+  }
 
   function clampVolume(v) {
     const n = Number(v);
@@ -93,8 +168,40 @@
   }
 
   let audioState = applyUrlAudioOverride();
+  let xrState = applyUrlXROverride();
   const audioListeners = new Set();
   const themeListeners = new Set();
+  const xrListeners = new Set();
+
+  function emitXR(source) {
+    const snapshot = { ...xrState };
+    for (const fn of xrListeners) {
+      try {
+        fn(snapshot, source);
+      } catch {
+        /* listener error isolated */
+      }
+    }
+    document.dispatchEvent(
+      new CustomEvent('cognotik:xrchange', {
+        detail: { ...snapshot, source },
+      })
+    );
+    document.dispatchEvent(
+      new CustomEvent('cognotik:settingschange', {
+        detail: { section: 'xr', value: snapshot, source },
+      })
+    );
+  }
+
+  function setXR(patch, source = 'site') {
+    const next = normalizeXR({ ...xrState, ...(patch || {}) });
+    const changed = JSON.stringify(next) !== JSON.stringify(xrState);
+    xrState = next;
+    writeXR(next);
+    if (changed) emitXR(source);
+    return { ...xrState };
+  }
 
   function emitAudio(source) {
     const snapshot = { ...audioState };
@@ -257,6 +364,9 @@
     if (ev.key === AUDIO_KEY) {
       audioState = readAudio();
       emitAudio('storage');
+    } else if (ev.key === XR_KEY) {
+      xrState = readXR();
+      emitXR('storage');
     }
   });
 
@@ -294,7 +404,9 @@
   window.CognotikSettings = {
     AUDIO_KEY,
     THEME_KEY,
+    XR_KEY,
     DEFAULT_AUDIO,
+    DEFAULT_XR,
     audio: {
       get: () => ({ ...audioState }),
       isMuted: () => Boolean(audioState.muted),
@@ -315,6 +427,15 @@
         if (typeof fn !== 'function') return () => {};
         themeListeners.add(fn);
         return () => themeListeners.delete(fn);
+      },
+    },
+    xr: {
+      get: () => ({ ...xrState }),
+      set: setXR,
+      subscribe(fn) {
+        if (typeof fn !== 'function') return () => {};
+        xrListeners.add(fn);
+        return () => xrListeners.delete(fn);
       },
     },
     decorateExternalHref,
