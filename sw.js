@@ -45,6 +45,8 @@ const PRECACHE_URLS = [
   '/js/game-bar.js',
   '/lib/three/three.module.js',
   '/lib/marked.min.js',
+  '/favicon.svg',
+  '/favicon-32.png',
   '/icon.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

@@ -90,16 +90,27 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
   test('Genre filter pills filter the 3D carousel and restore All Games', async ({ page }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
-    await expect(page.locator('#deckCounter')).toHaveText('1 / 20');
+    const totalCount = await page.locator('#filmstrip .film-item').count();
+    expect(totalCount).toBeGreaterThan(0);
 
-    await page.locator('#genreStrip [data-genre-filter="3d"]').click();
-    await expect(page.locator('#genreStrip [data-genre-filter="3d"]')).toHaveClass(/is-active/);
-    const filteredCount = await page.locator('#filmstrip .film-item').count();
-    expect(filteredCount).toBeGreaterThan(0);
-    expect(filteredCount).toBeLessThan(20);
+    await page.locator('#genreStrip [data-genre-filter="3d-voxel"]').click();
+    await expect(page.locator('#genreStrip [data-genre-filter="3d-voxel"]')).toHaveClass(
+      /is-active/
+    );
+    const voxelCount = await page.locator('#filmstrip .film-item').count();
+    expect(voxelCount).toBeGreaterThan(0);
+    expect(voxelCount).toBeLessThan(totalCount);
+
+    await page.locator('#genreStrip [data-genre-filter="educational"]').click();
+    await expect(page.locator('#genreStrip [data-genre-filter="educational"]')).toHaveClass(
+      /is-active/
+    );
+    const eduCount = await page.locator('#filmstrip .film-item').count();
+    expect(eduCount).toBeGreaterThan(0);
+    expect(eduCount).toBeLessThan(totalCount);
 
     await page.locator('#genreStrip [data-genre-filter="all"]').click();
-    await expect(page.locator('#filmstrip .film-item')).toHaveCount(20);
+    await expect(page.locator('#filmstrip .film-item')).toHaveCount(totalCount);
 
     expect(pageErrors).toEqual([]);
   });

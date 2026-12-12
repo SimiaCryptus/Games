@@ -64,6 +64,7 @@ function normalizeRepoUrl(url) {
 /* ── Application State ── */
 let ALL_GAMES = [];
 let FILTERED_GAMES = [];
+let GENRE_GROUPS = [{ id: 'all', label: 'All Games' }];
 let CURRENT_GAME = null;
 let ACTIVE_GENRE = 'all';
 let SEARCH_QUERY = '';
@@ -220,13 +221,18 @@ async function loadCatalog() {
         .filter(Boolean);
     }
 
+    const tags = Array.isArray(raw.tags)
+      ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
+      : [];
+
     return {
       id: raw.id,
       title: raw.title || raw.id,
       icon: raw.icon || '★',
       pitch: raw.pitch || '',
       tagline: extra.tagline || '',
-      genre: extra.genre || 'Arcade',
+      genre: extra.genre || tags[0] || 'Arcade',
+      tags,
       color: extra.color || fallbackColors[i % fallbackColors.length],
       launchLabel: raw.launchLabel || `Play ${raw.title || raw.id}`,
       href,
@@ -243,6 +249,7 @@ async function loadCatalog() {
     };
   });
 
+  GENRE_GROUPS = buildGenreGroups(ALL_GAMES);
   emitStructuredData(ALL_GAMES);
 }
 
@@ -374,19 +381,52 @@ function renderFilmstrip(games) {
   });
 }
 
-/* ── Genre Filter Strip (Quick Categories) ── */
-const GENRE_GROUPS = [
-  { id: 'all', label: 'All Games' },
-  { id: '3d', label: '3D & Voxel', match: (g) => /3D|Voxel|Space/i.test(g.genre + ' ' + g.pitch) },
-  { id: 'puzzle', label: 'Puzzle & Math', match: (g) => /Puzzle|2048|Word|Math/i.test(g.genre) },
-  {
-    id: 'arcade',
-    label: 'Arcade & Rhythm',
-    match: (g) => /Arcade|Rhythm|Runner|Action|Magic-Eye/i.test(g.genre),
-  },
-  { id: 'strategy', label: 'Strategy', match: (g) => /Strategy|Tactics|Roguelite/i.test(g.genre) },
-  { id: 'video', label: 'With Video', match: (g) => Boolean(g.video) },
+/* ── Genre / Tag Filter Strip (derived dynamically from entry.json tags) ── */
+const PREFERRED_TAG_ORDER = [
+  '3D & Voxel',
+  'Puzzle & Math',
+  'Arcade & Rhythm',
+  'Strategy',
+  'Educational',
+  'Word',
+  'Creative & Sandbox',
 ];
+
+function slugifyTag(tag) {
+  return String(tag || '')
+    .toLowerCase()
+    .replace(/&/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function buildGenreGroups(games) {
+  const tagMap = new Map();
+  for (const g of games) {
+    for (const tag of g.tags || []) {
+      const id = slugifyTag(tag);
+      if (!id || id === 'all') continue;
+      if (!tagMap.has(id)) tagMap.set(id, tag);
+    }
+  }
+
+  const preferredRank = new Map(PREFERRED_TAG_ORDER.map((label, idx) => [slugifyTag(label), idx]));
+  const entries = Array.from(tagMap.entries()).sort(([idA, labelA], [idB, labelB]) => {
+    const rA = preferredRank.has(idA) ? preferredRank.get(idA) : Number.MAX_SAFE_INTEGER;
+    const rB = preferredRank.has(idB) ? preferredRank.get(idB) : Number.MAX_SAFE_INTEGER;
+    if (rA !== rB) return rA - rB;
+    return labelA.localeCompare(labelB);
+  });
+
+  return [
+    { id: 'all', label: 'All Games' },
+    ...entries.map(([id, label]) => ({
+      id,
+      label,
+      match: (g) => (g.tags || []).some((t) => slugifyTag(t) === id),
+    })),
+  ];
+}
 
 function applyFilter(genreId = ACTIVE_GENRE, query = SEARCH_QUERY, focusId = null) {
   ACTIVE_GENRE = genreId;
@@ -398,7 +438,8 @@ function applyFilter(genreId = ACTIVE_GENRE, query = SEARCH_QUERY, focusId = nul
   FILTERED_GAMES = ALL_GAMES.filter((g) => {
     if (group.match && !group.match(g)) return false;
     if (q) {
-      const hay = `${g.title} ${g.genre} ${g.tagline} ${g.pitch}`.toLowerCase();
+      const hay =
+        `${g.title} ${g.genre} ${(g.tags || []).join(' ')} ${g.tagline} ${g.pitch}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -485,7 +526,8 @@ function renderLibraryGrid() {
   const list = ALL_GAMES.filter((g) => {
     if (group.match && !group.match(g)) return false;
     if (q) {
-      const hay = `${g.title} ${g.genre} ${g.tagline} ${g.pitch}`.toLowerCase();
+      const hay =
+        `${g.title} ${g.genre} ${(g.tags || []).join(' ')} ${g.tagline} ${g.pitch}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -944,10 +986,15 @@ async function boot() {
 
   renderGenreChips();
 
-  // Check URL params (?game=<id>, ?q=<search>, ?random=1)
+  // Check URL params (?game=<id>, ?q=<search>, ?tag=<slug>, ?random=1)
   const params = new URLSearchParams(window.location.search);
   const initialGameId = params.get('game');
   const initialQuery = params.get('q') || '';
+  const initialTagParam = params.get('tag');
+  const initialFilter =
+    initialTagParam && GENRE_GROUPS.some((g) => g.id === slugifyTag(initialTagParam))
+      ? slugifyTag(initialTagParam)
+      : 'all';
   const wantRandom = params.get('random') === '1';
 
   // Mount Three.js 3D Stage
@@ -973,7 +1020,7 @@ async function boot() {
     openLibraryDrawer(false);
   }
 
-  applyFilter('all', initialQuery, initialGameId);
+  applyFilter(initialFilter, initialQuery, initialGameId);
 
   if (wantRandom && ALL_GAMES.length) {
     setTimeout(() => triggerRandomSpin(), 400);

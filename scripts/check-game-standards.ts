@@ -254,6 +254,13 @@ async function auditGame(gameName: string): Promise<GameReport> {
           entryMsgs.push(`entry.json missing non-empty "${field}"`);
         }
       }
+      if (
+        !Array.isArray(entry.tags) ||
+        entry.tags.length === 0 ||
+        entry.tags.some((t: unknown) => typeof t !== 'string' || !t.trim())
+      ) {
+        entryMsgs.push('entry.json missing non-empty "tags" array of strings');
+      }
       if (typeof entry.title === 'string') {
         const titleJargon = findJargon(entry.title);
         if (titleJargon.length) {

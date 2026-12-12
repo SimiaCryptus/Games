@@ -221,6 +221,8 @@ function headBlock({
     <link rel="canonical" href="${esc(canonical)}" />
     <meta name="theme-color" content="#0a0a14" />
     <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="${esc(rootPrefix)}favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="${esc(rootPrefix)}favicon-32.png" />
     <link rel="icon" type="image/png" href="${esc(rootPrefix)}icon.png" />
     <meta property="og:type" content="${esc(type)}" />
     <meta property="og:site_name" content="${esc(siteName)}" />

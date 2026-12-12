@@ -77,7 +77,7 @@ Write for a curious everyday player who has never studied computer science, high
 
 Every game under `games/<game>/` must have an `entry.json` sidecar conforming to `scripts/manifest_schema.ts`:
 
-- Required fields: `id`, `title`, `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"COGNOTIK.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
+- Required fields: `id`, `title`, `tags` (non-empty array of catalog filter tags such as `"3D & Voxel"`, `"Puzzle & Math"`, `"Arcade & Rhythm"`, `"Strategy"`, `"Educational"`, `"Word"`, `"Creative & Sandbox"` — these directly determine the homepage catalog filters), `category` (`"game"`), `href` (`"index.html"` or external URL), `readme` (`"COGNOTIK.md"`), `icon` (2-character monogram or emoji), `launchLabel` (`"Open <Title>"`), and `pitch`.
 - Optional catalog display fields:
   - `screenshots`: Array of relative image paths (or `{ "src", "caption"?, "episode"? }` objects) specifying the curated screenshots to showcase in the main catalog. When omitted, `build-media-index.cjs` falls back to autodiscovering screenshots from `demo/series/` and `screenshots/`.
   - `display`: Relative path to an ES module JS script (e.g. `"catalog-display.js"`) exporting `createCatalogDisplay(ctx)` that renders a custom 3D background decoration in the main arcade catalog when the game is focused.
@@ -140,6 +140,7 @@ From [`css/game-bar.css`](../css/game-bar.css) and [`css/game-bar-host.css`](../
    ```
 
    When the bar is collapsed, topbar items start cleanly to the right of the `"⚄ Games"` pill (`112px`). When the user expands the bar, `body` shifts down by `38px` and `--cognotik-safe-left` drops back to `0px`, reclaiming the full row!
+
 2. **Fixed / absolute top-left HUDs (`#hud`, `.hud-tl`, `#side-panel`):** Never hardcode `top: 8px; left: 8px;` without clearance variables. Choose either:
    - **Shift right of the pill (preferred for compact horizontal HUDs):**
 

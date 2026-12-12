@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Badge backdrop gradient -->
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161f36" />
+      <stop offset="52%" stop-color="#0d1221" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+
+    <!-- Luminous rim for crisp separation on dark and light surfaces -->
+    <linearGradient id="badgeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#304166" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0.55" />
+    </linearGradient>
+
+    <!-- Ambient arcade glow behind the 3D cube -->
+    <radialGradient id="cubeGlow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.34" />
+      <stop offset="52%" stop-color="#bc8cff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0a0d14" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Top face: vibrant Cognotik arcade blue -->
+    <linearGradient id="topFace" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#80c7ff" />
+      <stop offset="48%" stop-color="#58a6ff" />
+      <stop offset="100%" stop-color="#2b74d6" />
+    </linearGradient>
+
+    <!-- Left face: deep cobalt slate -->
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#273d6e" />
+      <stop offset="100%" stop-color="#131e38" />
+    </linearGradient>
+
+    <!-- Right face: rich arcade violet -->
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#553691" />
+      <stop offset="100%" stop-color="#261647" />
+    </linearGradient>
+
+    <!-- Luminous central vertical ridge -->
+    <linearGradient id="ridgeHighlight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f0f6fc" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Tactile D-pad & arcade button gradients -->
+    <linearGradient id="dpadFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ad4ff" />
+      <stop offset="100%" stop-color="#4e9eff" />
+    </linearGradient>
+    <linearGradient id="btnViolet" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd4ff" />
+      <stop offset="55%" stop-color="#bc8cff" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="btnAmber" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffea99" />
+      <stop offset="55%" stop-color="#f5b82e" />
+      <stop offset="100%" stop-color="#d48806" />
+    </linearGradient>
+  </defs>
+
+  <!-- Self-contained rounded-square badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#badgeBg)" />
+  <rect x="19" y="19" width="474" height="474" rx="109" fill="none" stroke="url(#badgeRim)" stroke-width="6" />
+
+  <!-- Ambient radial glow -->
+  <circle cx="256" cy="248" r="214" fill="url(#cubeGlow)" />
+
+  <!-- Grounding floor shadow -->
+  <ellipse cx="256" cy="444" rx="118" ry="17" fill="#020408" opacity="0.7" />
+
+  <!--
+    Isometric 3D Arcade Die / Cube
+    Center: (256, 250), radius R = 176
+    dx = 152.4 -> 152, dy = 88
+    Top:          (256,  74)
+    Top-Right:    (408, 162)
+    Bottom-Right: (408, 338)
+    Bottom:       (256, 426)
+    Bottom-Left:  (104, 338)
+    Top-Left:     (104, 162)
+  -->
+
+  <!-- Top Face -->
+  <polygon
+    points="256,74 408,162 256,250 104,162"
+    fill="url(#topFace)"
+    stroke="#b6dcff"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left Face -->
+  <polygon
+    points="104,162 256,250 256,426 104,338"
+    fill="url(#leftFace)"
+    stroke="#3f5f9e"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right Face -->
+  <polygon
+    points="256,250 408,162 408,338 256,426"
+    fill="url(#rightFace)"
+    stroke="#845cc9"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp outer hexagon contour & luminous Y-ridges -->
+  <polygon
+    points="256,74 408,162 408,338 256,426 104,338 104,162"
+    fill="none"
+    stroke="#e6edf3"
+    stroke-opacity="0.32"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <polyline
+    points="107,164 256,250 405,164"
+    fill="none"
+    stroke="#f0f6fc"
+    stroke-opacity="0.88"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <line
+    x1="256"
+    y1="250"
+    x2="256"
+    y2="423"
+    stroke="url(#ridgeHighlight)"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- TOP FACE: 5-pip die motif (echoing the site's ⚄ brand glyph) -->
+  <!-- Subtle recessed shadows -->
+  <g fill="#1d4f9c" opacity="0.45" transform="translate(0, 3)">
+    <ellipse cx="256" cy="162" rx="20" ry="11.5" />
+    <ellipse cx="256" cy="114" rx="18" ry="10.4" />
+    <ellipse cx="256" cy="210" rx="18" ry="10.4" />
+    <ellipse cx="174" cy="162" rx="18" ry="10.4" />
+    <ellipse cx="338" cy="162" rx="18" ry="10.4" />
+  </g>
+  <!-- Crisp bright pips -->
+  <g fill="#f4f8fc">
+    <ellipse cx="256" cy="162" rx="20" ry="11.5" />
+    <ellipse cx="256" cy="114" rx="18" ry="10.4" />
+    <ellipse cx="256" cy="210" rx="18" ry="10.4" />
+    <ellipse cx="174" cy="162" rx="18" ry="10.4" />
+    <ellipse cx="338" cy="162" rx="18" ry="10.4" />
+  </g>
+
+  <!-- LEFT FACE: Isometric Arcade D-Pad (+) -->
+  <g transform="translate(180, 294) matrix(0.866, 0.5, 0, 1, 0, 0)">
+    <!-- Tactile drop shadow -->
+    <path
+      d="M-18,-53 H18 V-18 H53 V18 H18 V53 H-18 V18 H-53 V-18 H-18 Z"
+      transform="translate(4, 6)"
+      fill="#080d1a"
+      opacity="0.7"
+    />
+    <!-- Luminous D-pad body -->
+    <path
+      d="M-16,-52 H16 Q18,-52 18,-50 V-18 H50 Q52,-18 52,-16 V16 Q52,18 50,18 H18 V50 Q18,52 16,52 H-16 Q-18,52 -18,50 V18 H-50 Q-52,18 -52,16 V-16 Q-52,-18 -50,-18 H-18 V-50 Q-18,-52 -16,-52 Z"
+      fill="url(#dpadFill)"
+      stroke="#d6ecff"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <!-- Center tactile dimple -->
+    <circle cx="0" cy="0" r="8" fill="#182b52" opacity="0.55" />
+  </g>
+
+  <!-- RIGHT FACE: Two Isometric Arcade Action Buttons (A/B diagonal pair) -->
+  <g transform="translate(332, 294) matrix(0.866, -0.5, 0, 1, 0, 0)">
+    <!-- Lower-left button (Violet) -->
+    <circle cx="-27" cy="24" r="26" transform="translate(-4, 6)" fill="#120824" opacity="0.7" />
+    <circle cx="-27" cy="24" r="25" fill="url(#btnViolet)" stroke="#f5ebff" stroke-width="2.5" />
+    <ellipse cx="-32" cy="17" rx="8" ry="5" transform="rotate(-30 -32 17)" fill="#ffffff" opacity="0.45" />
+
+    <!-- Upper-right button (Amber) -->
+    <circle cx="27" cy="-24" r="26" transform="translate(-4, 6)" fill="#120824" opacity="0.7" />
+    <circle cx="27" cy="-24" r="25" fill="url(#btnAmber)" stroke="#fff7d6" stroke-width="2.5" />
+    <ellipse cx="22" cy="-31" rx="8" ry="5" transform="rotate(-30 22 -31)" fill="#ffffff" opacity="0.5" />
+  </g>
+</svg>

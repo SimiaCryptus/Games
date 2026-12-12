@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-12T02:05:49.950Z",
+    "generatedAt": "2026-12-12T13:34:11.219Z",
     "counts": {
         "game": 22
     },
@@ -8,6 +8,12 @@
         {
             "id": "arcade-of-life",
             "title": "The Arcade of Life",
+            "tags": [
+                "Arcade & Rhythm",
+                "Strategy",
+                "Educational",
+                "Creative & Sandbox"
+            ],
             "category": "game",
             "href": "https://aol.cognotik.com",
             "readme": "COGNOTIK.md",
@@ -40,6 +46,9 @@
         {
             "id": "vocal-parkour",
             "title": "Vocal Parkour",
+            "tags": [
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "https://vp.cognotik.com",
             "readme": "COGNOTIK.md",
@@ -89,6 +98,10 @@
         {
             "id": "mineminer",
             "title": "MineMiner",
+            "tags": [
+                "3D & Voxel",
+                "Puzzle & Math"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -122,6 +135,11 @@
         {
             "id": "wordsearch",
             "title": "Wordsearch",
+            "tags": [
+                "Puzzle & Math",
+                "Word",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -155,6 +173,10 @@
         {
             "id": "3d-checkers",
             "title": "3D Checkers",
+            "tags": [
+                "3D & Voxel",
+                "Strategy"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -188,6 +210,10 @@
         {
             "id": "arithmatic-dynamics",
             "title": "Arithmetic Dynamics",
+            "tags": [
+                "Puzzle & Math",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -220,6 +246,10 @@
         {
             "id": "bridges",
             "title": "Bridges",
+            "tags": [
+                "3D & Voxel",
+                "Strategy"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -253,6 +283,10 @@
         {
             "id": "marching-orders",
             "title": "Marching Orders",
+            "tags": [
+                "3D & Voxel",
+                "Strategy"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -286,6 +320,10 @@
         {
             "id": "number-crush",
             "title": "Number Crush",
+            "tags": [
+                "Puzzle & Math",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -319,6 +357,10 @@
         {
             "id": "0x800",
             "title": "0x800",
+            "tags": [
+                "Puzzle & Math",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -352,6 +394,12 @@
         {
             "id": "troggle",
             "title": "Troggle",
+            "tags": [
+                "3D & Voxel",
+                "Puzzle & Math",
+                "Word",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -385,6 +433,10 @@
         {
             "id": "squirrely",
             "title": "Squirrely",
+            "tags": [
+                "3D & Voxel",
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -418,6 +470,11 @@
         {
             "id": "tomb-crawler",
             "title": "Tomb Crawler",
+            "tags": [
+                "3D & Voxel",
+                "Arcade & Rhythm",
+                "Strategy"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -437,7 +494,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "c80399ddfc83a22b7de1eb20e6aa84c25b0da6f7",
+                "commit": "083bbace3c35e01a559c6118c0528c6a4ee49bce",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -451,6 +508,10 @@
         {
             "id": "stereo-arcade",
             "title": "Stereo Arcade",
+            "tags": [
+                "3D & Voxel",
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -484,6 +545,9 @@
         {
             "id": "chromatic-breakout",
             "title": "Chromatic Breakout",
+            "tags": [
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -516,6 +580,9 @@
         {
             "id": "chromatic-dash",
             "title": "Chromatic Dash",
+            "tags": [
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -548,6 +615,10 @@
         {
             "id": "chromatic-tetris",
             "title": "Chromatic Tetris",
+            "tags": [
+                "Puzzle & Math",
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -580,6 +651,11 @@
         {
             "id": "wheres-wordy",
             "title": "Where's Wordo",
+            "tags": [
+                "Puzzle & Math",
+                "Word",
+                "Educational"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -608,6 +684,11 @@
         {
             "id": "angry-cannons",
             "title": "Angry Cannons",
+            "tags": [
+                "3D & Voxel",
+                "Arcade & Rhythm",
+                "Creative & Sandbox"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -641,6 +722,11 @@
         {
             "id": "labrek-space-mining",
             "title": "Labrek Space Mining",
+            "tags": [
+                "3D & Voxel",
+                "Educational",
+                "Creative & Sandbox"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -673,6 +759,10 @@
         {
             "id": "tic-tac-mole",
             "title": "Tic-Tac-Mole",
+            "tags": [
+                "Strategy",
+                "Arcade & Rhythm"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
@@ -692,7 +782,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "de0692513de0debc96db497e31f4b600f4d701fe",
+                "commit": "d89def16c2afc1595909d0f3c10f008dfd9e657f",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -706,6 +796,9 @@
         {
             "id": "xmas-cookies",
             "title": "Xmas Cookies",
+            "tags": [
+                "Creative & Sandbox"
+            ],
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
