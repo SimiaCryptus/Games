@@ -343,6 +343,104 @@
   transform: translateY(-1px);
 }
 
+/* ── Difficulty Picker Popover ───────────────────────────────── */
+
+.cg-diff-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cg-diff-menu {
+  pointer-events: auto;
+  position: fixed;
+  top: calc(var(--cg-h) + 8px + env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  width: min(300px, calc(100vw - 20px));
+  max-height: min(74vh, 480px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  background: var(--cg-bg-strong);
+  border: 1px solid var(--cg-border);
+  border-radius: 14px;
+  box-shadow: var(--cg-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  animation: cg-slide-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cg-diff-menu-title {
+  grid-column: 1 / -1;
+  margin: 4px 0 1px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cg-muted);
+}
+
+.cg-diff-menu-title:first-child {
+  margin-top: 0;
+}
+
+.cg-diff-opt {
+  appearance: none;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--cg-text);
+  background: var(--cg-surface);
+  border: 1px solid var(--cg-border);
+  transition:
+    transform 0.12s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cg-diff-opt:hover,
+.cg-diff-opt:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--cg-brand);
+  outline: none;
+}
+
+.cg-diff-opt[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--cg-brand);
+  border-color: var(--cg-brand);
+}
+
+.cg-diff-opt.is-default {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cg-diff-opt.is-challenge[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--cg-warning);
+  border-color: var(--cg-warning);
+}
+
+.cg-diff-opt-name {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.cg-diff-opt-note {
+  font-size: 10.5px;
+  color: var(--cg-muted);
+}
+
 /* ── Theme Picker Popover ────────────────────────────────────── */
 
 .cg-theme-wrap {

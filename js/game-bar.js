@@ -18,10 +18,210 @@
 
   const THEME_KEY = 'cognotik:theme';
   const AUDIO_KEY = 'cognotik:audio';
+  const DIFFICULTY_KEY = 'cognotik:difficulty';
   const RECENT_KEY = 'cognotik:recent-games';
   const INSTALL_DISMISS_KEY = 'pwa:install-dismissed';
 
   const DEFAULT_AUDIO = { muted: false, musicMuted: false, sfxMuted: false, volume: 1 };
+  const DEFAULT_DIFFICULTY = 'grade-10';
+
+  const FALLBACK_DIFFICULTIES = [
+    {
+      id: 'grade-3',
+      label: 'Grade 3',
+      shortLabel: 'G3',
+      rank: 3,
+      index: 0,
+      grade: 3,
+      tier: 'grade',
+      norm: 0.0,
+      ageRange: '8–9',
+      description: 'Elementary foundations',
+    },
+    {
+      id: 'grade-4',
+      label: 'Grade 4',
+      shortLabel: 'G4',
+      rank: 4,
+      index: 1,
+      grade: 4,
+      tier: 'grade',
+      norm: 0.1,
+      ageRange: '9–10',
+      description: 'Upper elementary',
+    },
+    {
+      id: 'grade-5',
+      label: 'Grade 5',
+      shortLabel: 'G5',
+      rank: 5,
+      index: 2,
+      grade: 5,
+      tier: 'grade',
+      norm: 0.2,
+      ageRange: '10–11',
+      description: 'Late elementary',
+    },
+    {
+      id: 'grade-6',
+      label: 'Grade 6',
+      shortLabel: 'G6',
+      rank: 6,
+      index: 3,
+      grade: 6,
+      tier: 'grade',
+      norm: 0.3,
+      ageRange: '11–12',
+      description: 'Early middle school',
+    },
+    {
+      id: 'grade-7',
+      label: 'Grade 7',
+      shortLabel: 'G7',
+      rank: 7,
+      index: 4,
+      grade: 7,
+      tier: 'grade',
+      norm: 0.4,
+      ageRange: '12–13',
+      description: 'Middle school',
+    },
+    {
+      id: 'grade-8',
+      label: 'Grade 8',
+      shortLabel: 'G8',
+      rank: 8,
+      index: 5,
+      grade: 8,
+      tier: 'grade',
+      norm: 0.5,
+      ageRange: '13–14',
+      description: 'Pre-high school',
+    },
+    {
+      id: 'grade-9',
+      label: 'Grade 9',
+      shortLabel: 'G9',
+      rank: 9,
+      index: 6,
+      grade: 9,
+      tier: 'grade',
+      norm: 0.6,
+      ageRange: '14–15',
+      description: 'Early high school',
+    },
+    {
+      id: 'grade-10',
+      label: 'Grade 10 (Normal)',
+      shortLabel: 'Normal',
+      rank: 10,
+      index: 7,
+      grade: 10,
+      tier: 'grade',
+      norm: 0.7,
+      ageRange: '15–16',
+      description: 'Standard difficulty',
+    },
+    {
+      id: 'hard',
+      label: 'Hard',
+      shortLabel: 'Hard',
+      rank: 11,
+      index: 8,
+      grade: null,
+      tier: 'challenge',
+      norm: 0.8,
+      ageRange: null,
+      description: 'Above-grade challenge',
+    },
+    {
+      id: 'very-hard',
+      label: 'Very Hard',
+      shortLabel: 'V. Hard',
+      rank: 12,
+      index: 9,
+      grade: null,
+      tier: 'challenge',
+      norm: 0.9,
+      ageRange: null,
+      description: 'Expert challenge',
+    },
+    {
+      id: 'insane',
+      label: 'Insane',
+      shortLabel: 'Insane',
+      rank: 13,
+      index: 10,
+      grade: null,
+      tier: 'challenge',
+      norm: 1.0,
+      ageRange: null,
+      description: 'Maximum intensity',
+    },
+  ];
+
+  function getDifficultyLevels() {
+    const api = window.CognotikSettings;
+    return api && api.difficulty && Array.isArray(api.difficulty.LEVELS)
+      ? api.difficulty.LEVELS
+      : FALLBACK_DIFFICULTIES;
+  }
+
+  function describeDifficulty(raw) {
+    const api = window.CognotikSettings;
+    if (api && api.difficulty && typeof api.difficulty.describe === 'function') {
+      return api.difficulty.describe(raw);
+    }
+    const levels = getDifficultyLevels();
+    const key = String(raw || '')
+      .trim()
+      .toLowerCase();
+    const hit = levels.find((l) => l.id === key);
+    return hit ? { ...hit } : { ...levels.find((l) => l.id === DEFAULT_DIFFICULTY) };
+  }
+
+  function readDifficulty() {
+    const api = window.CognotikSettings;
+    if (api && api.difficulty && typeof api.difficulty.get === 'function') {
+      return api.difficulty.get();
+    }
+    try {
+      const raw = localStorage.getItem(DIFFICULTY_KEY);
+      if (!raw) return DEFAULT_DIFFICULTY;
+      if (raw.trim().startsWith('{')) {
+        const parsed = JSON.parse(raw);
+        return describeDifficulty(parsed && (parsed.id || parsed.level)).id;
+      }
+      return describeDifficulty(raw).id;
+    } catch {
+      return DEFAULT_DIFFICULTY;
+    }
+  }
+
+  function writeDifficulty(levelId, source = 'bar') {
+    const api = window.CognotikSettings;
+    if (api && api.difficulty && typeof api.difficulty.set === 'function') {
+      return api.difficulty.set(levelId, source);
+    }
+    const info = describeDifficulty(levelId);
+    try {
+      localStorage.setItem(DIFFICULTY_KEY, info.id);
+    } catch {
+      /* storage unavailable */
+    }
+    document.documentElement.dataset.cognotikDifficulty = info.id;
+    document.dispatchEvent(
+      new CustomEvent('cognotik:difficultychange', {
+        detail: { ...info, source },
+      })
+    );
+    document.dispatchEvent(
+      new CustomEvent('cognotik:settingschange', {
+        detail: { section: 'difficulty', value: info, source },
+      })
+    );
+    return info;
+  }
 
   function readAudioPrefs() {
     const api = window.CognotikSettings;
@@ -149,6 +349,7 @@
     const reg = window.CognotikThemeRegistry;
     const active = resolveTheme();
     const muted = readAudioPrefs().muted;
+    const diff = readDifficulty();
     let out = reg && reg.decorateExternalHref ? reg.decorateExternalHref(href, active) : href;
     try {
       const url = new URL(out, window.location.href);
@@ -157,6 +358,8 @@
       url.searchParams.set('theme', active);
       if (muted) url.searchParams.set('mute', '1');
       else url.searchParams.delete('mute');
+      if (diff && diff !== DEFAULT_DIFFICULTY) url.searchParams.set('difficulty', diff);
+      else url.searchParams.delete('difficulty');
       return url.toString();
     } catch {
       return out;
@@ -252,6 +455,7 @@
       this._currentGame = null;
       this._drawerOpen = false;
       this._themeMenuOpen = false;
+      this._diffMenuOpen = false;
       this._collapsed = true;
       this._pointerLocked = false;
       this._deferredInstall = null;
@@ -269,6 +473,7 @@
       this._render();
       this._applyTheme();
       this._syncAudioBtn();
+      this._syncDifficultyBtn();
       this._syncBarState();
       this._bindEvents();
       this._loadManifest();
@@ -334,6 +539,27 @@
               <span class="cg-audio-icon" id="cgAudioIcon" aria-hidden="true">🔊</span>
               <span class="cg-btn-label" id="cgAudioLabel">Sound</span>
             </button>
+            <div class="cg-diff-wrap">
+              <button
+                type="button"
+                class="cg-btn cg-btn-muted cg-diff-btn"
+                id="cgDiffBtn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="cgDiffMenu"
+                title="Change site-wide difficulty level"
+              >
+                <span aria-hidden="true">🎓</span>
+                <span class="cg-btn-label" id="cgDiffLabel">Normal</span>
+              </button>
+              <div
+                class="cg-diff-menu"
+                id="cgDiffMenu"
+                role="menu"
+                aria-label="Difficulty level"
+                hidden
+              ></div>
+            </div>
             <div class="cg-theme-wrap">
               <button
                 type="button"
@@ -498,6 +724,9 @@
         audioBtn: q('cgAudioBtn'),
         audioIcon: q('cgAudioIcon'),
         audioLabel: q('cgAudioLabel'),
+        diffBtn: q('cgDiffBtn'),
+        diffLabel: q('cgDiffLabel'),
+        diffMenu: q('cgDiffMenu'),
         xrBtn: q('cgXR'),
         xrLabel: q('cgXRLabel'),
         themeBtn: q('cgThemeBtn'),
@@ -537,6 +766,7 @@
       this._initXR();
 
       this._buildThemeMenu();
+      this._buildDifficultyMenu();
     }
 
     async _initXR() {
@@ -756,6 +986,90 @@
       this._markThemeChecked();
     }
 
+    _buildDifficultyMenu() {
+      const menu = this._els.diffMenu;
+      if (!menu) return;
+      menu.innerHTML = '';
+
+      const levels = getDifficultyLevels();
+      const grades = levels.filter((l) => l.tier === 'grade');
+      const challenges = levels.filter((l) => l.tier !== 'grade');
+
+      const appendGroup = (heading, items) => {
+        const title = document.createElement('p');
+        title.className = 'cg-diff-menu-title';
+        title.textContent = heading;
+        menu.appendChild(title);
+
+        for (const lvl of items) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cg-diff-opt${lvl.id === DEFAULT_DIFFICULTY ? ' is-default' : ''}${lvl.tier === 'challenge' ? ' is-challenge' : ''}`;
+          btn.setAttribute('role', 'menuitemradio');
+          btn.setAttribute('aria-checked', 'false');
+          btn.dataset.difficulty = lvl.id;
+
+          const name = document.createElement('span');
+          name.className = 'cg-diff-opt-name';
+          name.textContent = lvl.label;
+          btn.appendChild(name);
+
+          const note = document.createElement('span');
+          note.className = 'cg-diff-opt-note';
+          note.textContent = lvl.ageRange ? `Ages ${lvl.ageRange}` : lvl.description;
+          btn.appendChild(note);
+
+          menu.appendChild(btn);
+        }
+      };
+
+      appendGroup('Grade Levels (3–10)', grades);
+      appendGroup('Challenge Levels', challenges);
+      this._markDifficultyChecked();
+    }
+
+    _markDifficultyChecked() {
+      const menu = this._els.diffMenu;
+      if (!menu) return;
+      const active = readDifficulty();
+      for (const btn of menu.querySelectorAll('.cg-diff-opt')) {
+        btn.setAttribute('aria-checked', String(btn.dataset.difficulty === active));
+      }
+    }
+
+    _syncDifficultyBtn() {
+      const info = describeDifficulty(readDifficulty());
+      document.documentElement.dataset.cognotikDifficulty = info.id;
+      if (this._els.diffLabel) this._els.diffLabel.textContent = info.shortLabel;
+      if (this._els.diffBtn) {
+        this._els.diffBtn.title = `Difficulty: ${info.label} (click to change)`;
+      }
+      this._markDifficultyChecked();
+    }
+
+    _openDifficultyMenu() {
+      this._diffMenuOpen = true;
+      this._markDifficultyChecked();
+      this._els.diffMenu.hidden = false;
+      this._els.diffBtn.setAttribute('aria-expanded', 'true');
+      const checked = this._els.diffMenu.querySelector('.cg-diff-opt[aria-checked="true"]');
+      (checked || this._els.diffMenu.querySelector('.cg-diff-opt'))?.focus();
+    }
+
+    _closeDifficultyMenu(refocus) {
+      if (!this._diffMenuOpen) return;
+      this._diffMenuOpen = false;
+      this._els.diffMenu.hidden = true;
+      this._els.diffBtn.setAttribute('aria-expanded', 'false');
+      if (refocus) this._els.diffBtn.focus();
+    }
+
+    _selectDifficulty(levelId) {
+      writeDifficulty(levelId, 'bar');
+      this._syncDifficultyBtn();
+      this._closeDifficultyMenu(true);
+    }
+
     _syncAudioBtn() {
       const prefs = readAudioPrefs();
       const muted = Boolean(prefs.muted);
@@ -807,7 +1121,10 @@
 
     _setCollapsed(val) {
       this._collapsed = Boolean(val);
-      if (this._collapsed) this._closeThemeMenu(false);
+      if (this._collapsed) {
+        this._closeThemeMenu(false);
+        this._closeDifficultyMenu(false);
+      }
       this._syncBarState();
     }
 
@@ -1074,6 +1391,7 @@
 
       e.switcher.addEventListener('click', () => {
         this._closeThemeMenu(false);
+        this._closeDifficultyMenu(false);
         this._drawerOpen ? this._closeDrawer(true) : this._openDrawer();
       });
 
@@ -1094,8 +1412,34 @@
       e.themeBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         this._closeDrawer(false);
+        this._closeDifficultyMenu(false);
         this._themeMenuOpen ? this._closeThemeMenu(false) : this._openThemeMenu();
       });
+
+      e.diffBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this._closeDrawer(false);
+        this._closeThemeMenu(false);
+        this._diffMenuOpen ? this._closeDifficultyMenu(false) : this._openDifficultyMenu();
+      });
+
+      e.diffMenu.addEventListener('click', (ev) => {
+        const opt = ev.target.closest('.cg-diff-opt');
+        if (!opt) return;
+        this._selectDifficulty(opt.dataset.difficulty);
+      });
+
+      const stopIfDiffMenuOpen = (ev) => {
+        if (!this._diffMenuOpen) return;
+        ev.stopPropagation();
+        if (ev.type === 'keydown' && ev.key === 'Escape') {
+          ev.preventDefault();
+          this._closeDifficultyMenu(true);
+        }
+      };
+      e.diffMenu.addEventListener('keydown', stopIfDiffMenuOpen);
+      e.diffMenu.addEventListener('keyup', stopIfDiffMenuOpen);
+      e.diffMenu.addEventListener('keypress', stopIfDiffMenuOpen);
 
       e.themeMenu.addEventListener('click', (ev) => {
         const opt = ev.target.closest('.cg-theme-opt');
@@ -1116,10 +1460,12 @@
       e.themeMenu.addEventListener('keypress', stopIfThemeMenuOpen);
 
       document.addEventListener('click', (ev) => {
-        if (!this._themeMenuOpen) return;
         const path = ev.composedPath ? ev.composedPath() : [];
-        if (!path.includes(e.themeMenu) && !path.includes(e.themeBtn)) {
+        if (this._themeMenuOpen && !path.includes(e.themeMenu) && !path.includes(e.themeBtn)) {
           this._closeThemeMenu(false);
+        }
+        if (this._diffMenuOpen && !path.includes(e.diffMenu) && !path.includes(e.diffBtn)) {
+          this._closeDifficultyMenu(false);
         }
       });
 
@@ -1168,10 +1514,11 @@
         this._syncBarState();
       });
 
-      // Sync theme & audio across host mutations, events, tabs & OS preference changes.
+      // Sync theme, audio & difficulty across host mutations, events, tabs & OS preference changes.
       document.addEventListener('cognotik:themechange', () => this._scheduleThemeSync());
       document.addEventListener('themechange', () => this._scheduleThemeSync());
       document.addEventListener('cognotik:audiochange', () => this._syncAudioBtn());
+      document.addEventListener('cognotik:difficultychange', () => this._syncDifficultyBtn());
 
       if (typeof MutationObserver !== 'undefined') {
         this._hostObserver = new MutationObserver(() => this._scheduleThemeSync());
@@ -1193,6 +1540,7 @@
       window.addEventListener('storage', (ev) => {
         if (ev.key === THEME_KEY) this._scheduleThemeSync();
         if (ev.key === AUDIO_KEY) this._syncAudioBtn();
+        if (ev.key === DIFFICULTY_KEY) this._syncDifficultyBtn();
       });
       if (darkQuery) {
         const onScheme = () => this._scheduleThemeSync();

@@ -419,4 +419,59 @@ test.describe('Cognotik Games 3D Gateway E2E Suite', () => {
     expect(consoleErrors).toEqual([]);
     expect(failedResponses).toEqual([]);
   });
+
+  test('site-wide difficulty setting persists across hub and shared game bar', async ({ page }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await gotoArcade(page, '/');
+
+    // Default difficulty is grade-10 (Grade 10 / Normal)
+    await expect(page.locator('html')).toHaveAttribute('data-cognotik-difficulty', 'grade-10');
+
+    // Open Settings popout and verify 11 canonical difficulty levels
+    await page.locator('#settingsToggle').click();
+    await expect(page.locator('#settingsMenu')).toBeVisible();
+    const select = page.locator('#difficultySelect');
+    await expect(select).toHaveValue('grade-10');
+    await expect(select.locator('option')).toHaveCount(11);
+
+    // Change to Grade 5 and verify persistence + event
+    await page.evaluate(() => {
+      window.__diffEvents = [];
+      document.addEventListener('cognotik:difficultychange', (e) => {
+        window.__diffEvents.push(e.detail);
+      });
+    });
+    await select.selectOption('grade-5');
+    await expect(page.locator('html')).toHaveAttribute('data-cognotik-difficulty', 'grade-5');
+    await expect(page.locator('#difficultyHint')).toContainText('10–11');
+
+    const stored = await page.evaluate(() => ({
+      key: localStorage.getItem('cognotik:difficulty'),
+      events: window.__diffEvents,
+    }));
+    expect(stored.key).toBe('grade-5');
+    expect(stored.events.length).toBe(1);
+    expect(stored.events[0].id).toBe('grade-5');
+    expect(stored.events[0].grade).toBe(5);
+
+    // Navigate to a game and verify <cognotik-game-bar> reflects Grade 5 and can change to Very Hard
+    await page.goto('/games/0x800/index.html');
+    const bar = page.locator('cognotik-game-bar');
+    await expect(bar).toBeAttached();
+    await bar.locator('#cgExpand').click();
+    await expect(bar.locator('#cgDiffLabel')).toHaveText('G5');
+
+    await bar.locator('#cgDiffBtn').click();
+    await expect(bar.locator('#cgDiffMenu')).toBeVisible();
+    await bar.locator('.cg-diff-opt[data-difficulty="very-hard"]').click();
+    await expect(bar.locator('#cgDiffLabel')).toHaveText('V. Hard');
+    await expect(page.locator('html')).toHaveAttribute('data-cognotik-difficulty', 'very-hard');
+    expect(await page.evaluate(() => localStorage.getItem('cognotik:difficulty'))).toBe(
+      'very-hard'
+    );
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
 });

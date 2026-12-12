@@ -1,6 +1,6 @@
 # Cognotik Games — Site-Wide Game Standards
 
-This document defines the canonical UX, architecture, documentation, and site-integration standards for every game under `games/`. It complements the [Site-Wide Theme Standardization Strategy](./theme-standardization-strategy.md) and the [E2E Narrated Demo Standard](./e2e-demo-standard.md).
+This document defines the canonical UX, architecture, documentation, and site-integration standards for every game under `games/`. It complements the [Site-Wide Theme Standardization Strategy](./theme-standardization-strategy.md), the [Site-Wide Difficulty Standardization](./difficulty-standard.md), and the [E2E Narrated Demo Standard](./e2e-demo-standard.md).
 
 **Enforcement & Automation:**
 
@@ -217,17 +217,25 @@ Site-level navigation (returning to `/` "All Games", switching games via `Alt+G`
 
 ---
 
-## 8. Standard 7 — Site-Wide Shared Settings Integration (Audio + Theme)
+## 8. Standard 7 — Site-Wide Shared Settings Integration (Audio + Theme + Difficulty)
 
-Users expect their **theme** and **audio** choices to follow them seamlessly across the hub and every game.
+Users expect their **theme**, **audio**, and **difficulty** choices to follow them seamlessly across the hub and every game.
 
 ### Storage & Event Contract
 
-| Setting     | `localStorage` Key | Schema                                                                                                               | Custom Event (on `document`)                                                             |
-| :---------- | :----------------- | :------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| **Theme**   | `cognotik:theme`   | `'auto'` \| canonical theme ID (e.g. `'mainMenu'`, `'questLog'`)                                                     | `cognotik:themechange` (`{ detail: { choice, theme, scheme, source } }`)                 |
-| **Audio**   | `cognotik:audio`   | JSON: `{ muted: boolean, musicMuted: boolean, sfxMuted: boolean, volume: number }` (`volume` in `0..1`, default `1`) | `cognotik:audiochange` (`{ detail: { muted, musicMuted, sfxMuted, volume, source } }`)   |
-| **Unified** | _(both)_           | —                                                                                                                    | `cognotik:settingschange` (`{ detail: { section: 'theme' \| 'audio', value, source } }`) |
+| Setting        | `localStorage` Key    | Schema                                                                                                               | Custom Event (on `document`)                                                                                  |
+| :------------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| **Theme**      | `cognotik:theme`      | `'auto'` \| canonical theme ID (e.g. `'mainMenu'`, `'questLog'`)                                                     | `cognotik:themechange` (`{ detail: { choice, theme, scheme, source } }`)                                      |
+| **Audio**      | `cognotik:audio`      | JSON: `{ muted: boolean, musicMuted: boolean, sfxMuted: boolean, volume: number }` (`volume` in `0..1`, default `1`) | `cognotik:audiochange` (`{ detail: { muted, musicMuted, sfxMuted, volume, source } }`)                        |
+| **Difficulty** | `cognotik:difficulty` | Canonical ID: `'grade-3'`..`'grade-10'` (Normal, default), `'hard'`, `'very-hard'`, `'insane'`                       | `cognotik:difficultychange` (`{ detail: { id, label, shortLabel, rank, index, grade, tier, norm, source } }`) |
+| **Unified**    | _(all)_               | —                                                                                                                    | `cognotik:settingschange` (`{ detail: { section: 'theme' \| 'audio' \| 'difficulty', value, source } }`)      |
+
+### Difficulty Preferences Rules (especially for educational & puzzle games)
+
+1. **Canonical 11-level scale:** Align difficulty with US Grades 3–10 (`grade-3`..`grade-10`, where `grade-10` is Normal/default), continuing to `hard`, `very-hard`, and `insane`. See [Site-Wide Difficulty Standardization](./difficulty-standard.md).
+2. **Read on boot & honor URL share links:** Read `cognotik:difficulty` (with `?difficulty=` / `?diff=` URL override for classroom/shared links) before generating the initial puzzle or level.
+3. **Bidirectional live sync:** Listen to `cognotik:difficultychange` and `window` `storage` (`cognotik:difficulty`) so changes in `<cognotik-game-bar>` or the hub sync immediately; when changed inside the game, persist to `cognotik:difficulty` and dispatch `cognotik:difficultychange` (`source: 'game'`).
+4. **Helper & calibration skill:** Copy [`.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js) into `games/<game>/src/difficultySync.js` and follow [`.agents/skills/cognotik-difficulty-calibration/SKILL.md`](../.agents/skills/cognotik-difficulty-calibration/SKILL.md).
 
 ### Audio Preferences Rules (for every game with sound)
 

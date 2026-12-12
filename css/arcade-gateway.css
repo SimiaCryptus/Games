@@ -367,6 +367,42 @@ body {
   border-color: var(--hud-border);
 }
 
+.popout-select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--hud-border);
+  background: color-mix(in oklch, var(--color-surface-2, #1b2238) 75%, transparent);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+
+.popout-select:hover,
+.popout-select:focus-visible {
+  border-color: var(--game-accent);
+  background: color-mix(in oklch, var(--color-surface-2, #1b2238) 92%, transparent);
+  outline: none;
+}
+
+.popout-select option,
+.popout-select optgroup {
+  background: var(--color-surface-1, #131622);
+  color: var(--color-text, #eef1fa);
+}
+
+.popout-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
 /* Embed the theme-picker grid inline inside the Settings popout */
 .nav-popout-settings .theme-menu.theme-menu-inline {
   position: static;

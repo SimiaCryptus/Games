@@ -194,7 +194,7 @@
         <span class="hide-mobile">Install</span>
       </button>
 
-      <!-- Settings popout (Sound + Colour Theme) -->
+      <!-- Settings popout (Sound + Difficulty + Colour Theme) -->
       <div class="nav-popout" id="settingsPopout">
         <button
           type="button"
@@ -203,7 +203,7 @@
           aria-haspopup="true"
           aria-expanded="false"
           aria-controls="settingsMenu"
-          title="Audio &amp; theme settings (T)"
+          title="Audio, difficulty &amp; theme settings (T)"
         >
           <span aria-hidden="true">⚙</span>
           <span class="hide-mobile">Settings</span>
@@ -232,6 +232,19 @@
               </span>
               <span class="audio-toggle-status" aria-hidden="true">On</span>
             </button>
+          </div>
+
+          <div class="popout-divider" aria-hidden="true"></div>
+
+          <div class="popout-section">
+            <label class="popout-section-title" for="difficultySelect">Difficulty</label>
+            <select
+              class="popout-select"
+              id="difficultySelect"
+              aria-label="Site-wide difficulty level"
+              aria-describedby="difficultyHint"
+            ></select>
+            <p class="popout-hint" id="difficultyHint">Ages 15–16 · Standard difficulty</p>
           </div>
 
           <div class="popout-divider" aria-hidden="true"></div>
