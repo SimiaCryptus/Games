@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-11T18:09:13.350Z",
+    "generatedAt": "2026-12-12T02:05:49.950Z",
     "counts": {
         "game": 22
     },
@@ -141,7 +141,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "ddab4c355263b64f05343cac10cebfd2caecc541",
+                "commit": "192974b11adcb8fea85b24d4f4fbbb0a3a84407c",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -437,7 +437,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "77e23afdb1792a8b1af8f84c0df6ab8a5ef2ca6a",
+                "commit": "c80399ddfc83a22b7de1eb20e6aa84c25b0da6f7",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -627,7 +627,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/angry-cannons.git",
                 "branch": "main",
-                "commit": "9ee5f550910c1ea76eec3ddd1b6b43d063effd4c",
+                "commit": "e3a7042a6b65c00325a89df911bded15f8933eac",
                 "path": "games/angry-cannons",
                 "submodule": true
             },
@@ -692,7 +692,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "22d39ccf885f55db6fa4db51efd0a0c5cd6fe41d",
+                "commit": "de0692513de0debc96db497e31f4b600f4d701fe",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -722,7 +722,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/xmas-cookies.git",
                 "branch": "main",
-                "commit": "ce5095ab67d544110c0e4d6822b711f81676cf79",
+                "commit": "3cea95acc3920622e290c5d7af88a18c49db760b",
                 "path": "games/xmas-cookies",
                 "submodule": true
             },
