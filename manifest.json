@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-11T12:18:04.503Z",
+    "generatedAt": "2026-12-11T18:09:13.350Z",
     "counts": {
-        "game": 21
+        "game": 22
     },
     "entries": [
         {
@@ -26,7 +26,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "94b3206ded186d6754d1ab7ed2277374c4ab9de5",
+                "commit": "cb96fb9ff10f168c33b242e7d2e86adecee29a88",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -75,7 +75,7 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "f93b0ac6831b97d99c20f7e78a521cc15072b3e7",
+                "commit": "93675f106de79a5afc494a34608169b508134990",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -578,6 +578,34 @@
             "pitch": "Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows."
         },
         {
+            "id": "wheres-wordy",
+            "title": "Where's Wordo",
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "video": "demo/demo.mp4",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/04-themes-and-adaptive-audio/screenshots/01-01-storybook-theme.png",
+                "demo/series/01-spotting-valid-words/screenshots/03-03-valid-word-streak.png",
+                "demo/series/02-synergy-and-powerups/screenshots/03-03-loupe-and-freeze.png",
+                "demo/series/03-modes-and-classic-page/screenshots/02-02-classic-static-page.png",
+                "demo/series/04-themes-and-adaptive-audio/screenshots/03-03-questlog-and-synth.png"
+            ],
+            "order": 22,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/wheres-wordy"
+            },
+            "dir": "games/wheres-wordy",
+            "source": "games/wheres-wordy/entry.json",
+            "section": "games",
+            "icon": "WW",
+            "launchLabel": "Open Where's Wordo",
+            "pitch": "Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away."
+        },
+        {
             "id": "angry-cannons",
             "title": "Angry Cannons",
             "category": "game",
@@ -694,7 +722,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/xmas-cookies.git",
                 "branch": "main",
-                "commit": "927f14b85a016d9769aff04248edefa5c563f7f0",
+                "commit": "ce5095ab67d544110c0e4d6822b711f81676cf79",
                 "path": "games/xmas-cookies",
                 "submodule": true
             },

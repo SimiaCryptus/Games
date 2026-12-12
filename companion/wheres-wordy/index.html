@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    
+    <meta name="description" content="Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away." />
+    <title>Where&#39;s Wordo — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/wheres-wordy/index.html" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Where&#39;s Wordo — Cognotik Games" />
+    <meta property="og:description" content="Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/wheres-wordy/index.html" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Where&#39;s Wordo — Cognotik Games" />
+    <meta name="twitter:description" content="Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Where's Wordo","headline":"Where's Wordo","description":"Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away.","url":"https://games.cognotik.com/companion/wheres-wordy/index.html","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/wheres-wordy/index.html","gamePlatform":"Web Browser","applicationCategory":"Game","sameAs":"https://games.cognotik.com/games/wheres-wordy/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/index.html"},{"@type":"ListItem","position":3,"name":"Where's Wordo","item":"https://games.cognotik.com/companion/wheres-wordy/index.html"}]},{"@type":"VideoObject","name":"Where's Wordo — demonstration","description":"Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away.","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/games/wheres-wordy/demo/demo.mp4","uploadDate":"2026-12-12"}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Where&#39;s Wordo</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="wheres-wordy"
+           data-entry-title="Where&#39;s Wordo"
+           data-entry-href="../../games/wheres-wordy/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wheres-wordy/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Where&#39;s Wordo</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/wheres-wordy/index.html"
+             aria-label="Open Where&#39;s Wordo">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="wheres-wordy"
+                  aria-label="Share Where&#39;s Wordo" title="Share Where&#39;s Wordo">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><a class="modal-source" href="https://github.com/SimiaCryptus/Games/tree/HEAD/games/wheres-wordy" target="_blank" rel="noopener">
+           SimiaCryptus/Games ↗
+         </a></div>
+        <div class="modal-media pv-page-media">
+           <video controls preload="metadata" playsinline
+                  aria-label="Where&#39;s Wordo demonstration video">
+             <source src="../../games/wheres-wordy/demo/demo.mp4" type="video/mp4" />
+           </video>
+         </div>
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/wheres-wordy/index.html"
+          aria-label="Open Where&#39;s Wordo">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="wheres-wordy">
+         <span aria-hidden="true">⇪</span> Share
+       </button><a class="pv-action-link" href="./video.html">
+           Watch video page <span aria-hidden="true">→</span>
+         </a></div>
+      <section class="pv-tabs" data-pv-root="wheres-wordy">
+      <div class="pv-tablist" role="tablist" aria-label="Where&#39;s Wordo sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-wheres-wordy-tab-overview"
+                        aria-controls="pv-wheres-wordy-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-wheres-wordy-tab-demo-series"
+                        aria-controls="pv-wheres-wordy-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-wheres-wordy-panel-overview"
+                  aria-labelledby="pv-wheres-wordy-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/wheres-wordy/COGNOTIK.md"><h1>Where&#39;s Wordo</h1>
+<p><strong>Spot the real English words hiding in a bustling crowd of gobbledygook and sneaky misspellings before they drift, collide, and fade away.</strong></p>
+<h2>What is this?</h2>
+<p>Picture opening a crowded seek-and-find storybook page — except instead of hunting for a traveler in a striped shirt, the entire page is packed with popping, tilting, and drifting words. Most of them are impostors: silly nonsense on early stages, plausible invented words in the middle, and famously tricky English misspellings later on.</p>
+<p>Your job is simple to learn and surprisingly tense to master: tap or click the <strong>real English words</strong> before their timer fades out. Watch your step, though — tapping a fake word or a misspelling deducts points and resets your streak!</p>
+<p>Between rounds, if a sneaky misspelling trips you up, Where&#39;s Wordo shows you the exact correction right away and summarizes your trickiest words at the end of the round, turning every mistake into an instant &quot;aha!&quot; moment.</p>
+<h2>The idea in brief</h2>
+<p>Your brain is remarkably fast at recognizing familiar word shapes in a crowd — right up until a near-miss typo like <code>DEFINATELY</code> or <code>SEPERATE</code> drifts past a real word at a slight tilt. <strong>Where&#39;s Wordo</strong> turns everyday reading and proofreading into a lively, tactile arcade challenge.</p>
+<p>Each of the six campaign stages raises the disguise level — from obvious gibberish to real-world spelling traps — while gradually bringing the page to life with drifting, gently rotating, and elastically colliding word tiles.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Escalating disguises.</strong> Start by picking out simple everyday words from silly gobbledygook (<code>QXJZP</code>, <code>BLORFT</code>), then graduate to convincing invented words and classic spelling traps (<code>ACCOMODATE</code>, <code>RECIEVE</code>, <code>CALENDER</code>).</li>
+<li><strong>True &amp; False combos.</strong> Play purely by tapping real words, or use the optional <strong>Red Pen</strong> (right-click, swipe across a fake word, or toggle Red Pen mode) to cross out impostors. Chaining a real word and a fake strike within two seconds triggers <strong>Sharp Eye Sync</strong>, and catching a real word alongside its misspelled twin triggers <strong>Twin Contrast</strong> for an instant powerup.</li>
+<li><strong>Tactile powerups &amp; striped Wordo targets.</strong> Earn <strong>Time Freeze</strong>, <strong>Decoy Purge</strong>, <strong>Loupe Spotlight</strong>, <strong>Spell Shield</strong>, and <strong>Double Ink</strong> from streaks, or keep an eye out for rare red-and-white-striped <strong>Wordo</strong> words for huge point bursts.</li>
+<li><strong>Kinetic crowd physics.</strong> Later stages turn the page into a bustling bumper press where word tiles drift, gently rotate, and bounce off one another — complete with a comfort-tilt option so words always stay readable.</li>
+<li><strong>Classic Static Page mode.</strong> Prefer a calm seek-and-find? Flip on <strong>Classic</strong> mode for a still, untimed word-cloud page where you hunt down every hidden valid word at your own pace.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Fans of seek-and-find picture books who want a quick, replayable word twist.</li>
+<li>Crossword, Boggle, and word-game players who enjoy testing their proofreading instincts under pressure.</li>
+<li>Players who like bite-sized arcade rounds with optional high-skill combo mechanics and daily seeded challenges.</li>
+<li>Anyone looking for a clean, offline-ready browser game with colors and music that react live to your play.</li>
+</ul>
+<h2>Playing a game</h2>
+<h3>Modes</h3>
+<ul>
+<li><strong>Campaign (6 Stages):</strong> Progress from <em>The Quiet Page</em> (static gobbledygook) through <em>Paper Breeze</em>, <em>Swirling Ink</em>, <em>Bumper Press</em>, <em>Proofreader&#39;s Rush</em>, and <em>Typo Tornado</em>.</li>
+<li><strong>Endless Crowd:</strong> Keep your focus hearts alive as the crowd grows faster and sneakier.</li>
+<li><strong>Daily Crowd:</strong> Play the same seeded word crowd as everyone else today.</li>
+<li><strong>Classic Static Page:</strong> Toggle <strong>Classic</strong> on the welcome screen or in Settings for a relaxed, non-fading seek-and-find page.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>Tap / Left-click</strong> a valid English word to collect it.</li>
+<li><strong>Right-click / Shift+click / Swipe</strong> (or toggle <strong>Red Pen</strong> with <code>F</code>) to cross out a fake word and build True/False synergy.</li>
+<li>Press <strong><code>1</code>–<code>3</code></strong> (or tap the bottom slots) to trigger earned powerups.</li>
+<li>Press <strong><code>Esc</code></strong> or <strong><code>P</code></strong> to pause, <strong><code>R</code></strong> to restart, <strong><code>M</code></strong> to mute, and <strong><code>?</code></strong> for the full controls guide.</li>
+<li><strong>Keyboard play:</strong> Use <strong><code>Arrow</code> keys</strong> or <strong><code>WASD</code></strong> to focus words, <strong><code>Enter</code></strong> to collect, and <strong><code>Backspace</code></strong> to red-pen strike.</li>
+<li><strong>Shareable setups:</strong> Your mode, Classic toggle, difficulty, stage, and seed live right in the page URL, so you can bookmark or share an exact crowd with a friend.</li>
+</ul>
+<h2>Have an idea? Make it real on GitHub</h2>
+<p>Have a favorite tricky misspelling we should add, a wild new powerup idea, or a bug to report? Visit the <a href="https://github.com/Simiacryptus/Games">Cognotik Games repository on GitHub</a> to open an issue, share feedback, or fork the game and build your own twist — players with creative ideas are just as welcome as developers opening pull requests.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-wheres-wordy-panel-demo-series"
+                  aria-labelledby="pv-wheres-wordy-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/wheres-wordy/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="Where&#39;s Wordo — Narrated Demo Series"
+              data-src="../../games/wheres-wordy/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>
