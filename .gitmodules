@@ -91,3 +91,7 @@
 	path = games/xmas-cookies
 	url = https://github.com/Simiacryptus/xmas-cookies.git
 	branch = main
+[submodule "games/wheres-wordy"]
+	path = games/wheres-wordy
+	url = https://github.com/Simiacryptus/wheres-wordy.git
+	branch = main
