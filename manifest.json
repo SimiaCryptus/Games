@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-12T16:31:08.583Z",
+    "generatedAt": "2026-12-13T22:38:04.223Z",
     "counts": {
-        "game": 21
+        "game": 23
     },
     "entries": [
         {
@@ -320,6 +320,52 @@
             }
         },
         {
+            "id": "spacelike-knots",
+            "title": "Knot Coaster",
+            "tags": [
+                "3D & Voxel",
+                "Creative & Sandbox",
+                "Educational"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "screenshots": [
+                "demo/series/01-ride-and-tracks/screenshots/01-ride-pov-trefoil.png",
+                "demo/series/01-ride-and-tracks/screenshots/03-orbit-sculpture.png",
+                "demo/series/02-lightcone-alignment/screenshots/03-align-headchoppers.png",
+                "demo/series/02-lightcone-alignment/screenshots/05-deep-caverns-cut.png",
+                "demo/series/03-causal-radar-and-lab/screenshots/01-split-lab-causal-matrix.png",
+                "demo/series/03-causal-radar-and-lab/screenshots/04-classic-lab-mode.png"
+            ],
+            "order": 4,
+            "repo": {
+                "url": "https://github.com/Simiacryptus/spacelike-knots.git",
+                "branch": "main",
+                "commit": "f0d658ecbcdc18715daf4a079583493b4f1e8a48",
+                "path": "games/spacelike-knots",
+                "submodule": true
+            },
+            "dir": "games/spacelike-knots",
+            "source": "games/spacelike-knots/entry.json",
+            "section": "games",
+            "icon": "KC",
+            "launchLabel": "Open Knot Coaster",
+            "pitch": "Sculpt 3D knotted roller coasters, tilt gravity to carve underground tunnels and overhead near-misses, and hop into the front seat in 3D or VR.",
+            "xr": {
+                "tier": "native-xr",
+                "modes": [
+                    "immersive-vr"
+                ],
+                "inputs": [
+                    "controllers",
+                    "gaze-pinch"
+                ],
+                "comfort": "moderate"
+            }
+        },
+        {
             "id": "marching-orders",
             "title": "Marching Orders",
             "tags": [
@@ -622,7 +668,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "cc051d659df6d2e91f656188b798675f43f0a5ef",
+                "commit": "a6f537127d3ff1a0a3a6f32380e7741edcf15192",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -702,6 +748,35 @@
             "icon": "CD",
             "launchLabel": "Play Chromatic Dash",
             "pitch": "Tap or hold one button to leap spikes, fly through tight tunnels, and flip gravity across six rhythm-synced obstacle courses. Every portal shifts your movement, colors, and music on the fly."
+        },
+        {
+            "id": "chromatic-invaders",
+            "title": "Chromatic Invaders",
+            "tags": [
+                "Arcade & Rhythm"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/01-orbital-defense.png",
+                "demo/02-gravity-deflectors.png",
+                "demo/03-first-person-sky.png"
+            ],
+            "display": "catalog-display.js",
+            "order": 16,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-invaders"
+            },
+            "dir": "games/chromatic-invaders",
+            "source": "games/chromatic-invaders/entry.json",
+            "section": "games",
+            "icon": "CI",
+            "launchLabel": "Play Chromatic Invaders",
+            "pitch": "Orbit a glowing planet to fend off descending invader shells as live colors and music react to your play, bending shots around destroyable gravity pods and rotating the sky overhead in 1st-person view."
         },
         {
             "id": "chromatic-tetris",
@@ -852,7 +927,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "865784947b0b57851b121d1ff8ee18c393fda866",
+                "commit": "e4f986b988848ad3b59fbd34987cce55859d596f",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },

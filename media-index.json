@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T23:21:37.623Z",
+  "generatedAt": "2026-12-13T22:38:04.442Z",
   "games": {
     "arcade-of-life": {
       "color": "#3ee69a",
@@ -477,6 +477,71 @@
           "video": "games/bridges/demo/series/04-winning-paths-and-themes/video.mp4",
           "url": "games/bridges/demo/series/04-winning-paths-and-themes/index.html",
           "poster": "games/bridges/demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png"
+        }
+      ]
+    },
+    "spacelike-knots": {
+      "color": "#ff3e9d",
+      "genre": "Arcade",
+      "tagline": "",
+      "video": "games/spacelike-knots/demo/series/01-ride-and-tracks/video.mp4",
+      "display": "",
+      "screenshots": [
+        {
+          "src": "games/spacelike-knots/demo/series/01-ride-and-tracks/screenshots/01-ride-pov-trefoil.png",
+          "caption": "Knot Coaster launches directly in Ride POV on the pre-relaxed Subterranean Trefoil with live speed, G-force, and zone telemetry.",
+          "episode": "Episode 1 — Front-Seat Ride & Curated Tracks"
+        },
+        {
+          "src": "games/spacelike-knots/demo/series/01-ride-and-tracks/screenshots/03-orbit-sculpture.png",
+          "caption": "Orbit view reveals the full knotted track, support pillars, translucent ground cut, and glowing underground tunnels.",
+          "episode": "Episode 1 — Front-Seat Ride & Curated Tracks"
+        },
+        {
+          "src": "games/spacelike-knots/demo/series/02-lightcone-alignment/screenshots/03-align-headchoppers.png",
+          "caption": "Max Headchoppers maximizes vertical overpass crossings, highlighted with magenta causal arcs.",
+          "episode": "Episode 2 — Lightcone Alignment & Gravity Compass"
+        },
+        {
+          "src": "games/spacelike-knots/demo/series/02-lightcone-alignment/screenshots/05-deep-caverns-cut.png",
+          "caption": "Deep Caverns slices the ground plane high through the knot to create long illuminated underground tunnels.",
+          "episode": "Episode 2 — Lightcone Alignment & Gravity Compass"
+        },
+        {
+          "src": "games/spacelike-knots/demo/series/03-causal-radar-and-lab/screenshots/01-split-lab-causal-matrix.png",
+          "caption": "Split Lab pairs the 3D roller coaster with the live Minkowski Causal Matrix and green train crosshair.",
+          "episode": "Episode 3 — Split Lab, Causal Radar & Classic Mode"
+        },
+        {
+          "src": "games/spacelike-knots/demo/series/03-causal-radar-and-lab/screenshots/04-classic-lab-mode.png",
+          "caption": "Classic Mode restores the original 3-column Knot Topology Lab layout with full optimizer and STL export controls.",
+          "episode": "Episode 3 — Split Lab, Causal Radar & Classic Mode"
+        }
+      ],
+      "episodes": [
+        {
+          "slug": "01-ride-and-tracks",
+          "title": "Episode 1 — Front-Seat Ride & Curated Tracks",
+          "duration": "84.5s",
+          "video": "games/spacelike-knots/demo/series/01-ride-and-tracks/video.mp4",
+          "url": "games/spacelike-knots/demo/series/01-ride-and-tracks/index.html",
+          "poster": "games/spacelike-knots/demo/series/01-ride-and-tracks/screenshots/01-ride-pov-trefoil.png"
+        },
+        {
+          "slug": "02-lightcone-alignment",
+          "title": "Episode 2 — Lightcone Alignment & Gravity Compass",
+          "duration": "79.2s",
+          "video": "games/spacelike-knots/demo/series/02-lightcone-alignment/video.mp4",
+          "url": "games/spacelike-knots/demo/series/02-lightcone-alignment/index.html",
+          "poster": "games/spacelike-knots/demo/series/02-lightcone-alignment/screenshots/01-align-max-timelike.png"
+        },
+        {
+          "slug": "03-causal-radar-and-lab",
+          "title": "Episode 3 — Split Lab, Causal Radar & Classic Mode",
+          "duration": "74.4s",
+          "video": "games/spacelike-knots/demo/series/03-causal-radar-and-lab/video.mp4",
+          "url": "games/spacelike-knots/demo/series/03-causal-radar-and-lab/index.html",
+          "poster": "games/spacelike-knots/demo/series/03-causal-radar-and-lab/screenshots/01-split-lab-causal-matrix.png"
         }
       ]
     },
@@ -1145,6 +1210,64 @@
         }
       ]
     },
+    "chromatic-invaders": {
+      "color": "#ff6b4a",
+      "genre": "Arcade",
+      "tagline": "",
+      "video": "",
+      "display": "games/chromatic-invaders/catalog-display.js",
+      "screenshots": [
+        {
+          "src": "games/chromatic-invaders/demo/01-orbital-defense.png",
+          "caption": "Orbital Defense",
+          "episode": "Gameplay"
+        },
+        {
+          "src": "games/chromatic-invaders/demo/02-gravity-deflectors.png",
+          "caption": "Gravity Deflectors",
+          "episode": "Gameplay"
+        },
+        {
+          "src": "games/chromatic-invaders/demo/03-first-person-sky.png",
+          "caption": "First Person Sky",
+          "episode": "Gameplay"
+        }
+      ],
+      "episodes": [
+        {
+          "slug": "01-first-orbit",
+          "title": "Episode 1 — First Orbit & Orbital Curveballs",
+          "duration": "",
+          "video": "",
+          "url": "games/chromatic-invaders/demo/series/01-first-orbit/index.html",
+          "poster": "games/chromatic-invaders/demo/series/01-first-orbit/screenshots/01-title-screen.png"
+        },
+        {
+          "slug": "02-gravity-deflectors",
+          "title": "Episode 2 — Gravitational Deflectors & Slingshots",
+          "duration": "",
+          "video": "",
+          "url": "games/chromatic-invaders/demo/series/02-gravity-deflectors/index.html",
+          "poster": "games/chromatic-invaders/demo/series/02-gravity-deflectors/screenshots/01-wave-3-singularity.png"
+        },
+        {
+          "slug": "03-first-person-sky",
+          "title": "Episode 3 — 1st-Person Rotating-Sky View & Classic Mode",
+          "duration": "",
+          "video": "",
+          "url": "games/chromatic-invaders/demo/series/03-first-person-sky/index.html",
+          "poster": "games/chromatic-invaders/demo/series/03-first-person-sky/screenshots/01-fpv-rotating-sky.png"
+        },
+        {
+          "slug": "04-chromatic-and-synth",
+          "title": "Episode 4 — Live Chromatic Spectrum & Adaptive Synth",
+          "duration": "",
+          "video": "",
+          "url": "games/chromatic-invaders/demo/series/04-chromatic-and-synth/index.html",
+          "poster": "games/chromatic-invaders/demo/series/04-chromatic-and-synth/screenshots/01-spectrum-amber-crt.png"
+        }
+      ]
+    },
     "chromatic-tetris": {
       "color": "#ffbe0b",
       "genre": "Synth Puzzle",
@@ -1218,11 +1341,79 @@
         }
       ]
     },
+    "wheres-wordy": {
+      "color": "#ff3e9d",
+      "genre": "Arcade",
+      "tagline": "",
+      "video": "",
+      "display": "",
+      "screenshots": [
+        {
+          "src": "games/wheres-wordy/demo/series/04-themes-and-adaptive-audio/screenshots/01-01-storybook-theme.png",
+          "caption": "Signature Storybook theme: warm cream illustrated-book paper with crimson and cobalt ink accents.",
+          "episode": "Episode 4 — Themes & Adaptive Soundtrack"
+        },
+        {
+          "src": "games/wheres-wordy/demo/series/01-spotting-valid-words/screenshots/03-03-valid-word-streak.png",
+          "caption": "Ink-stamp bursts and rising score telemetry after collecting three consecutive valid words.",
+          "episode": "Episode 1 — Spotting Valid Words"
+        },
+        {
+          "src": "games/wheres-wordy/demo/series/02-synergy-and-powerups/screenshots/03-03-loupe-and-freeze.png",
+          "caption": "Time Freeze and Loupe Spotlight active together — motion halted and valid words glowing gold.",
+          "episode": "Episode 2 — Collisions, Red-Pen Synergy & Powerups"
+        },
+        {
+          "src": "games/wheres-wordy/demo/series/03-modes-and-classic-page/screenshots/02-02-classic-static-page.png",
+          "caption": "Classic Static Page mode (?classic=1) with the CLASSIC HUD badge, non-fading crowd, and hidden striped Wordo.",
+          "episode": "Episode 3 — Misspellings & Classic Static Page"
+        },
+        {
+          "src": "games/wheres-wordy/demo/series/04-themes-and-adaptive-audio/screenshots/03-03-questlog-and-synth.png",
+          "caption": "Quest Log warm parchment theme with the live Tartlet Soundtrack Synth drawer open during gameplay.",
+          "episode": "Episode 4 — Themes & Adaptive Soundtrack"
+        }
+      ],
+      "episodes": [
+        {
+          "slug": "01-spotting-valid-words",
+          "title": "Episode 1 — Spotting Valid Words",
+          "duration": "69.1s",
+          "video": "",
+          "url": "games/wheres-wordy/demo/series/01-spotting-valid-words/index.html",
+          "poster": "games/wheres-wordy/demo/series/01-spotting-valid-words/screenshots/01-01-welcome-screen.png"
+        },
+        {
+          "slug": "02-synergy-and-powerups",
+          "title": "Episode 2 — Collisions, Red-Pen Synergy & Powerups",
+          "duration": "62.0s",
+          "video": "",
+          "url": "games/wheres-wordy/demo/series/02-synergy-and-powerups/index.html",
+          "poster": "games/wheres-wordy/demo/series/02-synergy-and-powerups/screenshots/01-01-bumper-press-collisions.png"
+        },
+        {
+          "slug": "03-modes-and-classic-page",
+          "title": "Episode 3 — Misspellings & Classic Static Page",
+          "duration": "62.4s",
+          "video": "",
+          "url": "games/wheres-wordy/demo/series/03-modes-and-classic-page/index.html",
+          "poster": "games/wheres-wordy/demo/series/03-modes-and-classic-page/screenshots/01-01-proofreaders-rush.png"
+        },
+        {
+          "slug": "04-themes-and-adaptive-audio",
+          "title": "Episode 4 — Themes & Adaptive Soundtrack",
+          "duration": "61.2s",
+          "video": "",
+          "url": "games/wheres-wordy/demo/series/04-themes-and-adaptive-audio/index.html",
+          "poster": "games/wheres-wordy/demo/series/04-themes-and-adaptive-audio/screenshots/01-01-storybook-theme.png"
+        }
+      ]
+    },
     "angry-cannons": {
       "color": "#ff6b4a",
       "genre": "3D Artillery",
       "tagline": "Destructible voxel fortress physics",
-      "video": "games/angry-cannons/demo/demo.mp4",
+      "video": "",
       "display": "games/angry-cannons/catalog-display.js",
       "screenshots": [
         {
@@ -1261,7 +1452,7 @@
           "slug": "01-cannon-basics",
           "title": "Episode 1 — Cannon Basics & Structural Collapse",
           "duration": "90.4s",
-          "video": "games/angry-cannons/demo/series/01-cannon-basics/video.mp4",
+          "video": "",
           "url": "games/angry-cannons/demo/series/01-cannon-basics/index.html",
           "poster": "games/angry-cannons/demo/series/01-cannon-basics/screenshots/01-opening.png"
         },
@@ -1269,7 +1460,7 @@
           "slug": "02-cartoon-ordnance",
           "title": "Episode 2 — Cartoon Ordnance & Mid-Air Specials",
           "duration": "89.6s",
-          "video": "games/angry-cannons/demo/series/02-cartoon-ordnance/video.mp4",
+          "video": "",
           "url": "games/angry-cannons/demo/series/02-cartoon-ordnance/index.html",
           "poster": "games/angry-cannons/demo/series/02-cartoon-ordnance/screenshots/01-timber-trestle.png"
         },
@@ -1277,7 +1468,7 @@
           "slug": "03-campaign-and-physics",
           "title": "Episode 3 — Campaign Archetypes & Material Physics",
           "duration": "114.0s",
-          "video": "games/angry-cannons/demo/series/03-campaign-and-physics/video.mp4",
+          "video": "",
           "url": "games/angry-cannons/demo/series/03-campaign-and-physics/index.html",
           "poster": "games/angry-cannons/demo/series/03-campaign-and-physics/screenshots/01-sand-berm-blast.png"
         },
@@ -1285,82 +1476,9 @@
           "slug": "04-worldbuilder-themes-audio",
           "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
           "duration": "102.6s",
-          "video": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/video.mp4",
+          "video": "",
           "url": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/index.html",
           "poster": "games/angry-cannons/demo/series/04-worldbuilder-themes-audio/screenshots/01-worldbuilder-paint.png"
-        }
-      ]
-    },
-    "labrek-space-mining": {
-      "color": "#64dfdf",
-      "genre": "Space Physics",
-      "tagline": "Self-gravitating voxel asteroids",
-      "video": "games/labrek-space-mining/demo/demo.mp4",
-      "display": "games/labrek-space-mining/catalog-display.js",
-      "screenshots": [
-        {
-          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
-          "caption": "Bare 50 kN engine firing into the rubble pile and logging fracture events.",
-          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
-          "caption": "Two-lobed contact binary asteroid orbiting in microgravity.",
-          "episode": "Episode 1 — Asteroid Generation & Survey"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
-          "caption": "Three hundred regolith dust particles dispersing in microgravity.",
-          "episode": "Episode 3 — Impacts, Dust & Diagnostic Overlays"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
-          "caption": "Live stress coloring (2) with relative velocity vectors (4) and spin/angular-momentum axes (6).",
-          "episode": "Episode 3 — Impacts, Dust & Diagnostic Overlays"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
-          "caption": "Solid monolith sustaining the 50 kN burn intact under live stress coloring.",
-          "episode": "Episode 2 — Thrust, Spin & Microgravity Fracture"
-        },
-        {
-          "src": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png",
-          "caption": "Contact binary rendered with the Synthwave ThemeCAD palette.",
-          "episode": "Episode 4 — Gravity, Asteroid Classes & Themes"
-        }
-      ],
-      "episodes": [
-        {
-          "slug": "01-asteroid-survey",
-          "title": "Episode 1 — Asteroid Generation & Survey",
-          "duration": "62.7s",
-          "video": "games/labrek-space-mining/demo/series/01-asteroid-survey/video.mp4",
-          "url": "games/labrek-space-mining/demo/series/01-asteroid-survey/index.html",
-          "poster": "games/labrek-space-mining/demo/series/01-asteroid-survey/screenshots/01-01-rubble-default.png"
-        },
-        {
-          "slug": "02-thrust-and-fracture",
-          "title": "Episode 2 — Thrust, Spin & Microgravity Fracture",
-          "duration": "65.2s",
-          "video": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/video.mp4",
-          "url": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/index.html",
-          "poster": "games/labrek-space-mining/demo/series/02-thrust-and-fracture/screenshots/01-01-rubble-ready.png"
-        },
-        {
-          "slug": "03-impacts-and-overlays",
-          "title": "Episode 3 — Impacts, Dust & Diagnostic Overlays",
-          "duration": "70.6s",
-          "video": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/video.mp4",
-          "url": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/index.html",
-          "poster": "games/labrek-space-mining/demo/series/03-impacts-and-overlays/screenshots/01-01-boulder-throw.png"
-        },
-        {
-          "slug": "04-gravity-classes-and-themes",
-          "title": "Episode 4 — Gravity, Asteroid Classes & Themes",
-          "duration": "72.9s",
-          "video": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/video.mp4",
-          "url": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/index.html",
-          "poster": "games/labrek-space-mining/demo/series/04-gravity-classes-and-themes/screenshots/01-01-stratified-body.png"
         }
       ]
     },
@@ -1434,6 +1552,69 @@
           "video": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/video.mp4",
           "url": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/index.html",
           "poster": "games/tic-tac-mole/demo/series/04-spectrum-and-synth/screenshots/01-spectrum-synthwave.png"
+        }
+      ]
+    },
+    "xmas-cookies": {
+      "color": "#a86bff",
+      "genre": "Arcade",
+      "tagline": "",
+      "video": "games/xmas-cookies/demo/series/01-classic-wreath/video.mp4",
+      "display": "",
+      "screenshots": [
+        {
+          "src": "games/xmas-cookies/demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
+          "caption": "Cinnamon red hot berry clusters and a piped royal icing bow.",
+          "episode": "Episode 1 — Classic Cornflake Wreaths"
+        },
+        {
+          "src": "games/xmas-cookies/demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
+          "caption": "Decorated tree with M&M ornaments, holiday jimmies, peppermint star, and sugar pearls.",
+          "episode": "Episode 2 — Trees, Monograms & Candy Pantry"
+        },
+        {
+          "src": "games/xmas-cookies/demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
+          "caption": "Completed 3-star Classic Cornflake Wreath order with celebratory sparkles.",
+          "episode": "Episode 3 — Kitchen Prep & Holiday Orders"
+        },
+        {
+          "src": "games/xmas-cookies/demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png",
+          "caption": "Snow Marshmallow snowman cookie with gumdrop buttons and a piped scarf.",
+          "episode": "Episode 4 — Cookie Tin, Recipe Card & Themes"
+        }
+      ],
+      "episodes": [
+        {
+          "slug": "01-classic-wreath",
+          "title": "Episode 1 — Classic Cornflake Wreaths",
+          "duration": "66.2s",
+          "video": "games/xmas-cookies/demo/series/01-classic-wreath/video.mp4",
+          "url": "games/xmas-cookies/demo/series/01-classic-wreath/index.html",
+          "poster": "games/xmas-cookies/demo/series/01-classic-wreath/screenshots/01-01-opening-tray.png"
+        },
+        {
+          "slug": "02-candy-pantry-and-shapes",
+          "title": "Episode 2 — Trees, Monograms & Candy Pantry",
+          "duration": "64.9s",
+          "video": "games/xmas-cookies/demo/series/02-candy-pantry-and-shapes/video.mp4",
+          "url": "games/xmas-cookies/demo/series/02-candy-pantry-and-shapes/index.html",
+          "poster": "games/xmas-cookies/demo/series/02-candy-pantry-and-shapes/screenshots/01-01-tree-stencil.png"
+        },
+        {
+          "slug": "03-kitchen-prep-and-orders",
+          "title": "Episode 3 — Kitchen Prep & Holiday Orders",
+          "duration": "72.0s",
+          "video": "games/xmas-cookies/demo/series/03-kitchen-prep-and-orders/video.mp4",
+          "url": "games/xmas-cookies/demo/series/03-kitchen-prep-and-orders/index.html",
+          "poster": "games/xmas-cookies/demo/series/03-kitchen-prep-and-orders/screenshots/01-01-prep-wax-paper.png"
+        },
+        {
+          "slug": "04-recipe-tin-and-themes",
+          "title": "Episode 4 — Cookie Tin, Recipe Card & Themes",
+          "duration": "84.7s",
+          "video": "games/xmas-cookies/demo/series/04-recipe-tin-and-themes/video.mp4",
+          "url": "games/xmas-cookies/demo/series/04-recipe-tin-and-themes/index.html",
+          "poster": "games/xmas-cookies/demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
         }
       ]
     }
