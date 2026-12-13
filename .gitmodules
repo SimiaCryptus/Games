@@ -95,3 +95,7 @@
 	path = games/wheres-wordy
 	url = https://github.com/Simiacryptus/wheres-wordy.git
 	branch = main
+[submodule "games/spacelike-knots"]
+	path = games/spacelike-knots
+	url = https://github.com/Simiacryptus/spacelike-knots.git
+	branch = main
