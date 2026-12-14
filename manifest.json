@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T22:38:04.223Z",
+    "generatedAt": "2026-12-13T22:44:35.391Z",
     "counts": {
         "game": 23
     },
@@ -343,7 +343,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/spacelike-knots.git",
                 "branch": "main",
-                "commit": "f0d658ecbcdc18715daf4a079583493b4f1e8a48",
+                "commit": "064309036fc9eb33092a2f3f7e7974259e7f55f7",
                 "path": "games/spacelike-knots",
                 "submodule": true
             },
@@ -761,9 +761,12 @@
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/01-orbital-defense.png",
-                "demo/02-gravity-deflectors.png",
-                "demo/03-first-person-sky.png"
+                "demo/series/01-first-orbit/screenshots/03-orbital-curveballs.png",
+                "demo/series/02-gravity-deflectors/screenshots/01-wave-3-singularity.png",
+                "demo/series/02-gravity-deflectors/screenshots/03-wave-7-prism-polarity.png",
+                "demo/series/03-first-person-sky/screenshots/01-fpv-rotating-sky.png",
+                "demo/series/03-first-person-sky/screenshots/03-classic-arcade-mode.png",
+                "demo/series/04-chromatic-and-synth/screenshots/01-spectrum-amber-crt.png"
             ],
             "display": "catalog-display.js",
             "order": 16,
