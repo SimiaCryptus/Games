@@ -1,0 +1,16 @@
+{
+  "id": "chromatic-balls",
+  "title": "Chromatic Balls",
+  "tags": ["Arcade", "Physics"],
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "thumbnail": "logo.svg",
+  "screenshots": [],
+  "display": "catalog-display.js",
+  "order": 17,
+  "section": "games",
+  "icon": "CB",
+  "launchLabel": "Play Chromatic Balls",
+  "pitch": "Fuse Golf, Pool, Billiards, Bowling, Shuffleboard, and Pinball on one live chromatic tabletop — aim with English spin, smash pin Strikes, park Shuffleboard Hangers, fire live Flippers mid-roll, and sink the Cup under Par."
+}

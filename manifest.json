@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-13T22:44:35.391Z",
+    "generatedAt": "2026-12-15T22:16:30.198Z",
     "counts": {
-        "game": 23
+        "game": 24
     },
     "entries": [
         {
@@ -209,7 +209,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "6efe805ed15e197f21e69665b67f081af59df22a",
+                "commit": "8b69104d0c4b6486c0651e138eb8ebac8cdb010b",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -478,7 +478,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "07bf300e75599cf6c25a78df00b9c99f58ecdac8",
+                "commit": "ed2603689970cf850bca7267039f0cceee048fa5",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -816,6 +816,31 @@
             "icon": "CT",
             "launchLabel": "Play Chromatic Tetris",
             "pitch": "Stack falling blocks to clear rows while colors and live music shift with every move. Play through 10 stages with wrap-around walls, chain-reaction drops, shimmering prism tiles, and rising rows."
+        },
+        {
+            "id": "chromatic-balls",
+            "title": "Chromatic Balls",
+            "tags": [
+                "Arcade",
+                "Physics"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "thumbnail": "logo.svg",
+            "screenshots": [],
+            "display": "catalog-display.js",
+            "order": 17,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-balls"
+            },
+            "dir": "games/chromatic-balls",
+            "source": "games/chromatic-balls/entry.json",
+            "section": "games",
+            "icon": "CB",
+            "launchLabel": "Play Chromatic Balls",
+            "pitch": "Fuse Golf, Pool, Billiards, Bowling, Shuffleboard, and Pinball on one live chromatic tabletop — aim with English spin, smash pin Strikes, park Shuffleboard Hangers, fire live Flippers mid-roll, and sink the Cup under Par."
         },
         {
             "id": "wheres-wordy",
