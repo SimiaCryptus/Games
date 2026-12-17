@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-sizes-difficulty-daily",
+  "title": "Episode 3 — Board Sizes, Difficulty & Daily Puzzles",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:39:33.680Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 60.36,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Settings modal, 4×4 and 6×6 tiers, custom seeds, Daily puzzle & Help",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Puzzle Settings modal configured for Grade 3 with custom seed TOPAZ4.",
+          "imageRelPath": "screenshots/01-settings-modal.png",
+          "alt": "Puzzle Settings modal configured for Grade 3 with custom seed TOPAZ4."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Breezy 4×4 jewel box for quick warm-ups.",
+          "imageRelPath": "screenshots/02-four-by-four.png",
+          "alt": "Breezy 4×4 jewel box for quick warm-ups."
+        },
+        {
+          "kind": "screenshot",
+          "text": "6×6 jewel box with 2×3 sub-boxes and URL-synced settings.",
+          "imageRelPath": "screenshots/03-six-by-six.png",
+          "alt": "6×6 jewel box with 2×3 sub-boxes and URL-synced settings."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Today’s deterministic Daily Puzzle ready to solve and compare.",
+          "imageRelPath": "screenshots/04-daily-puzzle.png",
+          "alt": "Today’s deterministic Daily Puzzle ready to solve and compare."
+        }
+      ],
+      "durationMs": 59930
+    }
+  ]
+}

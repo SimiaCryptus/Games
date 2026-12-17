@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Chromatic Balls",
+  "generatedAt": "2026-12-16T21:33:08.916Z",
+  "episodes": [
+    {
+      "slug": "01-tee-off-and-basics",
+      "title": "Episode 1 — Tee Off & Core Loop",
+      "duration": "70.2s",
+      "durationSec": 70.24,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-english-spin-and-caroms",
+      "title": "Episode 2 — English Spin & 3D Cameras",
+      "duration": "68.4s",
+      "durationSec": 68.44,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-bowling-and-shuffleboard",
+      "title": "Episode 3 — Bowling & Shuffleboard",
+      "duration": "59.9s",
+      "durationSec": 59.88,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-pinball-flippers-and-multiball",
+      "title": "Episode 4 — Live Flippers & Cathedral",
+      "duration": "80.4s",
+      "durationSec": 80.4,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "05-modes-spectrum-and-synth",
+      "title": "Episode 5 — Modes, Spectrum & Synth",
+      "duration": "70.6s",
+      "durationSec": 70.6,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

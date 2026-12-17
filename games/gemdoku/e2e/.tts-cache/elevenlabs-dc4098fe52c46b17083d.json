@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Open Puzzle Settings to pick any mode, difficulty, board size, or custom seed code. Choosing Grade Three sets up a friendly four by four jewel box with four distinct gems.",
+  "durationMs": 11440,
+  "createdAt": "2026-12-16T23:38:21.117Z"
+}

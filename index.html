@@ -48,6 +48,9 @@
     />
     <meta property="og:url" content="https://games.cognotik.com/" />
     <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cognotik Games — original browser games" />
     <meta property="og:locale" content="en_US" />
 
@@ -59,6 +62,7 @@
       content="An interactive 3D arcade of original browser games — puzzles, strategy, and arcade toys. No installs, no accounts, just play."
     />
     <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Cognotik Games — original browser games" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -91,6 +95,7 @@
     <link rel="stylesheet" href="css/theme-bridge.css" />
     <link rel="stylesheet" href="css/theme-picker.css" />
     <link rel="stylesheet" href="css/arcade-gateway.css" />
+    <link rel="stylesheet" href="css/cognotik-ring.css" />
 
     <!-- Prime data fetches early -->
     <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
@@ -98,6 +103,7 @@
 
     <script src="/lib/marked.min.js" defer></script>
     <script src="js/pwa.js" defer></script>
+    <script src="js/cognotik-ring.js" defer></script>
 
     <!-- Structured data: WebSite + Organization; ItemList emitted at runtime -->
     <script type="application/ld+json">
@@ -126,10 +132,12 @@
             "@id": "https://games.cognotik.com/#org",
             "name": "Cognotik Games",
             "url": "https://games.cognotik.com/",
+            "logo": "https://games.cognotik.com/icon.png",
             "sameAs": [
               "https://github.com/SimiaCryptus/Games",
-              "https://games.cognotik.com/",
+              "https://math.cognotik.com/",
               "https://tools.cognotik.com/",
+              "https://essays.cognotik.com/",
               "https://aol.cognotik.com/"
             ]
           },
@@ -155,7 +163,7 @@
 
     <!-- ── Floating Top Arcade Bar ── -->
     <header class="arcade-nav">
-      <a class="arcade-brand" href="index.html" aria-label="Cognotik Games Home">
+      <a class="arcade-brand" href="/" aria-label="Cognotik Games Home">
         <span class="brand-glyph" aria-hidden="true">⚄</span>
         <span class="brand-text">Cognotik Games</span>
       </a>
@@ -261,7 +269,10 @@
         </div>
       </div>
 
-      <!-- About popout (Share, Math, Tools, GitHub) -->
+      <!-- Cognotik Web Ring -->
+      <div data-cognotik-ring="nav" data-ring-current="games"></div>
+
+      <!-- About popout (Share, Math, Tools, Essays, GitHub) -->
       <div class="nav-popout" id="aboutPopout">
         <button
           type="button"
@@ -309,6 +320,24 @@
 
             <a
               class="popout-action-row"
+              href="/companion/"
+              aria-label="Browse standalone game pages and documentation"
+              title="All Game Pages"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">📖</span>
+                <span>
+                  <span class="popout-row-label">Game Pages</span>
+                  <span class="popout-row-sub">Overviews, videos &amp; guides</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">→</span>
+            </a>
+
+            <div class="popout-divider" aria-hidden="true"></div>
+
+            <a
+              class="popout-action-row"
               href="https://math.cognotik.com/"
               target="_blank"
               rel="noopener"
@@ -318,7 +347,7 @@
               <span class="popout-row-left">
                 <span class="popout-row-icon" aria-hidden="true">∑</span>
                 <span>
-                  <span class="popout-row-label">Math</span>
+                  <span class="popout-row-label">Mathematical Explorations</span>
                   <span class="popout-row-sub">math.cognotik.com</span>
                 </span>
               </span>
@@ -334,14 +363,34 @@
               title="Cognotik Tools"
             >
               <span class="popout-row-left">
-                <span class="popout-row-icon" aria-hidden="true">🛠</span>
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
                 <span>
-                  <span class="popout-row-label">Tools</span>
+                  <span class="popout-row-label">Cognotik Tools</span>
                   <span class="popout-row-sub">tools.cognotik.com</span>
                 </span>
               </span>
               <span class="popout-row-ext" aria-hidden="true">↗</span>
             </a>
+
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Cognotik Essays at essays.cognotik.com"
+              title="Cognotik Essays"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="popout-divider" aria-hidden="true"></div>
 
             <a
               class="popout-action-row"
@@ -406,7 +455,7 @@
             <span class="deck-external" id="deckExternal" hidden>External · Separate PWA ↗</span>
             <span class="deck-counter" id="deckCounter"></span>
           </div>
-          <h1 class="deck-title" id="deckTitle">Loading Arcade…</h1>
+          <h1 class="deck-title" id="deckTitle">Cognotik Games</h1>
           <p class="deck-pitch" id="deckPitch">
             Original browser games — free to play, no installs, no accounts.
           </p>
@@ -476,7 +525,7 @@
         <div class="library-header">
           <div>
             <h2 class="library-title">All Cognotik Games</h2>
-            <div class="library-count" id="libraryCount">20 games</div>
+            <div class="library-count" id="libraryCount">24 games</div>
           </div>
 
           <div class="library-search-wrap">
@@ -587,11 +636,11 @@
 
     <noscript>
       <div style="padding: 2rem; max-width: 60ch; margin: 4rem auto; color: #eef2ff">
-        <h1>Cognotik Games</h1>
+        <h2>Cognotik Games</h2>
         <p>
-          This interactive 3D arcade is rendered from <a href="manifest.json">manifest.json</a> and
-          requires JavaScript. All games live under <code>/games</code> and run directly in your
-          browser.
+          This interactive 3D arcade requires JavaScript to render the 3D carousel. Browse the
+          <a href="/companion/">standalone game pages</a> for full overviews, videos, and direct
+          links to play every game in your browser.
         </p>
       </div>
     </noscript>

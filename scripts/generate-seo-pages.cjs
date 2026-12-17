@@ -230,11 +230,15 @@ function headBlock({
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${esc(canonical)}" />
     ${image ? `<meta property="og:image" content="${esc(image)}" />` : ''}
+    ${image ? `<meta property="og:image:width" content="1200" />` : ''}
+    ${image ? `<meta property="og:image:height" content="630" />` : ''}
+    ${image ? `<meta property="og:image:alt" content="${esc(title)}" />` : ''}
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     ${image ? `<meta name="twitter:image" content="${esc(image)}" />` : ''}
+    ${image ? `<meta name="twitter:image:alt" content="${esc(title)}" />` : ''}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -246,6 +250,7 @@ function headBlock({
     <link rel="stylesheet" href="${esc(rootPrefix)}css/browse.css" />
     <link rel="stylesheet" href="${esc(rootPrefix)}css/theme-bridge.css" />
     <link rel="stylesheet" href="${esc(rootPrefix)}css/theme-picker.css" />
+    <link rel="stylesheet" href="${esc(rootPrefix)}css/cognotik-ring.css" />
     ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
     ${extraHead}`;
 }
@@ -268,8 +273,9 @@ function navBlock(rootPrefix, ctx, hubHref) {
       <span class="spacer"></span>
       <a class="nav-link" href="${esc(rootPrefix)}index.html">Arcade</a>
       <a class="nav-link" href="${esc(hubHref)}">All pages</a>
-      <a class="nav-link" href="https://games.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
       <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays <span class="arrow">↗</span></a>
       <div class="theme-picker">
         <button
           type="button"
@@ -293,11 +299,24 @@ function navBlock(rootPrefix, ctx, hubHref) {
 function footerBlock(rootPrefix, ctx) {
   return `<footer>
       <div class="footer-divider" aria-hidden="true"></div>
+      <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+        <a class="cognotik-ring-footer-nav" href="https://essays.cognotik.com/" title="Previous: Cognotik Essays">← Essays</a>
+        <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+        <span class="cognotik-ring-footer-nodes">
+          <a class="cognotik-ring-footer-link is-current" href="https://games.cognotik.com/" aria-current="page"><span aria-hidden="true">⚄</span> Games</a>
+          <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+          <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+          <a class="cognotik-ring-footer-link" href="https://essays.cognotik.com/"><span aria-hidden="true">§</span> Essays</a>
+        </span>
+        <a class="cognotik-ring-footer-nav" href="https://math.cognotik.com/" title="Next: Mathematical Explorations">Math →</a>
+      </nav>
       <p>
         Part of <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a> — original browser games and mathematical explorations.
-        <a href="https://games.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
         &middot;
         <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays ↗</a>
         &middot;
         <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
       </p>
@@ -314,7 +333,7 @@ function scriptsBlock(rootPrefix, includeProjectView) {
 
 function buildLandingPage(item, ctx, related, PV) {
   const slug = item.slug;
-  const canonical = `${ctx.base}/${ctx.out}/${slug}/index.html`;
+  const canonical = `${ctx.base}/${ctx.out}/${slug}/`;
   const rootPrefix = '../../';
 
   const readmeDir = item.readme ? path.posix.dirname(item.readme) : item.dir || '';
@@ -348,21 +367,26 @@ function buildLandingPage(item, ctx, related, PV) {
   const primaryEntity = {
     '@type': schemaType,
     name: item.title,
-    headline: item.title,
     description,
     url: canonical,
+    image,
     inLanguage: 'en',
     author: { '@type': 'Person', name: ctx.author },
     publisher: { '@type': 'Organization', name: ctx.siteName, url: ctx.base + '/' },
     mainEntityOfPage: canonical,
   };
+  if (schemaType !== 'VideoGame') {
+    primaryEntity.headline = item.title;
+  }
   if (schemaType === 'VideoGame') {
     primaryEntity.gamePlatform = 'Web Browser';
     primaryEntity.applicationCategory = 'Game';
+    primaryEntity.offers = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
     if (item.href) {
-      primaryEntity.sameAs = PV.isExternal(item.href)
+      const cleanHref = PV.isExternal(item.href)
         ? item.href
-        : `${ctx.base}/${item.href.replace(/^\/+/, '')}`;
+        : `${ctx.base}/${item.href.replace(/^\/+/, '').replace(/\/index\.html$/, '/')}`;
+      primaryEntity.sameAs = cleanHref;
     }
   }
 
@@ -378,7 +402,7 @@ function buildLandingPage(item, ctx, related, PV) {
             '@type': 'ListItem',
             position: 2,
             name: 'All Pages',
-            item: `${ctx.base}/${ctx.out}/index.html`,
+            item: `${ctx.base}/${ctx.out}/`,
           },
           { '@type': 'ListItem', position: 3, name: item.title, item: canonical },
         ],
@@ -509,7 +533,7 @@ function buildVideoPage(item, ctx, PV) {
             '@type': 'ListItem',
             position: 2,
             name: item.title,
-            item: `${ctx.base}/${ctx.out}/${slug}/index.html`,
+            item: `${ctx.base}/${ctx.out}/${slug}/`,
           },
           { '@type': 'ListItem', position: 3, name: 'Video', item: canonical },
         ],
@@ -592,7 +616,7 @@ ${head}
 }
 
 function buildHubPage(items, ctx, PV) {
-  const canonical = `${ctx.base}/${ctx.out}/index.html`;
+  const canonical = `${ctx.base}/${ctx.out}/`;
   const rootPrefix = '../';
   const description = `Standalone landing pages for every project in ${ctx.siteName} — full overviews, narrated demo series, demonstration videos, and direct links to play.`;
   const title = `All Project Pages — ${ctx.siteName}`;
@@ -681,9 +705,9 @@ ${head}
 
 function buildSitemap(items, ctx) {
   const urls = [];
-  urls.push({ loc: `${ctx.base}/${ctx.out}/index.html`, priority: '0.6' });
+  urls.push({ loc: `${ctx.base}/${ctx.out}/`, priority: '0.7' });
   for (const i of items) {
-    urls.push({ loc: `${ctx.base}/${ctx.out}/${i.slug}/index.html`, priority: '0.8' });
+    urls.push({ loc: `${ctx.base}/${ctx.out}/${i.slug}/`, priority: '0.8' });
     if (i.video) {
       urls.push({ loc: `${ctx.base}/${ctx.out}/${i.slug}/video.html`, priority: '0.6' });
     }
@@ -695,7 +719,7 @@ function buildSitemap(items, ctx) {
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${body}
 </urlset>
 `;
@@ -815,6 +839,14 @@ async function main() {
 
   for (const item of items) {
     loadMarkdownContent(args.root, item);
+  }
+
+  const activeSlugs = new Set(items.map((i) => i.slug));
+  for (const entry of fs.readdirSync(outRoot, { withFileTypes: true })) {
+    if (entry.isDirectory() && !activeSlugs.has(entry.name)) {
+      fs.rmSync(path.join(outRoot, entry.name), { recursive: true, force: true });
+      console.log(`  pruned stale companion dir: ${entry.name}`);
+    }
   }
 
   let pageCount = 0;

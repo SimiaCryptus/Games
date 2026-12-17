@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-15T22:16:30.198Z",
+    "generatedAt": "2026-12-16T23:46:15.839Z",
     "counts": {
-        "game": 24
+        "game": 26
     },
     "entries": [
         {
@@ -827,6 +827,7 @@
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [],
             "display": "catalog-display.js",
@@ -879,6 +880,30 @@
             "pitch": "Scan a bustling, storybook-style word cloud to spot real English words hidden among gobbledygook and sneaky misspellings before they drift, collide, and fade away."
         },
         {
+            "id": "gemdoku",
+            "title": "Gemdoku",
+            "tags": [
+                "Puzzle & Math"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "display": "catalog-display.js",
+            "order": 25,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/gemdoku"
+            },
+            "dir": "games/gemdoku",
+            "source": "games/gemdoku/entry.json",
+            "section": "games",
+            "icon": "💎",
+            "launchLabel": "Play Gemdoku",
+            "pitch": "Fill an ornate jewel box with faceted, colored and shaped gems instead of collapsing them. Socket each ruby, sapphire, and emerald so every row, column, and box gleams with a complete set."
+        },
+        {
             "id": "angry-cannons",
             "title": "Angry Cannons",
             "tags": [
@@ -928,6 +953,31 @@
                 ],
                 "comfort": "comfortable"
             }
+        },
+        {
+            "id": "iso-match",
+            "title": "IsoMatch",
+            "tags": [
+                "Puzzle & Math",
+                "3D & Voxel",
+                "Arcade & Rhythm"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/iso-match"
+            },
+            "dir": "games/iso-match",
+            "source": "games/iso-match/entry.json",
+            "section": "games",
+            "icon": "IM",
+            "launchLabel": "Open IsoMatch",
+            "pitch": "Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board."
         },
         {
             "id": "tic-tac-mole",

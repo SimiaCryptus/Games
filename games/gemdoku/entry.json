@@ -1,0 +1,17 @@
+{
+  "id": "gemdoku",
+  "title": "Gemdoku",
+  "tags": [
+    "Puzzle & Math"
+  ],
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "thumbnail": "logo.svg",
+  "display": "catalog-display.js",
+  "order": 25,
+  "section": "games",
+  "icon": "💎",
+  "launchLabel": "Play Gemdoku",
+  "pitch": "Fill an ornate jewel box with faceted, colored and shaped gems instead of collapsing them. Socket each ruby, sapphire, and emerald so every row, column, and box gleams with a complete set."
+}

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
+    .banner-pill {
+      position: absolute;
+      left: 112px;
+      bottom: 96px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: color-mix(in oklch, var(--bgSurface, #171c32) 90%, transparent);
+      border-left: 5px solid var(--brandColor, #f5c85b);
+      color: var(--textColor, #f8fafc);
+    }
+    .banner-eyebrow {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brandColor, #f5c85b);
+      margin-bottom: 4px;
+    }
+    .banner-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="banner-3" data-width="1920" data-height="1080">
+    <div class="banner-pill">
+      <div class="banner-eyebrow" data-layout-ignore>03 · Gemdoku</div>
+      <div class="banner-title">Board Sizes, Difficulty &amp; Daily Puzzles</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const hostRoot = document.querySelector('[data-composition-id="banner-3"]');
+      const vars = window.__hyperframes?.getVariables?.() || {};
+      const eyebrowEl = hostRoot.querySelector('.banner-eyebrow');
+      const titleEl = hostRoot.querySelector('.banner-title');
+      if (vars.eyebrow) eyebrowEl.textContent = vars.eyebrow;
+      if (vars.title) titleEl.textContent = vars.title;
+
+      const pill = hostRoot.querySelector('.banner-pill');
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        pill,
+        { opacity: 0, x: -36 },
+        { opacity: 1, x: 0, duration: 0.32, ease: 'power3.out' },
+        0.05
+      ).to(pill, { opacity: 0, x: -24, duration: 0.28, ease: 'power2.in' }, 2.55);
+      window.__timelines["banner-3"] = tl;
+    })();
+  </script>
+</template>

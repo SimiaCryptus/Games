@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-tee-off-and-basics",
+  "title": "Episode 1 — Tee Off & Core Loop",
+  "projectName": "Chromatic Balls",
+  "generatedAt": "2026-12-16T21:27:09.781Z",
+  "clockOriginEpochMs": 1797456354447,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 70240,
+    "rawVideoDurationMs": 69720
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 8,
+      "endMs": 2537,
+      "durationMs": 2529,
+      "label": "Tee Off & Core Loop"
+    },
+    "gameplay": {
+      "startMs": 2537,
+      "endMs": 65609,
+      "durationMs": 63072,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 65609,
+      "endMs": 69560,
+      "durationMs": 3951,
+      "label": "Explore Chromatic Balls"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Title screen, slingshot shots, pockets, and controls",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 69561,
+        "durationMs": 69697
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Tee Off & Core Loop",
+      "startMs": 8,
+      "endMs": 2537,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Tee Off & Core Loop",
+        "subtitle": "Six tabletop sports fused on one live 3D felt — aim, pot balls, and sink the Cup.",
+        "commands": [
+          "Tee Off",
+          "Slingshot Aim",
+          "Golf Cup",
+          "Help (?)"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2529
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4325,
+      "endMs": 14645,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Chromatic Balls — a three-D tabletop physics arena uniting Golf, Pool, Billiards, Bowling, Shuffleboard, and Pinball on one live felt.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "title-screen",
+      "startMs": 15113,
+      "endMs": 15738,
+      "data": {
+        "slug": "title-screen",
+        "narrative": "Chromatic Balls title overlay with Grand Circuit mode and Table 1 selected over the 3D tabletop.",
+        "imageRelPath": "screenshots/01-title-screen.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 625
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15738,
+      "endMs": 25578,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let us tee off on Table One, The Velvet Tee. The rule strip shows the active sports, while the top bar tracks Stroke, Par, Score, and Combo.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 17682,
+      "endMs": 18259,
+      "point": {
+        "x": 720,
+        "y": 664.2,
+        "normX": 0.5,
+        "normY": 0.6642
+      },
+      "box": {
+        "x": 673.1,
+        "y": 644.2,
+        "width": 93.8,
+        "height": 40,
+        "normX": 0.4674,
+        "normY": 0.6442,
+        "normWidth": 0.0652,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Tee Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15738
+      },
+      "id": 5,
+      "durationMs": 577
+    },
+    {
+      "kind": "screenshot",
+      "label": "table-one-tee",
+      "startMs": 26044,
+      "endMs": 26460,
+      "data": {
+        "slug": "table-one-tee",
+        "narrative": "Table 1 (The Velvet Tee): Cue ball on the tee, colored object balls, sand trap, and glowing Golf Cup.",
+        "imageRelPath": "screenshots/02-table-one-tee.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 416
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26460,
+      "endMs": 34860,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 3,
+        "text": "Drag back from the cue ball like a slingshot and release to fire. Potting colored object balls builds your combo multiplier across the table.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "drag",
+      "label": "#game-canvas",
+      "startMs": 27307,
+      "endMs": 30160,
+      "from": {
+        "x": 345.6,
+        "y": 541.5,
+        "normX": 0.24,
+        "normY": 0.5415
+      },
+      "to": {
+        "x": 201.6,
+        "y": 578.2,
+        "normX": 0.14,
+        "normY": 0.5782
+      },
+      "box": {
+        "x": 0,
+        "y": 83,
+        "width": 1440,
+        "height": 917,
+        "normX": 0,
+        "normY": 0.083,
+        "normWidth": 1,
+        "normHeight": 0.917
+      },
+      "target": {
+        "selector": "#game-canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.24,
+          0.5
+        ],
+        "toNorm": [
+          0.14,
+          0.54
+        ],
+        "glideStartMs": 26468
+      },
+      "id": 8,
+      "durationMs": 2853
+    },
+    {
+      "kind": "screenshot",
+      "label": "opening-break",
+      "startMs": 35327,
+      "endMs": 35833,
+      "data": {
+        "slug": "opening-break",
+        "narrative": "After the opening break shot on The Velvet Tee — stroke counter and live score updated.",
+        "imageRelPath": "screenshots/03-opening-break.png",
+        "index": 3
+      },
+      "id": 9,
+      "durationMs": 506
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35833,
+      "endMs": 44073,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 4,
+        "text": "To close the hole, guide the cue ball gently into the glowing green Golf Cup — slow enough not to lip out — to earn your Par bonus.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "screenshot",
+      "label": "approach-shot",
+      "startMs": 44535,
+      "endMs": 44861,
+      "data": {
+        "slug": "approach-shot",
+        "narrative": "Cue ball advancing toward the glowing green Golf Cup on the far right of the tabletop.",
+        "imageRelPath": "screenshots/04-approach-shot.png",
+        "index": 4
+      },
+      "id": 11,
+      "durationMs": 326
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44861,
+      "endMs": 53981,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 5,
+        "text": "Need a refresher mid-round? Tap the question mark button for all six-sport rules and keyboard shortcuts, or hit Reset anytime to replay the hole.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "btn-help",
+      "startMs": 46066,
+      "endMs": 46623,
+      "point": {
+        "x": 1411,
+        "y": 24,
+        "normX": 0.9799,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1396,
+        "y": 8,
+        "width": 30,
+        "height": 32,
+        "normX": 0.9694,
+        "normY": 0.008,
+        "normWidth": 0.0208,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-help",
+        "className": "btn-subtle btn-icon",
+        "ariaLabel": "Help and Keyboard Shortcuts",
+        "text": "?"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44861
+      },
+      "id": 13,
+      "durationMs": 557
+    },
+    {
+      "kind": "screenshot",
+      "label": "help-modal",
+      "startMs": 54447,
+      "endMs": 54861,
+      "data": {
+        "slug": "help-modal",
+        "narrative": "Controls & 6-Sport Rules modal detailing slingshot aiming, English spin, flippers, and shortcuts.",
+        "imageRelPath": "screenshots/05-help-modal.png",
+        "index": 5
+      },
+      "id": 14,
+      "durationMs": 414
+    },
+    {
+      "kind": "click",
+      "label": "btn-close-help",
+      "startMs": 56185,
+      "endMs": 56649,
+      "point": {
+        "x": 948,
+        "y": 325.7,
+        "normX": 0.6584,
+        "normY": 0.3257
+      },
+      "box": {
+        "x": 919.1,
+        "y": 309.7,
+        "width": 57.9,
+        "height": 32,
+        "normX": 0.6383,
+        "normY": 0.3097,
+        "normWidth": 0.0402,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-close-help",
+        "className": "btn-subtle",
+        "text": "Close"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54861
+      },
+      "id": 15,
+      "durationMs": 464
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 56657,
+      "endMs": 65137,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 6,
+        "text": "That is the core loop of Chromatic Balls. Up next, we add English spin, three-rail bank shots, and live three-D camera angles.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Balls",
+      "startMs": 65609,
+      "endMs": 69560,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Chromatic Balls",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-balls/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 17,
+      "durationMs": 3951
+    }
+  ]
+}

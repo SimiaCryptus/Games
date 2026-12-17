@@ -1,10 +1,18 @@
-# robots.txt for Mathematical Explorations
+# robots.txt for Cognotik Games
 User-agent: *
 Allow: /
 
-# Disallow build/config noise (in case they are ever served)
+# Disallow internal dev tools, offline fallback, and build/config paths
+Disallow: /manifest-editor.html
+Disallow: /offline.html
 Disallow: /node_modules/
 Disallow: /test/
+Disallow: /e2e/
+Disallow: /scripts/
+Disallow: /packages/
+Disallow: /server/
+Disallow: /terraform/
+Disallow: /docs/
 Disallow: /package.json
 Disallow: /package-lock.json
 

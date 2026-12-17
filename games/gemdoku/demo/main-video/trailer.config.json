@@ -1,0 +1,63 @@
+{
+  "projectName": "Gemdoku",
+  "tagline": "Fill an ornate jewel box with faceted, colored and shaped gems — every row, column, and box gleams with a complete set.",
+  "repoUrl": "games.cognotik.com/games/gemdoku/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0e1324",
+    "surface": "#171c32",
+    "brand": "#f5c85b",
+    "accent": "#7dd3fc",
+    "text": "#f8fafc",
+    "textMuted": "#a5b4cf"
+  },
+  "intro": {
+    "durationSec": 3.6,
+    "eyebrow": "Cognotik Games",
+    "title": "Gemdoku",
+    "subtitle": "Faceted jewel-box Sudoku — nothing collapses.",
+    "badges": ["Classic 9×9", "Prism Mode", "Smart Hints", "Daily Seeds"]
+  },
+  "outro": {
+    "durationSec": 4.2,
+    "heading": "Play Gemdoku",
+    "subtitle": "Classic & Prism modes, free in your browser.",
+    "url": "games.cognotik.com/games/gemdoku/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 14,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-jewel-box-basics",
+      "label": "The Jewel Box & Classic Play",
+      "maxDurationSec": 15
+    },
+    {
+      "slug": "02-prism-mode-and-clues",
+      "label": "Prism Mode, Notes & Smart Hints",
+      "maxDurationSec": 16
+    },
+    {
+      "slug": "03-sizes-difficulty-daily",
+      "label": "Board Sizes, Difficulty & Daily Puzzles",
+      "maxDurationSec": 14
+    },
+    {
+      "slug": "04-themes-and-victory",
+      "label": "Themes, Audio & Completing the Jewel Box",
+      "maxDurationSec": 16
+    }
+  ]
+}

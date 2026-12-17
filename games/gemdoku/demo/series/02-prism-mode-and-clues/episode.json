@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-prism-mode-and-clues",
+  "title": "Episode 2 — Prism Mode, Notes & Smart Hints",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:38:15.912Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 63.6,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Prism Color×Shape clues, pencil notes, smart hints & Gem Paint",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Prism 9×9 board with Color Aura and Shape Mold partial clues.",
+          "imageRelPath": "screenshots/01-prism-board.png",
+          "alt": "Prism 9×9 board with Color Aura and Shape Mold partial clues."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Miniature candidate gems jotted inside an empty Prism socket.",
+          "imageRelPath": "screenshots/02-pencil-notes.png",
+          "alt": "Miniature candidate gems jotted inside an empty Prism socket."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Smart Hint places a logical move and explains the reasoning.",
+          "imageRelPath": "screenshots/03-smart-hint.png",
+          "alt": "Smart Hint places a logical move and explains the reasoning."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Gem Paint mode active in the tray while stamping matching sockets.",
+          "imageRelPath": "screenshots/04-gem-paint.png",
+          "alt": "Gem Paint mode active in the tray while stamping matching sockets."
+        }
+      ],
+      "durationMs": 63119
+    }
+  ]
+}

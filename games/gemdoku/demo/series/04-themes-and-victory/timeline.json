@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-victory",
+  "title": "Episode 4 — Themes, Audio & Completing the Jewel Box",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:40:49.280Z",
+  "clockOriginEpochMs": 1797464385900,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 58480,
+    "rawVideoDurationMs": 57960
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 7,
+      "endMs": 2526,
+      "durationMs": 2519,
+      "label": "Themes, Audio & Victory"
+    },
+    "gameplay": {
+      "startMs": 2526,
+      "endMs": 54032,
+      "durationMs": 51506,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 54032,
+      "endMs": 57888,
+      "durationMs": 3856,
+      "label": "Explore Gemdoku"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Cognotik themes, audio toggle, unit shimmer wave & full victory flow",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 57889,
+        "durationMs": 57956
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Themes, Audio & Victory",
+      "startMs": 7,
+      "endMs": 2526,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Themes, Audio & Victory",
+        "subtitle": "Live Cognotik themes, crystalline chimes, and completing a jewel box.",
+        "commands": [
+          "Themes",
+          "Audio (🔊)",
+          "Shimmer Wave",
+          "Victory"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2519
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2638,
+      "endMs": 11678,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 1,
+        "text": "Gemdoku connects seamlessly with Cognotik site themes and procedural Web Audio, keeping every jewel sharp against dark velvet or bright daylight.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12134,
+      "endMs": 21654,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch effortlessly between glowing Synthwave neon, crisp Daylight paper, and deep Jungle Biome palettes — all synced live through the shared theme bus.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-synthwave",
+      "startMs": 22113,
+      "endMs": 22252,
+      "data": {
+        "slug": "theme-synthwave",
+        "narrative": "Gemdoku styled with the vibrant Synthwave theme.",
+        "imageRelPath": "screenshots/01-theme-synthwave.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 139
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-daylight",
+      "startMs": 22819,
+      "endMs": 22935,
+      "data": {
+        "slug": "theme-daylight",
+        "narrative": "Gemdoku in crisp Daylight (newGame) light theme.",
+        "imageRelPath": "screenshots/02-theme-daylight.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 116
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23440,
+      "endMs": 31680,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Each gem you socket chimes on a pentatonic crystal bell scale, and you can mute or unmute sound effects anytime right from the top bar.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "btn-sound",
+      "startMs": 24102,
+      "endMs": 24491,
+      "point": {
+        "x": 1371.9,
+        "y": 24,
+        "normX": 0.9527,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1353.8,
+        "y": 8,
+        "width": 36.2,
+        "height": 32,
+        "normX": 0.9401,
+        "normY": 0.008,
+        "normWidth": 0.0252,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-sound",
+        "className": "icon-btn",
+        "ariaLabel": "Toggle sound",
+        "text": "🔊"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23440
+      },
+      "id": 7,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "btn-sound",
+      "startMs": 25570,
+      "endMs": 25973,
+      "point": {
+        "x": 1371.9,
+        "y": 24,
+        "normX": 0.9527,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1353.8,
+        "y": 8,
+        "width": 36.2,
+        "height": 32,
+        "normX": 0.9401,
+        "normY": 0.008,
+        "normWidth": 0.0252,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-sound",
+        "className": "icon-btn",
+        "ariaLabel": "Toggle sound",
+        "text": "🔇"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24908
+      },
+      "id": 8,
+      "durationMs": 403
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 32137,
+      "endMs": 43817,
+      "durationMs": 11680,
+      "data": {
+        "cueIndex": 4,
+        "text": "Watch what happens as we finish this four by four jewel box. Completing any row, column, or box sends a golden shimmer wave across its gems, leading right into the victory celebration.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 32529,
+      "endMs": 32855,
+      "point": {
+        "x": 612.5,
+        "y": 439,
+        "normX": 0.4253,
+        "normY": 0.439
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32141
+      },
+      "id": 10,
+      "durationMs": 326
+    },
+    {
+      "kind": "click",
+      "label": "Sapphire, 2 remaining",
+      "startMs": 33515,
+      "endMs": 33914,
+      "point": {
+        "x": 1349.5,
+        "y": 413,
+        "normX": 0.9372,
+        "normY": 0.413
+      },
+      "box": {
+        "x": 1296,
+        "y": 359.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.9,
+        "normY": 0.3595,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Sapphire, 2 remaining",
+        "text": "2 2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32855
+      },
+      "id": 11,
+      "durationMs": 399
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 34547,
+      "endMs": 34862,
+      "point": {
+        "x": 669.5,
+        "y": 439,
+        "normX": 0.4649,
+        "normY": 0.439
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34145
+      },
+      "id": 12,
+      "durationMs": 315
+    },
+    {
+      "kind": "click",
+      "label": "Emerald, 2 remaining",
+      "startMs": 35501,
+      "endMs": 35894,
+      "point": {
+        "x": 1234.5,
+        "y": 528,
+        "normX": 0.8573,
+        "normY": 0.528
+      },
+      "box": {
+        "x": 1181,
+        "y": 474.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.8201,
+        "normY": 0.4745,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Emerald, 2 remaining",
+        "text": "3 2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34862
+      },
+      "id": 13,
+      "durationMs": 393
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36513,
+      "endMs": 36830,
+      "point": {
+        "x": 612.5,
+        "y": 496,
+        "normX": 0.4253,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36124
+      },
+      "id": 14,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "Topaz, 1 remaining",
+      "startMs": 37483,
+      "endMs": 37914,
+      "point": {
+        "x": 1349.5,
+        "y": 528,
+        "normX": 0.9372,
+        "normY": 0.528
+      },
+      "box": {
+        "x": 1296,
+        "y": 474.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.9,
+        "normY": 0.4745,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Topaz, 1 remaining",
+        "text": "4 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36830
+      },
+      "id": 15,
+      "durationMs": 431
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 38586,
+      "endMs": 38908,
+      "point": {
+        "x": 555.5,
+        "y": 553,
+        "normX": 0.3858,
+        "normY": 0.553
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38145
+      },
+      "id": 16,
+      "durationMs": 322
+    },
+    {
+      "kind": "click",
+      "label": "Ruby, 1 remaining",
+      "startMs": 39616,
+      "endMs": 40037,
+      "point": {
+        "x": 1234.5,
+        "y": 413,
+        "normX": 0.8573,
+        "normY": 0.413
+      },
+      "box": {
+        "x": 1181,
+        "y": 359.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.8201,
+        "normY": 0.3595,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Ruby, 1 remaining",
+        "text": "1 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38908
+      },
+      "id": 17,
+      "durationMs": 421
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 40702,
+      "endMs": 41039,
+      "point": {
+        "x": 498.5,
+        "y": 610,
+        "normX": 0.3462,
+        "normY": 0.61
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40271
+      },
+      "id": 18,
+      "durationMs": 337
+    },
+    {
+      "kind": "click",
+      "label": "Emerald, 2 remaining",
+      "startMs": 41736,
+      "endMs": 42148,
+      "point": {
+        "x": 1234.5,
+        "y": 528,
+        "normX": 0.8573,
+        "normY": 0.528
+      },
+      "box": {
+        "x": 1181,
+        "y": 474.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.8201,
+        "normY": 0.4745,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Emerald, 2 remaining",
+        "text": "3 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41039
+      },
+      "id": 19,
+      "durationMs": 412
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 42821,
+      "endMs": 43146,
+      "point": {
+        "x": 555.5,
+        "y": 610,
+        "normX": 0.3858,
+        "normY": 0.61
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42380
+      },
+      "id": 20,
+      "durationMs": 325
+    },
+    {
+      "kind": "click",
+      "label": "Sapphire, 2 remaining",
+      "startMs": 43867,
+      "endMs": 44259,
+      "point": {
+        "x": 1349.5,
+        "y": 413,
+        "normX": 0.9372,
+        "normY": 0.413
+      },
+      "box": {
+        "x": 1296,
+        "y": 359.5,
+        "width": 107,
+        "height": 107,
+        "normX": 0.9,
+        "normY": 0.3595,
+        "normWidth": 0.0743,
+        "normHeight": 0.107
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Sapphire, 2 remaining",
+        "text": "2 1"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43146
+      },
+      "id": 21,
+      "durationMs": 392
+    },
+    {
+      "kind": "screenshot",
+      "label": "victory-modal",
+      "startMs": 45208,
+      "endMs": 45406,
+      "data": {
+        "slug": "victory-modal",
+        "narrative": "Jewel Box Complete victory celebration modal with solve stats.",
+        "imageRelPath": "screenshots/03-victory-modal.png",
+        "index": 3
+      },
+      "id": 22,
+      "durationMs": 198
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45406,
+      "endMs": 53566,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every row, column, and box gleams in harmony. Thanks for watching Gemdoku — pick a puzzle and start socketing!",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Gemdoku",
+      "startMs": 54032,
+      "endMs": 57888,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Gemdoku",
+        "repoUrl": "https://games.cognotik.com/games/gemdoku/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 24,
+      "durationMs": 3856
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:40:49.473Z",
+  "episodes": [
+    {
+      "slug": "01-jewel-box-basics",
+      "title": "Episode 1 — The Jewel Box & Classic Play",
+      "duration": "61.2s",
+      "durationSec": 61.16,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-prism-mode-and-clues",
+      "title": "Episode 2 — Prism Mode, Notes & Smart Hints",
+      "duration": "63.6s",
+      "durationSec": 63.6,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-sizes-difficulty-daily",
+      "title": "Episode 3 — Board Sizes, Difficulty & Daily Puzzles",
+      "duration": "60.4s",
+      "durationSec": 60.36,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-themes-and-victory",
+      "title": "Episode 4 — Themes, Audio & Completing the Jewel Box",
+      "duration": "58.5s",
+      "durationSec": 58.48,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

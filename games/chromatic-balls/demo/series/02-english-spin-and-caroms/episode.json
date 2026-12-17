@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-english-spin-and-caroms",
+  "title": "Episode 2 — English Spin & 3D Cameras",
+  "projectName": "Chromatic Balls",
+  "generatedAt": "2026-12-16T21:28:38.103Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 68.44,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Three-Rail Lounge, English spin, and 3D camera cycling",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Table 2 (Three-Rail Lounge): Central diamond billiard island with four corner pockets and object balls.",
+          "imageRelPath": "screenshots/01-three-rail-lounge.png",
+          "alt": "Table 2 (Three-Rail Lounge): Central diamond billiard island with four corner pockets and object balls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Spin widget in the bottom-left adjusted for forward follow and right-hand rail English.",
+          "imageRelPath": "screenshots/02-english-spin-dial.png",
+          "alt": "Spin widget in the bottom-left adjusted for forward follow and right-hand rail English."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Dynamic 3D Follow Camera tracking the cue ball across the Three-Rail Lounge.",
+          "imageRelPath": "screenshots/03-camera-follow.png",
+          "alt": "Dynamic 3D Follow Camera tracking the cue ball across the Three-Rail Lounge."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Overhead 3D Camera view providing a clear top-down read of rails, pockets, and diamond geometry.",
+          "imageRelPath": "screenshots/04-camera-overhead.png",
+          "alt": "Overhead 3D Camera view providing a clear top-down read of rails, pockets, and diamond geometry."
+        }
+      ],
+      "durationMs": 67040
+    }
+  ]
+}

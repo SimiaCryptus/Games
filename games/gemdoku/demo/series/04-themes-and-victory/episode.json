@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-victory",
+  "title": "Episode 4 — Themes, Audio & Completing the Jewel Box",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:40:49.282Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 58.48,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: Cognotik themes, audio toggle, unit shimmer wave & full victory flow",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Gemdoku styled with the vibrant Synthwave theme.",
+          "imageRelPath": "screenshots/01-theme-synthwave.png",
+          "alt": "Gemdoku styled with the vibrant Synthwave theme."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Gemdoku in crisp Daylight (newGame) light theme.",
+          "imageRelPath": "screenshots/02-theme-daylight.png",
+          "alt": "Gemdoku in crisp Daylight (newGame) light theme."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Jewel Box Complete victory celebration modal with solve stats.",
+          "imageRelPath": "screenshots/03-victory-modal.png",
+          "alt": "Jewel Box Complete victory celebration modal with solve stats."
+        }
+      ],
+      "durationMs": 57956
+    }
+  ]
+}

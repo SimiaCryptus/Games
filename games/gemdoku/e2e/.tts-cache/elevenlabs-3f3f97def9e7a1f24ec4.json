@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Click any empty socket to highlight its row, column, and box peers, then pick a matching gem from the tray — or press keys one through nine — to seat it with a sparkle.",
+  "durationMs": 10400,
+  "createdAt": "2026-12-16T23:35:38.441Z"
+}

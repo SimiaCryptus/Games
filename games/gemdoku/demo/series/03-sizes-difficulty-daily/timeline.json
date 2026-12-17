@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-sizes-difficulty-daily",
+  "title": "Episode 3 — Board Sizes, Difficulty & Daily Puzzles",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:39:33.677Z",
+  "clockOriginEpochMs": 1797464307977,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 60360,
+    "rawVideoDurationMs": 59840
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2515,
+      "durationMs": 2513,
+      "label": "Sizes, Difficulty & Daily Puzzles"
+    },
+    "gameplay": {
+      "startMs": 2515,
+      "endMs": 55984,
+      "durationMs": 53469,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 55984,
+      "endMs": 59862,
+      "durationMs": 3878,
+      "label": "Explore Gemdoku"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Settings modal, 4×4 and 6×6 tiers, custom seeds, Daily puzzle & Help",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 59863,
+        "durationMs": 59930
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Sizes, Difficulty & Daily Puzzles",
+      "startMs": 2,
+      "endMs": 2515,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Sizes, Difficulty & Daily Puzzles",
+        "subtitle": "Scale across 4×4, 6×6, and 9×9 boards with shareable seeds and Daily challenges.",
+        "commands": [
+          "Settings (⚙)",
+          "4×4 / 6×6 / 9×9",
+          "Custom Seed",
+          "Daily"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2513
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2686,
+      "endMs": 10286,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Gemdoku scales smoothly from breezy coffee-break warm-ups to expert deduction across eleven calibrated difficulty tiers.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 10740,
+      "endMs": 22180,
+      "durationMs": 11440,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open Puzzle Settings to pick any mode, difficulty, board size, or custom seed code. Choosing Grade Three sets up a friendly four by four jewel box with four distinct gems.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "btn-settings",
+      "startMs": 11428,
+      "endMs": 11848,
+      "point": {
+        "x": 1331.8,
+        "y": 24,
+        "normX": 0.9248,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1315.8,
+        "y": 8,
+        "width": 32,
+        "height": 32,
+        "normX": 0.9137,
+        "normY": 0.008,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-settings",
+        "className": "icon-btn",
+        "ariaLabel": "Settings",
+        "text": "⚙"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10741
+      },
+      "id": 4,
+      "durationMs": 420
+    },
+    {
+      "kind": "select",
+      "label": "cfg-difficulty",
+      "startMs": 11857,
+      "endMs": 13875,
+      "point": {
+        "x": 720,
+        "y": 430.5,
+        "normX": 0.5,
+        "normY": 0.4305
+      },
+      "box": {
+        "x": 519,
+        "y": 412.5,
+        "width": 402,
+        "height": 36,
+        "normX": 0.3604,
+        "normY": 0.4125,
+        "normWidth": 0.2792,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-difficulty",
+        "text": "Grade 3 Grade 4 Grade 5 Grade 6 Grade 7 Grade 8 Grade 9 Grade 10 (Normal) Hard V"
+      },
+      "data": {
+        "value": "grade-3"
+      },
+      "id": 5,
+      "durationMs": 2018
+    },
+    {
+      "kind": "select",
+      "label": "cfg-size",
+      "startMs": 13876,
+      "endMs": 15809,
+      "point": {
+        "x": 720,
+        "y": 501.5,
+        "normX": 0.5,
+        "normY": 0.5015
+      },
+      "box": {
+        "x": 519,
+        "y": 483.5,
+        "width": 402,
+        "height": 36,
+        "normX": 0.3604,
+        "normY": 0.4835,
+        "normWidth": 0.2792,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-size",
+        "text": "Auto (follows difficulty) 4×4 (4 Gems) 6×6 (6 Gems) 9×9 (9 Gems)"
+      },
+      "data": {
+        "value": "auto"
+      },
+      "id": 6,
+      "durationMs": 1933
+    },
+    {
+      "kind": "click",
+      "label": "cfg-seed",
+      "startMs": 17322,
+      "endMs": 17598,
+      "point": {
+        "x": 671,
+        "y": 571.5,
+        "normX": 0.466,
+        "normY": 0.5715
+      },
+      "box": {
+        "x": 519,
+        "y": 554.5,
+        "width": 304,
+        "height": 34,
+        "normX": 0.3604,
+        "normY": 0.5545,
+        "normWidth": 0.2111,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15829
+      },
+      "id": 7,
+      "durationMs": 276
+    },
+    {
+      "kind": "type",
+      "label": "cfg-seed",
+      "startMs": 17599,
+      "endMs": 18143,
+      "point": {
+        "x": 671,
+        "y": 571.5,
+        "normX": 0.466,
+        "normY": 0.5715
+      },
+      "box": {
+        "x": 519,
+        "y": 554.5,
+        "width": 304,
+        "height": 34,
+        "normX": 0.3604,
+        "normY": 0.5545,
+        "normWidth": 0.2111,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "text": "TOPAZ4"
+      },
+      "id": 8,
+      "durationMs": 544
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-modal",
+      "startMs": 22640,
+      "endMs": 22829,
+      "data": {
+        "slug": "settings-modal",
+        "narrative": "Puzzle Settings modal configured for Grade 3 with custom seed TOPAZ4.",
+        "imageRelPath": "screenshots/01-settings-modal.png",
+        "index": 1
+      },
+      "id": 9,
+      "durationMs": 189
+    },
+    {
+      "kind": "click",
+      "label": "btn-apply-settings",
+      "startMs": 24336,
+      "endMs": 24831,
+      "point": {
+        "x": 861.2,
+        "y": 727.5,
+        "normX": 0.5981,
+        "normY": 0.7275
+      },
+      "box": {
+        "x": 801.4,
+        "y": 710.5,
+        "width": 119.6,
+        "height": 34,
+        "normX": 0.5565,
+        "normY": 0.7105,
+        "normWidth": 0.0831,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-apply-settings",
+        "className": "primary-btn",
+        "text": "Apply & Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22829
+      },
+      "id": 10,
+      "durationMs": 495
+    },
+    {
+      "kind": "screenshot",
+      "label": "four-by-four",
+      "startMs": 24850,
+      "endMs": 24972,
+      "data": {
+        "slug": "four-by-four",
+        "narrative": "Breezy 4×4 jewel box for quick warm-ups.",
+        "imageRelPath": "screenshots/02-four-by-four.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 122
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24972,
+      "endMs": 34812,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Step up to Grade Six for a six by six board with two-by-three sub-boxes — and notice how your custom seed and settings stay right in the page URL for easy sharing.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "btn-settings",
+      "startMs": 25628,
+      "endMs": 26020,
+      "point": {
+        "x": 1331.8,
+        "y": 24,
+        "normX": 0.9248,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1315.8,
+        "y": 8,
+        "width": 32,
+        "height": 32,
+        "normX": 0.9137,
+        "normY": 0.008,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-settings",
+        "className": "icon-btn",
+        "ariaLabel": "Settings",
+        "text": "⚙"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24973
+      },
+      "id": 13,
+      "durationMs": 392
+    },
+    {
+      "kind": "select",
+      "label": "cfg-difficulty",
+      "startMs": 26031,
+      "endMs": 27917,
+      "point": {
+        "x": 720,
+        "y": 430.5,
+        "normX": 0.5,
+        "normY": 0.4305
+      },
+      "box": {
+        "x": 519,
+        "y": 412.5,
+        "width": 402,
+        "height": 36,
+        "normX": 0.3604,
+        "normY": 0.4125,
+        "normWidth": 0.2792,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-difficulty",
+        "text": "Grade 3 Grade 4 Grade 5 Grade 6 Grade 7 Grade 8 Grade 9 Grade 10 (Normal) Hard V"
+      },
+      "data": {
+        "value": "grade-6"
+      },
+      "id": 14,
+      "durationMs": 1886
+    },
+    {
+      "kind": "select",
+      "label": "cfg-size",
+      "startMs": 27917,
+      "endMs": 29836,
+      "point": {
+        "x": 720,
+        "y": 501.5,
+        "normX": 0.5,
+        "normY": 0.5015
+      },
+      "box": {
+        "x": 519,
+        "y": 483.5,
+        "width": 402,
+        "height": 36,
+        "normX": 0.3604,
+        "normY": 0.4835,
+        "normWidth": 0.2792,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-size",
+        "text": "Auto (follows difficulty) 4×4 (4 Gems) 6×6 (6 Gems) 9×9 (9 Gems)"
+      },
+      "data": {
+        "value": "6"
+      },
+      "id": 15,
+      "durationMs": 1919
+    },
+    {
+      "kind": "click",
+      "label": "cfg-seed",
+      "startMs": 31283,
+      "endMs": 31591,
+      "point": {
+        "x": 671,
+        "y": 571.5,
+        "normX": 0.466,
+        "normY": 0.5715
+      },
+      "box": {
+        "x": 519,
+        "y": 554.5,
+        "width": 304,
+        "height": 34,
+        "normX": 0.3604,
+        "normY": 0.5545,
+        "normWidth": 0.2111,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29851
+      },
+      "id": 16,
+      "durationMs": 308
+    },
+    {
+      "kind": "type",
+      "label": "cfg-seed",
+      "startMs": 31591,
+      "endMs": 32121,
+      "point": {
+        "x": 671,
+        "y": 571.5,
+        "normX": 0.466,
+        "normY": 0.5715
+      },
+      "box": {
+        "x": 519,
+        "y": 554.5,
+        "width": 304,
+        "height": 34,
+        "normX": 0.3604,
+        "normY": 0.5545,
+        "normWidth": 0.2111,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "text": "EMRLD6"
+      },
+      "id": 17,
+      "durationMs": 530
+    },
+    {
+      "kind": "click",
+      "label": "btn-apply-settings",
+      "startMs": 33634,
+      "endMs": 34167,
+      "point": {
+        "x": 861.2,
+        "y": 727.5,
+        "normX": 0.5981,
+        "normY": 0.7275
+      },
+      "box": {
+        "x": 801.4,
+        "y": 710.5,
+        "width": 119.6,
+        "height": 34,
+        "normX": 0.5565,
+        "normY": 0.7105,
+        "normWidth": 0.0831,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-apply-settings",
+        "className": "primary-btn",
+        "text": "Apply & Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32121
+      },
+      "id": 18,
+      "durationMs": 533
+    },
+    {
+      "kind": "screenshot",
+      "label": "six-by-six",
+      "startMs": 35291,
+      "endMs": 35437,
+      "data": {
+        "slug": "six-by-six",
+        "narrative": "6×6 jewel box with 2×3 sub-boxes and URL-synced settings.",
+        "imageRelPath": "screenshots/03-six-by-six.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 146
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35437,
+      "endMs": 44637,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 4,
+        "text": "Want to race a friend on the exact same jewel box? Tap Daily to load today’s shared puzzle, and click the question mark anytime for a quick rules and shortcut reference.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "btn-daily",
+      "startMs": 36168,
+      "endMs": 36593,
+      "point": {
+        "x": 1231.5,
+        "y": 24,
+        "normX": 0.8552,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1206,
+        "y": 8,
+        "width": 51.1,
+        "height": 32,
+        "normX": 0.8375,
+        "normY": 0.008,
+        "normWidth": 0.0355,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-daily",
+        "className": "icon-btn",
+        "text": "Daily"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35437
+      },
+      "id": 21,
+      "durationMs": 425
+    },
+    {
+      "kind": "screenshot",
+      "label": "daily-puzzle",
+      "startMs": 45101,
+      "endMs": 45213,
+      "data": {
+        "slug": "daily-puzzle",
+        "narrative": "Today’s deterministic Daily Puzzle ready to solve and compare.",
+        "imageRelPath": "screenshots/04-daily-puzzle.png",
+        "index": 4
+      },
+      "id": 22,
+      "durationMs": 112
+    },
+    {
+      "kind": "click",
+      "label": "btn-help",
+      "startMs": 45860,
+      "endMs": 46263,
+      "point": {
+        "x": 1412,
+        "y": 24,
+        "normX": 0.9806,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 1396,
+        "y": 8,
+        "width": 32,
+        "height": 32,
+        "normX": 0.9694,
+        "normY": 0.008,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-help",
+        "className": "icon-btn",
+        "ariaLabel": "How to play",
+        "text": "?"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45213
+      },
+      "id": 23,
+      "durationMs": 403
+    },
+    {
+      "kind": "click",
+      "label": "Got it",
+      "startMs": 48162,
+      "endMs": 48700,
+      "point": {
+        "x": 885.7,
+        "y": 726.7,
+        "normX": 0.6151,
+        "normY": 0.7267
+      },
+      "box": {
+        "x": 850.5,
+        "y": 709.7,
+        "width": 70.5,
+        "height": 34,
+        "normX": 0.5906,
+        "normY": 0.7097,
+        "normWidth": 0.049,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary-btn",
+        "text": "Got it"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46776
+      },
+      "id": 24,
+      "durationMs": 538
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 48720,
+      "endMs": 55520,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 5,
+        "text": "Whether you have two minutes or an entire evening, Gemdoku always has the right-sized jewel box ready to play.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 25
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Gemdoku",
+      "startMs": 55984,
+      "endMs": 59862,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Gemdoku",
+        "repoUrl": "https://games.cognotik.com/games/gemdoku/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 26,
+      "durationMs": 3878
+    }
+  ]
+}

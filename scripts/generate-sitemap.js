@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-     Sitemap generator for Mathematical Explorations
-     - Walks the project tree for HTML pages
-     - Emits sitemap.xml with lastmod (file mtime) + heuristic priority
+     Sitemap generator for Cognotik Games
+     - Emits sitemap.xml from manifest.json + active companion pages
+     - Excludes dev tools, offline fallbacks, build artifacts, and
+       video composition fragments
      - Zero runtime dependencies (Node core only)
      Usage: node scripts/generate-sitemap.js [--base https://your.site]
      ───────────────────────────────────────────────────────────── */
@@ -23,63 +24,27 @@ const BASE_URL = (
     : 'https://games.cognotik.com'
 ).replace(/\/+$/, '');
 
-// Directories we never want to crawl.
-const IGNORE_DIRS = new Set([
-  'node_modules',
-  '.git',
-  '.github',
-  'test',
-  'tests',
-  'scripts',
-  '.idea',
-  '.vscode',
-  'android-twa',
-  'terraform',
-]);
-// Individual files that should never appear in the sitemap
-// (PWA fallbacks and other noindex pages).
-const IGNORE_FILES = new Set(['offline.html']);
-
-// Only these extensions become URLs.
-const HTML_EXT = new Set(['.html', '.htm']);
-
-async function walk(dir, acc = []) {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name.startsWith('.')) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (IGNORE_DIRS.has(entry.name)) continue;
-      await walk(full, acc);
-    } else if (HTML_EXT.has(path.extname(entry.name).toLowerCase())) {
-      if (IGNORE_FILES.has(entry.name)) continue;
-      acc.push(full);
-    }
-  }
-  return acc;
-}
-
-function toUrl(absFile) {
-  let rel = path.relative(ROOT, absFile).split(path.sep).join('/');
-  // Pretty-print: index.html -> directory URL with trailing slash
-  if (rel === 'index.html') return BASE_URL + '/';
+function toUrl(relPosix) {
+  let rel = relPosix.replace(/^\/+/, '');
+  if (rel === '' || rel === 'index.html') return BASE_URL + '/';
   if (rel.endsWith('/index.html')) {
     rel = rel.slice(0, -'index.html'.length);
   }
   return BASE_URL + '/' + rel;
 }
 
-function priorityFor(rel) {
-  if (rel === 'index.html') return '1.0';
-  if (rel.startsWith('experiments/') && rel.endsWith('/index.html')) return '0.8';
-  if (rel.startsWith('essays/') && rel.endsWith('/index.html')) return '0.8';
-  if (rel.startsWith('experiments/basic/')) return '0.6';
-  return '0.5';
+function isExternal(ref) {
+  return /^[a-z][a-z0-9+.-]*:/i.test(ref) || ref.startsWith('//');
 }
 
-function changefreqFor(rel) {
-  if (rel === 'index.html') return 'weekly';
-  return 'monthly';
+function resolveRef(dir, ref) {
+  if (!ref) return '';
+  if (isExternal(ref)) return ref;
+  const clean = ref.split(/[?#]/)[0];
+  if (clean.startsWith('/')) {
+    return path.posix.normalize(clean.slice(1)).replace(/^(\.\.(\/|$))+/, '');
+  }
+  return path.posix.normalize(dir ? `${dir}/${clean}` : clean);
 }
 
 function xmlEscape(s) {
@@ -91,19 +56,55 @@ function xmlEscape(s) {
     .replace(/'/g, '&apos;');
 }
 
+async function mtimeDate(relPosix) {
+  try {
+    const stat = await fs.stat(path.join(ROOT, relPosix));
+    return stat.mtime.toISOString().split('T')[0];
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
-  const files = await walk(ROOT);
+  const seen = new Set();
   const entries = [];
-  for (const file of files) {
-    const rel = path.relative(ROOT, file).split(path.sep).join('/');
-    const stat = await fs.stat(file);
-    const lastmod = stat.mtime.toISOString().split('T')[0];
-    entries.push({
-      loc: toUrl(file),
-      lastmod,
-      priority: priorityFor(rel),
-      changefreq: changefreqFor(rel),
-    });
+
+  async function addFile(relPosix, priority, changefreq) {
+    const lastmod = await mtimeDate(relPosix);
+    if (!lastmod) return;
+    const loc = toUrl(relPosix);
+    if (seen.has(loc)) return;
+    seen.add(loc);
+    entries.push({ loc, lastmod, priority, changefreq });
+  }
+
+  // Homepage
+  await addFile('index.html', '1.0', 'weekly');
+
+  // Companion hub
+  await addFile('companion/index.html', '0.7', 'weekly');
+
+  // Manifest-driven local games and their active companion pages
+  const manifestRaw = await fs.readFile(path.join(ROOT, 'manifest.json'), 'utf8');
+  const manifest = JSON.parse(manifestRaw);
+
+  for (const item of manifest.entries || []) {
+    if (!item || item.hidden) continue;
+    const dir = item.dir || '';
+
+    // Game playable page (local games only)
+    if (item.href && !isExternal(item.href)) {
+      const gameRel = resolveRef(dir, item.href);
+      await addFile(gameRel, '0.9', 'monthly');
+    }
+
+    // Companion landing page & optional video page
+    if (item.id) {
+      await addFile(`companion/${item.id}/index.html`, '0.8', 'monthly');
+      if (item.video) {
+        await addFile(`companion/${item.id}/video.html`, '0.6', 'monthly');
+      }
+    }
   }
 
   // Stable, descending-priority ordering for readability.

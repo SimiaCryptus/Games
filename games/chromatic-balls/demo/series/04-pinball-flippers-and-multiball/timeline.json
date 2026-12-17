@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-pinball-flippers-and-multiball",
+  "title": "Episode 4 — Live Flippers & Cathedral",
+  "projectName": "Chromatic Balls",
+  "generatedAt": "2026-12-16T21:31:36.980Z",
+  "clockOriginEpochMs": 1797456611376,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 80400,
+    "rawVideoDurationMs": 79880
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2509,
+      "durationMs": 2507,
+      "label": "Live Flippers & Cathedral"
+    },
+    "gameplay": {
+      "startMs": 2509,
+      "endMs": 75028,
+      "durationMs": 72519,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 75028,
+      "endMs": 78908,
+      "durationMs": 3880,
+      "label": "Explore Chromatic Balls"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Bumper Parlor flippers, Prism Multiball, and Chromatic Cathedral",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 78909,
+        "durationMs": 78971
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Live Flippers & Cathedral",
+      "startMs": 2,
+      "endMs": 2509,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Live Flippers & Cathedral",
+        "subtitle": "Bat balls mid-roll with Pinball flippers, trigger Multiball, and enter the 6-sport Cathedral.",
+        "commands": [
+          "Flippers (A / D)",
+          "Pop Bumpers",
+          "Drop Targets",
+          "Table 10"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2507
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4026,
+      "endMs": 14586,
+      "durationMs": 10560,
+      "data": {
+        "cueIndex": 1,
+        "text": "Table Five, Bumper Parlor, turns the tabletop into a live Pinball machine. Pop bumpers, slingshots, a top spinner, and twin flippers stay active mid-roll.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "bumper-parlor",
+      "startMs": 15050,
+      "endMs": 15495,
+      "data": {
+        "slug": "bumper-parlor",
+        "narrative": "Table 5 (Bumper Parlor): Pop bumpers, pinball slingshots, spinner, and live bottom flipper apron.",
+        "imageRelPath": "screenshots/01-bumper-parlor.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 445
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15495,
+      "endMs": 23735,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 2,
+        "text": "Launch into the bumper cluster, then tap A and D — or the on-screen flipper buttons — to bat returning balls right back up the playfield.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "screenshot",
+      "label": "live-flippers",
+      "startMs": 24200,
+      "endMs": 24675,
+      "data": {
+        "slug": "live-flippers",
+        "narrative": "Live rally in Bumper Parlor with the flipper control bar active at the bottom of the arena.",
+        "imageRelPath": "screenshots/02-live-flippers.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 475
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 29804,
+      "endMs": 40604,
+      "durationMs": 10800,
+      "data": {
+        "cueIndex": 3,
+        "text": "Jump ahead to Table Eight, Prism Multiball. Three glowing Drop Targets guard the upper rail — sweep them all to unleash Chromatic Multiball into a ten-pin rack.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "screenshot",
+      "label": "prism-multiball",
+      "startMs": 41068,
+      "endMs": 41581,
+      "data": {
+        "slug": "prism-multiball",
+        "narrative": "Table 8 (Prism Multiball): Upper Drop Targets, Nova and Prism balls, pop bumpers, and 10-pin rack.",
+        "imageRelPath": "screenshots/03-prism-multiball.png",
+        "index": 3
+      },
+      "id": 7,
+      "durationMs": 513
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 41910,
+      "endMs": 54470,
+      "durationMs": 12560,
+      "data": {
+        "cueIndex": 4,
+        "text": "Finally, Table Ten, Chromatic Cathedral, unites all six sports at once: boost chute, sand trap, shuffleboard deck, ten-pin rack, drop targets, pop bumpers, and flippers.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "screenshot",
+      "label": "chromatic-cathedral",
+      "startMs": 54937,
+      "endMs": 55323,
+      "data": {
+        "slug": "chromatic-cathedral",
+        "narrative": "Table 10 (Chromatic Cathedral): All six sports unified on a single Par-6 grand finale tabletop.",
+        "imageRelPath": "screenshots/04-chromatic-cathedral.png",
+        "index": 4
+      },
+      "id": 9,
+      "durationMs": 386
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 55323,
+      "endMs": 63963,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 5,
+        "text": "Fire into the Cathedral to trigger a full-table chain reaction, batting stray balls with the flippers while aiming for the ultimate Par-six finish.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "screenshot",
+      "label": "cathedral-rally",
+      "startMs": 64438,
+      "endMs": 64800,
+      "data": {
+        "slug": "cathedral-rally",
+        "narrative": "Chromatic Cathedral in live motion — bumpers, pins, flippers, and shuffleboard deck all in play.",
+        "imageRelPath": "screenshots/05-cathedral-rally.png",
+        "index": 5
+      },
+      "id": 11,
+      "durationMs": 362
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 64800,
+      "endMs": 74560,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every Grand Circuit table escalates the six-sport mashup. In our final episode, we explore arcade modes, ThemeCAD palettes, and the live Tartlet Synth.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Balls",
+      "startMs": 75028,
+      "endMs": 78908,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Chromatic Balls",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-balls/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 13,
+      "durationMs": 3880
+    }
+  ]
+}

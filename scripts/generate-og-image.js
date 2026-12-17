@@ -37,25 +37,30 @@ function blob(x, y, r, color) {
 blob(220, 160, 360, 'rgba(70,120,255,0.35)');
 blob(980, 500, 420, 'rgba(150,80,255,0.30)');
 
-// Big sigma glyph
+// Big die glyph (brand mark)
 ctx.fillStyle = 'rgba(255,255,255,0.10)';
-ctx.font = 'bold 520px serif';
+ctx.font = 'bold 480px sans-serif';
 ctx.textAlign = 'center';
 ctx.textBaseline = 'middle';
-ctx.fillText('∑', W - 200, H / 2 + 20);
+ctx.fillText('⚄', W - 200, H / 2 + 10);
 
 // Title
 ctx.fillStyle = '#ffffff';
 ctx.textAlign = 'left';
-ctx.font = 'bold 84px sans-serif';
-ctx.fillText('Mathematical', 90, 250);
+ctx.font = 'bold 92px sans-serif';
+ctx.fillText('Cognotik', 90, 240);
 ctx.fillStyle = '#9db4ff';
-ctx.fillText('Explorations', 90, 350);
+ctx.fillText('Games', 90, 345);
 
 // Subtitle
-ctx.fillStyle = 'rgba(255,255,255,0.72)';
-ctx.font = '32px sans-serif';
-ctx.fillText('Interactive math research · runs in the browser', 92, 430);
+ctx.fillStyle = 'rgba(255,255,255,0.78)';
+ctx.font = '30px sans-serif';
+ctx.fillText('Original browser games · puzzles, strategy & arcade', 92, 430);
+
+// Domain badge
+ctx.fillStyle = 'rgba(157,180,255,0.85)';
+ctx.font = '600 24px monospace';
+ctx.fillText('games.cognotik.com', 92, 495);
 
 const out = path.join(ROOT, 'og-image.png');
 const buf = canvas.toBuffer('image/png');

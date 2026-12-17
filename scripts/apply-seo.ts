@@ -25,8 +25,8 @@
  *   --root=<path>     repository root (default: parent of scripts/)
  *   --base=<url>      site origin used for canonical/OG urls
  *                     (default: https://games.cognotik.com)
- *   --image=<path>    fallback social image (default: /assets/og-image.png)
- *   --site-name=<s>   og:site_name (default: Mathematical Explorations)
+ *   --image=<path>    fallback social image (default: /og-image.png)
+ *   --site-name=<s>   og:site_name (default: Cognotik Games)
  *   --twitter=<@user> twitter:site handle (optional)
  *   --only=<a,b,c>    restrict to these entry ids
  *   --force-title     rewrite an existing <title> to the manifest title
@@ -43,15 +43,18 @@ import process from 'node:process';
 import {fileURLToPath} from 'node:url';
 
 import {
-    type Category,
     ENTRY_FILENAME,
     type EntryFile,
     isExternal,
     joinPosix,
     resolvePathRef,
-    splitPathSuffix,
     validateEntryFile,
 } from './manifest_schema.ts';
+
+function splitPathSuffix(ref: string): [string, string] {
+    const idx = ref.search(/[?#]/);
+    return idx === -1 ? [ref, ''] : [ref.slice(0, idx), ref.slice(idx)];
+}
 
 /* ---------------------------------------------------------------- args */
 
@@ -84,8 +87,8 @@ if (flag('help')) {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(opt('root', path.join(HERE, '..')));
 const BASE = opt('base', 'https://games.cognotik.com').replace(/\/+$/, '');
-const IMAGE = opt('image', '/assets/og-image.png');
-const SITE_NAME = opt('site-name', 'Mathematical Explorations');
+const IMAGE = opt('image', '/og-image.png');
+const SITE_NAME = opt('site-name', 'Cognotik Games');
 const TWITTER = opt('twitter', '');
 const ONLY = listOpt('only');
 const FORCE_TITLE = flag('force-title');
@@ -172,11 +175,21 @@ function absoluteUrl(rootRelative: string): string {
     return `${BASE}/${rootRelative.replace(/^\/+/, '')}`;
 }
 
-const SCHEMA_TYPE: Record<Category, string> = {
-    lab: 'WebApplication',
-    game: 'VideoGame',
-    essay: 'Article',
-};
+function canonicalUrl(rootRelative: string): string {
+    if (isExternal(rootRelative)) return rootRelative;
+    let rel = rootRelative.replace(/^\/+/, '');
+    if (rel === 'index.html') return `${BASE}/`;
+    if (rel.endsWith('/index.html')) {
+        rel = rel.slice(0, -'index.html'.length);
+    }
+    return `${BASE}/${rel}`;
+}
+
+function schemaTypeFor(category?: string): string {
+    if (category === 'essay' || category === 'essays') return 'Article';
+    if (category === 'lab' || category === 'labs') return 'WebApplication';
+    return 'VideoGame';
+}
 
 interface Facets {
     title: string;
@@ -185,43 +198,55 @@ interface Facets {
     image: string;
     video: string;
     keywords: string[];
-    category: Category;
+    category: string;
 }
 
 function facetsFor(entry: EntryFile, dir: string, hrefRel: string): Facets {
+    const title = entry.title || entry.id;
     const description = truncate(
-        toPlainText(entry.subtitle ?? '') || toPlainText(entry.pitch ?? '') || entry.title,
+        toPlainText(String(entry.description ?? '')) ||
+            toPlainText(String(entry.subtitle ?? '')) ||
+            toPlainText(String(entry.pitch ?? '')) ||
+            title,
+        160,
     );
     const video = entry.video && !isExternal(entry.video)
         ? absoluteUrl(splitPathSuffix(resolvePathRef(dir, entry.video))[0])
         : (entry.video ?? '');
     return {
-        title: entry.title,
+        title,
         description,
-        canonical: absoluteUrl(hrefRel),
+        canonical: canonicalUrl(hrefRel),
         image: absoluteUrl(IMAGE),
         video,
         keywords: entry.tags ?? [],
-        category: entry.category,
+        category: entry.category ?? 'game',
     };
 }
 
-function renderRegion(f: Facets, indent: string): string {
+function renderRegion(f: Facets, indent: string, hasExistingDescription: boolean): string {
     const tags: string[] = [];
     const meta = (attr: 'name' | 'property', key: string, value: string) => {
         if (value) tags.push(`<meta ${attr}="${key}" content="${escapeAttr(value)}" />`);
     };
+    const isEssay = f.category === 'essay' || f.category === 'essays';
+    const schemaType = schemaTypeFor(f.category);
+    const imageAlt = `${f.title} — ${SITE_NAME}`;
 
     tags.push(`<link rel="canonical" href="${escapeAttr(f.canonical)}" />`);
-    meta('name', 'description', f.description);
+    if (!hasExistingDescription) meta('name', 'description', f.description);
     if (f.keywords.length) meta('name', 'keywords', f.keywords.join(', '));
 
-    meta('property', 'og:type', f.category === 'essay' ? 'article' : 'website');
+    meta('property', 'og:type', isEssay ? 'article' : 'website');
     meta('property', 'og:site_name', SITE_NAME);
     meta('property', 'og:title', f.title);
     meta('property', 'og:description', f.description);
     meta('property', 'og:url', f.canonical);
     meta('property', 'og:image', f.image);
+    meta('property', 'og:image:width', '1200');
+    meta('property', 'og:image:height', '630');
+    meta('property', 'og:image:alt', imageAlt);
+    meta('property', 'og:locale', 'en_US');
     if (f.video) meta('property', 'og:video', f.video);
 
     meta('name', 'twitter:card', 'summary_large_image');
@@ -229,20 +254,27 @@ function renderRegion(f: Facets, indent: string): string {
     meta('name', 'twitter:title', f.title);
     meta('name', 'twitter:description', f.description);
     meta('name', 'twitter:image', f.image);
+    meta('name', 'twitter:image:alt', imageAlt);
 
     const jsonLd: Record<string, unknown> = {
         '@context': 'https://schema.org',
-        '@type': SCHEMA_TYPE[f.category],
+        '@type': schemaType,
         name: f.title,
         headline: f.title,
         description: f.description,
         url: f.canonical,
         image: f.image,
-        isPartOf: {'@type': 'WebSite', name: SITE_NAME, url: BASE},
+        inLanguage: 'en',
+        isPartOf: {'@type': 'WebSite', name: SITE_NAME, url: `${BASE}/`},
     };
+    if (schemaType === 'VideoGame') {
+        jsonLd.gamePlatform = 'Web Browser';
+        jsonLd.applicationCategory = 'Game';
+        jsonLd.offers = {'@type': 'Offer', price: '0', priceCurrency: 'USD'};
+    }
     if (f.keywords.length) jsonLd.keywords = f.keywords.join(', ');
     // Article wants `headline`; everything else wants `name`. Drop the noise.
-    if (f.category !== 'essay') delete jsonLd.headline;
+    if (!isEssay) delete jsonLd.headline;
     else delete jsonLd.name;
 
     const body = tags.map((t) => `${indent}${t}`).join('\n');
@@ -265,7 +297,7 @@ function patchHtml(html: string, region: string, title: string): string {
     } else if (STRIP) {
         return out;
     } else {
-        const headClose = /<\/head\s*>/i.exec(out);
+        const headClose = /[ \t]*<\/head\s*>/i.exec(out);
         if (headClose) {
             out = out.slice(0, headClose.index) + region + out.slice(headClose.index);
         } else {
@@ -331,7 +363,7 @@ async function main(): Promise<void> {
         }
 
         const dir = path.posix.dirname(source);
-        if (isExternal(entry.href)) {
+        if (!entry.href || isExternal(entry.href)) {
             log(`  external ${source}`);
             continue;
         }
@@ -357,7 +389,15 @@ async function main(): Promise<void> {
 
         const facets = facetsFor(entry, dir, hrefRel);
         const indent = /\n([ \t]+)<\/head\s*>/i.exec(html)?.[1] ?? '  ';
-        const patched = patchHtml(html, STRIP ? '' : renderRegion(facets, indent), facets.title);
+        const htmlWithoutRegion = html.replace(REGION, '');
+        const hasExistingDescription = /<meta\b[^>]*\bname=["']description["'][^>]*>/i.test(
+            htmlWithoutRegion,
+        );
+        const patched = patchHtml(
+            html,
+            STRIP ? '' : renderRegion(facets, indent, hasExistingDescription),
+            facets.title,
+        );
 
         if (patched === html) {
             unchanged++;

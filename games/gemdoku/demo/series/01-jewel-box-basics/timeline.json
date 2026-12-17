@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-jewel-box-basics",
+  "title": "Episode 1 — The Jewel Box & Classic Play",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:36:52.725Z",
+  "clockOriginEpochMs": 1797464145830,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 61160,
+    "rawVideoDurationMs": 60640
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 11,
+      "endMs": 2534,
+      "durationMs": 2523,
+      "label": "The Jewel Box & Classic Play"
+    },
+    "gameplay": {
+      "startMs": 2534,
+      "endMs": 56684,
+      "durationMs": 54150,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 56684,
+      "endMs": 60565,
+      "durationMs": 3881,
+      "label": "Explore Gemdoku"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Jewel box basics, socketing gems, number overlays, conflicts & undo",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 60567,
+        "durationMs": 60674
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "The Jewel Box & Classic Play",
+      "startMs": 11,
+      "endMs": 2534,
+      "box": {
+        "x": 166.1,
+        "y": 328.5,
+        "width": 1107.7,
+        "height": 369.2,
+        "normX": 0.1154,
+        "normY": 0.3285,
+        "normWidth": 0.7693,
+        "normHeight": 0.3692
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "The Jewel Box & Classic Play",
+        "subtitle": "Socket faceted gems into every row, column, and box — nothing collapses.",
+        "commands": [
+          "Click Socket",
+          "Keys 1–9",
+          "Nums (#)",
+          "Undo / Redo"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2523
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2770,
+      "endMs": 12530,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Gemdoku — a faceted gem-infill logic puzzle where every row, column, and gold-outlined box holds each jewel exactly once.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "opening-board",
+      "startMs": 12999,
+      "endMs": 13137,
+      "data": {
+        "slug": "opening-board",
+        "narrative": "Classic 9×9 jewel box with pre-set golden bezel gems.",
+        "imageRelPath": "screenshots/01-opening-board.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 138
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13139,
+      "endMs": 23539,
+      "durationMs": 10400,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click any empty socket to highlight its row, column, and box peers, then pick a matching gem from the tray — or press keys one through nine — to seat it with a sparkle.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 13546,
+      "endMs": 13920,
+      "point": {
+        "x": 508,
+        "y": 423.2,
+        "normX": 0.3528,
+        "normY": 0.4232
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13148
+      },
+      "id": 5,
+      "durationMs": 374
+    },
+    {
+      "kind": "click",
+      "label": "Sapphire, 3 remaining",
+      "startMs": 15064,
+      "endMs": 15470,
+      "point": {
+        "x": 1292,
+        "y": 393.8,
+        "normX": 0.8972,
+        "normY": 0.3938
+      },
+      "box": {
+        "x": 1257.7,
+        "y": 359.5,
+        "width": 68.7,
+        "height": 68.7,
+        "normX": 0.8734,
+        "normY": 0.3595,
+        "normWidth": 0.0477,
+        "normHeight": 0.0687
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Sapphire, 3 remaining",
+        "text": "2 3"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14287
+      },
+      "id": 6,
+      "durationMs": 406
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 16281,
+      "endMs": 16602,
+      "point": {
+        "x": 533.3,
+        "y": 423.2,
+        "normX": 0.3704,
+        "normY": 0.4232
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15888
+      },
+      "id": 7,
+      "durationMs": 321
+    },
+    {
+      "kind": "key",
+      "label": "6",
+      "startMs": 16871,
+      "endMs": 17165,
+      "data": {
+        "key": "6"
+      },
+      "id": 8,
+      "durationMs": 294
+    },
+    {
+      "kind": "screenshot",
+      "label": "gem-placed",
+      "startMs": 24022,
+      "endMs": 24145,
+      "data": {
+        "slug": "gem-placed",
+        "narrative": "Faceted gems socketed into the board via tray click and keyboard.",
+        "imageRelPath": "screenshots/02-gem-placed.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 123
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24146,
+      "endMs": 34386,
+      "durationMs": 10240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Every gem has both a unique color and a unique silhouette cut. If you prefer classic digits, tap Nums to toggle crisp one-through-nine overlays right onto the jewels.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "btn-numbers",
+      "startMs": 24820,
+      "endMs": 25270,
+      "point": {
+        "x": 1376.7,
+        "y": 679.5,
+        "normX": 0.956,
+        "normY": 0.6795
+      },
+      "box": {
+        "x": 1337.3,
+        "y": 656.5,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.9287,
+        "normY": 0.6565,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-numbers",
+        "className": "tool-btn",
+        "text": "# Nums"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24146
+      },
+      "id": 11,
+      "durationMs": 450
+    },
+    {
+      "kind": "screenshot",
+      "label": "number-overlays",
+      "startMs": 34871,
+      "endMs": 34996,
+      "data": {
+        "slug": "number-overlays",
+        "narrative": "Optional 1–9 number overlays enabled on both board and tray gems.",
+        "imageRelPath": "screenshots/03-number-overlays.png",
+        "index": 3
+      },
+      "id": 12,
+      "durationMs": 125
+    },
+    {
+      "kind": "click",
+      "label": "btn-numbers",
+      "startMs": 35670,
+      "endMs": 36104,
+      "point": {
+        "x": 1376.7,
+        "y": 679.5,
+        "normX": 0.956,
+        "normY": 0.6795
+      },
+      "box": {
+        "x": 1337.3,
+        "y": 656.5,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.9287,
+        "normY": 0.6565,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-numbers",
+        "className": "tool-btn",
+        "text": "# Nums"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34997
+      },
+      "id": 13,
+      "durationMs": 434
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 36106,
+      "endMs": 45946,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 4,
+        "text": "Place a duplicate gem in the same row and Gemdoku highlights the conflict in crimson. Tap Undo to step back cleanly, or Redo to replay your move.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36515,
+      "endMs": 36839,
+      "point": {
+        "x": 558.7,
+        "y": 423.2,
+        "normX": 0.388,
+        "normY": 0.4232
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36111
+      },
+      "id": 15,
+      "durationMs": 324
+    },
+    {
+      "kind": "click",
+      "label": "Emerald, 7 remaining",
+      "startMs": 37516,
+      "endMs": 37931,
+      "point": {
+        "x": 1368.7,
+        "y": 393.8,
+        "normX": 0.9505,
+        "normY": 0.3938
+      },
+      "box": {
+        "x": 1334.3,
+        "y": 359.5,
+        "width": 68.7,
+        "height": 68.7,
+        "normX": 0.9266,
+        "normY": 0.3595,
+        "normWidth": 0.0477,
+        "normHeight": 0.0687
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Emerald, 7 remaining",
+        "text": "3 7"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36839
+      },
+      "id": 16,
+      "durationMs": 415
+    },
+    {
+      "kind": "screenshot",
+      "label": "conflict-highlight",
+      "startMs": 46438,
+      "endMs": 46559,
+      "data": {
+        "slug": "conflict-highlight",
+        "narrative": "Crimson conflict highlight when a duplicate gem enters a row.",
+        "imageRelPath": "screenshots/04-conflict-highlight.png",
+        "index": 4
+      },
+      "id": 17,
+      "durationMs": 121
+    },
+    {
+      "kind": "click",
+      "label": "btn-undo",
+      "startMs": 47232,
+      "endMs": 47641,
+      "point": {
+        "x": 1207.3,
+        "y": 627.5,
+        "normX": 0.8384,
+        "normY": 0.6275
+      },
+      "box": {
+        "x": 1168,
+        "y": 604.5,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.8111,
+        "normY": 0.6045,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-undo",
+        "className": "tool-btn",
+        "text": "↶ Undo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46559
+      },
+      "id": 18,
+      "durationMs": 409
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 47656,
+      "endMs": 56216,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 5,
+        "text": "With tactile sockets, instant conflict feedback, and clean undo history, Classic Gemdoku makes every deduction effortless to scan.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Gemdoku",
+      "startMs": 56684,
+      "endMs": 60565,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Gemdoku",
+        "repoUrl": "https://games.cognotik.com/games/gemdoku/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 20,
+      "durationMs": 3881
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-prism-mode-and-clues",
+  "title": "Episode 2 — Prism Mode, Notes & Smart Hints",
+  "projectName": "Gemdoku",
+  "generatedAt": "2026-12-16T23:38:15.909Z",
+  "clockOriginEpochMs": 1797464226635,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 63600,
+    "rawVideoDurationMs": 63080
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2514,
+      "durationMs": 2512,
+      "label": "Prism Mode, Notes & Smart Hints"
+    },
+    "gameplay": {
+      "startMs": 2514,
+      "endMs": 59171,
+      "durationMs": 56657,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 59171,
+      "endMs": 63046,
+      "durationMs": 3875,
+      "label": "Explore Gemdoku"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Prism Color×Shape clues, pencil notes, smart hints & Gem Paint",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 63047,
+        "durationMs": 63119
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Prism Mode, Notes & Smart Hints",
+      "startMs": 2,
+      "endMs": 2514,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Prism Mode, Notes & Smart Hints",
+        "subtitle": "Color Auras, Shape Molds, miniature candidate gems, and logical hints.",
+        "commands": [
+          "Prism Mode",
+          "Notes (N)",
+          "Hint (H)",
+          "Gem Paint"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2512
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2648,
+      "endMs": 11048,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 1,
+        "text": "Ready for a fresh twist? Tap the mode toggle to enter Prism Mode, where gems combine three jewel colors across three distinct cuts.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "btn-classic",
+      "startMs": 3324,
+      "endMs": 3786,
+      "point": {
+        "x": 115.3,
+        "y": 24,
+        "normX": 0.0801,
+        "normY": 0.024
+      },
+      "box": {
+        "x": 83.3,
+        "y": 12,
+        "width": 64,
+        "height": 24,
+        "normX": 0.0579,
+        "normY": 0.012,
+        "normWidth": 0.0445,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-classic",
+        "className": "pill-toggle",
+        "text": "Classic"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 2648
+      },
+      "id": 3,
+      "durationMs": 462
+    },
+    {
+      "kind": "screenshot",
+      "label": "prism-board",
+      "startMs": 11535,
+      "endMs": 11660,
+      "data": {
+        "slug": "prism-board",
+        "narrative": "Prism 9×9 board with Color Aura and Shape Mold partial clues.",
+        "imageRelPath": "screenshots/01-prism-board.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 125
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11661,
+      "endMs": 21261,
+      "durationMs": 9600,
+      "data": {
+        "cueIndex": 2,
+        "text": "In Prism Mode, selected empty sockets reveal a glowing Color Aura or an etched Shape Mold — giving you half the answer so you can deduce the exact gem.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 12056,
+      "endMs": 12381,
+      "point": {
+        "x": 533.3,
+        "y": 423.2,
+        "normX": 0.3704,
+        "normY": 0.4232
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11670
+      },
+      "id": 6,
+      "durationMs": 325
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21716,
+      "endMs": 32756,
+      "durationMs": 11040,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switch on Notes to jot miniature candidate gems inside an empty socket. Whenever you place a matching gem in the same row, column, or box, conflicting notes clear automatically.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "btn-notes",
+      "startMs": 22406,
+      "endMs": 22799,
+      "point": {
+        "x": 1376.7,
+        "y": 644,
+        "normX": 0.956,
+        "normY": 0.644
+      },
+      "box": {
+        "x": 1337.3,
+        "y": 621,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.9287,
+        "normY": 0.621,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-notes",
+        "className": "tool-btn",
+        "text": "✎ Notes"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21716
+      },
+      "id": 8,
+      "durationMs": 393
+    },
+    {
+      "kind": "click",
+      "label": "Emerald Princess, 8 remaining",
+      "startMs": 23457,
+      "endMs": 23866,
+      "point": {
+        "x": 1292,
+        "y": 563.7,
+        "normX": 0.8972,
+        "normY": 0.5637
+      },
+      "box": {
+        "x": 1257.7,
+        "y": 529.3,
+        "width": 68.7,
+        "height": 68.7,
+        "normX": 0.8734,
+        "normY": 0.5293,
+        "normWidth": 0.0477,
+        "normHeight": 0.0687
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Emerald Princess, 8 remaining",
+        "text": "8 8"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22800
+      },
+      "id": 9,
+      "durationMs": 409
+    },
+    {
+      "kind": "click",
+      "label": "Emerald Trillion, 6 remaining",
+      "startMs": 24523,
+      "endMs": 24915,
+      "point": {
+        "x": 1368.7,
+        "y": 563.7,
+        "normX": 0.9505,
+        "normY": 0.5637
+      },
+      "box": {
+        "x": 1334.3,
+        "y": 529.3,
+        "width": 68.7,
+        "height": 68.7,
+        "normX": 0.9266,
+        "normY": 0.5293,
+        "normWidth": 0.0477,
+        "normHeight": 0.0687
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Emerald Trillion, 6 remaining",
+        "text": "9 6"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23866
+      },
+      "id": 10,
+      "durationMs": 392
+    },
+    {
+      "kind": "screenshot",
+      "label": "pencil-notes",
+      "startMs": 33238,
+      "endMs": 33358,
+      "data": {
+        "slug": "pencil-notes",
+        "narrative": "Miniature candidate gems jotted inside an empty Prism socket.",
+        "imageRelPath": "screenshots/02-pencil-notes.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 120
+    },
+    {
+      "kind": "click",
+      "label": "btn-notes",
+      "startMs": 34006,
+      "endMs": 34398,
+      "point": {
+        "x": 1376.7,
+        "y": 644,
+        "normX": 0.956,
+        "normY": 0.644
+      },
+      "box": {
+        "x": 1337.3,
+        "y": 621,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.9287,
+        "normY": 0.621,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-notes",
+        "className": "tool-btn",
+        "text": "✎ Notes"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33358
+      },
+      "id": 12,
+      "durationMs": 392
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34398,
+      "endMs": 42398,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 4,
+        "text": "Need a nudge? Press Hint and Gemdoku places the next logical gem while explaining the exact deduction in the banner below the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "click",
+      "label": "btn-hint",
+      "startMs": 35056,
+      "endMs": 35461,
+      "point": {
+        "x": 1292,
+        "y": 696,
+        "normX": 0.8972,
+        "normY": 0.696
+      },
+      "box": {
+        "x": 1252.7,
+        "y": 673,
+        "width": 78.7,
+        "height": 46,
+        "normX": 0.8699,
+        "normY": 0.673,
+        "normWidth": 0.0546,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-hint",
+        "className": "tool-btn",
+        "text": "✦ Hint"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34398
+      },
+      "id": 14,
+      "durationMs": 405
+    },
+    {
+      "kind": "screenshot",
+      "label": "smart-hint",
+      "startMs": 42879,
+      "endMs": 43007,
+      "data": {
+        "slug": "smart-hint",
+        "narrative": "Smart Hint places a logical move and explains the reasoning.",
+        "imageRelPath": "screenshots/03-smart-hint.png",
+        "index": 3
+      },
+      "id": 15,
+      "durationMs": 128
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 43008,
+      "endMs": 51328,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 5,
+        "text": "For rapid stamping, double-click any gem in the tray to lock Gem Paint mode, then tap matching empty sockets one after another.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "Ruby Brilliant, 8 remaining",
+      "startMs": 43681,
+      "endMs": 44089,
+      "point": {
+        "x": 1215.3,
+        "y": 410.3,
+        "normX": 0.844,
+        "normY": 0.4103
+      },
+      "box": {
+        "x": 1181,
+        "y": 376,
+        "width": 68.7,
+        "height": 68.7,
+        "normX": 0.8201,
+        "normY": 0.376,
+        "normWidth": 0.0477,
+        "normHeight": 0.0687
+      },
+      "target": {
+        "tag": "button",
+        "className": "gem-btn",
+        "ariaLabel": "Ruby Brilliant, 8 remaining",
+        "text": "1 8"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43008
+      },
+      "id": 17,
+      "durationMs": 408
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 44554,
+      "endMs": 44873,
+      "point": {
+        "x": 482.7,
+        "y": 423.2,
+        "normX": 0.3352,
+        "normY": 0.4232
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44155
+      },
+      "id": 18,
+      "durationMs": 319
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 45585,
+      "endMs": 45904,
+      "point": {
+        "x": 685.3,
+        "y": 448.5,
+        "normX": 0.4759,
+        "normY": 0.4485
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45188
+      },
+      "id": 19,
+      "durationMs": 319
+    },
+    {
+      "kind": "screenshot",
+      "label": "gem-paint",
+      "startMs": 51806,
+      "endMs": 51905,
+      "data": {
+        "slug": "gem-paint",
+        "narrative": "Gem Paint mode active in the tray while stamping matching sockets.",
+        "imageRelPath": "screenshots/04-gem-paint.png",
+        "index": 4
+      },
+      "id": 20,
+      "durationMs": 99
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 51905,
+      "endMs": 58705,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 6,
+        "text": "Prism Mode, miniature gem notes, smart hints, and Gem Paint give you a complete toolkit for deep deduction.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Gemdoku",
+      "startMs": 59171,
+      "endMs": 63046,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Gemdoku",
+        "repoUrl": "https://games.cognotik.com/games/gemdoku/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 22,
+      "durationMs": 3875
+    }
+  ]
+}

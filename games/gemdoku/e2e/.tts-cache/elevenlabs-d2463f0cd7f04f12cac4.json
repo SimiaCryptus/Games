@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Need a nudge? Press Hint and Gemdoku places the next logical gem while explaining the exact deduction in the banner below the board.",
+  "durationMs": 8000,
+  "createdAt": "2026-12-16T23:37:02.684Z"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Place a duplicate gem in the same row and Gemdoku highlights the conflict in crimson. Tap Undo to step back cleanly, or Redo to replay your move.",
+  "durationMs": 9840,
+  "createdAt": "2026-12-16T23:35:43.373Z"
+}

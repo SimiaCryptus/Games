@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Gemdoku — a faceted gem-infill logic puzzle where every row, column, and gold-outlined box holds each jewel exactly once.",
+  "durationMs": 9760,
+  "createdAt": "2026-12-16T23:35:35.834Z"
+}

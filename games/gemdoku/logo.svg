@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171e36"/>
+      <stop offset="100%" stop-color="#0b0f1f"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8da1"/>
+      <stop offset="45%" stop-color="#e5253f"/>
+      <stop offset="100%" stop-color="#7a071c"/>
+    </linearGradient>
+    <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#88c4ff"/>
+      <stop offset="45%" stop-color="#2068f5"/>
+      <stop offset="100%" stop-color="#09247a"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#85ffbd"/>
+      <stop offset="45%" stop-color="#12b862"/>
+      <stop offset="100%" stop-color="#054f28"/>
+    </linearGradient>
+    <linearGradient id="topaz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff08a"/>
+      <stop offset="45%" stop-color="#f5b000"/>
+      <stop offset="100%" stop-color="#7d4d00"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="url(#bg)" stroke="#f5c85b" stroke-width="3"/>
+  <!-- 2x2 golden grid dividers -->
+  <line x1="64" y1="14" x2="64" y2="114" stroke="#f5c85b" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="14" y1="64" x2="114" y2="64" stroke="#f5c85b" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Top-left: Ruby Square -->
+  <rect x="21" y="21" width="32" height="32" rx="4" fill="url(#ruby)" stroke="#ffd4dc" stroke-width="1.5"/>
+  <rect x="28" y="28" width="18" height="18" rx="2" fill="#ffffff" fill-opacity="0.22"/>
+  <!-- Top-right: Sapphire Round -->
+  <circle cx="91" cy="37" r="17" fill="url(#sapphire)" stroke="#d6ecff" stroke-width="1.5"/>
+  <circle cx="88" cy="34" r="8" fill="#ffffff" fill-opacity="0.25"/>
+  <!-- Bottom-left: Emerald Octagon -->
+  <polygon points="30,74 44,74 53,83 53,97 44,106 30,106 21,97 21,83" fill="url(#emerald)" stroke="#d4ffe8" stroke-width="1.5"/>
+  <polygon points="33,81 41,81 46,86 46,94 41,99 33,99 28,94 28,86" fill="#ffffff" fill-opacity="0.22"/>
+  <!-- Bottom-right: Topaz Diamond -->
+  <polygon points="91,72 109,90 91,108 73,90" fill="url(#topaz)" stroke="#fff8cc" stroke-width="1.5"/>
+  <polygon points="91,80 100,90 91,100 82,90" fill="#ffffff" fill-opacity="0.28"/>
+  <!-- Specular star sparkle -->
+  <path d="M27 25 L29 29 L33 31 L29 33 L27 37 L25 33 L21 31 L25 29 Z" fill="#ffffff" fill-opacity="0.9"/>
+</svg>
