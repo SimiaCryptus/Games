@@ -167,7 +167,8 @@ function writeInstancedScene(templateFile, instanceId, templateId) {
   const raw = readFileSync(path.join(PROJECT_DIR, 'compositions', templateFile), 'utf8');
   const instanced = raw
     .replaceAll(`data-composition-id="${templateId}"`, `data-composition-id="${instanceId}"`)
-    .replaceAll(`window.__timelines["${templateId}"]`, `window.__timelines["${instanceId}"]`);
+    .replaceAll(`window.__timelines["${templateId}"]`, `window.__timelines["${instanceId}"]`)
+    .replaceAll(`window.__timelines['${templateId}']`, `window.__timelines['${instanceId}']`);
   writeFileSync(path.join(genDir, `${instanceId}.html`), instanced, 'utf8');
   return `compositions/generated/${instanceId}.html`;
 }

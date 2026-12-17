@@ -3,7 +3,7 @@
   "slug": "03-bowling-and-shuffleboard",
   "title": "Episode 3 — Bowling & Shuffleboard",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-16T21:29:55.126Z",
+  "generatedAt": "2026-12-17T03:43:49.252Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 59.88,
+    "durationSec": 61.4,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Heavy pucks gliding onto the waxed Shuffleboard scoring zones on Table 4."
         }
       ],
-      "durationMs": 58368
+      "durationMs": 60023
     }
   ]
 }

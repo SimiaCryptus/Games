@@ -1,24 +1,24 @@
 1
-00:00:02,648 --> 00:00:11,048
+00:00:02,644 --> 00:00:11,044
 Ready for a fresh twist? Tap the mode toggle to enter Prism Mode, where gems combine three jewel colors across three distinct cuts.
 
 2
-00:00:11,661 --> 00:00:21,261
+00:00:11,645 --> 00:00:21,245
 In Prism Mode, selected empty sockets reveal a glowing Color Aura or an etched Shape Mold — giving you half the answer so you can deduce the exact gem.
 
 3
-00:00:21,716 --> 00:00:32,756
+00:00:21,704 --> 00:00:32,744
 Switch on Notes to jot miniature candidate gems inside an empty socket. Whenever you place a matching gem in the same row, column, or box, conflicting notes clear automatically.
 
 4
-00:00:34,398 --> 00:00:42,398
+00:00:34,412 --> 00:00:42,412
 Need a nudge? Press Hint and Gemdoku places the next logical gem while explaining the exact deduction in the banner below the board.
 
 5
-00:00:43,008 --> 00:00:51,328
+00:00:43,023 --> 00:00:51,343
 For rapid stamping, double-click any gem in the tray to lock Gem Paint mode, then tap matching empty sockets one after another.
 
 6
-00:00:51,905 --> 00:00:58,705
+00:00:51,926 --> 00:00:58,726
 Prism Mode, miniature gem notes, smart hints, and Gem Paint give you a complete toolkit for deep deduction.
 

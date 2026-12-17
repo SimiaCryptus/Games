@@ -3,8 +3,8 @@
   "slug": "02-prism-mode-and-clues",
   "title": "Episode 2 — Prism Mode, Notes & Smart Hints",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-16T23:38:15.909Z",
-  "clockOriginEpochMs": 1797464226635,
+  "generatedAt": "2026-12-17T04:08:24.186Z",
+  "clockOriginEpochMs": 1797480435456,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -19,20 +19,20 @@
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2514,
-      "durationMs": 2512,
+      "endMs": 2512,
+      "durationMs": 2510,
       "label": "Prism Mode, Notes & Smart Hints"
     },
     "gameplay": {
-      "startMs": 2514,
-      "endMs": 59171,
-      "durationMs": 56657,
+      "startMs": 2512,
+      "endMs": 59190,
+      "durationMs": 56678,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 59171,
-      "endMs": 63046,
-      "durationMs": 3875,
+      "startMs": 59190,
+      "endMs": 63063,
+      "durationMs": 3873,
       "label": "Explore Gemdoku"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Prism Color×Shape clues, pencil notes, smart hints & Gem Paint",
         "status": "passed",
         "startMs": 0,
-        "endMs": 63047,
-        "durationMs": 63119
+        "endMs": 63065,
+        "durationMs": 63147
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Prism Mode, Notes & Smart Hints",
       "startMs": 2,
-      "endMs": 2514,
+      "endMs": 2512,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2512
+      "durationMs": 2510
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2648,
-      "endMs": 11048,
+      "startMs": 2644,
+      "endMs": 11044,
       "durationMs": 8400,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "click",
       "label": "btn-classic",
-      "startMs": 3324,
-      "endMs": 3786,
+      "startMs": 3321,
+      "endMs": 3766,
       "point": {
         "x": 115.3,
         "y": 24,
@@ -119,16 +119,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2648
+        "glideStartMs": 2644
       },
       "id": 3,
-      "durationMs": 462
+      "durationMs": 445
     },
     {
       "kind": "screenshot",
       "label": "prism-board",
-      "startMs": 11535,
-      "endMs": 11660,
+      "startMs": 11536,
+      "endMs": 11644,
       "data": {
         "slug": "prism-board",
         "narrative": "Prism 9×9 board with Color Aura and Shape Mold partial clues.",
@@ -136,13 +136,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 125
+      "durationMs": 108
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11661,
-      "endMs": 21261,
+      "startMs": 11645,
+      "endMs": 21245,
       "durationMs": 9600,
       "data": {
         "cueIndex": 2,
@@ -155,7 +155,7 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 12056,
+      "startMs": 12052,
       "endMs": 12381,
       "point": {
         "x": 533.3,
@@ -165,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11670
+        "glideStartMs": 11653
       },
       "id": 6,
-      "durationMs": 325
+      "durationMs": 329
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21716,
-      "endMs": 32756,
+      "startMs": 21704,
+      "endMs": 32744,
       "durationMs": 11040,
       "data": {
         "cueIndex": 3,
@@ -187,8 +187,8 @@
     {
       "kind": "click",
       "label": "btn-notes",
-      "startMs": 22406,
-      "endMs": 22799,
+      "startMs": 22364,
+      "endMs": 22763,
       "point": {
         "x": 1376.7,
         "y": 644,
@@ -213,16 +213,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21716
+        "glideStartMs": 21705
       },
       "id": 8,
-      "durationMs": 393
+      "durationMs": 399
     },
     {
       "kind": "click",
       "label": "Emerald Princess, 8 remaining",
-      "startMs": 23457,
-      "endMs": 23866,
+      "startMs": 23421,
+      "endMs": 23814,
       "point": {
         "x": 1292,
         "y": 563.7,
@@ -247,16 +247,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22800
+        "glideStartMs": 22763
       },
       "id": 9,
-      "durationMs": 409
+      "durationMs": 393
     },
     {
       "kind": "click",
       "label": "Emerald Trillion, 6 remaining",
-      "startMs": 24523,
-      "endMs": 24915,
+      "startMs": 24470,
+      "endMs": 24863,
       "point": {
         "x": 1368.7,
         "y": 563.7,
@@ -281,16 +281,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23866
+        "glideStartMs": 23814
       },
       "id": 10,
-      "durationMs": 392
+      "durationMs": 393
     },
     {
       "kind": "screenshot",
       "label": "pencil-notes",
-      "startMs": 33238,
-      "endMs": 33358,
+      "startMs": 33231,
+      "endMs": 33346,
       "data": {
         "slug": "pencil-notes",
         "narrative": "Miniature candidate gems jotted inside an empty Prism socket.",
@@ -298,13 +298,13 @@
         "index": 2
       },
       "id": 11,
-      "durationMs": 120
+      "durationMs": 115
     },
     {
       "kind": "click",
       "label": "btn-notes",
-      "startMs": 34006,
-      "endMs": 34398,
+      "startMs": 34002,
+      "endMs": 34412,
       "point": {
         "x": 1376.7,
         "y": 644,
@@ -329,16 +329,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33358
+        "glideStartMs": 33347
       },
       "id": 12,
-      "durationMs": 392
+      "durationMs": 410
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34398,
-      "endMs": 42398,
+      "startMs": 34412,
+      "endMs": 42412,
       "durationMs": 8000,
       "data": {
         "cueIndex": 4,
@@ -351,8 +351,8 @@
     {
       "kind": "click",
       "label": "btn-hint",
-      "startMs": 35056,
-      "endMs": 35461,
+      "startMs": 35075,
+      "endMs": 35495,
       "point": {
         "x": 1292,
         "y": 696,
@@ -377,16 +377,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34398
+        "glideStartMs": 34412
       },
       "id": 14,
-      "durationMs": 405
+      "durationMs": 420
     },
     {
       "kind": "screenshot",
       "label": "smart-hint",
-      "startMs": 42879,
-      "endMs": 43007,
+      "startMs": 42893,
+      "endMs": 43022,
       "data": {
         "slug": "smart-hint",
         "narrative": "Smart Hint places a logical move and explains the reasoning.",
@@ -394,13 +394,13 @@
         "index": 3
       },
       "id": 15,
-      "durationMs": 128
+      "durationMs": 129
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43008,
-      "endMs": 51328,
+      "startMs": 43023,
+      "endMs": 51343,
       "durationMs": 8320,
       "data": {
         "cueIndex": 5,
@@ -413,8 +413,8 @@
     {
       "kind": "click",
       "label": "Ruby Brilliant, 8 remaining",
-      "startMs": 43681,
-      "endMs": 44089,
+      "startMs": 43669,
+      "endMs": 44069,
       "point": {
         "x": 1215.3,
         "y": 410.3,
@@ -439,16 +439,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43008
+        "glideStartMs": 43023
       },
       "id": 17,
-      "durationMs": 408
+      "durationMs": 400
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 44554,
-      "endMs": 44873,
+      "startMs": 44535,
+      "endMs": 44860,
       "point": {
         "x": 482.7,
         "y": 423.2,
@@ -457,16 +457,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44155
+        "glideStartMs": 44137
       },
       "id": 18,
-      "durationMs": 319
+      "durationMs": 325
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 45585,
-      "endMs": 45904,
+      "startMs": 45568,
+      "endMs": 45901,
       "point": {
         "x": 685.3,
         "y": 448.5,
@@ -475,16 +475,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45188
+        "glideStartMs": 45174
       },
       "id": 19,
-      "durationMs": 319
+      "durationMs": 333
     },
     {
       "kind": "screenshot",
       "label": "gem-paint",
-      "startMs": 51806,
-      "endMs": 51905,
+      "startMs": 51820,
+      "endMs": 51926,
       "data": {
         "slug": "gem-paint",
         "narrative": "Gem Paint mode active in the tray while stamping matching sockets.",
@@ -492,13 +492,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 99
+      "durationMs": 106
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 51905,
-      "endMs": 58705,
+      "startMs": 51926,
+      "endMs": 58726,
       "durationMs": 6800,
       "data": {
         "cueIndex": 6,
@@ -511,8 +511,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Gemdoku",
-      "startMs": 59171,
-      "endMs": 63046,
+      "startMs": 59190,
+      "endMs": 63063,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -540,7 +540,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3875
+      "durationMs": 3873
     }
   ]
 }

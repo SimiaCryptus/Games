@@ -3,8 +3,8 @@
   "slug": "05-modes-spectrum-and-synth",
   "title": "Episode 5 — Modes, Spectrum & Synth",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-16T21:33:08.653Z",
-  "clockOriginEpochMs": 1797456711635,
+  "generatedAt": "2026-12-17T03:46:37.266Z",
+  "clockOriginEpochMs": 1797479117349,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 70600,
-    "rawVideoDurationMs": 70080
+    "durationMs": 72960,
+    "rawVideoDurationMs": 72440
   },
   "segments": {
     "introSplash": {
-      "startMs": 19,
-      "endMs": 2518,
+      "startMs": 1,
+      "endMs": 2500,
       "durationMs": 2499,
       "label": "Modes, Spectrum & Synth"
     },
     "gameplay": {
-      "startMs": 2518,
-      "endMs": 66197,
-      "durationMs": 63679,
+      "startMs": 2500,
+      "endMs": 68701,
+      "durationMs": 66201,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 66197,
-      "endMs": 70115,
-      "durationMs": 3918,
+      "startMs": 68701,
+      "endMs": 72599,
+      "durationMs": 3898,
       "label": "Explore Chromatic Balls"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 5: Arcade modes, ThemeCAD Spectrum themes, and live Tartlet Synth",
         "status": "passed",
         "startMs": 0,
-        "endMs": 70116,
-        "durationMs": 70179
+        "endMs": 72600,
+        "durationMs": 72662
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Modes, Spectrum & Synth",
-      "startMs": 19,
-      "endMs": 2518,
+      "startMs": 1,
+      "endMs": 2500,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 5",
@@ -79,8 +79,8 @@
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3749,
-      "endMs": 12789,
+      "startMs": 5302,
+      "endMs": 14342,
       "durationMs": 9040,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "select",
       "label": "select-mode",
-      "startMs": 3749,
-      "endMs": 5951,
+      "startMs": 5302,
+      "endMs": 7707,
       "point": {
         "x": 623,
         "y": 608.2,
@@ -121,13 +121,13 @@
         "value": "arcade"
       },
       "id": 3,
-      "durationMs": 2202
+      "durationMs": 2405
     },
     {
       "kind": "select",
       "label": "select-table",
-      "startMs": 5951,
-      "endMs": 8145,
+      "startMs": 7707,
+      "endMs": 10145,
       "point": {
         "x": 855,
         "y": 608.2,
@@ -154,13 +154,13 @@
         "value": "5"
       },
       "id": 4,
-      "durationMs": 2194
+      "durationMs": 2438
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13246,
-      "endMs": 22046,
+      "startMs": 14800,
+      "endMs": 23600,
       "durationMs": 8800,
       "data": {
         "cueIndex": 2,
@@ -173,8 +173,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 15044,
-      "endMs": 15570,
+      "startMs": 16846,
+      "endMs": 17440,
       "point": {
         "x": 720,
         "y": 664.2,
@@ -199,16 +199,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13246
+        "glideStartMs": 14800
       },
       "id": 6,
-      "durationMs": 526
+      "durationMs": 594
     },
     {
       "kind": "screenshot",
       "label": "pinball-rush-mode",
-      "startMs": 22516,
-      "endMs": 22786,
+      "startMs": 24070,
+      "endMs": 24572,
       "data": {
         "slug": "pinball-rush-mode",
         "narrative": "Pinball Rush 3-minute arcade mode on Hard difficulty with the live countdown timer in the header.",
@@ -216,13 +216,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 270
+      "durationMs": 502
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22786,
-      "endMs": 32386,
+      "startMs": 24572,
+      "endMs": 34172,
       "durationMs": 9600,
       "data": {
         "cueIndex": 3,
@@ -235,8 +235,8 @@
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 24140,
-      "endMs": 24602,
+      "startMs": 26075,
+      "endMs": 26572,
       "point": {
         "x": 1345.2,
         "y": 24,
@@ -260,16 +260,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22786
+        "glideStartMs": 24572
       },
       "id": 9,
-      "durationMs": 462
+      "durationMs": 497
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 25914,
-      "endMs": 26399,
+      "startMs": 28110,
+      "endMs": 28635,
       "point": {
         "x": 1189.5,
         "y": 66.5,
@@ -292,16 +292,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24603
+        "glideStartMs": 26572
       },
       "id": 10,
-      "durationMs": 485
+      "durationMs": 525
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 27682,
-      "endMs": 28148,
+      "startMs": 30120,
+      "endMs": 30648,
       "point": {
         "x": 1278,
         "y": 197.5,
@@ -325,16 +325,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26406
+        "glideStartMs": 28644
       },
       "id": 11,
-      "durationMs": 466
+      "durationMs": 528
     },
     {
       "kind": "screenshot",
       "label": "spectrum-picker",
-      "startMs": 32846,
-      "endMs": 33171,
+      "startMs": 34633,
+      "endMs": 35165,
       "data": {
         "slug": "spectrum-picker",
         "narrative": "ThemeCAD Spectrum picker open with theme drift locked and Synthwave palette active.",
@@ -342,13 +342,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 325
+      "durationMs": 532
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33171,
-      "endMs": 42611,
+      "startMs": 35165,
+      "endMs": 44605,
       "durationMs": 9440,
       "data": {
         "cueIndex": 4,
@@ -361,8 +361,8 @@
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 34560,
-      "endMs": 35036,
+      "startMs": 36648,
+      "endMs": 37135,
       "point": {
         "x": 1278,
         "y": 131.5,
@@ -386,16 +386,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33182
+        "glideStartMs": 35173
       },
       "id": 14,
-      "durationMs": 476
+      "durationMs": 487
     },
     {
       "kind": "click",
       "label": "Solstice",
-      "startMs": 37182,
-      "endMs": 37699,
+      "startMs": 39533,
+      "endMs": 40023,
       "point": {
         "x": 1278,
         "y": 309.5,
@@ -419,16 +419,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35852
+        "glideStartMs": 37953
       },
       "id": 15,
-      "durationMs": 517
+      "durationMs": 490
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 39583,
-      "endMs": 40044,
+      "startMs": 42091,
+      "endMs": 42576,
       "point": {
         "x": 1345.2,
         "y": 24,
@@ -452,16 +452,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38304
+        "glideStartMs": 40628
       },
       "id": 16,
-      "durationMs": 461
+      "durationMs": 485
     },
     {
       "kind": "screenshot",
       "label": "theme-solstice",
-      "startMs": 43071,
-      "endMs": 43359,
+      "startMs": 45067,
+      "endMs": 45617,
       "data": {
         "slug": "theme-solstice",
         "narrative": "Solstice ThemeCAD palette applied live to both HUD tokens and the 3D tabletop arena.",
@@ -469,13 +469,13 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 288
+      "durationMs": 550
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43359,
-      "endMs": 53839,
+      "startMs": 45617,
+      "endMs": 56097,
       "durationMs": 10480,
       "data": {
         "cueIndex": 5,
@@ -488,8 +488,8 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 44746,
-      "endMs": 45226,
+      "startMs": 47018,
+      "endMs": 47546,
       "point": {
         "x": 1264,
         "y": 24,
@@ -514,16 +514,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43359
+        "glideStartMs": 45617
       },
       "id": 19,
-      "durationMs": 480
+      "durationMs": 528
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 54302,
-      "endMs": 54707,
+      "startMs": 56557,
+      "endMs": 57017,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Live Tartlet Synth drawer displaying the zero-asset procedural soundtrack controls alongside the arena.",
@@ -531,13 +531,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 405
+      "durationMs": 460
     },
     {
       "kind": "click",
       "label": "btn-close-audio",
-      "startMs": 56034,
-      "endMs": 56525,
+      "startMs": 58528,
+      "endMs": 59028,
       "point": {
         "x": 1384,
         "y": 835.6,
@@ -562,16 +562,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54707
+        "glideStartMs": 57017
       },
       "id": 21,
-      "durationMs": 491
+      "durationMs": 500
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 56532,
-      "endMs": 65732,
+      "startMs": 59036,
+      "endMs": 68236,
       "durationMs": 9200,
       "data": {
         "cueIndex": 6,
@@ -584,8 +584,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Balls",
-      "startMs": 66197,
-      "endMs": 70115,
+      "startMs": 68701,
+      "endMs": 72599,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -613,7 +613,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3918
+      "durationMs": 3898
     }
   ]
 }

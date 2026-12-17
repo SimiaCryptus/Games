@@ -3,8 +3,8 @@
   "slug": "01-tee-off-and-basics",
   "title": "Episode 1 — Tee Off & Core Loop",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-16T21:27:09.781Z",
-  "clockOriginEpochMs": 1797456354447,
+  "generatedAt": "2026-12-17T03:41:30.831Z",
+  "clockOriginEpochMs": 1797478813181,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 70240,
-    "rawVideoDurationMs": 69720
+    "durationMs": 72520,
+    "rawVideoDurationMs": 72000
   },
   "segments": {
     "introSplash": {
-      "startMs": 8,
-      "endMs": 2537,
-      "durationMs": 2529,
+      "startMs": 9,
+      "endMs": 2527,
+      "durationMs": 2518,
       "label": "Tee Off & Core Loop"
     },
     "gameplay": {
-      "startMs": 2537,
-      "endMs": 65609,
-      "durationMs": 63072,
+      "startMs": 2527,
+      "endMs": 67734,
+      "durationMs": 65207,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 65609,
-      "endMs": 69560,
-      "durationMs": 3951,
+      "startMs": 67734,
+      "endMs": 71624,
+      "durationMs": 3890,
       "label": "Explore Chromatic Balls"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Title screen, slingshot shots, pockets, and controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 69561,
-        "durationMs": 69697
+        "endMs": 71625,
+        "durationMs": 71742
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Tee Off & Core Loop",
-      "startMs": 8,
-      "endMs": 2537,
+      "startMs": 9,
+      "endMs": 2527,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2529
+      "durationMs": 2518
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4325,
-      "endMs": 14645,
+      "startMs": 5868,
+      "endMs": 16188,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 15113,
-      "endMs": 15738,
+      "startMs": 16659,
+      "endMs": 17405,
       "data": {
         "slug": "title-screen",
         "narrative": "Chromatic Balls title overlay with Grand Circuit mode and Table 1 selected over the 3D tabletop.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 625
+      "durationMs": 746
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15738,
-      "endMs": 25578,
+      "startMs": 17405,
+      "endMs": 27245,
       "durationMs": 9840,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 17682,
-      "endMs": 18259,
+      "startMs": 19525,
+      "endMs": 20129,
       "point": {
         "x": 720,
         "y": 664.2,
@@ -147,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15738
+        "glideStartMs": 17405
       },
       "id": 5,
-      "durationMs": 577
+      "durationMs": 604
     },
     {
       "kind": "screenshot",
       "label": "table-one-tee",
-      "startMs": 26044,
-      "endMs": 26460,
+      "startMs": 27707,
+      "endMs": 28142,
       "data": {
         "slug": "table-one-tee",
         "narrative": "Table 1 (The Velvet Tee): Cue ball on the tee, colored object balls, sand trap, and glowing Golf Cup.",
@@ -164,13 +164,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 416
+      "durationMs": 435
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26460,
-      "endMs": 34860,
+      "startMs": 28142,
+      "endMs": 36542,
       "durationMs": 8400,
       "data": {
         "cueIndex": 3,
@@ -183,8 +183,8 @@
     {
       "kind": "drag",
       "label": "#game-canvas",
-      "startMs": 27307,
-      "endMs": 30160,
+      "startMs": 29170,
+      "endMs": 31814,
       "from": {
         "x": 345.6,
         "y": 541.5,
@@ -220,16 +220,16 @@
           0.14,
           0.54
         ],
-        "glideStartMs": 26468
+        "glideStartMs": 28158
       },
       "id": 8,
-      "durationMs": 2853
+      "durationMs": 2644
     },
     {
       "kind": "screenshot",
       "label": "opening-break",
-      "startMs": 35327,
-      "endMs": 35833,
+      "startMs": 37012,
+      "endMs": 37599,
       "data": {
         "slug": "opening-break",
         "narrative": "After the opening break shot on The Velvet Tee — stroke counter and live score updated.",
@@ -237,13 +237,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 506
+      "durationMs": 587
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35833,
-      "endMs": 44073,
+      "startMs": 37599,
+      "endMs": 45839,
       "durationMs": 8240,
       "data": {
         "cueIndex": 4,
@@ -256,8 +256,8 @@
     {
       "kind": "screenshot",
       "label": "approach-shot",
-      "startMs": 44535,
-      "endMs": 44861,
+      "startMs": 46300,
+      "endMs": 46736,
       "data": {
         "slug": "approach-shot",
         "narrative": "Cue ball advancing toward the glowing green Golf Cup on the far right of the tabletop.",
@@ -265,13 +265,13 @@
         "index": 4
       },
       "id": 11,
-      "durationMs": 326
+      "durationMs": 436
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44861,
-      "endMs": 53981,
+      "startMs": 46736,
+      "endMs": 55856,
       "durationMs": 9120,
       "data": {
         "cueIndex": 5,
@@ -284,8 +284,8 @@
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 46066,
-      "endMs": 46623,
+      "startMs": 48294,
+      "endMs": 48902,
       "point": {
         "x": 1411,
         "y": 24,
@@ -311,16 +311,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44861
+        "glideStartMs": 46736
       },
       "id": 13,
-      "durationMs": 557
+      "durationMs": 608
     },
     {
       "kind": "screenshot",
       "label": "help-modal",
-      "startMs": 54447,
-      "endMs": 54861,
+      "startMs": 56320,
+      "endMs": 56853,
       "data": {
         "slug": "help-modal",
         "narrative": "Controls & 6-Sport Rules modal detailing slingshot aiming, English spin, flippers, and shortcuts.",
@@ -328,13 +328,13 @@
         "index": 5
       },
       "id": 14,
-      "durationMs": 414
+      "durationMs": 533
     },
     {
       "kind": "click",
       "label": "btn-close-help",
-      "startMs": 56185,
-      "endMs": 56649,
+      "startMs": 58308,
+      "endMs": 58779,
       "point": {
         "x": 948,
         "y": 325.7,
@@ -359,16 +359,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54861
+        "glideStartMs": 56853
       },
       "id": 15,
-      "durationMs": 464
+      "durationMs": 471
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 56657,
-      "endMs": 65137,
+      "startMs": 58786,
+      "endMs": 67266,
       "durationMs": 8480,
       "data": {
         "cueIndex": 6,
@@ -381,8 +381,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Balls",
-      "startMs": 65609,
-      "endMs": 69560,
+      "startMs": 67734,
+      "endMs": 71624,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -410,7 +410,7 @@
         }
       },
       "id": 17,
-      "durationMs": 3951
+      "durationMs": 3890
     }
   ]
 }

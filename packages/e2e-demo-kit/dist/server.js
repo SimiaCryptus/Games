@@ -42,8 +42,25 @@ export function createThreeVendorConfig(e2eDir, cdnPrefix) {
         htmlRewrites: [{ from: cdnPrefix, to: "/__vendor/three/" }],
     };
 }
+function findSharedSiteRoot(startDir) {
+    let dir = path.resolve(startDir);
+    for (let i = 0; i < 8; i++) {
+        const hasLib = existsSync(path.join(dir, "lib")) && statSync(path.join(dir, "lib")).isDirectory();
+        const hasJs = existsSync(path.join(dir, "js")) && statSync(path.join(dir, "js")).isDirectory();
+        if (hasLib && hasJs && dir !== path.resolve(startDir)) {
+            return dir;
+        }
+        const parent = path.dirname(dir);
+        if (parent === dir)
+            break;
+        dir = parent;
+    }
+    return null;
+}
+const SHARED_SITE_PREFIXES = ["/lib/", "/js/", "/css/"];
 export async function startStaticServer(options) {
     const resolvedRoot = path.resolve(options.rootDir);
+    const sharedSiteRoot = findSharedSiteRoot(resolvedRoot);
     const mimeTypes = { ...DEFAULT_MIME_TYPES, ...options.mimeTypes };
     const mounts = (options.vendorMounts ?? []).map((m) => ({
         urlPrefix: m.urlPrefix.endsWith("/") ? m.urlPrefix : `${m.urlPrefix}/`,
@@ -71,6 +88,16 @@ export async function startStaticServer(options) {
                 relPath += "index.html";
             }
             filePath = path.resolve(resolvedRoot, "." + relPath);
+        }
+        if (!existsSync(filePath) &&
+            sharedSiteRoot &&
+            SHARED_SITE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+            const candidate = path.resolve(sharedSiteRoot, "." + pathname);
+            if (candidate === sharedSiteRoot ||
+                candidate.startsWith(sharedSiteRoot + path.sep)) {
+                filePath = candidate;
+                allowedRoot = sharedSiteRoot;
+            }
         }
         if (filePath !== allowedRoot &&
             !filePath.startsWith(allowedRoot + path.sep)) {

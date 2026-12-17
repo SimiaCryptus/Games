@@ -3,8 +3,8 @@
   "slug": "01-jewel-box-basics",
   "title": "Episode 1 — The Jewel Box & Classic Play",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-16T23:36:52.725Z",
-  "clockOriginEpochMs": 1797464145830,
+  "generatedAt": "2026-12-17T04:07:15.345Z",
+  "clockOriginEpochMs": 1797480369490,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 61160,
-    "rawVideoDurationMs": 60640
+    "durationMs": 61040,
+    "rawVideoDurationMs": 60520
   },
   "segments": {
     "introSplash": {
-      "startMs": 11,
-      "endMs": 2534,
-      "durationMs": 2523,
+      "startMs": 9,
+      "endMs": 2541,
+      "durationMs": 2532,
       "label": "The Jewel Box & Classic Play"
     },
     "gameplay": {
-      "startMs": 2534,
-      "endMs": 56684,
-      "durationMs": 54150,
+      "startMs": 2541,
+      "endMs": 56576,
+      "durationMs": 54035,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 56684,
-      "endMs": 60565,
-      "durationMs": 3881,
+      "startMs": 56576,
+      "endMs": 60473,
+      "durationMs": 3897,
       "label": "Explore Gemdoku"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Jewel box basics, socketing gems, number overlays, conflicts & undo",
         "status": "passed",
         "startMs": 0,
-        "endMs": 60567,
-        "durationMs": 60674
+        "endMs": 60476,
+        "durationMs": 60588
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "The Jewel Box & Classic Play",
-      "startMs": 11,
-      "endMs": 2534,
+      "startMs": 9,
+      "endMs": 2541,
       "box": {
-        "x": 166.1,
-        "y": 328.5,
-        "width": 1107.7,
-        "height": 369.2,
-        "normX": 0.1154,
-        "normY": 0.3285,
-        "normWidth": 0.7693,
-        "normHeight": 0.3692
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
       },
       "data": {
         "badge": "Episode 1",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2523
+      "durationMs": 2532
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2770,
-      "endMs": 12530,
+      "startMs": 2747,
+      "endMs": 12507,
       "durationMs": 9760,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "opening-board",
-      "startMs": 12999,
-      "endMs": 13137,
+      "startMs": 12974,
+      "endMs": 13102,
       "data": {
         "slug": "opening-board",
         "narrative": "Classic 9×9 jewel box with pre-set golden bezel gems.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 138
+      "durationMs": 128
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13139,
-      "endMs": 23539,
+      "startMs": 13103,
+      "endMs": 23503,
       "durationMs": 10400,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 13546,
-      "endMs": 13920,
+      "startMs": 13503,
+      "endMs": 13882,
       "point": {
         "x": 508,
         "y": 423.2,
@@ -131,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13148
+        "glideStartMs": 13109
       },
       "id": 5,
-      "durationMs": 374
+      "durationMs": 379
     },
     {
       "kind": "click",
       "label": "Sapphire, 3 remaining",
-      "startMs": 15064,
-      "endMs": 15470,
+      "startMs": 14914,
+      "endMs": 15328,
       "point": {
         "x": 1292,
         "y": 393.8,
@@ -165,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14287
+        "glideStartMs": 14238
       },
       "id": 6,
-      "durationMs": 406
+      "durationMs": 414
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 16281,
-      "endMs": 16602,
+      "startMs": 16138,
+      "endMs": 16461,
       "point": {
         "x": 533.3,
         "y": 423.2,
@@ -183,27 +183,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15888
+        "glideStartMs": 15740
       },
       "id": 7,
-      "durationMs": 321
+      "durationMs": 323
     },
     {
       "kind": "key",
       "label": "6",
-      "startMs": 16871,
-      "endMs": 17165,
+      "startMs": 16716,
+      "endMs": 17015,
       "data": {
         "key": "6"
       },
       "id": 8,
-      "durationMs": 294
+      "durationMs": 299
     },
     {
       "kind": "screenshot",
       "label": "gem-placed",
-      "startMs": 24022,
-      "endMs": 24145,
+      "startMs": 23986,
+      "endMs": 24103,
       "data": {
         "slug": "gem-placed",
         "narrative": "Faceted gems socketed into the board via tray click and keyboard.",
@@ -211,13 +211,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 123
+      "durationMs": 117
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24146,
-      "endMs": 34386,
+      "startMs": 24103,
+      "endMs": 34343,
       "durationMs": 10240,
       "data": {
         "cueIndex": 3,
@@ -230,8 +230,8 @@
     {
       "kind": "click",
       "label": "btn-numbers",
-      "startMs": 24820,
-      "endMs": 25270,
+      "startMs": 24757,
+      "endMs": 25211,
       "point": {
         "x": 1376.7,
         "y": 679.5,
@@ -256,16 +256,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24146
+        "glideStartMs": 24103
       },
       "id": 11,
-      "durationMs": 450
+      "durationMs": 454
     },
     {
       "kind": "screenshot",
       "label": "number-overlays",
-      "startMs": 34871,
-      "endMs": 34996,
+      "startMs": 34829,
+      "endMs": 34943,
       "data": {
         "slug": "number-overlays",
         "narrative": "Optional 1–9 number overlays enabled on both board and tray gems.",
@@ -273,13 +273,13 @@
         "index": 3
       },
       "id": 12,
-      "durationMs": 125
+      "durationMs": 114
     },
     {
       "kind": "click",
       "label": "btn-numbers",
-      "startMs": 35670,
-      "endMs": 36104,
+      "startMs": 35605,
+      "endMs": 36028,
       "point": {
         "x": 1376.7,
         "y": 679.5,
@@ -304,16 +304,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34997
+        "glideStartMs": 34944
       },
       "id": 13,
-      "durationMs": 434
+      "durationMs": 423
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 36106,
-      "endMs": 45946,
+      "startMs": 36029,
+      "endMs": 45869,
       "durationMs": 9840,
       "data": {
         "cueIndex": 4,
@@ -326,8 +326,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 36515,
-      "endMs": 36839,
+      "startMs": 36436,
+      "endMs": 36762,
       "point": {
         "x": 558.7,
         "y": 423.2,
@@ -336,16 +336,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36111
+        "glideStartMs": 36035
       },
       "id": 15,
-      "durationMs": 324
+      "durationMs": 326
     },
     {
       "kind": "click",
       "label": "Emerald, 7 remaining",
-      "startMs": 37516,
-      "endMs": 37931,
+      "startMs": 37427,
+      "endMs": 37814,
       "point": {
         "x": 1368.7,
         "y": 393.8,
@@ -370,16 +370,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36839
+        "glideStartMs": 36762
       },
       "id": 16,
-      "durationMs": 415
+      "durationMs": 387
     },
     {
       "kind": "screenshot",
       "label": "conflict-highlight",
-      "startMs": 46438,
-      "endMs": 46559,
+      "startMs": 46349,
+      "endMs": 46460,
       "data": {
         "slug": "conflict-highlight",
         "narrative": "Crimson conflict highlight when a duplicate gem enters a row.",
@@ -387,13 +387,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 121
+      "durationMs": 111
     },
     {
       "kind": "click",
       "label": "btn-undo",
-      "startMs": 47232,
-      "endMs": 47641,
+      "startMs": 47123,
+      "endMs": 47531,
       "point": {
         "x": 1207.3,
         "y": 627.5,
@@ -418,16 +418,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46559
+        "glideStartMs": 46460
       },
       "id": 18,
-      "durationMs": 409
+      "durationMs": 408
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 47656,
-      "endMs": 56216,
+      "startMs": 47539,
+      "endMs": 56099,
       "durationMs": 8560,
       "data": {
         "cueIndex": 5,
@@ -440,17 +440,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Gemdoku",
-      "startMs": 56684,
-      "endMs": 60565,
+      "startMs": 56576,
+      "endMs": 60473,
       "box": {
-        "x": 168.4,
-        "y": 276.8,
-        "width": 1103.2,
-        "height": 482.4,
-        "normX": 0.1169,
-        "normY": 0.2768,
-        "normWidth": 0.7661,
-        "normHeight": 0.4824
+        "x": 167.2,
+        "y": 273.7,
+        "width": 1105.6,
+        "height": 483.4,
+        "normX": 0.1161,
+        "normY": 0.2737,
+        "normWidth": 0.7678,
+        "normHeight": 0.4834
       },
       "data": {
         "heading": "Explore Gemdoku",
@@ -458,18 +458,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 949,
-          "y": 375.8,
-          "width": 252.7,
-          "height": 279.4,
-          "normX": 0.659,
-          "normY": 0.3758,
-          "normWidth": 0.1755,
-          "normHeight": 0.2794
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
         }
       },
       "id": 20,
-      "durationMs": 3881
+      "durationMs": 3897
     }
   ]
 }

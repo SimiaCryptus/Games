@@ -3,8 +3,8 @@
   "slug": "04-themes-and-victory",
   "title": "Episode 4 — Themes, Audio & Completing the Jewel Box",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-16T23:40:49.280Z",
-  "clockOriginEpochMs": 1797464385900,
+  "generatedAt": "2026-12-17T04:10:31.910Z",
+  "clockOriginEpochMs": 1797480569257,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 58480,
-    "rawVideoDurationMs": 57960
+    "durationMs": 58040,
+    "rawVideoDurationMs": 57520
   },
   "segments": {
     "introSplash": {
-      "startMs": 7,
-      "endMs": 2526,
-      "durationMs": 2519,
+      "startMs": 5,
+      "endMs": 2514,
+      "durationMs": 2509,
       "label": "Themes, Audio & Victory"
     },
     "gameplay": {
-      "startMs": 2526,
-      "endMs": 54032,
-      "durationMs": 51506,
+      "startMs": 2514,
+      "endMs": 53606,
+      "durationMs": 51092,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 54032,
-      "endMs": 57888,
-      "durationMs": 3856,
+      "startMs": 53606,
+      "endMs": 57472,
+      "durationMs": 3866,
       "label": "Explore Gemdoku"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Cognotik themes, audio toggle, unit shimmer wave & full victory flow",
         "status": "passed",
         "startMs": 0,
-        "endMs": 57889,
-        "durationMs": 57956
+        "endMs": 57474,
+        "durationMs": 57547
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Themes, Audio & Victory",
-      "startMs": 7,
-      "endMs": 2526,
+      "startMs": 5,
+      "endMs": 2514,
       "box": {
-        "x": 165.1,
-        "y": 326.1,
-        "width": 1109.7,
-        "height": 369.8,
-        "normX": 0.1147,
-        "normY": 0.3261,
-        "normWidth": 0.7706,
-        "normHeight": 0.3698
+        "x": 166.1,
+        "y": 328.5,
+        "width": 1107.7,
+        "height": 369.2,
+        "normX": 0.1154,
+        "normY": 0.3285,
+        "normWidth": 0.7693,
+        "normHeight": 0.3692
       },
       "data": {
         "badge": "Episode 4",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2519
+      "durationMs": 2509
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2638,
-      "endMs": 11678,
+      "startMs": 2628,
+      "endMs": 11668,
       "durationMs": 9040,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12134,
-      "endMs": 21654,
+      "startMs": 12123,
+      "endMs": 21643,
       "durationMs": 9520,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 22113,
-      "endMs": 22252,
+      "startMs": 22102,
+      "endMs": 22220,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Gemdoku styled with the vibrant Synthwave theme.",
@@ -116,13 +116,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 139
+      "durationMs": 118
     },
     {
       "kind": "screenshot",
       "label": "theme-daylight",
-      "startMs": 22819,
-      "endMs": 22935,
+      "startMs": 22788,
+      "endMs": 22905,
       "data": {
         "slug": "theme-daylight",
         "narrative": "Gemdoku in crisp Daylight (newGame) light theme.",
@@ -130,13 +130,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 116
+      "durationMs": 117
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23440,
-      "endMs": 31680,
+      "startMs": 23402,
+      "endMs": 31642,
       "durationMs": 8240,
       "data": {
         "cueIndex": 3,
@@ -149,8 +149,8 @@
     {
       "kind": "click",
       "label": "btn-sound",
-      "startMs": 24102,
-      "endMs": 24491,
+      "startMs": 24030,
+      "endMs": 24419,
       "point": {
         "x": 1371.9,
         "y": 24,
@@ -176,7 +176,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23440
+        "glideStartMs": 23402
       },
       "id": 7,
       "durationMs": 389
@@ -184,8 +184,8 @@
     {
       "kind": "click",
       "label": "btn-sound",
-      "startMs": 25570,
-      "endMs": 25973,
+      "startMs": 25462,
+      "endMs": 25851,
       "point": {
         "x": 1371.9,
         "y": 24,
@@ -211,16 +211,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24908
+        "glideStartMs": 24830
       },
       "id": 8,
-      "durationMs": 403
+      "durationMs": 389
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32137,
-      "endMs": 43817,
+      "startMs": 32097,
+      "endMs": 43777,
       "durationMs": 11680,
       "data": {
         "cueIndex": 4,
@@ -233,8 +233,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 32529,
-      "endMs": 32855,
+      "startMs": 32492,
+      "endMs": 32812,
       "point": {
         "x": 612.5,
         "y": 439,
@@ -243,16 +243,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32141
+        "glideStartMs": 32103
       },
       "id": 10,
-      "durationMs": 326
+      "durationMs": 320
     },
     {
       "kind": "click",
       "label": "Sapphire, 2 remaining",
-      "startMs": 33515,
-      "endMs": 33914,
+      "startMs": 33463,
+      "endMs": 33856,
       "point": {
         "x": 1349.5,
         "y": 413,
@@ -277,16 +277,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32855
+        "glideStartMs": 32812
       },
       "id": 11,
-      "durationMs": 399
+      "durationMs": 393
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 34547,
-      "endMs": 34862,
+      "startMs": 34475,
+      "endMs": 34792,
       "point": {
         "x": 669.5,
         "y": 439,
@@ -295,16 +295,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34145
+        "glideStartMs": 34086
       },
       "id": 12,
-      "durationMs": 315
+      "durationMs": 317
     },
     {
       "kind": "click",
       "label": "Emerald, 2 remaining",
-      "startMs": 35501,
-      "endMs": 35894,
+      "startMs": 35446,
+      "endMs": 35837,
       "point": {
         "x": 1234.5,
         "y": 528,
@@ -329,16 +329,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34862
+        "glideStartMs": 34792
       },
       "id": 13,
-      "durationMs": 393
+      "durationMs": 391
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 36513,
-      "endMs": 36830,
+      "startMs": 36459,
+      "endMs": 36773,
       "point": {
         "x": 612.5,
         "y": 496,
@@ -347,16 +347,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36124
+        "glideStartMs": 36069
       },
       "id": 14,
-      "durationMs": 317
+      "durationMs": 314
     },
     {
       "kind": "click",
       "label": "Topaz, 1 remaining",
-      "startMs": 37483,
-      "endMs": 37914,
+      "startMs": 37431,
+      "endMs": 37820,
       "point": {
         "x": 1349.5,
         "y": 528,
@@ -381,16 +381,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36830
+        "glideStartMs": 36774
       },
       "id": 15,
-      "durationMs": 431
+      "durationMs": 389
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 38586,
-      "endMs": 38908,
+      "startMs": 38445,
+      "endMs": 38763,
       "point": {
         "x": 555.5,
         "y": 553,
@@ -399,16 +399,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38145
+        "glideStartMs": 38052
       },
       "id": 16,
-      "durationMs": 322
+      "durationMs": 318
     },
     {
       "kind": "click",
       "label": "Ruby, 1 remaining",
-      "startMs": 39616,
-      "endMs": 40037,
+      "startMs": 39413,
+      "endMs": 39805,
       "point": {
         "x": 1234.5,
         "y": 413,
@@ -433,16 +433,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38908
+        "glideStartMs": 38763
       },
       "id": 17,
-      "durationMs": 421
+      "durationMs": 392
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 40702,
-      "endMs": 41039,
+      "startMs": 40428,
+      "endMs": 40743,
       "point": {
         "x": 498.5,
         "y": 610,
@@ -451,16 +451,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40271
+        "glideStartMs": 40035
       },
       "id": 18,
-      "durationMs": 337
+      "durationMs": 315
     },
     {
       "kind": "click",
       "label": "Emerald, 2 remaining",
-      "startMs": 41736,
-      "endMs": 42148,
+      "startMs": 41396,
+      "endMs": 41789,
       "point": {
         "x": 1234.5,
         "y": 528,
@@ -485,16 +485,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41039
+        "glideStartMs": 40743
       },
       "id": 19,
-      "durationMs": 412
+      "durationMs": 393
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 42821,
-      "endMs": 43146,
+      "startMs": 42409,
+      "endMs": 42736,
       "point": {
         "x": 555.5,
         "y": 610,
@@ -503,16 +503,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42380
+        "glideStartMs": 42019
       },
       "id": 20,
-      "durationMs": 325
+      "durationMs": 327
     },
     {
       "kind": "click",
       "label": "Sapphire, 2 remaining",
-      "startMs": 43867,
-      "endMs": 44259,
+      "startMs": 43396,
+      "endMs": 43788,
       "point": {
         "x": 1349.5,
         "y": 413,
@@ -537,7 +537,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43146
+        "glideStartMs": 42736
       },
       "id": 21,
       "durationMs": 392
@@ -545,8 +545,8 @@
     {
       "kind": "screenshot",
       "label": "victory-modal",
-      "startMs": 45208,
-      "endMs": 45406,
+      "startMs": 44744,
+      "endMs": 44980,
       "data": {
         "slug": "victory-modal",
         "narrative": "Jewel Box Complete victory celebration modal with solve stats.",
@@ -554,13 +554,13 @@
         "index": 3
       },
       "id": 22,
-      "durationMs": 198
+      "durationMs": 236
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45406,
-      "endMs": 53566,
+      "startMs": 44980,
+      "endMs": 53140,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -573,8 +573,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Gemdoku",
-      "startMs": 54032,
-      "endMs": 57888,
+      "startMs": 53606,
+      "endMs": 57472,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -602,7 +602,7 @@
         }
       },
       "id": 24,
-      "durationMs": 3856
+      "durationMs": 3866
     }
   ]
 }

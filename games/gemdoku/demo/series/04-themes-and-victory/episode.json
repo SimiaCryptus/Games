@@ -3,7 +3,7 @@
   "slug": "04-themes-and-victory",
   "title": "Episode 4 — Themes, Audio & Completing the Jewel Box",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-16T23:40:49.282Z",
+  "generatedAt": "2026-12-17T04:10:31.912Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 58.48,
+    "durationSec": 58.04,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -46,7 +46,7 @@
           "alt": "Jewel Box Complete victory celebration modal with solve stats."
         }
       ],
-      "durationMs": 57956
+      "durationMs": 57547
     }
   ]
 }
