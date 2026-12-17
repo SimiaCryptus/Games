@@ -3,8 +3,8 @@
   "slug": "05-modes-spectrum-and-synth",
   "title": "Episode 5 — Modes, Spectrum & Synth",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-17T03:46:37.266Z",
-  "clockOriginEpochMs": 1797479117349,
+  "generatedAt": "2026-12-17T13:21:54.100Z",
+  "clockOriginEpochMs": 1797513634764,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 72960,
-    "rawVideoDurationMs": 72440
+    "durationMs": 72600,
+    "rawVideoDurationMs": 72080
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2500,
-      "durationMs": 2499,
+      "startMs": 4,
+      "endMs": 2494,
+      "durationMs": 2490,
       "label": "Modes, Spectrum & Synth"
     },
     "gameplay": {
-      "startMs": 2500,
-      "endMs": 68701,
-      "durationMs": 66201,
+      "startMs": 2494,
+      "endMs": 68256,
+      "durationMs": 65762,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 68701,
-      "endMs": 72599,
-      "durationMs": 3898,
+      "startMs": 68256,
+      "endMs": 72183,
+      "durationMs": 3927,
       "label": "Explore Chromatic Balls"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 5: Arcade modes, ThemeCAD Spectrum themes, and live Tartlet Synth",
         "status": "passed",
         "startMs": 0,
-        "endMs": 72600,
-        "durationMs": 72662
+        "endMs": 72184,
+        "durationMs": 72249
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Modes, Spectrum & Synth",
-      "startMs": 1,
-      "endMs": 2500,
+      "startMs": 4,
+      "endMs": 2494,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2499
+      "durationMs": 2490
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 5302,
-      "endMs": 14342,
+      "startMs": 4780,
+      "endMs": 13820,
       "durationMs": 9040,
       "data": {
         "cueIndex": 1,
@@ -93,21 +93,21 @@
     {
       "kind": "select",
       "label": "select-mode",
-      "startMs": 5302,
-      "endMs": 7707,
+      "startMs": 4780,
+      "endMs": 7065,
       "point": {
         "x": 623,
-        "y": 608.2,
+        "y": 626.7,
         "normX": 0.4326,
-        "normY": 0.6082
+        "normY": 0.6267
       },
       "box": {
         "x": 502,
-        "y": 590.2,
+        "y": 608.7,
         "width": 242,
         "height": 36,
         "normX": 0.3486,
-        "normY": 0.5902,
+        "normY": 0.6087,
         "normWidth": 0.1681,
         "normHeight": 0.036
       },
@@ -121,26 +121,26 @@
         "value": "arcade"
       },
       "id": 3,
-      "durationMs": 2405
+      "durationMs": 2285
     },
     {
       "kind": "select",
       "label": "select-table",
-      "startMs": 7707,
-      "endMs": 10145,
+      "startMs": 7065,
+      "endMs": 9444,
       "point": {
         "x": 855,
-        "y": 608.2,
+        "y": 626.7,
         "normX": 0.5938,
-        "normY": 0.6082
+        "normY": 0.6267
       },
       "box": {
         "x": 754,
-        "y": 590.2,
+        "y": 608.7,
         "width": 202,
         "height": 36,
         "normX": 0.5236,
-        "normY": 0.5902,
+        "normY": 0.6087,
         "normWidth": 0.1403,
         "normHeight": 0.036
       },
@@ -154,13 +154,13 @@
         "value": "5"
       },
       "id": 4,
-      "durationMs": 2438
+      "durationMs": 2379
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14800,
-      "endMs": 23600,
+      "startMs": 14279,
+      "endMs": 23079,
       "durationMs": 8800,
       "data": {
         "cueIndex": 2,
@@ -173,21 +173,21 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 16846,
-      "endMs": 17440,
+      "startMs": 16207,
+      "endMs": 16721,
       "point": {
         "x": 720,
-        "y": 664.2,
+        "y": 682.7,
         "normX": 0.5,
-        "normY": 0.6642
+        "normY": 0.6827
       },
       "box": {
         "x": 673.1,
-        "y": 644.2,
+        "y": 662.7,
         "width": 93.8,
         "height": 40,
         "normX": 0.4674,
-        "normY": 0.6442,
+        "normY": 0.6627,
         "normWidth": 0.0652,
         "normHeight": 0.04
       },
@@ -199,16 +199,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14800
+        "glideStartMs": 14279
       },
       "id": 6,
-      "durationMs": 594
+      "durationMs": 514
     },
     {
       "kind": "screenshot",
       "label": "pinball-rush-mode",
-      "startMs": 24070,
-      "endMs": 24572,
+      "startMs": 23566,
+      "endMs": 24116,
       "data": {
         "slug": "pinball-rush-mode",
         "narrative": "Pinball Rush 3-minute arcade mode on Hard difficulty with the live countdown timer in the header.",
@@ -216,13 +216,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 502
+      "durationMs": 550
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24572,
-      "endMs": 34172,
+      "startMs": 24116,
+      "endMs": 33716,
       "durationMs": 9600,
       "data": {
         "cueIndex": 3,
@@ -235,21 +235,21 @@
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 26075,
-      "endMs": 26572,
+      "startMs": 25661,
+      "endMs": 26181,
       "point": {
         "x": 1345.2,
-        "y": 24,
+        "y": 61,
         "normX": 0.9342,
-        "normY": 0.024
+        "normY": 0.061
       },
       "box": {
         "x": 1302.4,
-        "y": 8,
+        "y": 45,
         "width": 85.6,
         "height": 32,
         "normX": 0.9044,
-        "normY": 0.008,
+        "normY": 0.045,
         "normWidth": 0.0595,
         "normHeight": 0.032
       },
@@ -260,29 +260,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24572
+        "glideStartMs": 24116
       },
       "id": 9,
-      "durationMs": 497
+      "durationMs": 520
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 28110,
-      "endMs": 28635,
+      "startMs": 27716,
+      "endMs": 28206,
       "point": {
         "x": 1189.5,
-        "y": 66.5,
+        "y": 103.5,
         "normX": 0.826,
-        "normY": 0.0665
+        "normY": 0.1035
       },
       "box": {
         "x": 1183,
-        "y": 60,
+        "y": 97,
         "width": 13,
         "height": 13,
         "normX": 0.8215,
-        "normY": 0.06,
+        "normY": 0.097,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -292,29 +292,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26572
+        "glideStartMs": 26181
       },
       "id": 10,
-      "durationMs": 525
+      "durationMs": 490
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 30120,
-      "endMs": 30648,
+      "startMs": 29685,
+      "endMs": 30149,
       "point": {
         "x": 1278,
-        "y": 197.5,
+        "y": 234.5,
         "normX": 0.8875,
-        "normY": 0.1975
+        "normY": 0.2345
       },
       "box": {
         "x": 1179,
-        "y": 183,
+        "y": 220,
         "width": 198,
         "height": 29,
         "normX": 0.8188,
-        "normY": 0.183,
+        "normY": 0.22,
         "normWidth": 0.1375,
         "normHeight": 0.029
       },
@@ -325,16 +325,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28644
+        "glideStartMs": 28219
       },
       "id": 11,
-      "durationMs": 528
+      "durationMs": 464
     },
     {
       "kind": "screenshot",
       "label": "spectrum-picker",
-      "startMs": 34633,
-      "endMs": 35165,
+      "startMs": 34182,
+      "endMs": 34738,
       "data": {
         "slug": "spectrum-picker",
         "narrative": "ThemeCAD Spectrum picker open with theme drift locked and Synthwave palette active.",
@@ -342,13 +342,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 532
+      "durationMs": 556
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35165,
-      "endMs": 44605,
+      "startMs": 34738,
+      "endMs": 44178,
       "durationMs": 9440,
       "data": {
         "cueIndex": 4,
@@ -361,21 +361,21 @@
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 36648,
-      "endMs": 37135,
+      "startMs": 36064,
+      "endMs": 36539,
       "point": {
         "x": 1278,
-        "y": 131.5,
+        "y": 168.5,
         "normX": 0.8875,
-        "normY": 0.1315
+        "normY": 0.1685
       },
       "box": {
         "x": 1179,
-        "y": 117,
+        "y": 154,
         "width": 198,
         "height": 29,
         "normX": 0.8188,
-        "normY": 0.117,
+        "normY": 0.154,
         "normWidth": 0.1375,
         "normHeight": 0.029
       },
@@ -386,29 +386,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35173
+        "glideStartMs": 34751
       },
       "id": 14,
-      "durationMs": 487
+      "durationMs": 475
     },
     {
       "kind": "click",
       "label": "Solstice",
-      "startMs": 39533,
-      "endMs": 40023,
+      "startMs": 38898,
+      "endMs": 39357,
       "point": {
         "x": 1278,
-        "y": 309.5,
+        "y": 346.5,
         "normX": 0.8875,
-        "normY": 0.3095
+        "normY": 0.3465
       },
       "box": {
         "x": 1179,
-        "y": 414,
+        "y": 451,
         "width": 198,
         "height": 29,
         "normX": 0.8188,
-        "normY": 0.414,
+        "normY": 0.451,
         "normWidth": 0.1375,
         "normHeight": 0.029
       },
@@ -419,29 +419,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37953
+        "glideStartMs": 37360
       },
       "id": 15,
-      "durationMs": 490
+      "durationMs": 459
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 42091,
-      "endMs": 42576,
+      "startMs": 41442,
+      "endMs": 41960,
       "point": {
         "x": 1345.2,
-        "y": 24,
+        "y": 61,
         "normX": 0.9342,
-        "normY": 0.024
+        "normY": 0.061
       },
       "box": {
         "x": 1302.4,
-        "y": 8,
+        "y": 45,
         "width": 85.6,
         "height": 32,
         "normX": 0.9044,
-        "normY": 0.008,
+        "normY": 0.045,
         "normWidth": 0.0595,
         "normHeight": 0.032
       },
@@ -452,16 +452,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40628
+        "glideStartMs": 39966
       },
       "id": 16,
-      "durationMs": 485
+      "durationMs": 518
     },
     {
       "kind": "screenshot",
       "label": "theme-solstice",
-      "startMs": 45067,
-      "endMs": 45617,
+      "startMs": 44647,
+      "endMs": 45194,
       "data": {
         "slug": "theme-solstice",
         "narrative": "Solstice ThemeCAD palette applied live to both HUD tokens and the 3D tabletop arena.",
@@ -469,13 +469,13 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 550
+      "durationMs": 547
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45617,
-      "endMs": 56097,
+      "startMs": 45194,
+      "endMs": 55674,
       "durationMs": 10480,
       "data": {
         "cueIndex": 5,
@@ -488,21 +488,21 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 47018,
-      "endMs": 47546,
+      "startMs": 46638,
+      "endMs": 47244,
       "point": {
         "x": 1264,
-        "y": 24,
+        "y": 61,
         "normX": 0.8778,
-        "normY": 0.024
+        "normY": 0.061
       },
       "box": {
         "x": 1233.7,
-        "y": 8,
+        "y": 45,
         "width": 60.7,
         "height": 32,
         "normX": 0.8567,
-        "normY": 0.008,
+        "normY": 0.045,
         "normWidth": 0.0422,
         "normHeight": 0.032
       },
@@ -514,16 +514,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45617
+        "glideStartMs": 45194
       },
       "id": 19,
-      "durationMs": 528
+      "durationMs": 606
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 56557,
-      "endMs": 57017,
+      "startMs": 56141,
+      "endMs": 56708,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Live Tartlet Synth drawer displaying the zero-asset procedural soundtrack controls alongside the arena.",
@@ -531,13 +531,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 460
+      "durationMs": 567
     },
     {
       "kind": "click",
       "label": "btn-close-audio",
-      "startMs": 58528,
-      "endMs": 59028,
+      "startMs": 58106,
+      "endMs": 58574,
       "point": {
         "x": 1384,
         "y": 835.6,
@@ -562,16 +562,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57017
+        "glideStartMs": 56708
       },
       "id": 21,
-      "durationMs": 500
+      "durationMs": 468
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 59036,
-      "endMs": 68236,
+      "startMs": 58585,
+      "endMs": 67785,
       "durationMs": 9200,
       "data": {
         "cueIndex": 6,
@@ -584,8 +584,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Balls",
-      "startMs": 68701,
-      "endMs": 72599,
+      "startMs": 68256,
+      "endMs": 72183,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -613,7 +613,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3898
+      "durationMs": 3927
     }
   ]
 }

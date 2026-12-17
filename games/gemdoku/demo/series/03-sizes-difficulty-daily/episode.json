@@ -3,7 +3,7 @@
   "slug": "03-sizes-difficulty-daily",
   "title": "Episode 3 — Board Sizes, Difficulty & Daily Puzzles",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-17T04:09:29.168Z",
+  "generatedAt": "2026-12-17T13:48:35.146Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 60.12,
+    "durationSec": 60.48,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Today’s deterministic Daily Puzzle ready to solve and compare."
         }
       ],
-      "durationMs": 59696
+      "durationMs": 60002
     }
   ]
 }

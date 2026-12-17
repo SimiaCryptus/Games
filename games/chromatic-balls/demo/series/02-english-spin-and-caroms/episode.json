@@ -3,7 +3,7 @@
   "slug": "02-english-spin-and-caroms",
   "title": "Episode 2 — English Spin & 3D Cameras",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-17T03:42:43.882Z",
+  "generatedAt": "2026-12-17T13:18:01.917Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 68.2,
+    "durationSec": 72.2,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Overhead 3D Camera view providing a clear top-down read of rails, pockets, and diamond geometry."
         }
       ],
-      "durationMs": 66819
+      "durationMs": 70912
     }
   ]
 }

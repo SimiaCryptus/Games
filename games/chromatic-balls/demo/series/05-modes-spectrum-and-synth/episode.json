@@ -3,7 +3,7 @@
   "slug": "05-modes-spectrum-and-synth",
   "title": "Episode 5 — Modes, Spectrum & Synth",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-17T03:46:37.268Z",
+  "generatedAt": "2026-12-17T13:21:54.102Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 72.96,
+    "durationSec": 72.6,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Live Tartlet Synth drawer displaying the zero-asset procedural soundtrack controls alongside the arena."
         }
       ],
-      "durationMs": 72662
+      "durationMs": 72249
     }
   ]
 }

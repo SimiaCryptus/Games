@@ -3,7 +3,7 @@
   "slug": "02-prism-mode-and-clues",
   "title": "Episode 2 — Prism Mode, Notes & Smart Hints",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-17T04:08:24.188Z",
+  "generatedAt": "2026-12-17T13:47:29.936Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 63.6,
+    "durationSec": 63.8,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Gem Paint mode active in the tray while stamping matching sockets."
         }
       ],
-      "durationMs": 63147
+      "durationMs": 63365
     }
   ]
 }

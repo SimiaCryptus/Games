@@ -3,8 +3,8 @@
   "slug": "02-english-spin-and-caroms",
   "title": "Episode 2 — English Spin & 3D Cameras",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-17T03:42:43.881Z",
-  "clockOriginEpochMs": 1797478890951,
+  "generatedAt": "2026-12-17T13:18:01.915Z",
+  "clockOriginEpochMs": 1797513404147,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 68200,
-    "rawVideoDurationMs": 67680
+    "durationMs": 72200,
+    "rawVideoDurationMs": 71680
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2499,
-      "durationMs": 2496,
+      "startMs": 24,
+      "endMs": 2579,
+      "durationMs": 2555,
       "label": "English Spin & 3D Cameras"
     },
     "gameplay": {
-      "startMs": 2499,
-      "endMs": 62872,
-      "durationMs": 60373,
+      "startMs": 2579,
+      "endMs": 66870,
+      "durationMs": 64291,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62872,
-      "endMs": 66747,
-      "durationMs": 3875,
+      "startMs": 66870,
+      "endMs": 70754,
+      "durationMs": 3884,
       "label": "Explore Chromatic Balls"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Three-Rail Lounge, English spin, and 3D camera cycling",
         "status": "passed",
         "startMs": 0,
-        "endMs": 66747,
-        "durationMs": 66819
+        "endMs": 70756,
+        "durationMs": 70912
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "English Spin & 3D Cameras",
-      "startMs": 3,
-      "endMs": 2499,
+      "startMs": 24,
+      "endMs": 2579,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 163.5,
+        "y": 304.4,
+        "width": 1113,
+        "height": 406.2,
+        "normX": 0.1136,
+        "normY": 0.3044,
+        "normWidth": 0.7729,
+        "normHeight": 0.4062
       },
       "data": {
         "badge": "Episode 2",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2496
+      "durationMs": 2555
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 5449,
-      "endMs": 14249,
+      "startMs": 8124,
+      "endMs": 16924,
       "durationMs": 8800,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "three-rail-lounge",
-      "startMs": 14711,
-      "endMs": 15142,
+      "startMs": 17445,
+      "endMs": 18315,
       "data": {
         "slug": "three-rail-lounge",
         "narrative": "Table 2 (Three-Rail Lounge): Central diamond billiard island with four corner pockets and object balls.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 431
+      "durationMs": 870
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15142,
-      "endMs": 26262,
+      "startMs": 18315,
+      "endMs": 29435,
       "durationMs": 11120,
       "data": {
         "cueIndex": 2,
@@ -120,63 +120,63 @@
     {
       "kind": "key",
       "label": "KeyW",
-      "startMs": 15143,
-      "endMs": 15442,
+      "startMs": 18315,
+      "endMs": 18670,
       "data": {
         "key": "KeyW"
       },
       "id": 5,
-      "durationMs": 299
+      "durationMs": 355
     },
     {
       "kind": "key",
       "label": "KeyW",
-      "startMs": 15442,
-      "endMs": 15738,
+      "startMs": 18670,
+      "endMs": 18978,
       "data": {
         "key": "KeyW"
       },
       "id": 6,
-      "durationMs": 296
+      "durationMs": 308
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 15738,
-      "endMs": 16035,
+      "startMs": 18978,
+      "endMs": 19470,
       "data": {
         "key": "KeyE"
       },
       "id": 7,
-      "durationMs": 297
+      "durationMs": 492
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 16035,
-      "endMs": 16327,
+      "startMs": 19470,
+      "endMs": 19800,
       "data": {
         "key": "KeyE"
       },
       "id": 8,
-      "durationMs": 292
+      "durationMs": 330
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 16327,
-      "endMs": 16621,
+      "startMs": 19800,
+      "endMs": 20187,
       "data": {
         "key": "KeyE"
       },
       "id": 9,
-      "durationMs": 294
+      "durationMs": 387
     },
     {
       "kind": "screenshot",
       "label": "english-spin-dial",
-      "startMs": 26729,
-      "endMs": 27090,
+      "startMs": 29931,
+      "endMs": 30633,
       "data": {
         "slug": "english-spin-dial",
         "narrative": "Spin widget in the bottom-left adjusted for forward follow and right-hand rail English.",
@@ -184,13 +184,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 361
+      "durationMs": 702
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27090,
-      "endMs": 34930,
+      "startMs": 30633,
+      "endMs": 38473,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -203,8 +203,8 @@
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35386,
-      "endMs": 43546,
+      "startMs": 38945,
+      "endMs": 47105,
       "durationMs": 8160,
       "data": {
         "cueIndex": 4,
@@ -217,21 +217,21 @@
     {
       "kind": "click",
       "label": "btn-camera",
-      "startMs": 36723,
-      "endMs": 37194,
+      "startMs": 41094,
+      "endMs": 41774,
       "point": {
         "x": 934,
-        "y": 24,
+        "y": 61,
         "normX": 0.6486,
-        "normY": 0.024
+        "normY": 0.061
       },
       "box": {
         "x": 877.3,
-        "y": 8,
+        "y": 45,
         "width": 113.2,
         "height": 32,
         "normX": 0.6093,
-        "normY": 0.008,
+        "normY": 0.045,
         "normWidth": 0.0786,
         "normHeight": 0.032
       },
@@ -243,16 +243,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35393
+        "glideStartMs": 38957
       },
       "id": 13,
-      "durationMs": 471
+      "durationMs": 680
     },
     {
       "kind": "screenshot",
       "label": "camera-follow",
-      "startMs": 44011,
-      "endMs": 44419,
+      "startMs": 47595,
+      "endMs": 48302,
       "data": {
         "slug": "camera-follow",
         "narrative": "Dynamic 3D Follow Camera tracking the cue ball across the Three-Rail Lounge.",
@@ -260,13 +260,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 408
+      "durationMs": 707
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44427,
-      "endMs": 52507,
+      "startMs": 48330,
+      "endMs": 56410,
       "durationMs": 8080,
       "data": {
         "cueIndex": 5,
@@ -279,21 +279,21 @@
     {
       "kind": "click",
       "label": "btn-camera",
-      "startMs": 45742,
-      "endMs": 46210,
+      "startMs": 50578,
+      "endMs": 51085,
       "point": {
         "x": 926.5,
-        "y": 24,
+        "y": 61,
         "normX": 0.6434,
-        "normY": 0.024
+        "normY": 0.061
       },
       "box": {
         "x": 862.3,
-        "y": 8,
+        "y": 45,
         "width": 128.3,
         "height": 32,
         "normX": 0.5988,
-        "normY": 0.008,
+        "normY": 0.045,
         "normWidth": 0.0891,
         "normHeight": 0.032
       },
@@ -305,16 +305,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44432
+        "glideStartMs": 48342
       },
       "id": 16,
-      "durationMs": 468
+      "durationMs": 507
     },
     {
       "kind": "click",
       "label": "btn-spin-reset",
-      "startMs": 47548,
-      "endMs": 48087,
+      "startMs": 53260,
+      "endMs": 53837,
       "point": {
         "x": 51,
         "y": 968,
@@ -339,16 +339,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46216
+        "glideStartMs": 51096
       },
       "id": 17,
-      "durationMs": 539
+      "durationMs": 577
     },
     {
       "kind": "screenshot",
       "label": "camera-overhead",
-      "startMs": 52969,
-      "endMs": 53289,
+      "startMs": 56879,
+      "endMs": 57278,
       "data": {
         "slug": "camera-overhead",
         "narrative": "Overhead 3D Camera view providing a clear top-down read of rails, pockets, and diamond geometry.",
@@ -356,13 +356,13 @@
         "index": 4
       },
       "id": 18,
-      "durationMs": 320
+      "durationMs": 399
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 53289,
-      "endMs": 62409,
+      "startMs": 57278,
+      "endMs": 66398,
       "durationMs": 9120,
       "data": {
         "cueIndex": 6,
@@ -375,8 +375,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Balls",
-      "startMs": 62872,
-      "endMs": 66747,
+      "startMs": 66870,
+      "endMs": 70754,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -404,7 +404,7 @@
         }
       },
       "id": 20,
-      "durationMs": 3875
+      "durationMs": 3884
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7",
-  "currentRevision": "9dd1a858-b129-4e89-94af-d6464ec43827",
+  "currentRevision": "3a722e60-0677-421f-a648-c6a0fe02b008",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -41,24 +41,24 @@
       "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ae/aec9e7c3e4015d0a2fb3988bc75da440803c780fb81339404fb3ccc04b361050"
     },
     "compositions/generated/fx-1-1.html": {
-      "hash": "408dc7bdb6562dc3fd4725697634943f2db81b9f19192cf43c0840d3c557615b",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/40/408dc7bdb6562dc3fd4725697634943f2db81b9f19192cf43c0840d3c557615b"
+      "hash": "bd2af853ed4f2f9e8554275c9f48c91e313a7ed04afba05e6b614502c092fb1a",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/bd/bd2af853ed4f2f9e8554275c9f48c91e313a7ed04afba05e6b614502c092fb1a"
     },
     "compositions/generated/fx-2-1.html": {
-      "hash": "f0db0f4aca1bbd1216dbd972e5eb673a8fa1e9d7c3d9dac0b4fa6896cd59a864",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/f0/f0db0f4aca1bbd1216dbd972e5eb673a8fa1e9d7c3d9dac0b4fa6896cd59a864"
+      "hash": "962d8ed3b611dbbf688db86536545f26fd065acc8a5985724b4be15374c38c65",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/96/962d8ed3b611dbbf688db86536545f26fd065acc8a5985724b4be15374c38c65"
     },
     "compositions/generated/fx-5-1.html": {
-      "hash": "302a38ff30ddb29b45a5dfb46daddee8c754fee20929d697cfb9f9c8348c0a21",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/30/302a38ff30ddb29b45a5dfb46daddee8c754fee20929d697cfb9f9c8348c0a21"
+      "hash": "0b777d04ddbc72ce4a680c452b52ebd9e0e1bab40c63e537beeeba9ce9ff4eb9",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/0b/0b777d04ddbc72ce4a680c452b52ebd9e0e1bab40c63e537beeeba9ce9ff4eb9"
     },
     "compositions/generated/fx-5-2.html": {
-      "hash": "f74727ff521b31104a6fbd5fac1302d084b627a0703e63a8b2305587487fc425",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/f7/f74727ff521b31104a6fbd5fac1302d084b627a0703e63a8b2305587487fc425"
+      "hash": "eb1c930f926813be7debea472a0220a617ff8352b16fca4975c177928b4b9d27",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/eb/eb1c930f926813be7debea472a0220a617ff8352b16fca4975c177928b4b9d27"
     },
     "compositions/generated/fx-6-1.html": {
-      "hash": "88261d8cc8587e31283ec21fa176abd58faf3295044395da57cbe0ac40cba8b9",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/88/88261d8cc8587e31283ec21fa176abd58faf3295044395da57cbe0ac40cba8b9"
+      "hash": "dde6bcb498c355d98f89fca42a21a95e80ed740885f661b306b8986e0701076d",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/dd/dde6bcb498c355d98f89fca42a21a95e80ed740885f661b306b8986e0701076d"
     },
     "compositions/intro.html": {
       "hash": "c48ec026942643599c4b90ccddcf630d566d51186252b94708e33835927a0d70",
@@ -69,8 +69,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/87/87328b6e3549f4499410ef3d75b9c0096c1eacc622d2fbb51b7c91cae0d66b4e"
     },
     "index.html": {
-      "hash": "fae52a1170bed05a82f508789efbfde6cdf63ba8c38432f29936937555ec43c9",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/fa/fae52a1170bed05a82f508789efbfde6cdf63ba8c38432f29936937555ec43c9"
+      "hash": "c8ac483aaa63b6d9dd4b33d04d5013ddb66caba5a743a8ec74468befa5cd3fa0",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/c8/c8ac483aaa63b6d9dd4b33d04d5013ddb66caba5a743a8ec74468befa5cd3fa0"
     },
     "render.sh": {
       "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
@@ -81,24 +81,24 @@
       "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/89/89ae5b493d4cf7c5c3d82c456b817f04fd728b230cf0bc697d800cbe170cbd10"
     },
     "assets/clips/01-tee-off-and-basics.mp4": {
-      "hash": "879d7fccad20039b66ece49eb99f29f4e9fd0e44744f86eb8f85eccbb8adfb9c",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/87/879d7fccad20039b66ece49eb99f29f4e9fd0e44744f86eb8f85eccbb8adfb9c"
+      "hash": "8fb98f971c923435baf97533ba6161323287c821ced9a8d4a3a2912ab83b1f3f",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/8f/8fb98f971c923435baf97533ba6161323287c821ced9a8d4a3a2912ab83b1f3f"
     },
     "assets/clips/02-english-spin-and-caroms.mp4": {
-      "hash": "21d0e73052ebeec37fd762c1c13b752b9829f7df6f534f067cc3261e7eb73ec9",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/21/21d0e73052ebeec37fd762c1c13b752b9829f7df6f534f067cc3261e7eb73ec9"
+      "hash": "057f89b4f56900afeda9a7670747d95d4b809009b56240043c57ba192a7d74b7",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/05/057f89b4f56900afeda9a7670747d95d4b809009b56240043c57ba192a7d74b7"
     },
     "assets/clips/03-bowling-and-shuffleboard.mp4": {
-      "hash": "3d94965d4a6c56b0bcaea2c9fc1c881414ac2a3deafae81abc7b5ab404de6d7d",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/3d/3d94965d4a6c56b0bcaea2c9fc1c881414ac2a3deafae81abc7b5ab404de6d7d"
+      "hash": "d49ae5e41f169b1073207d8338e569185c09d20acb12db6097293f9d09f61096",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/d4/d49ae5e41f169b1073207d8338e569185c09d20acb12db6097293f9d09f61096"
     },
     "assets/clips/04-pinball-flippers-and-multiball.mp4": {
-      "hash": "ba9dcb6307813258d837f2ad178e7bb95eadcabfd990accfbd2a5fcb1a7e2428",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ba/ba9dcb6307813258d837f2ad178e7bb95eadcabfd990accfbd2a5fcb1a7e2428"
+      "hash": "bee6c7ddd8f0d92c144d7fe32dd83e91d507c085724d58b2fdb9664c9782c8c9",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/be/bee6c7ddd8f0d92c144d7fe32dd83e91d507c085724d58b2fdb9664c9782c8c9"
     },
     "assets/clips/05-modes-spectrum-and-synth.mp4": {
-      "hash": "7b4ca268a9265a7b7b015720c999e99638a4793e40ca015ac61af5df736bfe1f",
-      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/7b/7b4ca268a9265a7b7b015720c999e99638a4793e40ca015ac61af5df736bfe1f"
+      "hash": "af5d51f429f11d57012a7932824d2979c5daac90ff80187a398498dc995c7d72",
+      "content": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/af/af5d51f429f11d57012a7932824d2979c5daac90ff80187a398498dc995c7d72"
     }
   },
   "revisions": {
@@ -282,12 +282,102 @@
           "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/fa/fae52a1170bed05a82f508789efbfde6cdf63ba8c38432f29936937555ec43c9"
         }
       }
+    },
+    "60bd7ee0-4dee-4af1-b4ab-85338e2e3af6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797507343811,
+      "endedAt": 1797507344233,
+      "files": {
+        "assets/clips/01-tee-off-and-basics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/87/879d7fccad20039b66ece49eb99f29f4e9fd0e44744f86eb8f85eccbb8adfb9c",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/57/5734da57b8c0fcf7fbe15cd70f8699ecc0f4c817cbdade15f3609b701d1dedca"
+        },
+        "assets/clips/02-english-spin-and-caroms.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/21/21d0e73052ebeec37fd762c1c13b752b9829f7df6f534f067cc3261e7eb73ec9",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/e1/e10a11364bd0e5262f9c1e9cc1e61fe4cfa58dbdef82e898ccc853db0e322307"
+        },
+        "assets/clips/03-bowling-and-shuffleboard.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/3d/3d94965d4a6c56b0bcaea2c9fc1c881414ac2a3deafae81abc7b5ab404de6d7d",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ae/ae38008bb5f6e1e4d48a9c13328692406384d1a08716f51dd032148d7d892f73"
+        },
+        "assets/clips/04-pinball-flippers-and-multiball.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ba/ba9dcb6307813258d837f2ad178e7bb95eadcabfd990accfbd2a5fcb1a7e2428",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ff/ffcde21d9bd6581d688ecd0ba6dc39f47f8d41d1edf2b72ba5a4ab54b9775a84"
+        },
+        "assets/clips/05-modes-spectrum-and-synth.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/7b/7b4ca268a9265a7b7b015720c999e99638a4793e40ca015ac61af5df736bfe1f",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/bc/bcaccacdfa1f83c66d91e22def884a4a64930e62333ba5e95d4ebc26d1a950df"
+        },
+        "compositions/generated/fx-1-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/40/408dc7bdb6562dc3fd4725697634943f2db81b9f19192cf43c0840d3c557615b",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/bd/bd2af853ed4f2f9e8554275c9f48c91e313a7ed04afba05e6b614502c092fb1a"
+        },
+        "compositions/generated/fx-5-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/30/302a38ff30ddb29b45a5dfb46daddee8c754fee20929d697cfb9f9c8348c0a21",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/0b/0b777d04ddbc72ce4a680c452b52ebd9e0e1bab40c63e537beeeba9ce9ff4eb9"
+        },
+        "compositions/generated/fx-5-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/f7/f74727ff521b31104a6fbd5fac1302d084b627a0703e63a8b2305587487fc425",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/eb/eb1c930f926813be7debea472a0220a617ff8352b16fca4975c177928b4b9d27"
+        },
+        "compositions/generated/fx-6-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/88/88261d8cc8587e31283ec21fa176abd58faf3295044395da57cbe0ac40cba8b9",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/dd/dde6bcb498c355d98f89fca42a21a95e80ed740885f661b306b8986e0701076d"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/fa/fae52a1170bed05a82f508789efbfde6cdf63ba8c38432f29936937555ec43c9",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/13/1305fbc21918e3131e09279eab5aed4c2ed2c61119b7c42119258f780cd62ffa"
+        }
+      }
+    },
+    "3a722e60-0677-421f-a648-c6a0fe02b008": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797513716525,
+      "endedAt": 1797513716969,
+      "files": {
+        "assets/clips/01-tee-off-and-basics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/57/5734da57b8c0fcf7fbe15cd70f8699ecc0f4c817cbdade15f3609b701d1dedca",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/8f/8fb98f971c923435baf97533ba6161323287c821ced9a8d4a3a2912ab83b1f3f"
+        },
+        "assets/clips/02-english-spin-and-caroms.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/e1/e10a11364bd0e5262f9c1e9cc1e61fe4cfa58dbdef82e898ccc853db0e322307",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/05/057f89b4f56900afeda9a7670747d95d4b809009b56240043c57ba192a7d74b7"
+        },
+        "assets/clips/03-bowling-and-shuffleboard.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ae/ae38008bb5f6e1e4d48a9c13328692406384d1a08716f51dd032148d7d892f73",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/d4/d49ae5e41f169b1073207d8338e569185c09d20acb12db6097293f9d09f61096"
+        },
+        "assets/clips/04-pinball-flippers-and-multiball.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/ff/ffcde21d9bd6581d688ecd0ba6dc39f47f8d41d1edf2b72ba5a4ab54b9775a84",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/be/bee6c7ddd8f0d92c144d7fe32dd83e91d507c085724d58b2fdb9664c9782c8c9"
+        },
+        "assets/clips/05-modes-spectrum-and-synth.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/bc/bcaccacdfa1f83c66d91e22def884a4a64930e62333ba5e95d4ebc26d1a950df",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/af/af5d51f429f11d57012a7932824d2979c5daac90ff80187a398498dc995c7d72"
+        },
+        "compositions/generated/fx-2-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/f0/f0db0f4aca1bbd1216dbd972e5eb673a8fa1e9d7c3d9dac0b4fa6896cd59a864",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/96/962d8ed3b611dbbf688db86536545f26fd065acc8a5985724b4be15374c38c65"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/13/1305fbc21918e3131e09279eab5aed4c2ed2c61119b7c42119258f780cd62ffa",
+          "after": "/home/andrew/.cache/hyperframes/history/41e3a201-f3f0-4aa6-a536-8b69d6fbd0a7/blobs/c8/c8ac483aaa63b6d9dd4b33d04d5013ddb66caba5a743a8ec74468befa5cd3fa0"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "9dd1a858-b129-4e89-94af-d6464ec43827",
-      "id": "030ffd31-0fd5-4e09-8d92-1d5e6f05af9e"
+      "revision": "3a722e60-0677-421f-a648-c6a0fe02b008",
+      "id": "9c094bc5-92c8-4a83-9c5c-c9503ee45429"
     },
     "revisions": {
       "2466bbf7-5ee9-4b6a-9c60-399b95649de9": [
@@ -332,7 +422,6 @@
         {
           "id": "e6a5022f-945c-47ac-8a9b-9b0f635e43a5",
           "scope": "project",
-          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/checks/e6a5022f-945c-47ac-8a9b-9b0f635e43a5.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -362,14 +451,15 @@
           "revision": "73598743-3544-4df9-aaff-5de55275f7b2",
           "inputFingerprint": "ddc234c5151ddd6fe9642e3312bed5c93570687c77f6ce3091b404ac21ee80cb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "dbd6aff4-f27b-4c5b-81b8-156ea7083af1"
         }
       ],
       "9dd1a858-b129-4e89-94af-d6464ec43827": [
         {
           "id": "030ffd31-0fd5-4e09-8d92-1d5e6f05af9e",
           "scope": "project",
-          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/checks/030ffd31-0fd5-4e09-8d92-1d5e6f05af9e.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -398,6 +488,82 @@
           "contentHash": "93d7c9fa1594632ed3331f53e47df3888ad29793181f57249ffc0bdd39065526",
           "revision": "9dd1a858-b129-4e89-94af-d6464ec43827",
           "inputFingerprint": "5b737a1884e0e6a225d83212c34f405fb5a66d2ad5d881e3a79e92cbc0891a62",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "d698e863-716b-4357-acf3-477b4362e4b3"
+        }
+      ],
+      "60bd7ee0-4dee-4af1-b4ab-85338e2e3af6": [
+        {
+          "id": "6bd7120b-e40d-490f-95eb-fa01c412ae92",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/checks/6bd7120b-e40d-490f-95eb-fa01c412ae92.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797507352793,
+          "contentHash": "fde2d977aeabca5a1a4bc21d24c61a2933e626b381f5e3326847b4a38252768a",
+          "revision": "60bd7ee0-4dee-4af1-b4ab-85338e2e3af6",
+          "inputFingerprint": "ed50c19234073acba16ea49fb2ee50f0937786293ab2aa5c2cc3399051a741a2",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "3a722e60-0677-421f-a648-c6a0fe02b008": [
+        {
+          "id": "9c094bc5-92c8-4a83-9c5c-c9503ee45429",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/checks/9c094bc5-92c8-4a83-9c5c-c9503ee45429.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797513725517,
+          "contentHash": "93d7c9fa1594632ed3331f53e47df3888ad29793181f57249ffc0bdd39065526",
+          "revision": "3a722e60-0677-421f-a648-c6a0fe02b008",
+          "inputFingerprint": "a67030d149c6e257c2264ceeb9071e83b77496bae186d3a3f84511075cefaf4d",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -442,10 +608,7 @@
     ]
   },
   "snapshots": {
-    "latest": {
-      "revision": "73598743-3544-4df9-aaff-5de55275f7b2",
-      "id": "3e2c7035-24fe-4325-8223-3fbd6aa58594-2"
-    },
+    "latest": null,
     "revisions": {
       "2466bbf7-5ee9-4b6a-9c60-399b95649de9": [
         {
@@ -558,7 +721,6 @@
         {
           "scope": "full",
           "id": "3e2c7035-24fe-4325-8223-3fbd6aa58594-0",
-          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/snapshots/11f8832c-85b9-4298-9e4d-003bc08de4bb/frame-00-at-4.5s.png",
           "time": 4.5,
           "metadata": {
             "width": 1920,
@@ -573,12 +735,13 @@
           "revision": "73598743-3544-4df9-aaff-5de55275f7b2",
           "inputFingerprint": "ddc234c5151ddd6fe9642e3312bed5c93570687c77f6ce3091b404ac21ee80cb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "dbd6aff4-f27b-4c5b-81b8-156ea7083af1"
         },
         {
           "scope": "full",
           "id": "3e2c7035-24fe-4325-8223-3fbd6aa58594-1",
-          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/snapshots/11f8832c-85b9-4298-9e4d-003bc08de4bb/frame-01-at-5.4s.png",
           "time": 5.4,
           "metadata": {
             "width": 1920,
@@ -593,12 +756,13 @@
           "revision": "73598743-3544-4df9-aaff-5de55275f7b2",
           "inputFingerprint": "ddc234c5151ddd6fe9642e3312bed5c93570687c77f6ce3091b404ac21ee80cb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "dbd6aff4-f27b-4c5b-81b8-156ea7083af1"
         },
         {
           "scope": "full",
           "id": "3e2c7035-24fe-4325-8223-3fbd6aa58594-2",
-          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/main-video/.hyperframes/artifacts/snapshots/11f8832c-85b9-4298-9e4d-003bc08de4bb/frame-02-at-76.05s.png",
           "time": 76.05,
           "metadata": {
             "width": 1920,
@@ -613,7 +777,9 @@
           "revision": "73598743-3544-4df9-aaff-5de55275f7b2",
           "inputFingerprint": "ddc234c5151ddd6fe9642e3312bed5c93570687c77f6ce3091b404ac21ee80cb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "dbd6aff4-f27b-4c5b-81b8-156ea7083af1"
         }
       ]
     },
@@ -621,15 +787,15 @@
   },
   "renders": {
     "latest": {
-      "id": "ca3b96fb-f4f7-429c-9693-5169ea787f95",
-      "completedAt": 1797479252873,
+      "id": "d698e863-716b-4357-acf3-477b4362e4b3",
+      "completedAt": 1797513768793,
       "output": "/home/andrew/code/cognotik-sites/Games/games/chromatic-balls/demo/demo.mp4",
       "status": "completed",
-      "revision": "9dd1a858-b129-4e89-94af-d6464ec43827"
+      "revision": "3a722e60-0677-421f-a648-c6a0fe02b008"
     },
     "retainedRevisions": [
-      "9dd1a858-b129-4e89-94af-d6464ec43827",
-      "73598743-3544-4df9-aaff-5de55275f7b2"
+      "3a722e60-0677-421f-a648-c6a0fe02b008",
+      "60bd7ee0-4dee-4af1-b4ab-85338e2e3af6"
     ]
   },
   "pendingArtifactCleanup": []

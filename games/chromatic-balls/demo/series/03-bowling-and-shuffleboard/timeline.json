@@ -3,8 +3,8 @@
   "slug": "03-bowling-and-shuffleboard",
   "title": "Episode 3 — Bowling & Shuffleboard",
   "projectName": "Chromatic Balls",
-  "generatedAt": "2026-12-17T03:43:49.251Z",
-  "clockOriginEpochMs": 1797478963985,
+  "generatedAt": "2026-12-17T13:19:07.332Z",
+  "clockOriginEpochMs": 1797513482022,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -18,21 +18,21 @@
   },
   "segments": {
     "introSplash": {
-      "startMs": 20,
-      "endMs": 2524,
-      "durationMs": 2504,
+      "startMs": 23,
+      "endMs": 2536,
+      "durationMs": 2513,
       "label": "Bowling & Shuffleboard"
     },
     "gameplay": {
-      "startMs": 2524,
-      "endMs": 56075,
-      "durationMs": 53551,
+      "startMs": 2536,
+      "endMs": 56029,
+      "durationMs": 53493,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 56075,
-      "endMs": 59955,
-      "durationMs": 3880,
+      "startMs": 56029,
+      "endMs": 59908,
+      "durationMs": 3879,
       "label": "Explore Chromatic Balls"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Alley Approach pin strikes and Wax & Hanger shuffleboard deck",
         "status": "passed",
         "startMs": 0,
-        "endMs": 59955,
-        "durationMs": 60023
+        "endMs": 59909,
+        "durationMs": 59974
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Bowling & Shuffleboard",
-      "startMs": 20,
-      "endMs": 2524,
+      "startMs": 23,
+      "endMs": 2536,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2504
+      "durationMs": 2513
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 5884,
-      "endMs": 15084,
+      "startMs": 5317,
+      "endMs": 14517,
       "durationMs": 9200,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "alley-approach",
-      "startMs": 15546,
-      "endMs": 16105,
+      "startMs": 14991,
+      "endMs": 15528,
       "data": {
         "slug": "alley-approach",
         "narrative": "Table 3 (Alley Approach): Waxed bowling lane with flanking gutters, heavy puck, and a 6-pin rack.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 559
+      "durationMs": 537
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16105,
-      "endMs": 25225,
+      "startMs": 15528,
+      "endMs": 24648,
       "durationMs": 9120,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "screenshot",
       "label": "bowling-strike",
-      "startMs": 25698,
-      "endMs": 26231,
+      "startMs": 25122,
+      "endMs": 25680,
       "data": {
         "slug": "bowling-strike",
         "narrative": "After driving down Alley Approach — pins scattered across the green and score boosted.",
@@ -130,13 +130,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 533
+      "durationMs": 558
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26674,
-      "endMs": 36274,
+      "startMs": 26180,
+      "endMs": 35780,
       "durationMs": 9600,
       "data": {
         "cueIndex": 3,
@@ -149,8 +149,8 @@
     {
       "kind": "screenshot",
       "label": "wax-and-hanger",
-      "startMs": 36738,
-      "endMs": 37164,
+      "startMs": 36246,
+      "endMs": 36816,
       "data": {
         "slug": "wax-and-hanger",
         "narrative": "Table 4 (Wax & Hanger): Waxed shuffleboard scoring zones (10, 20, 30, 50) guarding a far-edge drop-off.",
@@ -158,13 +158,13 @@
         "index": 3
       },
       "id": 7,
-      "durationMs": 426
+      "durationMs": 570
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37164,
-      "endMs": 45804,
+      "startMs": 36816,
+      "endMs": 45456,
       "durationMs": 8640,
       "data": {
         "cueIndex": 4,
@@ -177,8 +177,8 @@
     {
       "kind": "screenshot",
       "label": "shuffleboard-deck",
-      "startMs": 46272,
-      "endMs": 46568,
+      "startMs": 45937,
+      "endMs": 46517,
       "data": {
         "slug": "shuffleboard-deck",
         "narrative": "Heavy pucks gliding onto the waxed Shuffleboard scoring zones on Table 4.",
@@ -186,13 +186,13 @@
         "index": 4
       },
       "id": 9,
-      "durationMs": 296
+      "durationMs": 580
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 46568,
-      "endMs": 55608,
+      "startMs": 46517,
+      "endMs": 55557,
       "durationMs": 9040,
       "data": {
         "cueIndex": 5,
@@ -205,8 +205,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Balls",
-      "startMs": 56075,
-      "endMs": 59955,
+      "startMs": 56029,
+      "endMs": 59908,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -234,7 +234,7 @@
         }
       },
       "id": 11,
-      "durationMs": 3880
+      "durationMs": 3879
     }
   ]
 }

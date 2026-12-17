@@ -3,7 +3,7 @@
   "slug": "01-jewel-box-basics",
   "title": "Episode 1 — The Jewel Box & Classic Play",
   "projectName": "Gemdoku",
-  "generatedAt": "2026-12-17T04:07:15.347Z",
+  "generatedAt": "2026-12-17T13:46:20.502Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 61.04,
+    "durationSec": 61.16,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Crimson conflict highlight when a duplicate gem enters a row."
         }
       ],
-      "durationMs": 60588
+      "durationMs": 60780
     }
   ]
 }
