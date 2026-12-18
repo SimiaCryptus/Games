@@ -107,3 +107,7 @@
 	path = games/chromatic-invaders
 	url = https://github.com/Simiacryptus/chromatic-invaders.git
 	branch = main
+[submodule "games/gemdoku"]
+	path = games/gemdoku
+	url = https://github.com/Simiacryptus/gemdoku.git
+	branch = main
