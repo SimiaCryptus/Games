@@ -99,3 +99,7 @@
 	path = games/spacelike-knots
 	url = https://github.com/Simiacryptus/spacelike-knots.git
 	branch = main
+[submodule "games/chromatic-balls"]
+	path = games/chromatic-balls
+	url = https://github.com/Simiacryptus/chromatic-balls.git
+	branch = main
