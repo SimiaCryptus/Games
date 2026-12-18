@@ -1,5 +1,5 @@
 ---
-name: cognotik-write-game-demos
+name: cognotik-game-write-game-demos
 description: >-
   Use this skill to design, author, and verify a complete narrated Playwright
   E2E demo video series for an existing Cognotik game using

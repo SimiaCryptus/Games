@@ -1,5 +1,5 @@
 ---
-name: themecad-game-themes
+name: cognotik-game-themecad-game-themes
 description: >-
   Use this skill when integrating ThemeCAD perceptual OKLab/OKLCH color themes
   into a browser game project (new or existing). Covers fetching the zero-dep

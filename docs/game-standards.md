@@ -235,7 +235,7 @@ Users expect their **theme**, **audio**, and **difficulty** choices to follow th
 1. **Canonical 11-level scale:** Align difficulty with US Grades 3–10 (`grade-3`..`grade-10`, where `grade-10` is Normal/default), continuing to `hard`, `very-hard`, and `insane`. See [Site-Wide Difficulty Standardization](./difficulty-standard.md).
 2. **Read on boot & honor URL share links:** Read `cognotik:difficulty` (with `?difficulty=` / `?diff=` URL override for classroom/shared links) before generating the initial puzzle or level.
 3. **Bidirectional live sync:** Listen to `cognotik:difficultychange` and `window` `storage` (`cognotik:difficulty`) so changes in `<cognotik-game-bar>` or the hub sync immediately; when changed inside the game, persist to `cognotik:difficulty` and dispatch `cognotik:difficultychange` (`source: 'game'`).
-4. **Helper & calibration skill:** Copy [`.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js) into `games/<game>/src/difficultySync.js` and follow [`.agents/skills/cognotik-difficulty-calibration/SKILL.md`](../.agents/skills/cognotik-difficulty-calibration/SKILL.md).
+4. **Helper & calibration skill:** Copy [`.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js) into `games/<game>/src/difficultySync.js` and follow [`.agents/skills/cognotik-game-difficulty-calibration/SKILL.md`](../.agents/skills/cognotik-game-difficulty-calibration/SKILL.md).
 
 ### Audio Preferences Rules (for every game with sound)
 

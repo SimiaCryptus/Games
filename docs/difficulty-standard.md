@@ -4,8 +4,8 @@ This document defines the canonical **11-level difficulty scale**, shared settin
 
 **Automation & Tooling:**
 
-- Agent calibration skill: [`.agents/skills/cognotik-difficulty-calibration/SKILL.md`](../.agents/skills/cognotik-difficulty-calibration/SKILL.md)
-- Standalone-safe game helper: [`.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js)
+- Agent calibration skill: [`.agents/skills/cognotik-game-difficulty-calibration/SKILL.md`](../.agents/skills/cognotik-game-difficulty-calibration/SKILL.md)
+- Standalone-safe game helper: [`.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js)
 - Shared runtime: [`js/site-settings.js`](../js/site-settings.js), [`js/game-bar.js`](../js/game-bar.js), [`index.html`](../index.html)
 
 ---
@@ -84,7 +84,7 @@ Loaded on the hub via [`js/site-settings.js`](../js/site-settings.js):
 
 ### Standalone Submodule Hygiene
 
-Because every `games/<game>/` directory is a standalone git submodule, games **must not** hard-import `/js/site-settings.js`. Instead, copy [`.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-difficulty-calibration/resources/difficulty-sync.js) into `games/<game>/src/difficultySync.js`. It speaks the exact same `cognotik:difficulty` + `cognotik:difficultychange` + `?difficulty=` protocol and works identically both inside the Cognotik hub and when hosted standalone.
+Because every `games/<game>/` directory is a standalone git submodule, games **must not** hard-import `/js/site-settings.js`. Instead, copy [`.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js`](../.agents/skills/cognotik-game-difficulty-calibration/resources/difficulty-sync.js) into `games/<game>/src/difficultySync.js`. It speaks the exact same `cognotik:difficulty` + `cognotik:difficultychange` + `?difficulty=` protocol and works identically both inside the Cognotik hub and when hosted standalone.
 
 ---
 

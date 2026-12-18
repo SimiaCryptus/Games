@@ -1,5 +1,5 @@
 ---
-name: tartlet-game-audio
+name: cognotik-game-tartlet-game-audio
 description: >-
   Use this skill when integrating Tartlet procedural audio (adaptive multi-track
   soundtracks and zero-asset Web Audio SFX) into a browser game project (new or

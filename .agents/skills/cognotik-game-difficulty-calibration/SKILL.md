@@ -1,5 +1,5 @@
 ---
-name: cognotik-difficulty-calibration
+name: cognotik-game-difficulty-calibration
 description: >-
   Use this skill to integrate and calibrate any Cognotik game under games/<game>/
   with the site-wide standardized 11-level difficulty system (US Grades 3–10 where
