@@ -103,3 +103,7 @@
 	path = games/chromatic-balls
 	url = https://github.com/Simiacryptus/chromatic-balls.git
 	branch = main
+[submodule "games/chromatic-invaders"]
+	path = games/chromatic-invaders
+	url = https://github.com/Simiacryptus/chromatic-invaders.git
+	branch = main
