@@ -11,8 +11,8 @@ import {
 } from '../src/sudoku.js';
 
 describe('Gemdoku Sudoku Engine', () => {
-  it('generates deterministic, uniquely solvable 4x4, 6x6, and 9x9 Classic puzzles', () => {
-    for (const size of [4, 6, 9]) {
+  it('generates deterministic, uniquely solvable 4x4 (2x2x2x2), 6x6, 9x9, and 16x16 (4x4x4x4) Classic puzzles', () => {
+    for (const size of [4, 6, 9, 16]) {
       const p1 = generatePuzzle({ size, difficulty: 'grade-10', mode: 'classic', seed: 'TEST42' });
       const p2 = generatePuzzle({ size, difficulty: 'grade-10', mode: 'classic', seed: 'TEST42' });
 
@@ -25,20 +25,22 @@ describe('Gemdoku Sudoku Engine', () => {
     }
   });
 
-  it('generates uniquely solvable Prism Mode puzzles with valid partial clues', () => {
-    const p = generatePuzzle({ size: 9, difficulty: 'grade-10', mode: 'prism', seed: 'PRISM9' });
-    assert.equal(isBoardSolved(p.solution, 9, p.partialClues), true);
-    assert.equal(countSolutions(p.givens, 9, 2, p.partialClues), 1);
+  it('generates uniquely solvable Prism Mode puzzles with valid partial clues (including 16x16)', () => {
+    for (const size of [4, 9, 16]) {
+      const p = generatePuzzle({ size, difficulty: 'grade-10', mode: 'prism', seed: `PRISM${size}` });
+      assert.equal(isBoardSolved(p.solution, size, p.partialClues), true);
+      assert.equal(countSolutions(p.givens, size, 2, p.partialClues), 1);
 
-    const partialCount = p.partialClues.filter(Boolean).length;
-    assert.ok(partialCount >= 3, 'Prism mode should include partial color/shape clues');
-    for (let i = 0; i < p.solution.length; i++) {
-      if (p.partialClues[i]) {
-        assert.equal(
-          matchesPartialClue(p.solution[i], p.partialClues[i], 9),
-          true,
-          'solution must satisfy every Prism partial clue'
-        );
+      const partialCount = p.partialClues.filter(Boolean).length;
+      assert.ok(partialCount >= 2, `Prism ${size}x${size} should include partial color/shape clues`);
+      for (let i = 0; i < p.solution.length; i++) {
+        if (p.partialClues[i]) {
+          assert.equal(
+            matchesPartialClue(p.solution[i], p.partialClues[i], size),
+            true,
+            'solution must satisfy every Prism partial clue'
+          );
+        }
       }
     }
   });

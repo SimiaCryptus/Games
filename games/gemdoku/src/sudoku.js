@@ -1,14 +1,15 @@
 /**
  * Gemdoku Puzzle Engine — Deterministic Sudoku & Prism-Clue Generator/Solver.
- * Supports 4x4 (2x2), 6x6 (2x3), and 9x9 (3x3) boards, Classic and Prism
- * (Color Aura + Shape Mold partial-clue) modes, uniqueness verification,
- * conflict detection, and logical hint explanations.
+ * Supports 4x4 (2x2x2x2 Easy), 6x6 (2x3), 9x9 (3x3x3x3 Normal), and 16x16 (4x4x4x4 Hard)
+ * boards, Classic and Prism (Color Aura + Shape Mold partial-clue) modes, uniqueness
+ * verification, conflict detection, and logical hint explanations.
  */
 
 export const BOARD_CONFIGS = {
-  4: { size: 4, boxRows: 2, boxCols: 2, prismColors: 2, prismShapes: 2 },
-  6: { size: 6, boxRows: 2, boxCols: 3, prismColors: 3, prismShapes: 2 },
-  9: { size: 9, boxRows: 3, boxCols: 3, prismColors: 3, prismShapes: 3 },
+  4: { size: 4, boxRows: 2, boxCols: 2, prismColors: 2, prismShapes: 2, label: 'Easy (2×2×2×2)' },
+  6: { size: 6, boxRows: 2, boxCols: 3, prismColors: 3, prismShapes: 2, label: '6×6' },
+  9: { size: 9, boxRows: 3, boxCols: 3, prismColors: 3, prismShapes: 3, label: 'Normal (3×3×3×3)' },
+  16: { size: 16, boxRows: 4, boxCols: 4, prismColors: 4, prismShapes: 4, label: 'Hard (4×4×4×4)' },
 };
 
 /**
@@ -17,17 +18,17 @@ export const BOARD_CONFIGS = {
  * and target clue ratios per board size.
  */
 export const DIFFICULTY_PRESETS = {
-  'grade-3': { defaultSize: 4, clues: { 4: 10, 6: 22, 9: 48 }, prismPartialRatio: 0.45 },
-  'grade-4': { defaultSize: 4, clues: { 4: 8, 6: 20, 9: 45 }, prismPartialRatio: 0.42 },
-  'grade-5': { defaultSize: 6, clues: { 4: 7, 6: 18, 9: 42 }, prismPartialRatio: 0.38 },
-  'grade-6': { defaultSize: 6, clues: { 4: 6, 6: 16, 9: 40 }, prismPartialRatio: 0.35 },
-  'grade-7': { defaultSize: 6, clues: { 4: 6, 6: 14, 9: 38 }, prismPartialRatio: 0.32 },
-  'grade-8': { defaultSize: 9, clues: { 4: 5, 6: 13, 9: 36 }, prismPartialRatio: 0.3 },
-  'grade-9': { defaultSize: 9, clues: { 4: 5, 6: 12, 9: 34 }, prismPartialRatio: 0.28 },
-  'grade-10': { defaultSize: 9, clues: { 4: 5, 6: 12, 9: 32 }, prismPartialRatio: 0.26 },
-  hard: { defaultSize: 9, clues: { 4: 4, 6: 11, 9: 28 }, prismPartialRatio: 0.24 },
-  'very-hard': { defaultSize: 9, clues: { 4: 4, 6: 10, 9: 25 }, prismPartialRatio: 0.22 },
-  insane: { defaultSize: 9, clues: { 4: 4, 6: 10, 9: 23 }, prismPartialRatio: 0.2 },
+  'grade-3': { defaultSize: 4, clues: { 4: 10, 6: 22, 9: 48, 16: 166 }, prismPartialRatio: 0.45 },
+  'grade-4': { defaultSize: 4, clues: { 4: 8, 6: 20, 9: 45, 16: 160 }, prismPartialRatio: 0.42 },
+  'grade-5': { defaultSize: 6, clues: { 4: 7, 6: 18, 9: 42, 16: 154 }, prismPartialRatio: 0.38 },
+  'grade-6': { defaultSize: 6, clues: { 4: 6, 6: 16, 9: 40, 16: 148 }, prismPartialRatio: 0.35 },
+  'grade-7': { defaultSize: 6, clues: { 4: 6, 6: 14, 9: 38, 16: 144 }, prismPartialRatio: 0.32 },
+  'grade-8': { defaultSize: 9, clues: { 4: 5, 6: 13, 9: 36, 16: 140 }, prismPartialRatio: 0.3 },
+  'grade-9': { defaultSize: 9, clues: { 4: 5, 6: 12, 9: 34, 16: 136 }, prismPartialRatio: 0.28 },
+  'grade-10': { defaultSize: 9, clues: { 4: 5, 6: 12, 9: 32, 16: 132 }, prismPartialRatio: 0.26 },
+  hard: { defaultSize: 9, clues: { 4: 4, 6: 11, 9: 28, 16: 124 }, prismPartialRatio: 0.24 },
+  'very-hard': { defaultSize: 9, clues: { 4: 4, 6: 10, 9: 25, 16: 118 }, prismPartialRatio: 0.22 },
+  insane: { defaultSize: 9, clues: { 4: 4, 6: 10, 9: 23, 16: 112 }, prismPartialRatio: 0.2 },
 };
 
 /** FNV-1a string hash -> 32-bit unsigned seed. */
@@ -145,27 +146,74 @@ function popcount(n) {
 }
 
 /**
- * Count solutions up to `limit` using Minimum Remaining Values (MRV) backtracking.
- * Returns number of solutions found (capped at `limit`).
+ * Count solutions up to `limit` using bitmask-tracked Minimum Remaining Values (MRV) backtracking.
+ * Returns number of solutions found (capped at `limit`), or `limit` if `maxNodes` is exceeded.
  */
-export function countSolutions(grid, size, limit = 2, partialClues = null) {
-  const work = grid.slice();
+export function countSolutions(grid, size, limit = 2, partialClues = null, maxNodes = 60000) {
+  const cfg = BOARD_CONFIGS[size];
   const total = size * size;
+  const fullMask = (1 << size) - 1;
+  const boxesPerRow = size / cfg.boxCols;
+
+  const work = grid.slice();
+  const rowMask = new Int32Array(size);
+  const colMask = new Int32Array(size);
+  const boxMask = new Int32Array(size);
+  const clueMasks = new Int32Array(total);
+  const cellBox = new Int32Array(total);
+
+  for (let i = 0; i < total; i++) {
+    const r = (i / size) | 0;
+    const c = i % size;
+    const b = ((r / cfg.boxRows) | 0) * boxesPerRow + ((c / cfg.boxCols) | 0);
+    cellBox[i] = b;
+
+    const clue = partialClues ? partialClues[i] : null;
+    if (clue) {
+      let cm = 0;
+      for (let g = 0; g < size; g++) {
+        if (matchesPartialClue(g, clue, size)) cm |= 1 << g;
+      }
+      clueMasks[i] = cm;
+    } else {
+      clueMasks[i] = fullMask;
+    }
+
+    const v = work[i];
+    if (v >= 0) {
+      const bit = 1 << v;
+      if ((rowMask[r] & bit) || (colMask[c] & bit) || (boxMask[b] & bit) || !(clueMasks[i] & bit)) {
+        return 0;
+      }
+      rowMask[r] |= bit;
+      colMask[c] |= bit;
+      boxMask[b] |= bit;
+    }
+  }
+
   let found = 0;
+  let nodes = 0;
+  let aborted = false;
 
   function search() {
-    if (found >= limit) return;
+    if (found >= limit || aborted) return;
+    if (++nodes > maxNodes) {
+      aborted = true;
+      return;
+    }
+
     let bestIdx = -1;
     let bestMask = 0;
     let bestCount = size + 1;
 
     for (let idx = 0; idx < total; idx++) {
       if (work[idx] >= 0) continue;
-      const r = Math.floor(idx / size);
+      const r = (idx / size) | 0;
       const c = idx % size;
-      const mask = getCandidateMask(work, size, r, c, partialClues);
+      const b = cellBox[idx];
+      const mask = fullMask & ~(rowMask[r] | colMask[c] | boxMask[b]) & clueMasks[idx];
+      if (mask === 0) return;
       const cnt = popcount(mask);
-      if (cnt === 0) return;
       if (cnt < bestCount) {
         bestCount = cnt;
         bestIdx = idx;
@@ -179,23 +227,81 @@ export function countSolutions(grid, size, limit = 2, partialClues = null) {
       return;
     }
 
-    for (let g = 0; g < size; g++) {
-      if (bestMask & (1 << g)) {
-        work[bestIdx] = g;
-        search();
-        if (found >= limit) return;
-      }
+    const r = (bestIdx / size) | 0;
+    const c = bestIdx % size;
+    const b = cellBox[bestIdx];
+    let m = bestMask;
+    while (m) {
+      const bit = m & -m;
+      m ^= bit;
+      const g = 31 - Math.clz32(bit);
+      work[bestIdx] = g;
+      rowMask[r] |= bit;
+      colMask[c] |= bit;
+      boxMask[b] |= bit;
+      search();
+      rowMask[r] ^= bit;
+      colMask[c] ^= bit;
+      boxMask[b] ^= bit;
+      if (found >= limit || aborted) break;
     }
     work[bestIdx] = -1;
   }
 
   search();
-  return found;
+  return aborted ? limit : found;
 }
 
 /** Generate a complete valid Sudoku solution grid (length size*size, values 0..size-1). */
 export function generateSolution(size, rng) {
+  const cfg = BOARD_CONFIGS[size];
   const total = size * size;
+
+  // For square-box grids (4x4, 9x9, 16x16), use fast validity-preserving permutations
+  // of a canonical Latin-block base grid. Instantaneous even for 16x16!
+  if (cfg && cfg.boxRows === cfg.boxCols) {
+    const b = cfg.boxRows;
+    const symPerm = shuffleInPlace(
+      Array.from({ length: size }, (_, i) => i),
+      rng
+    );
+    const bandOrder = shuffleInPlace(
+      Array.from({ length: b }, (_, i) => i),
+      rng
+    );
+    const stackOrder = shuffleInPlace(
+      Array.from({ length: b }, (_, i) => i),
+      rng
+    );
+    const rowOrder = [];
+    for (const band of bandOrder) {
+      const inner = shuffleInPlace(
+        Array.from({ length: b }, (_, i) => band * b + i),
+        rng
+      );
+      rowOrder.push(...inner);
+    }
+    const colOrder = [];
+    for (const stack of stackOrder) {
+      const inner = shuffleInPlace(
+        Array.from({ length: b }, (_, i) => stack * b + i),
+        rng
+      );
+      colOrder.push(...inner);
+    }
+    const transpose = rng() < 0.5;
+    const grid = new Array(total);
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const sr = rowOrder[transpose ? c : r];
+        const sc = colOrder[transpose ? r : c];
+        const baseVal = (((sr / b) | 0) + (sr % b) * b + sc) % size;
+        grid[r * size + c] = symPerm[baseVal];
+      }
+    }
+    return grid;
+  }
+
   const grid = new Array(total).fill(-1);
   const digits = Array.from({ length: size }, (_, i) => i);
 
@@ -265,7 +371,8 @@ export function generatePuzzle({
 
   let clueCount = total;
   let attempts = 0;
-  const maxAttempts = validSize === 9 ? 65 : 40;
+  const maxAttempts = validSize === 16 ? 120 : validSize === 9 ? 65 : 40;
+  const solverBudget = validSize === 16 ? 3000 : 60000;
 
   for (const pair of pairs) {
     if (clueCount <= targetClues || attempts >= maxAttempts) break;
@@ -289,7 +396,10 @@ export function generatePuzzle({
     }
 
     attempts++;
-    if (countSolutions(givens, validSize, 2, mode === 'prism' ? partialClues : null) === 1) {
+    if (
+      countSolutions(givens, validSize, 2, mode === 'prism' ? partialClues : null, solverBudget) ===
+      1
+    ) {
       clueCount -= pair.length;
     } else {
       // Revert pair; try removing individually if pair failed
@@ -298,7 +408,7 @@ export function generatePuzzle({
       }
       for (const idx of addedPartials) partialClues[idx] = null;
 
-      if (pair.length === 2 && clueCount > targetClues) {
+      if (pair.length === 2 && clueCount > targetClues && validSize < 16) {
         for (let k = 0; k < pair.length; k++) {
           if (clueCount <= targetClues) break;
           const idx = pair[k];
@@ -314,7 +424,15 @@ export function generatePuzzle({
             };
             added = true;
           }
-          if (countSolutions(givens, validSize, 2, mode === 'prism' ? partialClues : null) === 1) {
+          if (
+            countSolutions(
+              givens,
+              validSize,
+              2,
+              mode === 'prism' ? partialClues : null,
+              solverBudget
+            ) === 1
+          ) {
             clueCount--;
           } else {
             givens[idx] = prev;

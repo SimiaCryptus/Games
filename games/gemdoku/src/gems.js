@@ -113,6 +113,83 @@ export const CLASSIC_GEMS = [
     glow: 'rgba(255, 86, 174, 0.55)',
     rim: '#ffd9ed',
   },
+  {
+    id: 9,
+    name: 'Peridot',
+    short: 'A',
+    shape: 'marquise',
+    base: '#8ce014',
+    light: '#dcff8a',
+    dark: '#396800',
+    glow: 'rgba(154, 240, 38, 0.55)',
+    rim: '#eeffcc',
+  },
+  {
+    id: 10,
+    name: 'Garnet',
+    short: 'B',
+    shape: 'cushion',
+    base: '#b81d54',
+    light: '#ff82ab',
+    dark: '#520622',
+    glow: 'rgba(214, 48, 108, 0.55)',
+    rim: '#ffc9dc',
+  },
+  {
+    id: 11,
+    name: 'Tanzanite',
+    short: 'C',
+    shape: 'pentagon',
+    base: '#5c5cff',
+    light: '#b8b8ff',
+    dark: '#1f1d80',
+    glow: 'rgba(108, 108, 255, 0.55)',
+    rim: '#e0e0ff',
+  },
+  {
+    id: 12,
+    name: 'Jade',
+    short: 'D',
+    shape: 'oval',
+    base: '#00a896',
+    light: '#7efce9',
+    dark: '#004d45',
+    glow: 'rgba(18, 205, 184, 0.52)',
+    rim: '#c8fff7',
+  },
+  {
+    id: 13,
+    name: 'Amber',
+    short: 'E',
+    shape: 'star',
+    base: '#d97706',
+    light: '#fde073',
+    dark: '#6b3200',
+    glow: 'rgba(245, 158, 11, 0.55)',
+    rim: '#fff0b3',
+  },
+  {
+    id: 14,
+    name: 'Opal',
+    short: 'F',
+    shape: 'shield',
+    base: '#d8b4fe',
+    light: '#ffffff',
+    dark: '#6d4b94',
+    glow: 'rgba(224, 196, 255, 0.62)',
+    rim: '#faf5ff',
+  },
+  {
+    id: 15,
+    name: 'Obsidian',
+    short: 'G',
+    shape: 'lozenge',
+    base: '#475569',
+    light: '#cbd5e1',
+    dark: '#0f172a',
+    glow: 'rgba(148, 163, 184, 0.55)',
+    rim: '#e2e8f0',
+  },
 ];
 
 export const PRISM_COLORS = [
@@ -140,20 +217,33 @@ export const PRISM_COLORS = [
     glow: 'rgba(28, 220, 120, 0.52)',
     rim: '#d4ffe8',
   },
+  {
+    name: 'Topaz',
+    base: '#f5b000',
+    light: '#fff08a',
+    dark: '#7d4d00',
+    glow: 'rgba(255, 198, 28, 0.55)',
+    rim: '#fff8cc',
+  },
 ];
 
 export const PRISM_SHAPES = [
   { name: 'Brilliant', shape: 'round' },
   { name: 'Princess', shape: 'square' },
   { name: 'Trillion', shape: 'triangle' },
+  { name: 'Marquise', shape: 'diamond' },
 ];
+
+export function getGemShortLabel(gemId) {
+  return gemId < 9 ? String(gemId + 1) : String.fromCharCode(65 + (gemId - 9));
+}
 
 /**
  * Get the gem descriptor for a given gem index (0..size-1), mode, and board size.
  */
 export function getGemDef(gemId, mode = 'classic', size = 9) {
   if (mode === 'prism') {
-    const shapesPerColor = size === 9 ? 3 : 2;
+    const shapesPerColor = size === 16 ? 4 : size === 9 ? 3 : 2;
     const colorIdx = Math.floor(gemId / shapesPerColor) % PRISM_COLORS.length;
     const shapeIdx = gemId % shapesPerColor;
     const c = PRISM_COLORS[colorIdx];
@@ -161,7 +251,7 @@ export function getGemDef(gemId, mode = 'classic', size = 9) {
     return {
       id: gemId,
       name: `${c.name} ${s.name}`,
-      short: String(gemId + 1),
+      short: getGemShortLabel(gemId),
       shape: s.shape,
       base: c.base,
       light: c.light,
@@ -178,7 +268,7 @@ export function getGemDef(gemId, mode = 'classic', size = 9) {
 /**
  * Polygon vertices (normalized to radius 1 around origin 0,0) for each gem cut.
  */
-function getOuterPoints(shape) {
+export function getOuterPoints(shape) {
   switch (shape) {
     case 'square':
       return [
@@ -257,6 +347,72 @@ function getOuterPoints(shape) {
         [-0.84, 0.08],
         [-0.88, -0.52],
         [-0.42, -0.86],
+      ];
+    case 'marquise':
+      return [
+        [0, -0.98],
+        [0.48, -0.45],
+        [0.62, 0],
+        [0.48, 0.45],
+        [0, 0.98],
+        [-0.48, 0.45],
+        [-0.62, 0],
+        [-0.48, -0.45],
+      ];
+    case 'cushion':
+      return [
+        [-0.54, -0.84],
+        [0.54, -0.84],
+        [0.84, -0.54],
+        [0.84, 0.54],
+        [0.54, 0.84],
+        [-0.54, 0.84],
+        [-0.84, 0.54],
+        [-0.84, -0.54],
+      ];
+    case 'pentagon': {
+      const pts = [];
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+        pts.push([Math.cos(a) * 0.92, Math.sin(a) * 0.92]);
+      }
+      return pts;
+    }
+    case 'oval': {
+      const pts = [];
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI * 2) / 12 - Math.PI / 2;
+        pts.push([Math.cos(a) * 0.68, Math.sin(a) * 0.94]);
+      }
+      return pts;
+    }
+    case 'star': {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const rad = i % 2 === 0 ? 0.95 : 0.48;
+        pts.push([Math.cos(a) * rad, Math.sin(a) * rad]);
+      }
+      return pts;
+    }
+    case 'shield':
+      return [
+        [-0.78, -0.78],
+        [0.78, -0.78],
+        [0.82, 0.08],
+        [0, 0.96],
+        [-0.82, 0.08],
+      ];
+    case 'lozenge':
+      return [
+        [0, -0.94],
+        [0.34, -0.34],
+        [0.94, 0],
+        [0.34, 0.34],
+        [0, 0.94],
+        [-0.34, 0.34],
+        [-0.94, 0],
+        [-0.34, -0.34],
       ];
     default:
       return [
