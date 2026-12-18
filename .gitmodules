@@ -111,3 +111,7 @@
 	path = games/gemdoku
 	url = https://github.com/Simiacryptus/gemdoku.git
 	branch = main
+[submodule "games/iso-match"]
+	path = games/iso-match
+	url = https://github.com/Simiacryptus/iso-match.git
+	branch = main
