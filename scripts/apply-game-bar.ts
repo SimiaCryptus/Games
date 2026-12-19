@@ -71,11 +71,16 @@ const REGION =
   /[ \t]*<!--\s*cognotik:game-bar:start[\s\S]*?cognotik:game-bar:end\s*-->[ \t]*\r?\n?/i;
 
 function buildBlock(indent: string, includeManifest: boolean): string {
-  const lines = [START];
+  const parts: string[] = [];
   if (includeManifest) {
-    lines.push('<link rel="manifest" href="/app.webmanifest" />');
+    parts.push("var l=document.createElement('link');l.rel='manifest';l.href='/app.webmanifest';document.head.appendChild(l);");
   }
-  lines.push('<script src="/js/game-bar.js" defer></script>', END);
+  parts.push("var s=document.createElement('script');s.src='/js/game-bar.js';s.defer=true;document.head.appendChild(s);");
+  const lines = [
+    START,
+    `<script>if(location.hostname==='games.cognotik.com'||location.pathname.startsWith('/games/')){${parts.join('')}}</script>`,
+    END,
+  ];
   return lines.map((l) => `${indent}${l}`).join('\n') + '\n';
 }
 
