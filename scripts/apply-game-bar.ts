@@ -18,6 +18,7 @@
  *   <!-- cognotik:game-bar:end -->
  */
 
+import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -70,18 +71,38 @@ const END = '<!-- cognotik:game-bar:end -->';
 const REGION =
   /[ \t]*<!--\s*cognotik:game-bar:start[\s\S]*?cognotik:game-bar:end\s*-->[ \t]*\r?\n?/i;
 
-function buildBlock(indent: string, includeManifest: boolean): string {
+function buildScriptBody(includeManifest: boolean): string {
   const parts: string[] = [];
   if (includeManifest) {
     parts.push("var l=document.createElement('link');l.rel='manifest';l.href='/app.webmanifest';document.head.appendChild(l);");
   }
   parts.push("var s=document.createElement('script');s.src='/js/game-bar.js';s.defer=true;document.head.appendChild(s);");
+  return `if(location.hostname==='games.cognotik.com'||location.pathname.startsWith('/games/')){${parts.join('')}}`;
+}
+
+function buildBlock(indent: string, includeManifest: boolean): string {
+  const body = buildScriptBody(includeManifest);
   const lines = [
     START,
-    `<script>if(location.hostname==='games.cognotik.com'||location.pathname.startsWith('/games/')){${parts.join('')}}</script>`,
+    `<script>${body}</script>`,
     END,
   ];
   return lines.map((l) => `${indent}${l}`).join('\n') + '\n';
+}
+
+function ensureCspHash(html: string, scriptBody: string): string {
+  const hash = `'sha256-${createHash('sha256').update(scriptBody, 'utf8').digest('base64')}'`;
+  return html.replace(
+    /(<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*\bcontent=")([^"]+)("[^>]*>)/i,
+    (full, pre: string, content: string, post: string) => {
+      if (content.includes(hash)) return full;
+      const updated = content.replace(
+        /(script-src\s+[^;]*)/i,
+        (dir: string) => (dir.includes("'unsafe-inline'") || dir.includes(hash) ? dir : `${dir} ${hash}`)
+      );
+      return `${pre}${updated}${post}`;
+    }
+  );
 }
 
 function detectHeadIndent(html: string): string {
@@ -97,13 +118,15 @@ function applyToHtml(html: string, strip: boolean): string {
 
   const hasManifestOutsideRegion = /<link\b[^>]*\brel=["']manifest["'][^>]*>/i.test(normalized);
   const indent = `${headIndent}  `;
-  const block = buildBlock(indent, !hasManifestOutsideRegion);
+  const includeManifest = !hasManifestOutsideRegion;
+  const block = buildBlock(indent, includeManifest);
+  const withCsp = ensureCspHash(normalized, buildScriptBody(includeManifest));
 
-  const headClose = /^[ \t]*<\/head>/im.exec(normalized);
+  const headClose = /^[ \t]*<\/head>/im.exec(withCsp);
   if (!headClose || headClose.index === undefined) {
-    return `${normalized.trimEnd()}\n${block}`;
+    return `${withCsp.trimEnd()}\n${block}`;
   }
-  return `${normalized.slice(0, headClose.index)}${block}${normalized.slice(headClose.index)}`;
+  return `${withCsp.slice(0, headClose.index)}${block}${withCsp.slice(headClose.index)}`;
 }
 
 async function main() {
