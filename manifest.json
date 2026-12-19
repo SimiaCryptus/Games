@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-18T11:25:30.619Z",
+    "generatedAt": "2026-12-19T04:22:35.481Z",
     "counts": {
-        "game": 26
+        "game": 27
     },
     "entries": [
         {
@@ -771,8 +771,11 @@
             "display": "catalog-display.js",
             "order": 16,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-invaders"
+                "url": "https://github.com/Simiacryptus/chromatic-invaders.git",
+                "branch": "main",
+                "commit": "5acd5b1cf3ceec4b40c4d799f2a906f5907bf222",
+                "path": "games/chromatic-invaders",
+                "submodule": true
             },
             "dir": "games/chromatic-invaders",
             "source": "games/chromatic-invaders/entry.json",
@@ -833,8 +836,11 @@
             "display": "catalog-display.js",
             "order": 17,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-balls"
+                "url": "https://github.com/Simiacryptus/chromatic-balls.git",
+                "branch": "main",
+                "commit": "41671fbb082b3cb485072e3529a27c2279374d53",
+                "path": "games/chromatic-balls",
+                "submodule": true
             },
             "dir": "games/chromatic-balls",
             "source": "games/chromatic-balls/entry.json",
@@ -842,6 +848,45 @@
             "icon": "CB",
             "launchLabel": "Play Chromatic Balls",
             "pitch": "Fuse Golf, Pool, Billiards, Bowling, Shuffleboard, and Pinball on one live chromatic tabletop — aim with English spin, smash pin Strikes, park Shuffleboard Hangers, fire live Flippers mid-roll, and sink the Cup under Par."
+        },
+        {
+            "id": "chromatic-fishes",
+            "title": "Chromatic Fishes",
+            "tags": [
+                "3D & Voxel",
+                "Creative & Sandbox",
+                "Educational"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                {
+                    "src": "demo/aquarium-overview.png",
+                    "caption": "Living 3D aquarium with parametric fishes, caustics, and fractal plants"
+                },
+                {
+                    "src": "demo/macro-inspector.png",
+                    "caption": "Macro Fish Inspector showing thin-film iridescence and hidden recessive carriers"
+                },
+                {
+                    "src": "demo/hatchery-breeding.png",
+                    "caption": "Selective Breeding Hatchery with diploid Mendelian forecasts and Mutagen Chamber"
+                }
+            ],
+            "display": "catalog-display.js",
+            "order": 18,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-fishes"
+            },
+            "dir": "games/chromatic-fishes",
+            "source": "games/chromatic-fishes/entry.json",
+            "section": "games",
+            "icon": "CF",
+            "launchLabel": "Open Chromatic Fishes",
+            "pitch": "Breed and evolve shimmering 3D aquarium fish in real time — catch wild fish from five ponds, mix real inherited traits for iridescent scales, flowing fins, and living patterns, grow swaying plants, and share prized fish with a link."
         },
         {
             "id": "wheres-wordy",
@@ -893,8 +938,11 @@
             "display": "catalog-display.js",
             "order": 25,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/gemdoku"
+                "url": "https://github.com/Simiacryptus/gemdoku.git",
+                "branch": "main",
+                "commit": "5527f0da784274cc299fd3bda94333c5652918b7",
+                "path": "games/gemdoku",
+                "submodule": true
             },
             "dir": "games/gemdoku",
             "source": "games/gemdoku/entry.json",
@@ -969,8 +1017,11 @@
             "thumbnail": "logo.svg",
             "order": 9007199254740991,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/iso-match"
+                "url": "https://github.com/Simiacryptus/iso-match.git",
+                "branch": "main",
+                "commit": "7870d44dda778e6dbcd2a7d2fbc57ecf78745eb6",
+                "path": "games/iso-match",
+                "submodule": true
             },
             "dir": "games/iso-match",
             "source": "games/iso-match/entry.json",

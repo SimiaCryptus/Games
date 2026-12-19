@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Chromatic Fishes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#051324"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ef2ff"/>
+      <stop offset="50%" stop-color="#3a86ff"/>
+      <stop offset="100%" stop-color="#ff6b9d"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7bf5ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffbe5c" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <path d="M40 64 C24 38, 12 36, 16 64 C12 92, 24 90, 40 64 Z" fill="url(#fin)"/>
+  <path d="M52 44 C64 20, 86 22, 88 42 Z" fill="url(#fin)"/>
+  <path d="M56 84 C68 104, 86 102, 84 82 Z" fill="url(#fin)"/>
+  <path d="M36 64 C52 38, 92 38, 112 64 C92 90, 52 90, 36 64 Z" fill="url(#body)"/>
+  <circle cx="94" cy="58" r="6" fill="#ffd166"/>
+  <circle cx="95.5" cy="58" r="3.2" fill="#061321"/>
+  <circle cx="96.5" cy="56.5" r="1.2" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,89 @@
+// Chromatic Fishes — Generative Aquatic Ambient Soundtrack (D Lydian, 74 BPM)
+// Honoring El-Fish's pioneering algorithmic aquarium music composer.
+setcpm(74 / 4);
+
+// --- Global adaptive parameters ---
+const filterHz = param('cutoff', 1350, 420, 4200);
+const spaceAmt = param('space', 0.62, 0.2, 0.88);
+const energyLvl = param('energy', 0.28, 0.08, 0.78);
+const shimmerLvl = param('shimmer', 0.24, 0.06, 0.72);
+const arpMix = param('arpMix', 0.2, 0.06, 0.6);
+
+// --- Deep oceanic sub-current drone (orbit 0) ---
+current: note('<d2 a1 b1 g1>')
+  .s('sine')
+  .orbit(0)
+  .lpf(420)
+  .attack(0.65)
+  .sustain(0.82)
+  .release(1.4)
+  .room(spaceAmt)
+  .size(0.84)
+  .gain(0.32)
+  .slow(2);
+
+// --- Warm drifting aquatic pad chords (D Lydian) ---
+pad: note('<[d3,f#3,a3,c#4] [a2,c#3,e3,g#3] [b2,d3,f#3,a3] [g2,b2,d3,f#3]>')
+  .s('triangle')
+  .unison(2)
+  .detune(9)
+  .orbit(0)
+  .lpf(filterHz)
+  .attack(0.42)
+  .sustain(0.72)
+  .release(1.35)
+  .room(spaceAmt)
+  .size(0.86)
+  .gain(0.24)
+  .slow(2);
+
+// --- Water-droplet marimba / kalimba arpeggio (surges on feeding & school motion) ---
+droplets: n('<0 2 4 6 7 6 4 2>*2')
+  .iter(4)
+  .scale('D4:lydian')
+  .s('triangle')
+  .timbre('glass')
+  .orbit(1)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .delay(0.32)
+  .delaytime(0.25)
+  .delayfeedback(0.36)
+  .attack(0.006)
+  .decay(0.22)
+  .sustain(0.05)
+  .release(0.24)
+  .gain(arpMix)
+  .velocity(0.45);
+
+// --- Iridescent high-register shimmer chimes (brightens with rare iridescent/biolum fish) ---
+shimmer: n('0 ~ 4 ~ 7 ~ 9 ~')
+  .scale('D5:lydian')
+  .s('sine')
+  .orbit(1)
+  .lpf(3600)
+  .room(spaceAmt)
+  .delay(0.28)
+  .delaytime(0.375)
+  .delayfeedback(0.32)
+  .attack(0.02)
+  .decay(0.35)
+  .sustain(0.08)
+  .release(0.55)
+  .gain(shimmerLvl)
+  .velocity(0.36)
+  .slow(2);
+
+// --- Soft pulsing bioluminescent motif (responds to school energy) ---
+pulse: n('<[0 4] [2 6] [4 7] [1 4]>')
+  .scale('D4:lydian')
+  .s('sine')
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.06)
+  .decay(0.28)
+  .sustain(0.18)
+  .release(0.42)
+  .gain(energyLvl)
+  .velocity(0.34);

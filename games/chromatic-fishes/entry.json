@@ -1,0 +1,29 @@
+{
+  "id": "chromatic-fishes",
+  "title": "Chromatic Fishes",
+  "tags": ["3D & Voxel", "Creative & Sandbox", "Educational"],
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    {
+      "src": "demo/aquarium-overview.png",
+      "caption": "Living 3D aquarium with parametric fishes, caustics, and fractal plants"
+    },
+    {
+      "src": "demo/macro-inspector.png",
+      "caption": "Macro Fish Inspector showing thin-film iridescence and hidden recessive carriers"
+    },
+    {
+      "src": "demo/hatchery-breeding.png",
+      "caption": "Selective Breeding Hatchery with diploid Mendelian forecasts and Mutagen Chamber"
+    }
+  ],
+  "display": "catalog-display.js",
+  "order": 18,
+  "section": "games",
+  "icon": "CF",
+  "launchLabel": "Open Chromatic Fishes",
+  "pitch": "Breed and evolve shimmering 3D aquarium fish in real time — catch wild fish from five ponds, mix real inherited traits for iridescent scales, flowing fins, and living patterns, grow swaying plants, and share prized fish with a link."
+}
