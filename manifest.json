@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-19T11:28:53.446Z",
+    "generatedAt": "2026-12-19T11:46:32.709Z",
     "counts": {
         "game": 27
     },
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "93badfc83cfc0c9aa349fe1af689218c5e815d38",
+                "commit": "19cd14b0692e93519db54b08376bac572eccae99",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -84,7 +84,7 @@
             "order": 1,
             "repo": {
                 "url": "git@github.com:SimiaCryptus/SonicParkour.git",
-                "commit": "9ccb4fda5db16232eb91e90e155dfb5b364215a7",
+                "commit": "53d9cae488f76d3ec23bf167bd020489a7c3dc79",
                 "path": "games/vocal_parkour",
                 "submodule": true
             },
@@ -121,7 +121,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "bf54cd41722d6b4dd17e78dd27686e82db3e45fe",
+                "commit": "8dc5c985b6837029ad84c986b2015c0f55dc5d5f",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -172,7 +172,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wordsearch.git",
                 "branch": "main",
-                "commit": "85c74330a66f90c1a74c68f3b0e7f2574d050070",
+                "commit": "40df073d5c3f9ded44399adc3d78a4e97654641c",
                 "path": "games/wordsearch",
                 "submodule": true
             },
@@ -209,7 +209,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "f08ba7f6a593c8920534ded94d9f8162b0a461ae",
+                "commit": "c8fb9d5be4a2a7f5db097d6a5d9ed37ffb55afda",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -258,7 +258,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/arithmatic-dynamics.git",
                 "branch": "main",
-                "commit": "5ef06389634f30581c7d69be134548002b94ec09",
+                "commit": "6f88456b7eb9b3448823d60d1036d32039ef4a00",
                 "path": "games/arithmatic-dynamics",
                 "submodule": true
             },
@@ -343,7 +343,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/spacelike-knots.git",
                 "branch": "main",
-                "commit": "5f1a21e96abb076ed0089cb33382027665c623e1",
+                "commit": "99fca1419cff56249bee39f2f7bfad10c7a78d4a",
                 "path": "games/spacelike-knots",
                 "submodule": true
             },
@@ -391,7 +391,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/marching-orders.git",
                 "branch": "main",
-                "commit": "abfd4df5f0b28485eab2501ff15698122fda9a35",
+                "commit": "ffac308a43600c9b98650ddf9177299c73893b60",
                 "path": "games/marching-orders",
                 "submodule": true
             },
@@ -441,7 +441,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/number-crush.git",
                 "branch": "main",
-                "commit": "19ff62e9078d14e0656a9fd6a059df35ffc3dd9f",
+                "commit": "6da5ab2be17dd422d1d8d612ae4003061e8669fa",
                 "path": "games/number-crush",
                 "submodule": true
             },
@@ -478,7 +478,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/0x800.git",
                 "branch": "main",
-                "commit": "54d4e3219707c38917c7555f1762f33f11d53077",
+                "commit": "62d2d341d26c8b0503533bc5f121435527cd13b9",
                 "path": "games/0x800",
                 "submodule": true
             },
@@ -517,7 +517,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/troggle.git",
                 "branch": "main",
-                "commit": "26ff47a6d9c1af86c3fc5d5a0efc4a635ff2bf68",
+                "commit": "bc17d3b688e73bac90ea62dcbee1d3a7589e8581",
                 "path": "games/troggle",
                 "submodule": true
             },
@@ -567,7 +567,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/squirrely.git",
                 "branch": "main",
-                "commit": "4200176a517cb885044fa03b66ccde6ab4ac497f",
+                "commit": "1295e14fe6a25a8836f2be5d87940b4c4105dfc5",
                 "path": "games/squirrely",
                 "submodule": true
             },
@@ -618,7 +618,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tomb-crawler.git",
                 "branch": "main",
-                "commit": "6c9d5cd579e74117a07582117b0716296a579e32",
+                "commit": "b79ace6c6e992497d74901ece2b3a09519dfb4fb",
                 "path": "games/tomb-crawler",
                 "submodule": true
             },
@@ -668,7 +668,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/stereo-tac-toe.git",
                 "branch": "main",
-                "commit": "0fa81d182d035b5c16c41af0b8462a20930d490d",
+                "commit": "5e7f693545c187c8b51f7036cb7b06a68472f335",
                 "path": "games/stereo-arcade",
                 "submodule": true
             },
@@ -703,7 +703,7 @@
             "order": 15,
             "repo": {
                 "url": "https://github.com/acharneski/chromatic-breakout.git",
-                "commit": "b23682ae29e98a4de5dcd0e1c12188d7ea15a4cb",
+                "commit": "36543f5b18c64843314835456b449fe96a610792",
                 "path": "games/chromatic-breakout",
                 "submodule": true
             },
@@ -738,7 +738,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-dash.git",
                 "branch": "main",
-                "commit": "646eafa0c796732e4426bde1c65c2ff91ac4556a",
+                "commit": "344a612bfe5ee0b2c8eb7511fb154fd2f005ef64",
                 "path": "games/chromatic-dash",
                 "submodule": true
             },
@@ -773,7 +773,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-invaders.git",
                 "branch": "main",
-                "commit": "5acd5b1cf3ceec4b40c4d799f2a906f5907bf222",
+                "commit": "9a4bb168948fcb1b799cf46f50c797fa37a2c8a4",
                 "path": "games/chromatic-invaders",
                 "submodule": true
             },
@@ -809,7 +809,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-tetris.git",
                 "branch": "main",
-                "commit": "fe82e679c83e41571bec975ecf20c847976657d7",
+                "commit": "3eaac90ed0168f81a596f0f6e044486bc77415aa",
                 "path": "games/chromatic-tetris",
                 "submodule": true
             },
@@ -838,7 +838,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-balls.git",
                 "branch": "main",
-                "commit": "41671fbb082b3cb485072e3529a27c2279374d53",
+                "commit": "51a0c51ef192cc1db949e5c79cfee0ae48ab43f9",
                 "path": "games/chromatic-balls",
                 "submodule": true
             },
@@ -913,7 +913,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/wheres-wordy.git",
                 "branch": "main",
-                "commit": "ebee03f52f7876e3aa228d358471323ed7327d26",
+                "commit": "d792ea3ce40c901374734598697ffac5fc75bd56",
                 "path": "games/wheres-wordy",
                 "submodule": true
             },
@@ -940,7 +940,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/gemdoku.git",
                 "branch": "main",
-                "commit": "5527f0da784274cc299fd3bda94333c5652918b7",
+                "commit": "a0a1a983415c205ce74308cf9660d82e282dc04f",
                 "path": "games/gemdoku",
                 "submodule": true
             },
@@ -978,7 +978,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/angry-cannons.git",
                 "branch": "main",
-                "commit": "a8ac48bfe0ff33c492684fbe4c5a51b3c5e8fac4",
+                "commit": "6443abb003c3898c40d9091c8ef3ca625a9fc2e8",
                 "path": "games/angry-cannons",
                 "submodule": true
             },
@@ -1019,7 +1019,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/iso-match.git",
                 "branch": "main",
-                "commit": "7870d44dda778e6dbcd2a7d2fbc57ecf78745eb6",
+                "commit": "f58f46e050df7fa366f2ad9916cee63e622b54ab",
                 "path": "games/iso-match",
                 "submodule": true
             },
@@ -1056,7 +1056,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/tic-tac-mole.git",
                 "branch": "main",
-                "commit": "b4b7fd7e776cf35cd5f8d748daaea9a70fabf572",
+                "commit": "2623703a779431409e3c1cd234cc7f31dcf39fe0",
                 "path": "games/tic-tac-mole",
                 "submodule": true
             },
@@ -1089,7 +1089,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/xmas-cookies.git",
                 "branch": "main",
-                "commit": "975627a91f7ec55ae26e1640b969b7c66b605c08",
+                "commit": "8306c3da4d07d5eefa3c39aaebac753f5683c312",
                 "path": "games/xmas-cookies",
                 "submodule": true
             },
