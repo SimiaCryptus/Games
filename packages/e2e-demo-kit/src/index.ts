@@ -19,8 +19,11 @@ export {
 } from "./narrator.js";
 
 export {
+  DEFAULT_SCREENSHOT_MAX_WIDTH,
+  DEFAULT_SCREENSHOT_QUALITY,
   DemoReport,
   SHARED_DEMO_CSS_PATH,
+  encodeScreenshotWebp,
   syncDemoCss,
   syncDemoThemesCss,
   type DemoReportOptions,

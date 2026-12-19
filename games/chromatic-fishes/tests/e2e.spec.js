@@ -1,4 +1,37 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
+
+async function captureWebp(page, outPath, maxWidth = 1280, quality = 82) {
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  const png = await page.screenshot();
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-f',
+      'image2pipe',
+      '-vcodec',
+      'png',
+      '-i',
+      'pipe:0',
+      '-vf',
+      `scale='min(${maxWidth},iw)':-1:flags=lanczos`,
+      '-c:v',
+      'libwebp',
+      '-quality',
+      String(quality),
+      '-frames:v',
+      '1',
+      outPath,
+    ],
+    { input: png, stdio: ['pipe', 'ignore', 'pipe'] },
+  );
+}
 
 test.describe('Chromatic Fishes — 3D Aquarium & Selective Breeding E2E', () => {
   test('boots WebGL aquarium, renders starter school, inspects karyotype/pedigree, breeds fry, catches wild fish, and toggles Zen mode', async ({
@@ -27,14 +60,14 @@ test.describe('Chromatic Fishes — 3D Aquarium & Selective Breeding E2E', () =>
 
     // Let aquarium render several frames and capture overview screenshot
     await page.waitForTimeout(800);
-    await page.screenshot({ path: 'demo/aquarium-overview.png' });
+    await captureWebp(page, 'demo/aquarium-overview.webp');
 
     // 2. Macro Fish Inspector + Karyotype & Pedigree tabs
     await page.evaluate(() => window.__CHROMATIC_FISHES__.selectFish('S1'));
     await expect(page.locator('#fish-inspector')).toBeVisible();
     await expect(page.locator('#fish-inspector')).toContainText('Calypso Veil');
     await page.waitForTimeout(500);
-    await page.screenshot({ path: 'demo/macro-inspector.png' });
+    await captureWebp(page, 'demo/macro-inspector.webp');
 
     await page.locator('#fish-inspector button[data-tab="karyotype"]').click();
     await expect(page.locator('.chr-card')).toHaveCount(6);
@@ -48,7 +81,7 @@ test.describe('Chromatic Fishes — 3D Aquarium & Selective Breeding E2E', () =>
     await page.locator('#btn-spawn-clutch').click();
     const afterBreed = await page.evaluate(() => window.__CHROMATIC_FISHES__.getState());
     expect(afterBreed.clutchCount).toBeGreaterThanOrEqual(4);
-    await page.screenshot({ path: 'demo/hatchery-breeding.png' });
+    await captureWebp(page, 'demo/hatchery-breeding.webp');
 
     // Keep first fry in Show Tank
     await page.locator('.fry-card button[data-action="keep-fry"]').first().click();

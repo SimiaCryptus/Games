@@ -1,6 +1,52 @@
+import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync, } from "node:fs";
 import path from "node:path";
 import { getTimelineForPage } from "./timeline.js";
+export const DEFAULT_SCREENSHOT_MAX_WIDTH = 1280;
+export const DEFAULT_SCREENSHOT_QUALITY = 82;
+function parsePositiveIntEnv(name, fallback) {
+    const raw = process.env[name]?.trim();
+    if (!raw)
+        return fallback;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+function resolveScreenshotFormat(explicit) {
+    if (explicit)
+        return explicit;
+    const env = process.env.DEMO_SCREENSHOT_FORMAT?.trim().toLowerCase();
+    if (env === "png")
+        return "png";
+    return "webp";
+}
+/**
+ * Encode a PNG screenshot buffer to a resolution-capped WebP file using ffmpeg's libwebp encoder.
+ * Never upscales images narrower than `maxWidth`.
+ */
+export function encodeScreenshotWebp(pngBuffer, outPath, options) {
+    const maxWidth = options?.maxWidth ?? DEFAULT_SCREENSHOT_MAX_WIDTH;
+    const quality = Math.max(1, Math.min(100, options?.quality ?? DEFAULT_SCREENSHOT_QUALITY));
+    const args = [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-i",
+        "pipe:0",
+    ];
+    if (maxWidth > 0) {
+        args.push("-vf", `scale='min(${maxWidth},iw)':-1:flags=lanczos`);
+    }
+    args.push("-c:v", "libwebp", "-quality", String(quality), "-frames:v", "1", outPath);
+    execFileSync("ffmpeg", args, {
+        input: pngBuffer,
+        stdio: ["pipe", "ignore", "pipe"],
+    });
+}
 export const SHARED_DEMO_CSS_PATH = path.resolve(import.meta.dirname, "..", "assets", "demo.css");
 function escapeHtml(text) {
     return text
@@ -45,6 +91,9 @@ export class DemoReport {
     commandLabel;
     tokensCssPath;
     preserveDemoCss;
+    screenshotFormat;
+    screenshotMaxWidth;
+    screenshotQuality;
     sections = [];
     activeSection = null;
     screenshotIndex = 0;
@@ -68,6 +117,13 @@ export class DemoReport {
         this.commandLabel = options.commandLabel ?? "Executed command:";
         this.tokensCssPath = options.tokensCssPath;
         this.preserveDemoCss = options.preserveDemoCss ?? false;
+        this.screenshotFormat = resolveScreenshotFormat(options.screenshotFormat);
+        this.screenshotMaxWidth =
+            options.screenshotMaxWidth ??
+                parsePositiveIntEnv("DEMO_SCREENSHOT_MAX_WIDTH", DEFAULT_SCREENSHOT_MAX_WIDTH);
+        this.screenshotQuality =
+            options.screenshotQuality ??
+                parsePositiveIntEnv("DEMO_SCREENSHOT_QUALITY", DEFAULT_SCREENSHOT_QUALITY);
     }
     init() {
         rmSync(this.screenshotsDir, { recursive: true, force: true });
@@ -130,7 +186,8 @@ export class DemoReport {
         const safeSlug = slug
             .replace(/[^a-zA-Z0-9_-]+/g, "-")
             .replace(/^-|-$/g, "");
-        const filename = `${prefix}-${safeSlug}.png`;
+        const ext = this.screenshotFormat === "png" ? "png" : "webp";
+        const filename = `${prefix}-${safeSlug}.${ext}`;
         const absPath = path.join(this.screenshotsDir, filename);
         const relPath = `screenshots/${filename}`;
         // Hide the demo cursor overlay during static screenshots so captures stay clean
@@ -145,10 +202,21 @@ export class DemoReport {
         const captureMs = tl?.nowMs() ?? 0;
         await tl?.syncViewport(page);
         try {
-            await page.screenshot({
-                path: absPath,
-                fullPage: options?.fullPage ?? true,
-            });
+            if (ext === "webp") {
+                const pngBuffer = await page.screenshot({
+                    fullPage: options?.fullPage ?? true,
+                });
+                encodeScreenshotWebp(pngBuffer, absPath, {
+                    maxWidth: this.screenshotMaxWidth,
+                    quality: this.screenshotQuality,
+                });
+            }
+            else {
+                await page.screenshot({
+                    path: absPath,
+                    fullPage: options?.fullPage ?? true,
+                });
+            }
         }
         finally {
             await page

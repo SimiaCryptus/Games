@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
@@ -72,6 +73,65 @@ export interface DemoReportOptions {
   preserveDemoCss?: boolean;
   /** Optional episode timeline for recording screenshot timestamps & emitting timeline.json links. */
   timeline?: DemoTimeline;
+  /** Output image format for captured screenshots (default: "webp", overridable via DEMO_SCREENSHOT_FORMAT). */
+  screenshotFormat?: "webp" | "png";
+  /** Maximum width in pixels for WebP screenshots; preserves aspect ratio without upscaling (default: 1280, overridable via DEMO_SCREENSHOT_MAX_WIDTH; 0 disables resizing). */
+  screenshotMaxWidth?: number;
+  /** WebP encoding quality 0-100 (default: 82, overridable via DEMO_SCREENSHOT_QUALITY). */
+  screenshotQuality?: number;
+}
+
+export const DEFAULT_SCREENSHOT_MAX_WIDTH = 1280;
+export const DEFAULT_SCREENSHOT_QUALITY = 82;
+
+function parsePositiveIntEnv(name: string, fallback: number): number {
+  const raw = process.env[name]?.trim();
+  if (!raw) return fallback;
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
+function resolveScreenshotFormat(explicit?: "webp" | "png"): "webp" | "png" {
+  if (explicit) return explicit;
+  const env = process.env.DEMO_SCREENSHOT_FORMAT?.trim().toLowerCase();
+  if (env === "png") return "png";
+  return "webp";
+}
+
+/**
+ * Encode a PNG screenshot buffer to a resolution-capped WebP file using ffmpeg's libwebp encoder.
+ * Never upscales images narrower than `maxWidth`.
+ */
+export function encodeScreenshotWebp(
+  pngBuffer: Buffer,
+  outPath: string,
+  options?: { maxWidth?: number; quality?: number },
+): void {
+  const maxWidth = options?.maxWidth ?? DEFAULT_SCREENSHOT_MAX_WIDTH;
+  const quality = Math.max(
+    1,
+    Math.min(100, options?.quality ?? DEFAULT_SCREENSHOT_QUALITY),
+  );
+  const args = [
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-f",
+    "image2pipe",
+    "-vcodec",
+    "png",
+    "-i",
+    "pipe:0",
+  ];
+  if (maxWidth > 0) {
+    args.push("-vf", `scale='min(${maxWidth},iw)':-1:flags=lanczos`);
+  }
+  args.push("-c:v", "libwebp", "-quality", String(quality), "-frames:v", "1", outPath);
+  execFileSync("ffmpeg", args, {
+    input: pngBuffer,
+    stdio: ["pipe", "ignore", "pipe"],
+  });
 }
 
 export const SHARED_DEMO_CSS_PATH = path.resolve(
@@ -132,6 +192,9 @@ export class DemoReport {
   readonly commandLabel: string;
   readonly tokensCssPath?: string;
   readonly preserveDemoCss: boolean;
+  readonly screenshotFormat: "webp" | "png";
+  readonly screenshotMaxWidth: number;
+  readonly screenshotQuality: number;
 
   private sections: ReportSection[] = [];
   private activeSection: ReportSection | null = null;
@@ -166,6 +229,16 @@ export class DemoReport {
     this.commandLabel = options.commandLabel ?? "Executed command:";
     this.tokensCssPath = options.tokensCssPath;
     this.preserveDemoCss = options.preserveDemoCss ?? false;
+    this.screenshotFormat = resolveScreenshotFormat(options.screenshotFormat);
+    this.screenshotMaxWidth =
+      options.screenshotMaxWidth ??
+      parsePositiveIntEnv(
+        "DEMO_SCREENSHOT_MAX_WIDTH",
+        DEFAULT_SCREENSHOT_MAX_WIDTH,
+      );
+    this.screenshotQuality =
+      options.screenshotQuality ??
+      parsePositiveIntEnv("DEMO_SCREENSHOT_QUALITY", DEFAULT_SCREENSHOT_QUALITY);
   }
 
   init(): void {
@@ -242,7 +315,8 @@ export class DemoReport {
     const safeSlug = slug
       .replace(/[^a-zA-Z0-9_-]+/g, "-")
       .replace(/^-|-$/g, "");
-    const filename = `${prefix}-${safeSlug}.png`;
+    const ext = this.screenshotFormat === "png" ? "png" : "webp";
+    const filename = `${prefix}-${safeSlug}.${ext}`;
     const absPath = path.join(this.screenshotsDir, filename);
     const relPath = `screenshots/${filename}`;
 
@@ -259,10 +333,20 @@ export class DemoReport {
     await tl?.syncViewport(page);
 
     try {
-      await page.screenshot({
-        path: absPath,
-        fullPage: options?.fullPage ?? true,
-      });
+      if (ext === "webp") {
+        const pngBuffer = await page.screenshot({
+          fullPage: options?.fullPage ?? true,
+        });
+        encodeScreenshotWebp(pngBuffer, absPath, {
+          maxWidth: this.screenshotMaxWidth,
+          quality: this.screenshotQuality,
+        });
+      } else {
+        await page.screenshot({
+          path: absPath,
+          fullPage: options?.fullPage ?? true,
+        });
+      }
     } finally {
       await page
         .evaluate(() => {

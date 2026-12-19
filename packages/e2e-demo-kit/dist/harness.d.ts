@@ -31,6 +31,12 @@ export interface DemoHarnessConfig {
     server?: Omit<StaticServerOptions, "rootDir">;
     /** Optional custom server starter if the game needs a non-static dev server */
     startServer?: () => Promise<StaticServer>;
+    /** Output image format for captured screenshots (default: "webp") */
+    screenshotFormat?: "webp" | "png";
+    /** Maximum width in pixels for WebP screenshots (default: 1280) */
+    screenshotMaxWidth?: number;
+    /** WebP encoding quality 0-100 (default: 82) */
+    screenshotQuality?: number;
 }
 export interface SetupEpisodeOptions {
     slug: string;

@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-19T04:22:35.481Z",
+    "generatedAt": "2026-12-19T11:28:53.446Z",
     "counts": {
         "game": 27
     },
@@ -21,12 +21,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.png",
-                "demo/series/01-missile-defender/screenshots/03-freehand-defenses.png",
-                "demo/series/01-missile-defender/screenshots/05-pattern-stamps.png",
-                "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.png",
-                "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.png",
-                "demo/series/04-level-designer/screenshots/03-custom-level-live.png"
+                "demo/series/03-rulesets-and-levels/screenshots/04-fire-line-spectacle.webp",
+                "demo/series/01-missile-defender/screenshots/03-freehand-defenses.webp",
+                "demo/series/01-missile-defender/screenshots/05-pattern-stamps.webp",
+                "demo/series/03-rulesets-and-levels/screenshots/02-space-invaders.webp",
+                "demo/series/02-pattern-zoo/screenshots/01-pattern-zoo-grid.webp",
+                "demo/series/04-level-designer/screenshots/03-custom-level-live.webp"
             ],
             "display": "catalog-display.js",
             "order": 0,
@@ -56,27 +56,27 @@
             "thumbnail": "logo.svg",
             "screenshots": [
                 {
-                    "src": "web/public/images/hero.png",
+                    "src": "web/public/images/hero.webp",
                     "caption": "Vocal Parkour rhythm track and live vocal meter."
                 },
                 {
-                    "src": "web/public/images/playfield-combo.png",
+                    "src": "web/public/images/playfield-combo.webp",
                     "caption": "Active combo chain on the scrolling vocal track."
                 },
                 {
-                    "src": "web/public/images/combo-bloom.png",
+                    "src": "web/public/images/combo-bloom.webp",
                     "caption": "Combo bloom burst on synchronized vocal hits."
                 },
                 {
-                    "src": "web/public/images/playfield.png",
+                    "src": "web/public/images/playfield.webp",
                     "caption": "Live playfield with incoming hiss, pop, hum, and trill targets."
                 },
                 {
-                    "src": "web/public/images/designer.png",
+                    "src": "web/public/images/designer.webp",
                     "caption": "Built-in level designer for custom vocal tracks."
                 },
                 {
-                    "src": "web/public/images/quickcal.png",
+                    "src": "web/public/images/quickcal.webp",
                     "caption": "On-device quick voice calibration."
                 }
             ],
@@ -109,12 +109,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
-                "demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
-                "demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
-                "demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
-                "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.png",
-                "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png"
+                "demo/series/01-vault-basics/screenshots/02-cascade-carved.webp",
+                "demo/series/02-layers-xray-miner/screenshots/03-xray-active.webp",
+                "demo/series/02-layers-xray-miner/screenshots/04-miner-view.webp",
+                "demo/series/03-tessellations-rules/screenshots/03-hex-carved.webp",
+                "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.webp",
+                "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.webp"
             ],
             "display": "catalog-display.js",
             "order": 2,
@@ -160,12 +160,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
-                "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
-                "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
-                "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
-                "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
-                "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
+                "demo/series/03-play-mode/screenshots/02-02-first-word-found.webp",
+                "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.webp",
+                "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.webp",
+                "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.webp",
+                "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.webp",
+                "demo/series/03-play-mode/screenshots/04-04-victory-confetti.webp"
             ],
             "display": "catalog-display.js",
             "order": 2,
@@ -197,12 +197,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.png",
-                "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.png",
-                "demo/series/02-views-and-cameras/screenshots/02-compact-cube.png",
-                "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.png",
-                "demo/series/02-views-and-cameras/screenshots/04-xray-selection.png",
-                "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.png"
+                "demo/series/01-cube-basics/screenshots/03-piece-selected-3d.webp",
+                "demo/series/02-views-and-cameras/screenshots/01-iso-exploded.webp",
+                "demo/series/02-views-and-cameras/screenshots/02-compact-cube.webp",
+                "demo/series/02-views-and-cameras/screenshots/03-slice-level-2.webp",
+                "demo/series/02-views-and-cameras/screenshots/04-xray-selection.webp",
+                "demo/series/03-modes-and-autoplay/screenshots/02-autoplay-live.webp"
             ],
             "display": "catalog-display.js",
             "order": 3,
@@ -246,12 +246,12 @@
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/02-split-and-history/screenshots/03-round-twenty.png",
-                "demo/series/02-split-and-history/screenshots/02-split-chooser.png",
-                "demo/series/03-multiply-and-custom/screenshots/02-distributed.png",
-                "demo/series/03-multiply-and-custom/screenshots/04-factorized.png",
-                "demo/series/02-split-and-history/screenshots/04-solved-with-history.png",
-                "demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.png"
+                "demo/series/02-split-and-history/screenshots/03-round-twenty.webp",
+                "demo/series/02-split-and-history/screenshots/02-split-chooser.webp",
+                "demo/series/03-multiply-and-custom/screenshots/02-distributed.webp",
+                "demo/series/03-multiply-and-custom/screenshots/04-factorized.webp",
+                "demo/series/02-split-and-history/screenshots/04-solved-with-history.webp",
+                "demo/series/03-multiply-and-custom/screenshots/05-random-puzzle.webp"
             ],
             "display": "catalog-display.js",
             "order": 4,
@@ -283,12 +283,12 @@
             "video": "/videos/Demo_Bridges.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
-                "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
-                "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
-                "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.png",
-                "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.png",
-                "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png"
+                "demo/series/01-core-gameplay/screenshots/03-arched-bridge.webp",
+                "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.webp",
+                "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.webp",
+                "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.webp",
+                "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.webp",
+                "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.webp"
             ],
             "display": "catalog-display.js",
             "order": 4,
@@ -332,12 +332,12 @@
             "readme": "COGNOTIK.md",
             "demoSeries": "demo/series/index.html",
             "screenshots": [
-                "demo/series/01-ride-and-tracks/screenshots/01-ride-pov-trefoil.png",
-                "demo/series/01-ride-and-tracks/screenshots/03-orbit-sculpture.png",
-                "demo/series/02-lightcone-alignment/screenshots/03-align-headchoppers.png",
-                "demo/series/02-lightcone-alignment/screenshots/05-deep-caverns-cut.png",
-                "demo/series/03-causal-radar-and-lab/screenshots/01-split-lab-causal-matrix.png",
-                "demo/series/03-causal-radar-and-lab/screenshots/04-classic-lab-mode.png"
+                "demo/series/01-ride-and-tracks/screenshots/01-ride-pov-trefoil.webp",
+                "demo/series/01-ride-and-tracks/screenshots/03-orbit-sculpture.webp",
+                "demo/series/02-lightcone-alignment/screenshots/03-align-headchoppers.webp",
+                "demo/series/02-lightcone-alignment/screenshots/05-deep-caverns-cut.webp",
+                "demo/series/03-causal-radar-and-lab/screenshots/01-split-lab-causal-matrix.webp",
+                "demo/series/03-causal-radar-and-lab/screenshots/04-classic-lab-mode.webp"
             ],
             "order": 4,
             "repo": {
@@ -379,12 +379,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.png",
-                "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.png",
-                "demo/series/01-battlefield-overview/screenshots/03-isometric-view.png",
-                "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.png",
-                "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.png",
-                "demo/series/04-level-designer/screenshots/03-generated-maze.png"
+                "demo/series/01-battlefield-overview/screenshots/01-perspective-overview.webp",
+                "demo/series/02-steering-and-crates/screenshots/04-column-in-motion.webp",
+                "demo/series/01-battlefield-overview/screenshots/03-isometric-view.webp",
+                "demo/series/03-campaign-and-levels/screenshots/03-campaign-level-4.webp",
+                "demo/series/03-campaign-and-levels/screenshots/04-custom-trenches-level.webp",
+                "demo/series/04-level-designer/screenshots/03-generated-maze.webp"
             ],
             "display": "catalog-display.js",
             "order": 5,
@@ -429,12 +429,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
-                "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
-                "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
-                "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
-                "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
-                "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
+                "demo/series/01-basics-and-combos/screenshots/04-combo-chain.webp",
+                "demo/series/01-basics-and-combos/screenshots/03-first-clear.webp",
+                "demo/series/02-arithmetic-rules/screenshots/01-rule-product.webp",
+                "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.webp",
+                "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.webp",
+                "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.webp"
             ],
             "display": "catalog-display.js",
             "order": 5,
@@ -466,12 +466,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
-                "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
-                "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
-                "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.png",
-                "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
-                "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png"
+                "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.webp",
+                "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.webp",
+                "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.webp",
+                "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.webp",
+                "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.webp",
+                "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.webp"
             ],
             "display": "catalog-display.js",
             "order": 6,
@@ -505,12 +505,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
-                "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
-                "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
-                "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
-                "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
-                "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
+                "demo/series/01-first-cube/screenshots/03-live-typed-path.webp",
+                "demo/series/02-peel-and-click/screenshots/01-peeled-cube.webp",
+                "demo/series/03-scoring-and-results/screenshots/02-path-replay.webp",
+                "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.webp",
+                "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.webp",
+                "demo/series/04-modes-and-themes/screenshots/04-forest-theme.webp"
             ],
             "display": "catalog-display.js",
             "order": 8,
@@ -555,12 +555,12 @@
             "video": "/videos/demo_squirrely.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
-                "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
-                "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
-                "demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
-                "demo/series/03-levels-settings-pause/screenshots/02-black-ice.png",
-                "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png"
+                "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.webp",
+                "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.webp",
+                "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.webp",
+                "demo/series/03-levels-settings-pause/screenshots/01-night-shift.webp",
+                "demo/series/03-levels-settings-pause/screenshots/02-black-ice.webp",
+                "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.webp"
             ],
             "display": "catalog-display.js",
             "order": 10,
@@ -606,12 +606,12 @@
             "video": "/videos/demo_tomb.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
-                "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
-                "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
-                "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
-                "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
-                "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png"
+                "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.webp",
+                "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.webp",
+                "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.webp",
+                "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.webp",
+                "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.webp",
+                "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.webp"
             ],
             "display": "catalog-display.js",
             "order": 11,
@@ -656,12 +656,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
-                "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
-                "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
-                "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
-                "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
-                "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
+                "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.webp",
+                "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.webp",
+                "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.webp",
+                "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.webp",
+                "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.webp",
+                "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.webp"
             ],
             "display": "catalog-display.js",
             "order": 12,
@@ -692,12 +692,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-first-light/screenshots/03-live-rally.png",
-                "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
-                "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
-                "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
-                "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
-                "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
+                "demo/series/01-first-light/screenshots/03-live-rally.webp",
+                "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.webp",
+                "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.webp",
+                "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.webp",
+                "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.webp",
+                "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.webp"
             ],
             "display": "catalog-display.js",
             "order": 15,
@@ -726,12 +726,12 @@
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.png",
-                "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.png",
-                "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.png",
-                "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.png",
-                "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.png",
-                "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.png"
+                "demo/series/01-core-rhythm-platforming/screenshots/02-02-cube-jumps.webp",
+                "demo/series/02-portals-and-vehicles/screenshots/01-01-ship-flight.webp",
+                "demo/series/02-portals-and-vehicles/screenshots/03-03-wave-corridor.webp",
+                "demo/series/02-portals-and-vehicles/screenshots/04-04-hyper-speed-portal.webp",
+                "demo/series/02-portals-and-vehicles/screenshots/02-02-ball-gravity-flip.webp",
+                "demo/series/01-core-rhythm-platforming/screenshots/03-03-jump-pad-boost.webp"
             ],
             "display": "catalog-display.js",
             "order": 16,
@@ -761,12 +761,12 @@
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-first-orbit/screenshots/03-orbital-curveballs.png",
-                "demo/series/02-gravity-deflectors/screenshots/01-wave-3-singularity.png",
-                "demo/series/02-gravity-deflectors/screenshots/03-wave-7-prism-polarity.png",
-                "demo/series/03-first-person-sky/screenshots/01-fpv-rotating-sky.png",
-                "demo/series/03-first-person-sky/screenshots/03-classic-arcade-mode.png",
-                "demo/series/04-chromatic-and-synth/screenshots/01-spectrum-amber-crt.png"
+                "demo/series/01-first-orbit/screenshots/03-orbital-curveballs.webp",
+                "demo/series/02-gravity-deflectors/screenshots/01-wave-3-singularity.webp",
+                "demo/series/02-gravity-deflectors/screenshots/03-wave-7-prism-polarity.webp",
+                "demo/series/03-first-person-sky/screenshots/01-fpv-rotating-sky.webp",
+                "demo/series/03-first-person-sky/screenshots/03-classic-arcade-mode.webp",
+                "demo/series/04-chromatic-and-synth/screenshots/01-spectrum-amber-crt.webp"
             ],
             "display": "catalog-display.js",
             "order": 16,
@@ -797,12 +797,12 @@
             "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.png",
-                "demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.png",
-                "demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.png",
-                "demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.png",
-                "demo/series/03-campaign-stages-and-flow/screenshots/03-chromatic-apex-all-rules.png",
-                "demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.png"
+                "demo/series/02-signature-mechanics/screenshots/02-cascade-chain-clear.webp",
+                "demo/series/02-signature-mechanics/screenshots/01-wrap-walls-seam.webp",
+                "demo/series/02-signature-mechanics/screenshots/03-prism-cell-clear.webp",
+                "demo/series/03-campaign-stages-and-flow/screenshots/02-rising-tide-garbage.webp",
+                "demo/series/03-campaign-stages-and-flow/screenshots/03-chromatic-apex-all-rules.webp",
+                "demo/series/04-themecad-spectrum-and-synth/screenshots/02-daylight-questlog-theme.webp"
             ],
             "display": "catalog-display.js",
             "order": 16,
@@ -863,15 +863,15 @@
             "thumbnail": "logo.svg",
             "screenshots": [
                 {
-                    "src": "demo/aquarium-overview.png",
+                    "src": "demo/aquarium-overview.webp",
                     "caption": "Living 3D aquarium with parametric fishes, caustics, and fractal plants"
                 },
                 {
-                    "src": "demo/macro-inspector.png",
+                    "src": "demo/macro-inspector.webp",
                     "caption": "Macro Fish Inspector showing thin-film iridescence and hidden recessive carriers"
                 },
                 {
-                    "src": "demo/hatchery-breeding.png",
+                    "src": "demo/hatchery-breeding.webp",
                     "caption": "Selective Breeding Hatchery with diploid Mendelian forecasts and Mutagen Chamber"
                 }
             ],
@@ -903,11 +903,11 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/04-themes-and-adaptive-audio/screenshots/01-01-storybook-theme.png",
-                "demo/series/01-spotting-valid-words/screenshots/03-03-valid-word-streak.png",
-                "demo/series/02-synergy-and-powerups/screenshots/03-03-loupe-and-freeze.png",
-                "demo/series/03-modes-and-classic-page/screenshots/02-02-classic-static-page.png",
-                "demo/series/04-themes-and-adaptive-audio/screenshots/03-03-questlog-and-synth.png"
+                "demo/series/04-themes-and-adaptive-audio/screenshots/01-01-storybook-theme.webp",
+                "demo/series/01-spotting-valid-words/screenshots/03-03-valid-word-streak.webp",
+                "demo/series/02-synergy-and-powerups/screenshots/03-03-loupe-and-freeze.webp",
+                "demo/series/03-modes-and-classic-page/screenshots/02-02-classic-static-page.webp",
+                "demo/series/04-themes-and-adaptive-audio/screenshots/03-03-questlog-and-synth.webp"
             ],
             "order": 22,
             "repo": {
@@ -966,12 +966,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
-                "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
-                "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
-                "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
-                "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
-                "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
+                "demo/series/01-cannon-basics/screenshots/03-first-impact.webp",
+                "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.webp",
+                "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.webp",
+                "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.webp",
+                "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.webp",
+                "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.webp"
             ],
             "display": "catalog-display.js",
             "order": 9007199254740991,
@@ -1044,12 +1044,12 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
-                "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
-                "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
-                "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
-                "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
-                "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
+                "demo/series/01-core-gameplay/screenshots/03-live-streak.webp",
+                "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.webp",
+                "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.webp",
+                "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.webp",
+                "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.webp",
+                "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.webp"
             ],
             "display": "catalog-display.js",
             "order": 9007199254740991,
@@ -1080,10 +1080,10 @@
             "video": "demo/demo.mp4",
             "thumbnail": "logo.svg",
             "screenshots": [
-                "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.png",
-                "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.png",
-                "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.png",
-                "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.png"
+                "demo/series/01-classic-wreath/screenshots/03-03-red-hots-and-bow.webp",
+                "demo/series/02-candy-pantry-and-shapes/screenshots/02-02-decorated-tree.webp",
+                "demo/series/03-kitchen-prep-and-orders/screenshots/04-04-three-star-order.webp",
+                "demo/series/04-recipe-tin-and-themes/screenshots/01-01-snowman-cookie.webp"
             ],
             "order": 9007199254740991,
             "repo": {

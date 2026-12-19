@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Puzzle &amp; Math, 3D &amp; Voxel, Arcade &amp; Rhythm" />
+    <meta name="description" content="Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board." />
+    <title>IsoMatch — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/companion/iso-match/" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="icon" type="image/png" href="../../icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="IsoMatch — Cognotik Games" />
+    <meta property="og:description" content="Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board." />
+    <meta property="og:url" content="https://games.cognotik.com/companion/iso-match/" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="IsoMatch — Cognotik Games" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IsoMatch — Cognotik Games" />
+    <meta name="twitter:description" content="Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board." />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="IsoMatch — Cognotik Games" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/home.css" />
+    <link rel="stylesheet" href="../../css/videos.css" />
+    <link rel="stylesheet" href="../../css/browse.css" />
+    <link rel="stylesheet" href="../../css/theme-bridge.css" />
+    <link rel="stylesheet" href="../../css/theme-picker.css" />
+    <link rel="stylesheet" href="../../css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"IsoMatch","description":"Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board.","url":"https://games.cognotik.com/companion/iso-match/","image":"https://games.cognotik.com/og-image.png","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/companion/iso-match/","gamePlatform":"Web Browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://games.cognotik.com/games/iso-match/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"IsoMatch","item":"https://games.cognotik.com/companion/iso-match/"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav>
+      <a class="brand" href="../../index.html">
+        <span class="brand-glyph">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../../index.html">Arcade</a>
+      <a class="nav-link" href="../index.html">All pages</a>
+      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
+      <a class="nav-link" href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays <span class="arrow">↗</span></a>
+      <div class="theme-picker">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="themeMenu"
+          title="Colour theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="../index.html">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>IsoMatch</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="iso-match"
+           data-entry-title="IsoMatch"
+           data-entry-href="../../games/iso-match/index.html">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/iso-match/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">IsoMatch</h1>
+            
+          </div>
+          <a class="modal-launch" href="../../games/iso-match/index.html"
+             aria-label="Open IsoMatch">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="iso-match"
+                  aria-label="Share IsoMatch" title="Share IsoMatch">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><span class="entry-badge">Puzzle &amp; Math</span><span class="entry-badge">3D &amp; Voxel</span><span class="entry-badge">Arcade &amp; Rhythm</span><a class="modal-source" href="https://github.com/Simiacryptus/iso-match" target="_blank" rel="noopener">
+           Simiacryptus/iso-match @ 7870d44 ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes rotated in plain sight. Race the clock, chain combos, and clear the board.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="../../games/iso-match/index.html"
+          aria-label="Open IsoMatch">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="iso-match">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="iso-match">
+      <div class="pv-tablist" role="tablist" aria-label="IsoMatch sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-iso-match-tab-overview"
+                        aria-controls="pv-iso-match-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-iso-match-tab-demo-series"
+                        aria-controls="pv-iso-match-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-iso-match-panel-overview"
+                  aria-labelledby="pv-iso-match-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="../../games/iso-match/COGNOTIK.md"><h1>IsoMatch</h1>
+<p><strong>Spot matching twins in a grid of spinning 3D block sculptures, faceted crystals, and geometric shapes — all face-up, rotated, and racing the clock.</strong></p>
+<h2>What is this?</h2>
+<p>IsoMatch flips the classic card-matching game inside out. Instead of hiding pictures face-down
+and testing your memory, every single tile on the board is wide open from the very first second.
+The catch is that no two matching shapes are sitting the same way: one might be tilted upside
+down, spun sideways, or tumbling gently in 3D space.</p>
+<p>Your job is to scan the board, mentally turn the shapes in your head, and click two twins that
+are actually the exact same object seen from different angles. Nail a match and the pair clears
+with a bright chime; chain quick matches together and your combo multiplier climbs all the way
+to ×8. Need a closer look before you commit? Click and drag right on any tile to grab that
+sculpture and spin it freely in your hands.</p>
+<p>You can switch between three distinct families of shapes at any time — chunky <strong>3D Blocks</strong>,
+sharp faceted <strong>Crystals</strong>, and crisp <strong>Geometric</strong> vector medallions — or pick <strong>Mixed</strong> to
+blend all three worlds onto one lively board.</p>
+<h2>The idea in brief</h2>
+<p>When you look at two photographs of the same coffee mug from different angles, your brain
+effortlessly rotates one in mid-air to confirm they match. Psychologists call that <em>mental
+rotation</em>, and it turns out to be a surprisingly joyful arcade skill when you put a stopwatch
+on it.</p>
+<p>IsoMatch builds every board fresh from scratch and checks every shape across all possible 3D
+turns so no two different pairs can ever accidentally be the same figure. On the highest
+challenge levels, it even sneaks in mirror-image lookalikes — shapes that look almost identical
+at a glance, except one is left-handed and the other is right-handed, so no amount of spinning
+can ever make them line up.</p>
+<h2>Why it&#39;s interesting</h2>
+<ul>
+<li><strong>Zero hidden cards, pure visual speed.</strong> You never lose time to lucky flips or forgetting
+where a card was — every match is sitting right in front of you, daring your eyes to spot it
+first.</li>
+<li><strong>Hands-on 3D inspection.</strong> Auto-spin lets you watch shapes tumble naturally in place, or you
+can pause the spin and grab any tile to turn it by hand like a real puzzle piece on a table.</li>
+<li><strong>Three visual worlds plus Mixed mode.</strong> Jump from blocky 3D sculptures to faceted crystals to
+crisp flat geometric emblems — each family trains a slightly different kind of pattern
+recognition.</li>
+<li><strong>Classic Mode for pure geometry.</strong> Toggle <strong>Classic</strong> to strip away color cues and freeze
+auto-spin, turning every board into a clean monochrome spatial-rotation test where only form
+counts.</li>
+<li><strong>Three paces to match your mood.</strong> Race for a personal best time in <strong>Sprint</strong>, chase bonus
+seconds across back-to-back boards in <strong>Blitz 60s</strong>, or unwind with no timer in <strong>Zen</strong>.</li>
+<li><strong>Scales from Grade 3 to Insane.</strong> Easier levels use smaller boards and helpful color accents;
+harder levels shift to uniform shading and add mirror-image decoys so only true 3D turns
+match.</li>
+</ul>
+<h2>Who might enjoy this</h2>
+<ul>
+<li>Fans of fast pattern-spotting games like Set, Spot It, or Mahjong Solitaire who want a fresh
+3D spatial twist.</li>
+<li>Anyone who enjoys building blocks, origami, crystals, or twisting shapes in their mind.</li>
+<li>Speedrunners and arcade players looking for a crisp 30-second sprint with shareable board
+seeds.</li>
+<li>Students and teachers looking for a playful, no-install way to practice 3D spatial reasoning
+in the browser.</li>
+</ul>
+<h2>Playing a game</h2>
+<p>IsoMatch runs directly in your browser with no installs or accounts needed. Click or tap two
+matching tiles to clear them, or drag across any tile to rotate it freely. Keyboard players can
+move across the grid with Arrow keys or <code>WASD</code>, select with <code>Enter</code> or <code>Space</code>, toggle Classic
+mode with <code>C</code>, toggle auto-spin with <code>R</code>, highlight a pair with <code>H</code>, deal a fresh board with
+<code>N</code>, and clear a selection or close dialogs with <code>Esc</code>.</p>
+<p>Your chosen shape family, game mode, difficulty, Classic toggle, and spin setting are saved
+directly in the page URL — and clicking <strong>Share Board</strong> after a round copies a link with the
+exact board seed so friends can race the same puzzle.</p>
+<h2>Have an idea? Make it real on GitHub</h2>
+<p>IsoMatch is open source on <a href="https://github.com/Simiacryptus/Games">GitHub</a>. Whether you spotted
+a bug, have an idea for a brand-new family of shapes or scoring twist, or want to fork the code
+and build your own variant, you&#39;re warmly invited to jump in — opening an issue with a rough
+idea (no coding required) is just as welcome as a pull request.</p>
+</div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-iso-match-panel-demo-series"
+                  aria-labelledby="pv-iso-match-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="../../games/iso-match/demo/series/index.html" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="IsoMatch — Narrated Demo Series"
+              data-src="../../games/iso-match/demo/series/index.html"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="../arcade-of-life/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/aol/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../vocal-parkour/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/vocal_parkour/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="../mineminer/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/mineminer/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../wordsearch/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/wordsearch/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../3d-checkers/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/3d-checkers/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="../arithmatic-dynamics/index.html">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="../../games/arithmatic-dynamics/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+        <a class="cognotik-ring-footer-nav" href="https://essays.cognotik.com/" title="Previous: Cognotik Essays">← Essays</a>
+        <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+        <span class="cognotik-ring-footer-nodes">
+          <a class="cognotik-ring-footer-link is-current" href="https://games.cognotik.com/" aria-current="page"><span aria-hidden="true">⚄</span> Games</a>
+          <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+          <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+          <a class="cognotik-ring-footer-link" href="https://essays.cognotik.com/"><span aria-hidden="true">§</span> Essays</a>
+        </span>
+        <a class="cognotik-ring-footer-nav" href="https://math.cognotik.com/" title="Next: Mathematical Explorations">Math →</a>
+      </nav>
+      <p>
+        Part of <a href="../../index.html">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="../../js/project-view.js"></script>
+    <script src="../../js/theme-registry.js"></script>
+    <script src="../../js/themes.js"></script>
+</body>
+</html>

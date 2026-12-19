@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   existsSync,
@@ -326,6 +327,101 @@ describe("@cognotik/e2e-demo-kit", () => {
       assert.equal(clickEv.point?.normX, 0.5);
       assert.equal(clickEv.point?.normY, 0.5);
       assert.equal(clickEv.target?.id, "btn-primary");
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("captures screenshots as resolution-capped WebP by default and preserves aspect ratio without upscaling", async () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), "demo-kit-webp-"));
+    try {
+      const makePng = (w: number, h: number): Buffer =>
+        execFileSync("ffmpeg", [
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "lavfi",
+          "-i",
+          `color=c=#336699:s=${w}x${h}`,
+          "-frames:v",
+          "1",
+          "-f",
+          "image2pipe",
+          "-vcodec",
+          "png",
+          "pipe:1",
+        ]);
+
+      const probeDims = (filePath: string): [number, number] => {
+        const out = execFileSync(
+          "ffprobe",
+          [
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=width,height",
+            "-of",
+            "csv=s=x:p=0",
+            filePath,
+          ],
+          { encoding: "utf8" },
+        ).trim();
+        const [w, h] = out.split("x").map((n) => Number.parseInt(n, 10));
+        return [w, h];
+      };
+
+      const bigPng = makePng(1600, 900);
+      const smallPng = makePng(640, 360);
+      const buffers = [bigPng, smallPng];
+      let call = 0;
+
+      const fakePage = {
+        mouse: {} as never,
+        keyboard: {} as never,
+        locator: () => ({}) as never,
+        waitForTimeout: async () => {},
+        setContent: async () => {},
+        screenshot: async () => buffers[call++]!,
+        addInitScript: async () => {},
+        evaluate: async () => undefined as never,
+        video: () => null,
+      };
+
+      const demoRoot = path.join(tmp, "demo");
+      const epDir = path.join(demoRoot, "series", "01-webp");
+      const report = new DemoReport({
+        demoDir: epDir,
+        demoRoot,
+        slug: "01-webp",
+        title: "WebP Capture Test",
+        projectName: "Test Game",
+      });
+
+      report.init();
+      report.startSection("Shots");
+      const firstPath = await report.capture(fakePage, "wide-board", "Wide board");
+      const secondPath = await report.capture(fakePage, "small-board", "Small board");
+      report.endSection("passed", 100);
+      const htmlPath = report.write();
+
+      assert.ok(firstPath.endsWith("01-wide-board.webp"));
+      assert.ok(secondPath.endsWith("02-small-board.webp"));
+      assert.deepEqual(probeDims(firstPath), [1280, 720]);
+      assert.deepEqual(probeDims(secondPath), [640, 360]);
+
+      const html = readFileSync(htmlPath, "utf8");
+      assert.match(html, /screenshots\/01-wide-board\.webp/);
+      assert.match(html, /screenshots\/02-small-board\.webp/);
+      const manifest = JSON.parse(
+        readFileSync(report.manifestPath, "utf8"),
+      ) as EpisodeManifest;
+      assert.equal(
+        manifest.sections[0]?.entries[0]?.imageRelPath,
+        "screenshots/01-wide-board.webp",
+      );
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

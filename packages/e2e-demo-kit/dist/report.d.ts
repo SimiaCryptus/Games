@@ -59,7 +59,23 @@ export interface DemoReportOptions {
     preserveDemoCss?: boolean;
     /** Optional episode timeline for recording screenshot timestamps & emitting timeline.json links. */
     timeline?: DemoTimeline;
+    /** Output image format for captured screenshots (default: "webp", overridable via DEMO_SCREENSHOT_FORMAT). */
+    screenshotFormat?: "webp" | "png";
+    /** Maximum width in pixels for WebP screenshots; preserves aspect ratio without upscaling (default: 1280, overridable via DEMO_SCREENSHOT_MAX_WIDTH; 0 disables resizing). */
+    screenshotMaxWidth?: number;
+    /** WebP encoding quality 0-100 (default: 82, overridable via DEMO_SCREENSHOT_QUALITY). */
+    screenshotQuality?: number;
 }
+export declare const DEFAULT_SCREENSHOT_MAX_WIDTH = 1280;
+export declare const DEFAULT_SCREENSHOT_QUALITY = 82;
+/**
+ * Encode a PNG screenshot buffer to a resolution-capped WebP file using ffmpeg's libwebp encoder.
+ * Never upscales images narrower than `maxWidth`.
+ */
+export declare function encodeScreenshotWebp(pngBuffer: Buffer, outPath: string, options?: {
+    maxWidth?: number;
+    quality?: number;
+}): void;
 export declare const SHARED_DEMO_CSS_PATH: string;
 export declare function syncDemoThemesCss(demoRoot: string, tokensCssPath?: string): void;
 export declare function syncDemoCss(demoRoot: string, options?: {
@@ -80,6 +96,9 @@ export declare class DemoReport {
     readonly commandLabel: string;
     readonly tokensCssPath?: string;
     readonly preserveDemoCss: boolean;
+    readonly screenshotFormat: "webp" | "png";
+    readonly screenshotMaxWidth: number;
+    readonly screenshotQuality: number;
     private sections;
     private activeSection;
     private screenshotIndex;

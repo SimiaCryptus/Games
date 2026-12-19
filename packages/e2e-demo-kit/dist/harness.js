@@ -33,6 +33,9 @@ export function createDemoHarness(config) {
             tokensCssPath: config.tokensCssPath,
             preserveDemoCss: config.preserveDemoCss,
             timeline,
+            screenshotFormat: config.screenshotFormat,
+            screenshotMaxWidth: config.screenshotMaxWidth,
+            screenshotQuality: config.screenshotQuality,
         });
         const narrator = new DemoNarrator({
             ...config.narrator,

@@ -8,15 +8,15 @@
   "thumbnail": "logo.svg",
   "screenshots": [
     {
-      "src": "demo/aquarium-overview.png",
+      "src": "demo/aquarium-overview.webp",
       "caption": "Living 3D aquarium with parametric fishes, caustics, and fractal plants"
     },
     {
-      "src": "demo/macro-inspector.png",
+      "src": "demo/macro-inspector.webp",
       "caption": "Macro Fish Inspector showing thin-film iridescence and hidden recessive carriers"
     },
     {
-      "src": "demo/hatchery-breeding.png",
+      "src": "demo/hatchery-breeding.webp",
       "caption": "Selective Breeding Hatchery with diploid Mendelian forecasts and Mutagen Chamber"
     }
   ],

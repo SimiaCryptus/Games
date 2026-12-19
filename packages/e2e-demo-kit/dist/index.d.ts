@@ -1,5 +1,5 @@
 export { DemoNarrator, buildSrt, buildVtt, computeTtsCacheKey, detectTtsProvider, hasElevenLabsConfig, probeDurationMs, resolveEffectiveModel, resolveEffectiveVoice, synthesizeClip, type ComposedVideoResult, type ElevenLabsVoiceSettings, type NarrationCue, type NarratorOptions, type PrerenderSummary, type TtsProvider, type VoiceConfig, } from "./narrator.js";
-export { DemoReport, SHARED_DEMO_CSS_PATH, syncDemoCss, syncDemoThemesCss, type DemoReportOptions, type EpisodeManifest, type ReportEntry, type ReportSection, type VideoMetadata, } from "./report.js";
+export { DEFAULT_SCREENSHOT_MAX_WIDTH, DEFAULT_SCREENSHOT_QUALITY, DemoReport, SHARED_DEMO_CSS_PATH, encodeScreenshotWebp, syncDemoCss, syncDemoThemesCss, type DemoReportOptions, type EpisodeManifest, type ReportEntry, type ReportSection, type VideoMetadata, } from "./report.js";
 export { buildSeriesIndex, type EpisodeRow, type SeriesIndexOptions, type SeriesManifest, } from "./seriesIndex.js";
 export { createSplashHelpers, generateQrSvg, loadTokensCss, readLivePageTheme, resolveEnvTheme, type IntroSplashOptions, type OutroSplashOptions, type SplashBranding, type SplashHelpers, } from "./splash.js";
 export { demoClick, demoClickCanvas, demoClickPoint, demoDragCanvas, demoHoverPoint, demoPressKey, demoSelect, demoSetRange, demoType, installDemoCursor, } from "./uiMotion.js";
