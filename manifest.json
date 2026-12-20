@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-20T13:52:44.687Z",
+    "generatedAt": "2026-12-20T15:04:49.501Z",
     "counts": {
         "game": 27
     },
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "a9d11b10e588e81a1907a65b60c88c76dc2460fa",
+                "commit": "2999495e1e3640cac166d3d46d1496de995838ec",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -121,7 +121,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/mineminer.git",
                 "branch": "main",
-                "commit": "4fb5110b5e92e17426b303e11dee567684043ab4",
+                "commit": "fcd90e5a7ee48c24e4bd973263b7e64b993c93c3",
                 "path": "games/mineminer",
                 "submodule": true
             },
@@ -209,7 +209,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/3d-checkers.git",
                 "branch": "main",
-                "commit": "4d2e37c8d25bf896ed37772c516d33dbbeaea961",
+                "commit": "996ba5994e9c77610b915edbee852ea8543d602a",
                 "path": "games/3d-checkers",
                 "submodule": true
             },
@@ -295,7 +295,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/bridges.git",
                 "branch": "main",
-                "commit": "7e406e5ecf064257963febab7a257fc8154d61ba",
+                "commit": "f5193d5ded5b89d481efdae6ec08fa3ca45d1548",
                 "path": "games/bridges",
                 "submodule": true
             },
@@ -773,7 +773,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-invaders.git",
                 "branch": "main",
-                "commit": "0b46f151ad6580e764f0180bd8e9188068d83f35",
+                "commit": "854d338dc59adc8f6de192a3af96fc1464054512",
                 "path": "games/chromatic-invaders",
                 "submodule": true
             },
