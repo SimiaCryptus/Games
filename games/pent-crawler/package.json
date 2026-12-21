@@ -1,0 +1,14 @@
+{
+  "name": "pent-crawler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "serve": "npx --yes http-server . -p ${PORT:-8080} -c-1",
+    "dev": "npm run serve",
+    "test": "node --test tests/*.test.js"
+  }
+}

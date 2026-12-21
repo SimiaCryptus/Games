@@ -59,6 +59,7 @@ run_self() {
   node scripts/s3-sync.cjs --prune
 
   aws cloudfront create-invalidation \
+    --no-cli-pager \
     --distribution-id E3GDFNEREGH448 \
     --paths "/*"
 }

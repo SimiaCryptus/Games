@@ -1,0 +1,13 @@
+{
+  "id": "pent-crawler",
+  "title": "Pent-Crawler",
+  "tags": ["3D & Voxel", "Action RPG", "Math & Geometry"],
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "thumbnail": "favicon.svg",
+  "icon": "PC",
+  "section": "games",
+  "launchLabel": "Open Pent-Crawler",
+  "pitch": "Explore an infinite, multi-sheeted pentagonal dungeon indexed by exact Q(√5) coordinates—battle non-adaptive frontier guardians, claim permanent gear drops, and uncover overlapping Origin Shrines."
+}

@@ -1,0 +1,667 @@
+// main.js
+// Pent-Crawler bootstrap and main simulation/render loop with live viewport customization.
+
+import { ORIGIN_COORD, parseCoordId } from './math/pentCoord.js';
+import { neighborOf } from './math/pentGraph.js';
+import {
+  DEFAULT_SETTINGS,
+  CAMERA_PRESETS,
+  loadSettings,
+  saveSettings,
+  sanitizeSettings,
+} from './settings.js';
+import { createDifficultySync } from './difficultySync.js';
+import { getDifficultyConfig, DEFAULT_DIFFICULTY } from './difficultyConfig.js';
+import { generatePentLayout } from './world/pentGenerator.js';
+import { BIOMES } from './world/biomes.js';
+import { WorldStore } from './world/worldStore.js';
+import { Hero } from './gameplay/hero.js';
+import {
+  spawnPentEnemies,
+  updateEnemies,
+  applyDifficultyToLiveEnemies,
+} from './gameplay/enemies.js';
+import { maybeRollQuestGiver, createCityQuest } from './gameplay/quests.js';
+import { CombatSystem } from './gameplay/combat.js';
+import { SceneManager } from './render/sceneManager.js';
+import { neighborOffsetXZ } from './render/pentMeshBuilder.js';
+import { EntityRenderer } from './render/entityRenderer.js';
+import { InputManager } from './input/inputManager.js';
+import { Sfx } from './audio/sfx.js';
+import { Hud } from './ui/hud.js';
+
+const layoutCache = new Map();
+const CAM_ORDER = ['isometric', 'topdown', 'action', 'turncentric', 'firstperson'];
+
+function getLayout(
+  coord,
+  worldSeed,
+  cityInfo = null,
+  biome = 'city',
+  biomeParams = null,
+  propDensityMult = 1.0
+) {
+  const bpSig = biomeParams
+    ? `${biomeParams.hueBucket}|${biomeParams.density}|${biomeParams.elevation}`
+    : '';
+  const key = `${worldSeed}|${coord.id}|${cityInfo ? cityInfo.name : ''}|${biome}|${bpSig}|${propDensityMult}`;
+  if (!layoutCache.has(key)) {
+    layoutCache.set(
+      key,
+      generatePentLayout(coord, worldSeed, cityInfo, biome, biomeParams, propDensityMult)
+    );
+  }
+  return layoutCache.get(key);
+}
+
+async function boot() {
+  const canvas = document.getElementById('game-canvas');
+  let settings = loadSettings();
+
+  const worldStore = new WorldStore(settings.worldSeed, {
+    biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
+    dungeonWildWeight: settings.dungeonWildWeight,
+    initialCities: settings.initialCities,
+  });
+  const savedHero = await worldStore.init();
+
+  const hero = new Hero(savedHero);
+  worldStore.bindHeroSnapshot(() => hero.snapshot());
+
+  const sceneManager = new SceneManager(canvas, settings);
+  const entityRenderer = new EntityRenderer(sceneManager.scene);
+  const combat = new CombatSystem();
+  const sfx = new Sfx();
+
+  let currentCoord = parseCoordId(hero.tileId || ORIGIN_COORD.id);
+  let currentLayout = null;
+  let currentPentState = null;
+  let enemies = [];
+  let difficultyCfg = getDifficultyConfig(DEFAULT_DIFFICULTY);
+
+  function syncDifficultyUrl(id) {
+    try {
+      if (typeof history === 'undefined' || !history.replaceState) return;
+      const url = new URL(location.href);
+      if (id === DEFAULT_DIFFICULTY) url.searchParams.delete('difficulty');
+      else url.searchParams.set('difficulty', id);
+      history.replaceState(null, '', url.toString());
+    } catch (_) {
+      // ignore in restricted environments
+    }
+  }
+
+  function remountNeighborhood() {
+    if (!currentLayout) return;
+    sceneManager.mountNeighborhood(
+      currentLayout,
+      currentPentState,
+      (c) => {
+        const b = worldStore.getBiomeForTile(c);
+        return getLayout(
+          c,
+          worldStore.worldSeed,
+          worldStore.getCity(c.id),
+          b,
+          worldStore.getBiomeParamsForTile(c, b),
+          settings.propDensityMult
+        );
+      },
+      (id) => worldStore.getPentState(id),
+      hero.level
+    );
+  }
+
+  function updateSettings(patch, rebuildWorld = false) {
+    settings = sanitizeSettings({ ...settings, ...patch });
+    saveSettings(settings);
+    worldStore.setGenOpts({
+      biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
+      dungeonWildWeight: settings.dungeonWildWeight,
+      initialCities: settings.initialCities,
+    });
+    sceneManager.applySettings(settings);
+    hud.syncSettingsUI(settings);
+    if (rebuildWorld) {
+      if (currentLayout) {
+        currentLayout = getLayout(
+          currentCoord,
+          worldStore.worldSeed,
+          worldStore.getCity(currentCoord.id),
+          currentLayout.biome,
+          currentLayout.biomeParams,
+          settings.propDensityMult
+        );
+      }
+      remountNeighborhood();
+    }
+  }
+
+  function cycleCameraMode() {
+    const idx = (CAM_ORDER.indexOf(settings.cameraMode) + 1) % CAM_ORDER.length;
+    const nextMode = CAM_ORDER[idx];
+    const preset = CAMERA_PRESETS[nextMode];
+    updateSettings({
+      cameraMode: nextMode,
+      cameraPitch: preset.pitchDeg,
+      cameraZoom: preset.zoom,
+      cameraFov: preset.fov,
+    });
+    hud.showToast(`Camera: ${preset.label}`, '#38bdf8');
+  }
+
+  const hud = new Hud(settings, {
+    onCycleCamera: cycleCameraMode,
+    onSettingChange: (patch, rebuild) => updateSettings(patch, rebuild),
+    onDifficultyChange: (nextId) => difficultySync.set(nextId),
+    onQuestDialogAction: (quest) => handleQuestDialogAction(quest),
+    onResetSettings: () => {
+      updateSettings({ ...DEFAULT_SETTINGS }, true);
+      hud.showToast('Viewport & Visuals Reset to Defaults', '#fbbf24');
+    },
+    onRecallHome: () =>
+      enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: 'Returned to Home Sanctuary' }),
+    onResetRun: async (seedOverride = null) => {
+      const nextSeed = seedOverride || settings.worldSeed || 'pent-crawler-v1';
+      await worldStore.resetRun(nextSeed, {
+        biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
+        dungeonWildWeight: settings.dungeonWildWeight,
+        initialCities: settings.initialCities,
+      });
+      layoutCache.clear();
+      Object.assign(hero, new Hero(null));
+      enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: `New Expedition (${nextSeed})` });
+    },
+    onToggleMute: () => {
+      sfx.muted = !sfx.muted;
+      return sfx.muted;
+    },
+  });
+
+  // Initialize site-wide 11-level difficulty sync BEFORE entering initial pent
+  const difficultySync = createDifficultySync({
+    onApply(info, { source }) {
+      difficultyCfg = getDifficultyConfig(info.id);
+      hud.syncDifficultyUI(info);
+      if (source !== 'boot' && source !== 'url') {
+        syncDifficultyUrl(info.id);
+      }
+      if (currentLayout && enemies.length > 0) {
+        applyDifficultyToLiveEnemies(enemies, currentLayout, difficultyCfg);
+      }
+      if (source === 'bar' || source === 'storage' || source === 'api') {
+        hud.showToast(`Difficulty: ${info.label}`, '#38bdf8');
+      }
+    },
+  });
+  if (hud.el.diffSelect) {
+    difficultySync.populateSelect(hud.el.diffSelect);
+    hud.syncDifficultyUI(difficultySync.getInfo());
+  }
+
+  function completeQuestAndReward(quest) {
+    if (!quest || quest.status === 'completed') return;
+    worldStore.updateQuest(quest.id, { status: 'completed' });
+    const leveledUp = hero.gainXp(quest.rewardXp);
+    worldStore.addGroundLoot(currentCoord.id, quest.rewardItem, hero.x, hero.z + 1.4);
+    sfx.play(leveledUp ? 'levelUp' : 'chest');
+    hud.showToast(
+      `Quest Complete! +${quest.rewardXp} XP & ${quest.rewardItem.name} dropped`,
+      '#4ade80'
+    );
+    if (leveledUp) remountNeighborhood();
+    worldStore.scheduleSave();
+  }
+
+  function handleQuestDialogAction(quest) {
+    if (quest.status === 'available') {
+      worldStore.updateQuest(quest.id, { status: 'active' });
+      if (quest.type === 'escort') {
+        entityRenderer.resetEscortNearHero(hero);
+      }
+      sfx.play('pickup');
+      hud.showToast(`Quest Accepted: ${quest.title}`, '#fbbf24');
+    } else if (quest.status === 'ready') {
+      completeQuestAndReward(quest);
+    }
+  }
+
+  function enterPent(nextCoord, opts = {}) {
+    // Remember live enemy positions & HP before leaving the previous pent
+    if (currentLayout && currentCoord && enemies.length > 0 && currentCoord.id !== nextCoord.id) {
+      worldStore.savePentEnemies(currentCoord.id, enemies);
+    }
+
+    currentCoord = nextCoord;
+    hero.tileId = currentCoord.id;
+    const cityInfo = worldStore.getCity(currentCoord.id);
+    const biome = worldStore.getBiomeForTile(currentCoord);
+    const biomeParams = worldStore.getBiomeParamsForTile(currentCoord, biome);
+    currentLayout = getLayout(
+      currentCoord,
+      worldStore.worldSeed,
+      cityInfo,
+      biome,
+      biomeParams,
+      settings.propDensityMult
+    );
+    const wasVisited = !!worldStore.getPentState(currentCoord.id);
+    const newlyDiscoveredCity = cityInfo ? worldStore.markCityDiscovered(currentCoord.id) : false;
+    let newlyRevealedQuest = null;
+    currentPentState = worldStore.ensurePentState(currentLayout, (layout, visitedMap) => {
+      const q = layout.isCity
+        ? createCityQuest(layout, cityInfo, worldStore.getAllCities(), worldStore.worldSeed, visitedMap)
+        : maybeRollQuestGiver(
+            layout,
+            worldStore.worldSeed,
+            visitedMap,
+            false,
+            settings.questGiverChance
+          );
+      newlyRevealedQuest = q;
+      return q;
+    });
+    // Ensure Origin or any previously visited city always has its City Quest initialized
+    if (currentLayout.isCity && !currentPentState.questGiverId) {
+      const q = createCityQuest(
+        currentLayout,
+        cityInfo,
+        worldStore.getAllCities(),
+        worldStore.worldSeed,
+        worldStore.pents
+      );
+      if (q) {
+        currentPentState.questGiverId = q.id;
+        worldStore.quests.set(q.id, q);
+        worldStore.scheduleSave();
+      }
+    }
+
+    if (currentLayout.depth > hero.deepestDepth) {
+      hero.deepestDepth = currentLayout.depth;
+    }
+    if (!wasVisited && currentLayout.isShrine) {
+      hero.shrinesFound += 1;
+    }
+
+    if (opts.spawnAtCenter) {
+      hero.x = 0;
+      hero.z = 2.5;
+    }
+
+    combat.clearRoom();
+    entityRenderer.clearRoomEntities();
+    enemies = spawnPentEnemies(
+      currentLayout,
+      currentPentState,
+      difficultyCfg,
+      Date.now(),
+      settings.stasisHealRate
+    );
+    if (worldStore.getActiveEscortQuest()) {
+      entityRenderer.resetEscortNearHero(hero);
+    }
+    remountNeighborhood();
+    worldStore.scheduleSave();
+
+    // Check City destination completions (Escort or Courier Delivery) upon arriving!
+    if (currentLayout.isCity) {
+      const escort = worldStore.getActiveEscortQuest();
+      if (escort && escort.targetTileId === currentCoord.id) {
+        worldStore.updateQuest(escort.id, { status: 'ready' });
+        hud.openQuestDialog(escort);
+        return;
+      }
+      const delivery = worldStore.getDeliveryQuestForCity(currentCoord.id);
+      if (delivery) {
+        worldStore.updateQuest(delivery.id, { status: 'ready' });
+        hud.openQuestDialog(delivery);
+        return;
+      }
+    }
+
+    if (opts.announce) {
+      hud.showToast(opts.announce, '#fbbf24');
+    } else if (newlyDiscoveredCity && cityInfo) {
+      hud.showToast(
+        `Discovered City: ${cityInfo.name} (Depth ${currentLayout.depth})! Safe Haven`,
+        '#fbbf24'
+      );
+    } else if (newlyRevealedQuest && !currentLayout.isCity) {
+      hud.showToast(
+        `Met ${newlyRevealedQuest.npcName}! Press [E] nearby to talk`,
+        '#34d399'
+      );
+    } else if (currentLayout.isHome) {
+      hud.showToast('Origin Haven · City Sanctuary (Talk to Herald for Quests)', '#fbbf24');
+    } else if (currentLayout.isCity) {
+      hud.showToast(`${currentLayout.cityName} · City Haven (Depth ${currentLayout.depth})`, '#fbbf24');
+    } else if (currentLayout.isShrine) {
+      hud.showToast(
+        `Origin Shrine Discovered! · Level ${currentLayout.depth} (Contains Exact Origin)`,
+        '#c084fc'
+      );
+    } else {
+      const phase = currentCoord.sigma === 0 ? 'Day' : 'Night';
+      const bInfo = BIOMES[currentLayout.biome] || BIOMES.city;
+      hud.showToast(
+        `Depth ${currentLayout.depth} · ${bInfo.icon} ${bInfo.label} (${phase})`,
+        currentCoord.sigma === 0 ? '#fbbf24' : '#818cf8'
+      );
+    }
+  }
+
+  function findNearbyInteract() {
+    // 1. Quest Giver NPC in this pent
+    const roomQuest = worldStore.getQuestAtTile(currentCoord.id);
+    if (
+      roomQuest &&
+      roomQuest.status !== 'completed' &&
+      !(roomQuest.type === 'escort' && roomQuest.status === 'active')
+    ) {
+      if (Math.hypot(hero.x - roomQuest.x, hero.z - roomQuest.z) < 3.0) {
+        return { kind: 'npc', quest: roomQuest };
+      }
+    }
+    // 2. Quest Artifact in this pent
+    const artifactQuest = worldStore.getArtifactQuestForTile(currentCoord.id);
+    if (artifactQuest && Math.hypot(hero.x, hero.z) < 2.8) {
+      return { kind: 'artifact', quest: artifactQuest };
+    }
+    // 3. Unopened Origin Shrine chest
+    if (currentLayout.isShrine && !currentPentState.chestOpened && currentLayout.shrineChest) {
+      const c = currentLayout.shrineChest;
+      if (Math.hypot(hero.x - c.x, hero.z - c.z) < 2.8) {
+        return { kind: 'chest', chest: c };
+      }
+    }
+    // 4. Nearest ground loot drop
+    let best = null;
+    let bestDist = 2.6;
+    for (const drop of currentPentState.groundLoot) {
+      const d = Math.hypot(hero.x - drop.x, hero.z - drop.z);
+      if (d < bestDist) {
+        bestDist = d;
+        best = drop;
+      }
+    }
+    if (best) return { kind: 'loot', drop: best };
+    return null;
+  }
+
+  const combatCallbacks = {
+    onSfx: (name) => {
+      sfx.play(name);
+      if (name === 'castNova') sceneManager.addScreenShake(0.45);
+      else if (name === 'meleeHit') sceneManager.addScreenShake(0.18);
+    },
+    onEnemyKilled: (enemy, leveledUp) => {
+      sceneManager.addScreenShake(0.32);
+      worldStore.recordEnemyKill(
+        currentCoord.id,
+        enemy.slot,
+        enemy.carriedItem,
+        enemy.x,
+        enemy.z
+      );
+      if (leveledUp) {
+        sfx.play('levelUp');
+        hud.showToast(`Level Up! You reached Level ${hero.level}`, '#4ade80');
+        remountNeighborhood();
+      }
+      // Check if clearing this pent satisfies any active 'cull' quest
+      const remaining = enemies.filter((e) => e.alive).length;
+      if (remaining === 0) {
+        for (const q of worldStore.getActiveQuests()) {
+          if (q.type === 'cull' && q.status === 'active' && q.targetTileId === currentCoord.id) {
+            worldStore.updateQuest(q.id, { status: 'ready' });
+            sfx.play('pickup');
+            hud.showToast(`Menace Cleared! Return to ${q.npcName}`, '#4ade80');
+          }
+        }
+      }
+    },
+    onHeroHit: () => {
+      sfx.play('heroHit');
+      sceneManager.addScreenShake(0.5);
+      if (hero.hp <= 0) {
+        hero.respawnAtHome();
+        enterPent(ORIGIN_COORD, {
+          spawnAtCenter: true,
+          announce: 'Defeated! Awakened at Home Sanctuary (cleared pents remain cleared)',
+        });
+      }
+    },
+  };
+
+  const input = new InputManager(canvas, {
+    onMelee: () => {
+      if (!hud.atlasOpen && !hud.dialogOpen) {
+        combat.tryMelee(hero, enemies, currentLayout, combatCallbacks);
+      }
+    },
+    onBolt: () => {
+      if (!hud.atlasOpen && !hud.dialogOpen) combat.tryBolt(hero, combatCallbacks);
+    },
+    onNova: () => {
+      if (!hud.atlasOpen && !hud.dialogOpen) {
+        combat.tryNova(hero, enemies, combatCallbacks);
+      }
+    },
+    onDash: () => {
+      if (!hud.atlasOpen && !hud.dialogOpen) {
+        const basis = sceneManager.getCameraBasisXZ();
+        const isTurnMode =
+          settings.cameraMode === 'turncentric' || settings.cameraMode === 'firstperson';
+        const mv = isTurnMode
+          ? input.getTurnCentricInput(basis).move
+          : input.getMoveVector(basis);
+        hero.triggerDash(mv.x, mv.z);
+      }
+    },
+    onInteract: () => {
+      if (hud.atlasOpen) return;
+      if (hud.dialogOpen) {
+        if (hud.activeDialogQuest && (hud.activeDialogQuest.status === 'available' || hud.activeDialogQuest.status === 'ready')) {
+          handleQuestDialogAction(hud.activeDialogQuest);
+        }
+        hud.closeDialog();
+        return;
+      }
+      const target = findNearbyInteract();
+      if (!target) return;
+      if (target.kind === 'npc') {
+        hud.openQuestDialog(target.quest);
+      } else if (target.kind === 'artifact') {
+        worldStore.updateQuest(target.quest.id, {
+          artifactCollected: true,
+          status: 'ready',
+        });
+        sfx.play('chest');
+        hud.showToast(
+          `Collected ${target.quest.artifactName}! Return to ${target.quest.npcName}`,
+          '#22d3ee'
+        );
+      } else if (target.kind === 'chest') {
+        const opened = worldStore.openShrineChest(
+          currentCoord.id,
+          target.chest.item,
+          target.chest.x,
+          target.chest.z + 1.5
+        );
+        if (opened) {
+          sceneManager.markChestOpened();
+          sfx.play('chest');
+          hud.showToast(`Origin Chest Opened: ${target.chest.item.name}!`, '#fbbf24');
+        }
+      } else if (target.kind === 'loot') {
+        const removed = worldStore.removeGroundLoot(currentCoord.id, target.drop.dropId);
+        if (removed) {
+          const prev = hero.equip(removed.item);
+          if (prev) {
+            worldStore.addGroundLoot(currentCoord.id, prev, hero.x, hero.z);
+          }
+          sfx.play('pickup');
+          hud.showToast(`Equipped ${removed.item.name}`, '#4ade80');
+          worldStore.scheduleSave();
+        }
+      }
+    },
+    onWheelZoom: (delta) => {
+      if (!hud.atlasOpen) updateSettings({ cameraZoom: settings.cameraZoom + delta });
+    },
+    onOrbitYaw: (deltaDeg) => {
+      if (!hud.atlasOpen) {
+        let next = settings.cameraYaw + deltaDeg;
+        if (next > 180) next -= 360;
+        if (next < -180) next += 360;
+        updateSettings({ cameraYaw: next });
+      }
+    },
+    onCycleCamera: cycleCameraMode,
+    onToggleSettings: () => hud.toggleSettings(),
+    onToggleAtlas: () => hud.toggleAtlas(),
+    onRecallHome: () =>
+      enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: 'Returned to Home Sanctuary' }),
+    onEscape: () => {
+      if (hud.dialogOpen) hud.closeDialog();
+      else if (hud.atlasOpen) hud.setAtlasOpen(false);
+      else if (hud.settingsOpen) hud.setSettingsOpen(false);
+    },
+  });
+
+  enterPent(currentCoord, { spawnAtCenter: !savedHero });
+
+  window.__PENT_CRAWLER__ = {
+    getState: () => ({
+      tileId: currentCoord.id,
+      depth: currentLayout.depth,
+      sigma: currentCoord.sigma,
+      isHome: currentLayout.isHome,
+      isShrine: currentLayout.isShrine,
+      hero: hero.snapshot(),
+      settings,
+      difficulty: difficultyCfg.id,
+      visitedCount: worldStore.pents.size,
+      aliveEnemies: enemies.filter((e) => e.alive).length,
+    }),
+    setSettings: (patch, rebuild = true) => updateSettings(patch, rebuild),
+    teleportTo: (coordId) => enterPent(parseCoordId(coordId), { spawnAtCenter: true }),
+    stepEdge: (k) => enterPent(neighborOf(currentCoord, k), { spawnAtCenter: true }),
+  };
+
+  let lastTime = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    const isTurnCentric = settings.cameraMode === 'turncentric';
+    const isFirstPerson = settings.cameraMode === 'firstperson';
+    const isWorldTurnMode = isTurnCentric || isFirstPerson;
+
+    let aimWorldXZ = null;
+    if (!isWorldTurnMode && input.hasMouse) {
+      aimWorldXZ = sceneManager.screenToFloorXZ(input.mouseNdc.x, input.mouseNdc.y);
+      if (aimWorldXZ) {
+        hero.facingAngle = Math.atan2(aimWorldXZ.z - hero.z, aimWorldXZ.x - hero.x);
+      }
+    }
+
+    let healing = false;
+    let isMoving = false;
+    if (!hud.atlasOpen && !hud.dialogOpen) {
+      let basis = sceneManager.getCameraBasisXZ();
+      let mv;
+      if (isWorldTurnMode) {
+        const tc = input.getTurnCentricInput(basis);
+        if (tc.turn !== 0) {
+          let nextYaw = settings.cameraYaw + tc.turn * settings.turnSpeed * dt;
+          if (nextYaw > 180) nextYaw -= 360;
+          if (nextYaw < -180) nextYaw += 360;
+          settings.cameraYaw = nextYaw;
+          basis = sceneManager.getCameraBasisXZ();
+        }
+        mv = { x: tc.move.x, z: tc.move.z };
+        // Hero stays locked facing forward while turning rotates the world around them
+        hero.facingAngle = Math.atan2(basis.fwdZ, basis.fwdX);
+      } else {
+        mv = input.getMoveVector(basis);
+        if (!input.hasMouse && (mv.x !== 0 || mv.z !== 0)) {
+          hero.facingAngle = Math.atan2(mv.z, mv.x);
+        }
+      }
+      isMoving = Math.hypot(mv.x, mv.z) > 0.05;
+
+      if (input.leftDown) combat.tryMelee(hero, enemies, currentLayout, combatCallbacks);
+      if (input.rightDown) combat.tryBolt(hero, combatCallbacks);
+
+      const aliveCount = enemies.filter((e) => e.alive).length;
+      const res = hero.update(dt, mv, currentLayout, aliveCount, difficultyCfg, {
+        moveSpeedMult: settings.moveSpeedMult,
+        sanctuaryHealMult: settings.sanctuaryHealMult,
+      });
+      healing = res.healing;
+
+      if (res.crossedEdge !== -1) {
+        const [ox, oz] = neighborOffsetXZ(currentCoord.sigma, res.crossedEdge);
+        const nextCoord = neighborOf(currentCoord, res.crossedEdge);
+        hero.x -= ox;
+        hero.z -= oz;
+        sceneManager.shiftCameraBy(-ox, -oz);
+        sfx.play(nextCoord.sigma === 0 ? 'edgeDay' : 'edgeNight');
+        enterPent(nextCoord, { spawnAtCenter: false });
+      } else {
+        const enemyEvents = [];
+        updateEnemies(dt, enemies, hero, currentLayout, enemyEvents, difficultyCfg);
+        for (const evt of enemyEvents) {
+          if (evt.type === 'enemyBolt') {
+            combat.spawnEnemyBolt(evt);
+          } else if (evt.type === 'enemyMeleeHit') {
+            const dealt = hero.takeDamage(evt.damage, difficultyCfg);
+            if (dealt > 0) {
+              combat.spawnFloater(hero.x, hero.z, `-${dealt}`, '#f87171');
+              combatCallbacks.onHeroHit(dealt);
+            }
+          }
+        }
+        combat.update(dt, hero, enemies, currentLayout, combatCallbacks, difficultyCfg);
+      }
+    }
+
+    sceneManager.update(dt, hero.x, hero.z, isMoving);
+    entityRenderer.sync(
+      now / 1000,
+      hero,
+      enemies,
+      currentPentState,
+      combat,
+      aimWorldXZ,
+      currentCoord.sigma,
+      sceneManager.camera,
+      {
+        roomQuest: worldStore.getQuestAtTile(currentCoord.id),
+        escortQuest: worldStore.getActiveEscortQuest(),
+        artifactQuest: worldStore.getArtifactQuestForTile(currentCoord.id),
+        torchMode: settings.torchMode,
+        isFirstPerson: sceneManager.isEyeView(),
+      }
+    );
+    sceneManager.render();
+
+    hud.update({
+      hero,
+      layout: currentLayout,
+      enemies,
+      worldStore,
+      combat,
+      sceneManager,
+      nearbyInteract: findNearbyInteract(),
+      healing,
+    });
+  }
+
+  requestAnimationFrame(tick);
+}
+
+boot();

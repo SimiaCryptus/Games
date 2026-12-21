@@ -1,18 +1,21 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-pushd `dirname $0`
+export AWS_PAGER=""
+pushd "$(dirname "$0")" > /dev/null
 cd ..
-#npm run build
-#npm run validate
-npm run manifest:build
-npm run seo:apply
-npm run game-bar:apply
-npm run build:seo:prod
-npm run sitemap
+if [[ "${SKIP_BUILD:-0}" != "1" ]]; then
+  npm run manifest:build
+  npm run seo:apply
+  npm run game-bar:apply
+  npm run build:seo:prod
+  npm run sitemap
+fi
 
 node scripts/s3-sync.cjs --prune
 
 aws cloudfront create-invalidation \
+  --no-cli-pager \
   --distribution-id E3GDFNEREGH448 \
   --paths "/*"
-popd
+popd > /dev/null
