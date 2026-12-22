@@ -37,10 +37,14 @@
  *   --help            print this banner
  */
 
+import {createRequire} from 'node:module';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import {fileURLToPath} from 'node:url';
+
+const require = createRequire(import.meta.url);
+const {mapLocalPathToPublicKey, publicKeyToUrlPath} = require('./url-routes.cjs');
 
 import {
     ENTRY_FILENAME,
@@ -172,17 +176,16 @@ function truncate(text: string, max = 200): string {
 
 function absoluteUrl(rootRelative: string): string {
     if (isExternal(rootRelative)) return rootRelative;
-    return `${BASE}/${rootRelative.replace(/^\/+/, '')}`;
+    const mapped = mapLocalPathToPublicKey(rootRelative);
+    const rel = (mapped || rootRelative).replace(/^\/+/, '');
+    return `${BASE}/${rel}`;
 }
 
 function canonicalUrl(rootRelative: string): string {
     if (isExternal(rootRelative)) return rootRelative;
-    let rel = rootRelative.replace(/^\/+/, '');
-    if (rel === 'index.html') return `${BASE}/`;
-    if (rel.endsWith('/index.html')) {
-        rel = rel.slice(0, -'index.html'.length);
-    }
-    return `${BASE}/${rel}`;
+    const mapped = mapLocalPathToPublicKey(rootRelative);
+    if (!mapped) return `${BASE}/`;
+    return `${BASE}${publicKeyToUrlPath(mapped)}`;
 }
 
 function schemaTypeFor(category?: string): string {
@@ -326,6 +329,35 @@ function patchHtml(html: string, region: string, title: string): string {
     return out;
 }
 
+async function findFirstScreenshot(dirAbs: string, dirRel: string): Promise<string | null> {
+    const shotsDir = path.join(dirAbs, 'screenshots');
+    try {
+        const files = (await fs.readdir(shotsDir))
+            .filter((f) => /\.(webp|png|jpe?g|avif)$/i.test(f))
+            .sort();
+        if (files.length > 0) {
+            return absoluteUrl(joinPosix(dirRel, 'screenshots', files[0]));
+        }
+    } catch {
+        // no screenshots dir
+    }
+    return null;
+}
+
+function extractTitle(html: string): string {
+    const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    return m ? toPlainText(m[1]) : '';
+}
+
+function normalizeDemoSeriesLinks(html: string, isSeriesIndex: boolean): string {
+    if (isSeriesIndex) {
+        // Normalize episode links `href="<slug>/index.html"` -> `href="<slug>/"`
+        return html.replace(/href="([^"/:?#]+\/)index\.html"/gi, 'href="$1"');
+    }
+    // On episode pages, normalize back-link `href="../index.html"` -> `href="../"`
+    return html.replace(/href="\.\.\/index\.html"/gi, 'href="../"');
+}
+
 /* ---------------------------------------------------------------- main */
 
 async function main(): Promise<void> {
@@ -334,6 +366,57 @@ async function main(): Promise<void> {
     let unchanged = 0;
     let skipped = 0;
     let drift = false;
+
+    async function processTarget(
+        targetRel: string,
+        facets: Facets,
+        sourceLabel: string,
+        transform?: (html: string) => string,
+    ): Promise<void> {
+        const absolute = path.resolve(ROOT, targetRel);
+        if (!absolute.startsWith(ROOT + path.sep)) {
+            warnings.push(`${sourceLabel}: refusing to write outside root: ${targetRel}`);
+            skipped++;
+            return;
+        }
+        const html = await fs.readFile(absolute, 'utf8').catch(() => null);
+        if (html === null) {
+            warnings.push(`${sourceLabel}: target "${targetRel}" does not exist — skipped`);
+            skipped++;
+            return;
+        }
+
+        const prepared = transform && !STRIP ? transform(html) : html;
+        const indent = /\n([ \t]+)<\/head\s*>/i.exec(prepared)?.[1] ?? '  ';
+        const htmlWithoutRegion = prepared.replace(REGION, '');
+        const hasExistingDescription = /<meta\b[^>]*\bname=["']description["'][^>]*>/i.test(
+            htmlWithoutRegion,
+        );
+        const patched = patchHtml(
+            prepared,
+            STRIP ? '' : renderRegion(facets, indent, hasExistingDescription),
+            facets.title,
+        );
+
+        if (patched === html) {
+            unchanged++;
+            log(`  ok       ${targetRel}`);
+            return;
+        }
+        drift = true;
+        if (CHECK) {
+            console.error(`  DRIFT    ${targetRel}`);
+            return;
+        }
+        if (DRY_RUN) {
+            written++;
+            log(`  ${STRIP ? 'strip ' : 'update'}   ${targetRel} (dry run)`);
+            return;
+        }
+        await fs.writeFile(absolute, patched, 'utf8');
+        written++;
+        log(`  ${STRIP ? 'strip ' : 'update'}   ${targetRel}`);
+    }
 
     const sources: string[] = [];
     for await (const rel of findEntryFiles()) sources.push(rel);
@@ -363,60 +446,102 @@ async function main(): Promise<void> {
         }
 
         const dir = path.posix.dirname(source);
-        if (!entry.href || isExternal(entry.href)) {
+        const baseFacets = facetsFor(entry, dir, entry.href ? splitPathSuffix(resolvePathRef(dir, entry.href))[0] : `${dir}/index.html`);
+
+        if (entry.href && !isExternal(entry.href)) {
+            const [hrefRel] = splitPathSuffix(resolvePathRef(dir, entry.href));
+            if (!/\.x?html?$/i.test(hrefRel)) {
+                warnings.push(`${source}: href "${hrefRel}" is not an HTML document — skipped`);
+                skipped++;
+            } else {
+                await processTarget(hrefRel, baseFacets, source);
+            }
+        } else {
             log(`  external ${source}`);
-            continue;
-        }
-        const [hrefRel] = splitPathSuffix(resolvePathRef(dir, entry.href));
-        if (!/\.x?html?$/i.test(hrefRel)) {
-            warnings.push(`${source}: href "${hrefRel}" is not an HTML document — skipped`);
-            skipped++;
-            continue;
         }
 
-        const absolute = path.resolve(ROOT, hrefRel);
-        if (!absolute.startsWith(ROOT + path.sep)) {
-            warnings.push(`${source}: refusing to write outside root: ${hrefRel}`);
-            skipped++;
-            continue;
-        }
-        const html = await fs.readFile(absolute, 'utf8').catch(() => null);
-        if (html === null) {
-            warnings.push(`${source}: target "${hrefRel}" does not exist — skipped`);
-            skipped++;
-            continue;
-        }
+        // Also inject SEO metadata and canonical links into local demo/series pages
+        // (either declared via entry.demoSeries or auto-discovered at demo/series/index.html)
+        const demoSeriesRef =
+            entry.demoSeries && !isExternal(entry.demoSeries)
+                ? entry.demoSeries
+                : 'demo/series/index.html';
+        const [seriesRel] = splitPathSuffix(resolvePathRef(dir, demoSeriesRef));
+        const seriesIndexAbs = path.resolve(ROOT, seriesRel);
+        const hasSeriesIndex = await fs
+            .access(seriesIndexAbs)
+            .then(() => true)
+            .catch(() => false);
+        if (hasSeriesIndex) {
+            const seriesDirRel = path.posix.dirname(seriesRel);
+            const seriesDirAbs = path.resolve(ROOT, seriesDirRel);
 
-        const facets = facetsFor(entry, dir, hrefRel);
-        const indent = /\n([ \t]+)<\/head\s*>/i.exec(html)?.[1] ?? '  ';
-        const htmlWithoutRegion = html.replace(REGION, '');
-        const hasExistingDescription = /<meta\b[^>]*\bname=["']description["'][^>]*>/i.test(
-            htmlWithoutRegion,
-        );
-        const patched = patchHtml(
-            html,
-            STRIP ? '' : renderRegion(facets, indent, hasExistingDescription),
-            facets.title,
-        );
+            let firstSeriesImage: string | null = null;
+            const episodeDirs: string[] = [];
+            try {
+                const subEntries = await fs.readdir(seriesDirAbs, {withFileTypes: true});
+                for (const sub of subEntries) {
+                    if (sub.isDirectory()) episodeDirs.push(sub.name);
+                }
+                episodeDirs.sort();
+                for (const ep of episodeDirs) {
+                    firstSeriesImage = await findFirstScreenshot(
+                        path.join(seriesDirAbs, ep),
+                        joinPosix(seriesDirRel, ep),
+                    );
+                    if (firstSeriesImage) break;
+                }
+            } catch {
+                // ignore missing series directory
+            }
 
-        if (patched === html) {
-            unchanged++;
-            log(`  ok       ${hrefRel}`);
-            continue;
+            const seriesFacets: Facets = {
+                ...baseFacets,
+                title: `${baseFacets.title} — Narrated Demo Series`,
+                description: truncate(
+                    `Narrated gameplay walkthroughs and demo video series for ${baseFacets.title}. ${baseFacets.description}`,
+                    160,
+                ),
+                canonical: canonicalUrl(seriesRel),
+                image: firstSeriesImage || baseFacets.image,
+                video: '',
+            };
+            await processTarget(seriesRel, seriesFacets, source, (h) =>
+                normalizeDemoSeriesLinks(h, true),
+            );
+
+            for (const ep of episodeDirs) {
+                const epRel = joinPosix(seriesDirRel, ep, 'index.html');
+                const epAbs = path.resolve(ROOT, epRel);
+                const epHtml = await fs.readFile(epAbs, 'utf8').catch(() => null);
+                if (epHtml === null) continue;
+                const rawEpTitle = extractTitle(epHtml) || ep;
+                const epTitle = rawEpTitle.toLowerCase().includes(baseFacets.title.toLowerCase())
+                    ? rawEpTitle
+                    : `${rawEpTitle} — ${baseFacets.title}`;
+                const epImage =
+                    (await findFirstScreenshot(
+                        path.join(seriesDirAbs, ep),
+                        joinPosix(seriesDirRel, ep),
+                    )) ||
+                    firstSeriesImage ||
+                    baseFacets.image;
+                const epFacets: Facets = {
+                    ...baseFacets,
+                    title: epTitle,
+                    description: truncate(
+                        `${rawEpTitle} — narrated gameplay walkthrough for ${baseFacets.title}. ${baseFacets.description}`,
+                        160,
+                    ),
+                    canonical: canonicalUrl(epRel),
+                    image: epImage,
+                    video: '',
+                };
+                await processTarget(epRel, epFacets, source, (h) =>
+                    normalizeDemoSeriesLinks(h, false),
+                );
+            }
         }
-        drift = true;
-        if (CHECK) {
-            console.error(`  DRIFT    ${hrefRel}`);
-            continue;
-        }
-        if (DRY_RUN) {
-            written++;
-            log(`  ${STRIP ? 'strip ' : 'update'}   ${hrefRel} (dry run)`);
-            continue;
-        }
-        await fs.writeFile(absolute, patched, 'utf8');
-        written++;
-        log(`  ${STRIP ? 'strip ' : 'update'}   ${hrefRel}`);
     }
 
     if (warnings.length) {

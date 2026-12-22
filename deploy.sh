@@ -50,6 +50,7 @@ run_self() {
   npm run game-bar:apply
   npm run build:seo:prod
   npm run sitemap
+  npm run llms-txt
 
   if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[dry-run] Would run node scripts/s3-sync.cjs --prune and invalidate CloudFront distribution E3GDFNEREGH448."

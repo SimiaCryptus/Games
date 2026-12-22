@@ -727,12 +727,14 @@ if (initialParams.roe) {
 }
 if (state.isZen) setZenMode(true);
 
-const clock = new THREE.Clock();
+const timer = THREE.Timer ? new THREE.Timer() : null;
+const clock = timer ? null : new THREE.Clock();
 let elapsed = 0;
 
 function animate() {
   requestAnimationFrame(animate);
-  const dt = Math.min(0.05, clock.getDelta());
+  if (timer) timer.update();
+  const dt = Math.min(0.05, timer ? timer.getDelta() : clock.getDelta());
   if (!state.paused) {
     elapsed += dt;
     aquarium.update(dt, elapsed);

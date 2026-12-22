@@ -277,8 +277,8 @@ export class DemoReport {
         writeFileSync(this.manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
         const isSeriesEpisode = this.demoDir.startsWith(path.join(this.demoRoot, "series") + path.sep);
         const navHtml = isSeriesEpisode
-            ? `<nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>`
-            : `<nav class="breadcrumbs"><a href="series/index.html">Demo Video Series</a></nav>`;
+            ? `<nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../">Demo Series</a></nav>`
+            : `<nav class="breadcrumbs"><a href="series/">Demo Video Series</a></nav>`;
         const metaTags = [];
         if (this.video) {
             metaTags.push(`  <meta name="demo-duration" content="${this.video.durationSec.toFixed(1)}s" />`);

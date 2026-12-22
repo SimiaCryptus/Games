@@ -112,7 +112,79 @@ class ArcadeSFX {
   }
 }
 
-/* ── CSS theme token reader (converts oklch/rgb/hex via browser) ── */
+/* ── Convert CSS oklch(...) / rgb(...) / hex strings to sRGB THREE.Color ── */
+function oklchStringToThreeColor(str) {
+  const m =
+    /^oklch\(\s*([+-]?(?:\d+\.?\d*|\.\d+)(%)?)\s+([+-]?(?:\d+\.?\d*|\.\d+)(%)?)\s+([+-]?(?:\d+\.?\d*|\.\d+))(deg|rad|grad|turn)?(?:\s*\/\s*[^)]+)?\s*\)$/i.exec(
+      str.trim()
+    );
+  if (!m) return null;
+  let L = parseFloat(m[1]);
+  if (m[2] === '%') L /= 100;
+  let C = parseFloat(m[3]);
+  if (m[4] === '%') C *= 0.004;
+  let h = parseFloat(m[5]);
+  const unit = (m[6] || 'deg').toLowerCase();
+  let hRad;
+  if (unit === 'rad') hRad = h;
+  else if (unit === 'grad') hRad = (h * Math.PI) / 200;
+  else if (unit === 'turn') hRad = h * Math.PI * 2;
+  else hRad = (h * Math.PI) / 180;
+
+  const a = C * Math.cos(hRad);
+  const b = C * Math.sin(hRad);
+
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+
+  const l = l_ * l_ * l_;
+  const m3 = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+
+  const rLin = Math.max(0, Math.min(1, +4.0767416621 * l - 3.3077115913 * m3 + 0.2309699292 * s));
+  const gLin = Math.max(0, Math.min(1, -1.2684380046 * l + 2.6097574011 * m3 - 0.3413193965 * s));
+  const bLin = Math.max(0, Math.min(1, -0.0041960863 * l - 0.7034186147 * m3 + 1.707614701 * s));
+
+  const toSrgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+  const r = Math.round(toSrgb(rLin) * 255);
+  const g = Math.round(toSrgb(gLin) * 255);
+  const bl = Math.round(toSrgb(bLin) * 255);
+  return new THREE.Color((r << 16) | (g << 8) | bl);
+}
+
+let _colorProbeCtx = null;
+function cssColorToThreeColor(cssColor, fallback) {
+  const raw = String(cssColor || '').trim();
+  if (!raw) return new THREE.Color(fallback);
+  if (/^oklch\(/i.test(raw)) {
+    return oklchStringToThreeColor(raw) || new THREE.Color(fallback);
+  }
+  if (/^(#|rgba?\(|hsla?\()/i.test(raw)) {
+    try {
+      return new THREE.Color(raw);
+    } catch {
+      return new THREE.Color(fallback);
+    }
+  }
+  try {
+    if (!_colorProbeCtx) {
+      const c = document.createElement('canvas');
+      c.width = 1;
+      c.height = 1;
+      _colorProbeCtx = c.getContext('2d', { willReadFrequently: true });
+    }
+    _colorProbeCtx.clearRect(0, 0, 1, 1);
+    _colorProbeCtx.fillStyle = raw;
+    _colorProbeCtx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = _colorProbeCtx.getImageData(0, 0, 1, 1).data;
+    return new THREE.Color((r << 16) | (g << 8) | b);
+  } catch {
+    return new THREE.Color(fallback);
+  }
+}
+
+/* ── CSS theme token reader (converts oklch/rgb/hex to sRGB for Three.js) ── */
 function readThemePalette() {
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;';
@@ -121,12 +193,8 @@ function readThemePalette() {
   const sample = (varName, fallback) => {
     probe.style.color = '';
     probe.style.color = `var(${varName}, ${fallback})`;
-    const rgb = getComputedStyle(probe).color || fallback;
-    try {
-      return new THREE.Color(rgb);
-    } catch {
-      return new THREE.Color(fallback);
-    }
+    const computed = getComputedStyle(probe).color || fallback;
+    return cssColorToThreeColor(computed, fallback);
   };
 
   const scheme = document.documentElement.dataset.themeScheme || 'dark';
@@ -151,7 +219,7 @@ function createFloorGridTexture(lineColorHex, bgColorHex, isLight) {
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
 
   ctx.fillStyle = bgColorHex;
   ctx.fillRect(0, 0, size, size);
@@ -205,7 +273,7 @@ function createRadialGlowTexture() {
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0, 'rgba(255,255,255,0.9)');
   grad.addColorStop(0.32, 'rgba(255,255,255,0.38)');
@@ -224,7 +292,7 @@ function createCabinetScreenTexture(game, onReady) {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const accent = game.color || '#00e5ff';
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -402,28 +470,36 @@ function createCabinetScreenTexture(game, onReady) {
 
   let loadedLogo = null;
   let loadedShot = null;
+  let mediaStarted = false;
 
-  if (game.thumbnail) {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      loadedLogo = img;
-      paint(loadedLogo, loadedShot);
-    };
-    img.src = game.thumbnail;
-  }
+  const loadMedia = () => {
+    if (mediaStarted) return;
+    mediaStarted = true;
 
-  if (game.screenshots?.length) {
-    const shot = new Image();
-    shot.crossOrigin = 'anonymous';
-    shot.onload = () => {
-      loadedShot = shot;
-      paint(loadedLogo, loadedShot);
-    };
-    shot.src = game.screenshots[0].src;
-  }
+    if (game.thumbnail) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.decoding = 'async';
+      img.onload = () => {
+        loadedLogo = img;
+        paint(loadedLogo, loadedShot);
+      };
+      img.src = game.thumbnail;
+    }
 
-  return tex;
+    if (game.screenshots?.length) {
+      const shot = new Image();
+      shot.crossOrigin = 'anonymous';
+      shot.decoding = 'async';
+      shot.onload = () => {
+        loadedShot = shot;
+        paint(loadedLogo, loadedShot);
+      };
+      shot.src = game.screenshots[0].src;
+    }
+  };
+
+  return { texture: tex, loadMedia };
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -508,7 +584,8 @@ function createCabinetMesh(game, index) {
   });
 
   // 3. Primary Screen Mesh
-  const posterTexture = createCabinetScreenTexture(game);
+  const screenHandle = createCabinetScreenTexture(game);
+  const posterTexture = screenHandle.texture;
   const screenGeo = new THREE.PlaneGeometry(screenW, screenH);
   const screenMat = new THREE.MeshBasicMaterial({
     map: posterTexture,
@@ -547,6 +624,7 @@ function createCabinetMesh(game, index) {
     screen,
     screenMat,
     posterTexture,
+    loadMedia: screenHandle.loadMedia,
     trimMat,
     pedRingMat,
     accentColor,
@@ -831,7 +909,7 @@ export function createArcadeStage(canvas, callbacks = {}) {
   videoEl.setAttribute('playsinline', '');
   videoEl.setAttribute('muted', '');
   videoEl.crossOrigin = 'anonymous';
-  videoEl.preload = 'auto';
+  videoEl.preload = 'none';
 
   let videoTexture = null;
   let activeVideoGameId = null;
@@ -1056,7 +1134,53 @@ export function createArcadeStage(canvas, callbacks = {}) {
     });
   }
 
-  /* ── Activate Live Video / Screenshot Reel on the Focused Cabinet ── */
+  /* ── Lazily Start Live Video Playback on Hover/Interaction ── */
+  function startFocusedVideo(cab) {
+    if (!cab || destroyed || mediaMode === 'logo') return;
+    const game = cab.game;
+    if (!game?.video) return;
+    if (activeVideoGameId === game.id && (videoReady || videoEl.readyState >= 1)) return;
+
+    activeVideoGameId = game.id;
+    videoReady = false;
+
+    if (!videoTexture) {
+      videoTexture = new THREE.VideoTexture(videoEl);
+      videoTexture.colorSpace = THREE.SRGBColorSpace;
+      videoTexture.minFilter = THREE.LinearFilter;
+      videoTexture.magFilter = THREE.LinearFilter;
+    }
+
+    const onCanPlay = () => {
+      if (activeVideoGameId !== game.id || destroyed) return;
+      videoReady = true;
+      cab.screenMat.map = videoTexture;
+      cab.screenMat.needsUpdate = true;
+      videoEl.play().catch(() => {
+        // Autoplay blocked — keep poster cleanly
+        cab.screenMat.map = cab.posterTexture;
+        cab.screenMat.needsUpdate = true;
+      });
+    };
+
+    videoEl.oncanplay = onCanPlay;
+    videoEl.onerror = () => {
+      if (activeVideoGameId === game.id) {
+        cab.screenMat.map = cab.posterTexture;
+        cab.screenMat.needsUpdate = true;
+      }
+    };
+
+    const targetUrl = new URL(game.video, window.location.href).href;
+    if (videoEl.src !== targetUrl) {
+      videoEl.src = game.video;
+      videoEl.load();
+    } else if (videoEl.readyState >= 2) {
+      onCanPlay();
+    }
+  }
+
+  /* ── Activate Poster / Screenshot Reel on the Focused Cabinet ── */
   function activateFocusedMedia(cab) {
     if (!cab || destroyed) return;
     const game = cab.game;
@@ -1065,49 +1189,8 @@ export function createArcadeStage(canvas, callbacks = {}) {
 
     if (mediaMode === 'logo') return;
 
-    // Prefer live gameplay video on the 3D screen!
-    if (game.video) {
-      activeVideoGameId = game.id;
-      videoReady = false;
-
-      if (!videoTexture) {
-        videoTexture = new THREE.VideoTexture(videoEl);
-        videoTexture.colorSpace = THREE.SRGBColorSpace;
-        videoTexture.minFilter = THREE.LinearFilter;
-        videoTexture.magFilter = THREE.LinearFilter;
-      }
-
-      const onCanPlay = () => {
-        if (activeVideoGameId !== game.id || destroyed) return;
-        videoReady = true;
-        cab.screenMat.map = videoTexture;
-        cab.screenMat.needsUpdate = true;
-        videoEl.play().catch(() => {
-          // Autoplay blocked — keep poster cleanly
-          cab.screenMat.map = cab.posterTexture;
-          cab.screenMat.needsUpdate = true;
-        });
-      };
-
-      videoEl.oncanplay = onCanPlay;
-      videoEl.onerror = () => {
-        if (activeVideoGameId === game.id) {
-          cab.screenMat.map = cab.posterTexture;
-          cab.screenMat.needsUpdate = true;
-        }
-      };
-
-      const targetUrl = new URL(game.video, window.location.href).href;
-      if (videoEl.src !== targetUrl) {
-        videoEl.src = game.video;
-        videoEl.load();
-      } else if (videoEl.readyState >= 2) {
-        onCanPlay();
-      }
-      return;
-    }
-
-    // Otherwise, if the game has screenshots, cycle them gently on the 3D screen
+    // Keep static poster/screenshots on initial focus; live video streams lazily on hover
+    // so initial page load never eagerly downloads multi-MB MP4s or triggers WebGL ReadPixels stalls.
     if (game.screenshots?.length > 1) {
       activeShotIndex = 0;
       const showShot = (idx) => {
@@ -1204,9 +1287,18 @@ export function createArcadeStage(canvas, callbacks = {}) {
     return normalizeIndex(raw);
   }
 
+  function loadNearbyCabinetMedia(centerIdx, radius = 2) {
+    if (!cabinets.length) return;
+    for (let offset = -radius; offset <= radius; offset++) {
+      const idx = normalizeIndex(centerIdx + offset);
+      cabinets[idx]?.loadMedia?.();
+    }
+  }
+
   function notifyFocus(immediate = false) {
     const cab = cabinets[focusedIndex];
     if (!cab) return;
+    loadNearbyCabinetMedia(focusedIndex, 2);
     targetHeroColor.copy(cab.accentColor);
     if (immediate) heroColor.copy(cab.accentColor);
 
@@ -1312,7 +1404,17 @@ export function createArcadeStage(canvas, callbacks = {}) {
     pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
-    if (!isDragging) return;
+    if (!isDragging) {
+      // Lazily start live gameplay video when hovering over the focused cabinet screen
+      const focusedCab = cabinets[focusedIndex];
+      if (focusedCab?.game?.video && activeVideoGameId !== focusedCab.game.id) {
+        raycaster.setFromCamera(pointerNDC, camera);
+        if (raycaster.intersectObject(focusedCab.screen, false).length > 0) {
+          startFocusedVideo(focusedCab);
+        }
+      }
+      return;
+    }
     const dx = e.clientX - lastPointerX;
     lastPointerX = e.clientX;
     dragMoved += Math.abs(dx) + Math.abs(e.clientY - dragStartY) * 0.1;
@@ -1332,7 +1434,17 @@ export function createArcadeStage(canvas, callbacks = {}) {
   }
 
   function onPointerUp(e) {
-    if (!isDragging) return;
+    if (!isDragging) {
+      // Lazily start live gameplay video when hovering over the focused cabinet screen
+      const focusedCab = cabinets[focusedIndex];
+      if (focusedCab?.game?.video && activeVideoGameId !== focusedCab.game.id) {
+        raycaster.setFromCamera(pointerNDC, camera);
+        if (raycaster.intersectObject(focusedCab.screen, false).length > 0) {
+          startFocusedVideo(focusedCab);
+        }
+      }
+      return;
+    }
     isDragging = false;
     canvas.releasePointerCapture?.(e.pointerId);
 

@@ -315,7 +315,7 @@
 
             <a
               class="popout-action-row"
-              href="/companion/"
+              href="/directory/"
               aria-label="Browse standalone game pages and documentation"
               title="All Game Pages"
             >
@@ -441,7 +441,7 @@
     <section class="arcade-dock" aria-label="Selected game controls">
       <div class="play-deck" id="playDeck">
         <div class="deck-logo-wrap">
-          <img id="deckLogo" src="icon.png" alt="" />
+          <img id="deckLogo" src="icon.png" alt="" decoding="async" />
         </div>
 
         <div class="deck-info">
@@ -562,7 +562,14 @@
     >
       <div class="showcase-panel">
         <div class="showcase-header">
-          <img class="showcase-logo" id="showcaseLogo" src="icon.png" alt="" />
+          <img
+            class="showcase-logo"
+            id="showcaseLogo"
+            src="icon.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div class="showcase-heads">
             <h2 class="showcase-title" id="showcaseTitle">Game Title</h2>
             <p class="showcase-genre" id="showcaseGenre">Genre</p>
@@ -634,7 +641,7 @@
         <h2>Cognotik Games</h2>
         <p>
           This interactive 3D arcade requires JavaScript to render the 3D carousel. Browse the
-          <a href="/companion/">standalone game pages</a> for full overviews, videos, and direct
+          <a href="/directory/">standalone game pages</a> for full overviews, videos, and direct
           links to play every game in your browser.
         </p>
       </div>

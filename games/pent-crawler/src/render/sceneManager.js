@@ -20,7 +20,7 @@ export class SceneManager {
     this.renderer.toneMappingExposure = settings.exposure ?? 1.24;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = settings.shadows;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const initPal = getActivePalette(settings.visualTheme, 0);
     this.scene = new THREE.Scene();

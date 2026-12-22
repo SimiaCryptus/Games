@@ -161,7 +161,7 @@
       thumbnail: raw.thumbnail ? resolveRef(dir, raw.thumbnail) : '',
       landingHref: PV
         ? PV.landingPagePath({ id: raw.id }, SITE.companionDir)
-        : `companion/${raw.id}/index.html`,
+        : `/${raw.id}/`,
       dir,
       tags,
       repo: raw.repo || null,

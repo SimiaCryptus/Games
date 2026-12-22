@@ -109,10 +109,14 @@
     return `${base}/${verb}/${ref}/${rel}`;
   }
 
+  function canonicalDirUrl(url) {
+    if (!url || isExternal(url) || url.startsWith('#') || url.startsWith('data:')) return url;
+    return url.replace(/\/index\.html([?#]|$)/, '/$1');
+  }
+
   function landingPagePath(entry, companionDir) {
-    const out = (companionDir || 'companion').replace(/^\/+|\/+$/g, '');
     const slug = entry.slug || entry.id;
-    return slug ? `${out}/${slug}/index.html` : '';
+    return slug ? `/${slug}/` : '';
   }
 
   function isEmbedFile(pathStr) {
@@ -151,7 +155,7 @@
     }
 
     if (hasDemoSeries) {
-      const src = prefixUrl(rootPrefix, entry.demoSeries);
+      const src = canonicalDirUrl(prefixUrl(rootPrefix, entry.demoSeries));
       tabs.push({
         id: 'demo-series',
         label: 'Demo Series',
@@ -281,7 +285,7 @@
     const o = opts || {};
     const rootPrefix = o.rootPrefix || '';
     const mode = o.mode || 'modal'; // 'modal' | 'page'
-    const playHref = prefixUrl(rootPrefix, entry.href);
+    const playHref = canonicalDirUrl(prefixUrl(rootPrefix, entry.href));
     const external = isExternal(entry.href);
     const playTarget = external ? ' target="_blank" rel="noopener"' : '';
     const landingHref =
@@ -340,14 +344,16 @@
   function renderStandalone(entry, opts) {
     const o = opts || {};
     const rootPrefix = o.rootPrefix || '';
-    const playHref = prefixUrl(rootPrefix, entry.href);
+    const playHref = canonicalDirUrl(prefixUrl(rootPrefix, entry.href));
     const external = isExternal(entry.href);
     const playTarget = external ? ' target="_blank" rel="noopener"' : '';
     const videoSrc = entry.video ? prefixUrl(rootPrefix, entry.video) : '';
+    const posterSrc = `${rootPrefix}og-image.png`;
 
     const mediaHtml = videoSrc
       ? `<div class="modal-media pv-page-media">
            <video controls preload="metadata" playsinline
+                  poster="${escapeHtml(posterSrc)}"
                   aria-label="${escapeHtml(entry.title)} demonstration video">
              <source src="${escapeHtml(videoSrc)}" type="video/mp4" />
            </video>

@@ -122,7 +122,7 @@ export function buildSeriesIndex(options) {
             subs.push(`<a href="${escapeHtml(row.slug)}/video.vtt">VTT</a>`);
         }
         const reportCell = row.hasReport
-            ? `<a href="${escapeHtml(row.slug)}/index.html">Walkthrough</a>`
+            ? `<a href="${escapeHtml(row.slug)}/">Walkthrough</a>`
             : "—";
         return [
             `          <tr>`,
@@ -148,7 +148,7 @@ export function buildSeriesIndex(options) {
             : "";
         const footerLinks = [];
         if (row.hasReport) {
-            footerLinks.push(`<a href="${escapeHtml(row.slug)}/index.html">Full walkthrough &amp; screenshots</a>`);
+            footerLinks.push(`<a href="${escapeHtml(row.slug)}/">Full walkthrough &amp; screenshots</a>`);
         }
         if (row.hasVideo) {
             footerLinks.push(`<a href="${escapeHtml(row.slug)}/video.mp4">Download MP4</a>`);

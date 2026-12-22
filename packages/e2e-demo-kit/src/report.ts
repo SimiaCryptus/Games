@@ -417,9 +417,12 @@ export class DemoReport {
     const isSeriesEpisode = this.demoDir.startsWith(
       path.join(this.demoRoot, "series") + path.sep,
     );
+    const hasOverview = existsSync(path.join(this.demoRoot, "index.html"));
     const navHtml = isSeriesEpisode
-      ? `<nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>`
-      : `<nav class="breadcrumbs"><a href="series/index.html">Demo Video Series</a></nav>`;
+      ? hasOverview
+        ? `<nav class="breadcrumbs"><a href="../../">Suite Overview</a> / <a href="../">Demo Series</a></nav>`
+        : `<nav class="breadcrumbs"><a href="../">Demo Series</a></nav>`
+      : `<nav class="breadcrumbs"><a href="series/">Demo Video Series</a></nav>`;
 
     const metaTags: string[] = [];
     if (this.video) {

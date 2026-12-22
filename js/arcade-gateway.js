@@ -361,7 +361,7 @@ function renderFilmstrip(games) {
         title="${escapeHtml(g.title)} — ${escapeHtml(g.genre)}${g.external ? ' (External site · Separate PWA)' : ''}"
         aria-label="${escapeHtml(g.title)}${g.external ? ' (external site)' : ''}"
       >
-        <img src="${escapeHtml(g.thumbnail)}" alt="" loading="lazy" decoding="async" />
+        <img ${CURRENT_GAME?.id === g.id ? `src="${escapeHtml(g.thumbnail)}"` : `data-src="${escapeHtml(g.thumbnail)}"`} alt="" loading="lazy" decoding="async" />
         <span class="film-label">${escapeHtml(g.title)}</span>
         ${g.external ? '<span class="film-ext-badge" title="External site · Separate PWA" aria-hidden="true">↗</span>' : g.video ? '<span class="film-dot" title="Has gameplay video"></span>' : ''}
       </button>`
@@ -379,6 +379,33 @@ function renderFilmstrip(games) {
       }
     });
   });
+
+  // Lazily hydrate filmstrip logos only as they approach the visible horizontal scroll window
+  const lazyImgs = $$('img[data-src]', dom.filmstrip);
+  if (lazyImgs.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const img = entry.target;
+            if (img.dataset.src) {
+              img.src = img.dataset.src;
+              delete img.dataset.src;
+            }
+            io.unobserve(img);
+          }
+        },
+        { root: dom.filmstrip, rootMargin: '120px' }
+      );
+      lazyImgs.forEach((img) => io.observe(img));
+    } else {
+      lazyImgs.forEach((img) => {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      });
+    }
+  }
 }
 
 /* ── Genre / Tag Filter Strip (derived dynamically from entry.json tags) ── */
@@ -451,7 +478,9 @@ function applyFilter(genreId = ACTIVE_GENRE, query = SEARCH_QUERY, focusId = nul
   }
 
   renderFilmstrip(FILTERED_GAMES);
-  renderLibraryGrid();
+  if (dom.drawer && !dom.drawer.hidden) {
+    renderLibraryGrid();
+  }
 
   // Update active genre pills in both main bar and drawer
   $$('[data-genre-filter]').forEach((btn) => {
@@ -558,8 +587,8 @@ function renderLibraryGrid() {
       return `
         <article class="lib-card${g.external ? ' is-external' : ''}" style="--card-accent:${escapeHtml(g.color)}" data-game-id="${escapeHtml(g.id)}"${g.external ? ' data-external="true"' : ''}>
           <div class="lib-card-media">
-            ${bgShot ? `<img class="lib-card-bg" src="${escapeHtml(bgShot)}" alt="" loading="lazy" />` : ''}
-            <img class="lib-card-logo" src="${escapeHtml(g.thumbnail)}" alt="${escapeHtml(g.title)}" loading="lazy" />
+            ${bgShot ? `<img class="lib-card-bg" src="${escapeHtml(bgShot)}" alt="" loading="lazy" decoding="async" />` : ''}
+            <img class="lib-card-logo" src="${escapeHtml(g.thumbnail)}" alt="${escapeHtml(g.title)}" loading="lazy" decoding="async" />
             <div class="lib-card-badges">${badges.join('')}</div>
           </div>
           <div class="lib-card-body">
@@ -714,7 +743,7 @@ async function renderShowcaseTab(tabId) {
       <div class="showcase-gallery">
         <div class="gallery-stage">
           <button type="button" class="gallery-nav gallery-prev" id="galPrev" aria-label="Previous screenshot">‹</button>
-          <img class="gallery-main" id="galMain" src="${escapeHtml(cur.src)}" alt="${escapeHtml(cur.caption || game.title)}" />
+          <img class="gallery-main" id="galMain" src="${escapeHtml(cur.src)}" alt="${escapeHtml(cur.caption || game.title)}" decoding="async" />
           <button type="button" class="gallery-nav gallery-next" id="galNext" aria-label="Next screenshot">›</button>
         </div>
         <div class="gallery-caption" id="galCaption">
@@ -726,7 +755,7 @@ async function renderShowcaseTab(tabId) {
             .map(
               (s, i) => `
             <button type="button" class="gallery-thumb${i === modalShotIndex ? ' is-active' : ''}" data-shot="${i}">
-              <img src="${escapeHtml(s.src)}" alt="" loading="lazy" />
+              <img src="${escapeHtml(s.src)}" alt="" loading="lazy" decoding="async" />
             </button>`
             )
             .join('')}

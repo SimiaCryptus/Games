@@ -1634,8 +1634,9 @@
         e.updateToast.hidden = true;
       });
 
+      const hadController = Boolean(navigator.serviceWorker.controller);
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (this._reloading) return;
+        if (!hadController || this._reloading) return;
         this._reloading = true;
         location.reload();
       });

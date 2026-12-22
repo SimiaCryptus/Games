@@ -12,7 +12,7 @@
    Bump CACHE_VERSION to invalidate every cache on the next deploy.
    ───────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const STATIC_CACHE = `cognotik-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cognotik-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = `cognotik-fonts-${CACHE_VERSION}`;
@@ -45,7 +45,6 @@ const PRECACHE_URLS = [
   '/js/cognotik-ring.js',
   '/js/pwa.js',
   '/js/game-bar.js',
-  '/lib/three/three.module.js',
   '/lib/marked.min.js',
   '/favicon.svg',
   '/favicon-32.png',
@@ -65,9 +64,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(STATIC_CACHE);
-      const results = await Promise.allSettled(
-        PRECACHE_URLS.map((url) => cache.add(new Request(url, { cache: 'reload' })))
-      );
+      const results = await Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url)));
       results.forEach((r, i) => {
         if (r.status === 'rejected') {
           console.warn('[sw] precache miss:', PRECACHE_URLS[i], r.reason && r.reason.message);

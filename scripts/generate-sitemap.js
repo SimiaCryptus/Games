@@ -8,9 +8,13 @@
      Usage: node scripts/generate-sitemap.js [--base https://your.site]
      ───────────────────────────────────────────────────────────── */
 
+import { createRequire } from 'module';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+const require = createRequire(import.meta.url);
+const { mapLocalPathToPublicKey, publicKeyToUrlPath } = require('./url-routes.cjs');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,12 +29,9 @@ const BASE_URL = (
 ).replace(/\/+$/, '');
 
 function toUrl(relPosix) {
-  let rel = relPosix.replace(/^\/+/, '');
-  if (rel === '' || rel === 'index.html') return BASE_URL + '/';
-  if (rel.endsWith('/index.html')) {
-    rel = rel.slice(0, -'index.html'.length);
-  }
-  return BASE_URL + '/' + rel;
+  const key = mapLocalPathToPublicKey(relPosix);
+  if (!key) return null;
+  return BASE_URL + publicKeyToUrlPath(key);
 }
 
 function isExternal(ref) {
@@ -73,7 +74,7 @@ async function main() {
     const lastmod = await mtimeDate(relPosix);
     if (!lastmod) return;
     const loc = toUrl(relPosix);
-    if (seen.has(loc)) return;
+    if (!loc || seen.has(loc)) return;
     seen.add(loc);
     entries.push({ loc, lastmod, priority, changefreq });
   }
@@ -102,7 +103,25 @@ async function main() {
     if (item.id) {
       await addFile(`companion/${item.id}/index.html`, '0.8', 'monthly');
       if (item.video) {
-        await addFile(`companion/${item.id}/video.html`, '0.6', 'monthly');
+        await addFile(`companion/${item.id}/video/index.html`, '0.6', 'monthly');
+      }
+    }
+
+    // Narrated demo series index & episode pages (if present)
+    if (item.demoSeries && !isExternal(item.demoSeries)) {
+      const seriesRel = resolveRef(dir, item.demoSeries);
+      await addFile(seriesRel, '0.7', 'monthly');
+      const seriesDirRel = path.posix.dirname(seriesRel);
+      const seriesDirAbs = path.join(ROOT, seriesDirRel);
+      try {
+        const subEntries = await fs.readdir(seriesDirAbs, { withFileTypes: true });
+        for (const sub of subEntries) {
+          if (!sub.isDirectory()) continue;
+          const epRel = path.posix.join(seriesDirRel, sub.name, 'index.html');
+          await addFile(epRel, '0.6', 'monthly');
+        }
+      } catch {
+        // ignore missing series directory
       }
     }
   }

@@ -31,6 +31,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { marked } = require('marked');
+const { mapLocalPathToPublicKey, publicKeyToUrlPath } = require('./url-routes.cjs');
 
 /* ── CLI args ──────────────────────────────────────────────── */
 
@@ -210,13 +211,14 @@ function headBlock({
   rootPrefix,
   extraHead = '',
 }) {
+  const metaDesc = plainText(description, 155);
   const kw = Array.isArray(keywords) ? keywords.join(', ') : keywords || '';
   return `  <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="${esc(author)}" />
     ${kw ? `<meta name="keywords" content="${esc(kw)}" />` : ''}
-    <meta name="description" content="${esc(description)}" />
+    <meta name="description" content="${esc(metaDesc)}" />
     <title>${esc(title)}</title>
     <link rel="canonical" href="${esc(canonical)}" />
     <meta name="theme-color" content="#0a0a14" />
@@ -227,7 +229,7 @@ function headBlock({
     <meta property="og:type" content="${esc(type)}" />
     <meta property="og:site_name" content="${esc(siteName)}" />
     <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:description" content="${esc(metaDesc)}" />
     <meta property="og:url" content="${esc(canonical)}" />
     ${image ? `<meta property="og:image" content="${esc(image)}" />` : ''}
     ${image ? `<meta property="og:image:width" content="1200" />` : ''}
@@ -236,7 +238,7 @@ function headBlock({
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
-    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:description" content="${esc(metaDesc)}" />
     ${image ? `<meta name="twitter:image" content="${esc(image)}" />` : ''}
     ${image ? `<meta name="twitter:image:alt" content="${esc(title)}" />` : ''}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -266,12 +268,12 @@ function backdropBlock() {
 
 function navBlock(rootPrefix, ctx, hubHref) {
   return `<nav>
-      <a class="brand" href="${esc(rootPrefix)}index.html">
+      <a class="brand" href="${esc(rootPrefix)}">
         <span class="brand-glyph">${esc(ctx.brandGlyph)}</span>
         <span class="brand-text">${esc(ctx.siteName)}</span>
       </a>
       <span class="spacer"></span>
-      <a class="nav-link" href="${esc(rootPrefix)}index.html">Arcade</a>
+      <a class="nav-link" href="${esc(rootPrefix)}">Arcade</a>
       <a class="nav-link" href="${esc(hubHref)}">All pages</a>
       <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
       <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
@@ -311,7 +313,7 @@ function footerBlock(rootPrefix, ctx) {
         <a class="cognotik-ring-footer-nav" href="https://math.cognotik.com/" title="Next: Mathematical Explorations">Math →</a>
       </nav>
       <p>
-        Part of <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a> — original browser games and mathematical explorations.
+        Part of <a href="${esc(rootPrefix)}">${esc(ctx.siteName)}</a> — original browser games and mathematical explorations.
         <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
         &middot;
         <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
@@ -333,20 +335,20 @@ function scriptsBlock(rootPrefix, includeProjectView) {
 
 function buildLandingPage(item, ctx, related, PV) {
   const slug = item.slug;
-  const canonical = `${ctx.base}/${ctx.out}/${slug}/`;
-  const rootPrefix = '../../';
+  const canonical = `${ctx.base}/${slug}/`;
+  const rootPrefix = '/';
 
   const readmeDir = item.readme ? path.posix.dirname(item.readme) : item.dir || '';
   const readmeLinkPrefix = rootPrefix + (readmeDir && readmeDir !== '.' ? readmeDir + '/' : '');
 
   let overviewHtml = '';
-  let description = item.pitch ? plainText(item.pitch, 300) : '';
+  let description = item.pitch ? plainText(item.pitch, 155) : '';
   if (item.readmeHtml) {
     overviewHtml = rewriteRelativeLinks(item.readmeHtml, readmeLinkPrefix);
-    if (!description) description = plainText(overviewHtml, 300);
+    if (!description) description = plainText(overviewHtml, 155);
   }
   if (!description) {
-    description = `Play ${item.title} in your browser — part of ${ctx.siteName}.`;
+    description = plainText(`Play ${item.title} in your browser — part of ${ctx.siteName}.`, 155);
   }
 
   let paperHtml = null;
@@ -421,7 +423,7 @@ function buildLandingPage(item, ctx, related, PV) {
     });
   }
 
-  const videoPageHref = item.video ? './video.html' : '';
+  const videoPageHref = item.video ? `/${slug}/video/` : '';
 
   const projectViewHtml = PV.renderStandalone(item, {
     rootPrefix,
@@ -440,7 +442,7 @@ function buildLandingPage(item, ctx, related, PV) {
         <div class="hub-grid">
           ${related
         .map(
-          (r) => `<a class="hub-card" href="../${esc(r.slug)}/index.html">
+          (r) => `<a class="hub-card" href="/${esc(r.slug)}/">
             <div class="hub-card-top">
               <span class="entry-icon${r.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(r, { rootPrefix })}</span>
               <h3>${esc(r.title)}</h3>
@@ -481,12 +483,12 @@ ${head}
 </head>
 <body>
   ${backdropBlock()}
-  ${navBlock(rootPrefix, ctx, '../index.html')}
+  ${navBlock(rootPrefix, ctx, '/directory/')}
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
-      <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a>
+      <a href="${esc(rootPrefix)}">${esc(ctx.siteName)}</a>
       <span aria-hidden="true">›</span>
-      <a href="../index.html">All pages</a>
+      <a href="/directory/">All pages</a>
       <span aria-hidden="true">›</span>
       <span>${esc(item.title)}</span>
     </nav>
@@ -501,16 +503,20 @@ ${head}
 
 function buildVideoPage(item, ctx, PV) {
   const slug = item.slug;
-  const canonical = `${ctx.base}/${ctx.out}/${slug}/video.html`;
-  const rootPrefix = '../../';
+  const canonical = `${ctx.base}/${slug}/video/`;
+  const rootPrefix = '/';
   const description = item.pitch
-    ? plainText(item.pitch, 280)
-    : `Demonstration video for ${item.title}.`;
+    ? plainText(item.pitch, 155)
+    : plainText(`Demonstration video for ${item.title}.`, 155);
   const title = `${item.title} — Video Demonstration · ${ctx.siteName}`;
   const image = `${ctx.base}/og-image.png`;
-  const contentUrl = `${ctx.base}/${item.video.replace(/^\/+/, '')}`;
-  const playHref = PV.prefixUrl(rootPrefix, item.href);
+  const mappedVideo = mapLocalPathToPublicKey(item.video.replace(/^\/+/, ''));
+  const contentUrl = `${ctx.base}/${mappedVideo || item.video.replace(/^\/+/, '')}`;
+  const playHref = PV.isExternal(item.href)
+    ? item.href
+    : `/${slug}/play/`;
   const playTarget = PV.isExternal(item.href) ? ' target="_blank" rel="noopener"' : '';
+  const posterHref = `${rootPrefix}og-image.png`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -533,7 +539,7 @@ function buildVideoPage(item, ctx, PV) {
             '@type': 'ListItem',
             position: 2,
             name: item.title,
-            item: `${ctx.base}/${ctx.out}/${slug}/`,
+            item: `${ctx.base}/${slug}/`,
           },
           { '@type': 'ListItem', position: 3, name: 'Video', item: canonical },
         ],
@@ -564,12 +570,12 @@ ${head}
 </head>
 <body>
   ${backdropBlock()}
-  ${navBlock(rootPrefix, ctx, '../index.html')}
+  ${navBlock(rootPrefix, ctx, '/directory/')}
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
-      <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a>
+      <a href="${esc(rootPrefix)}">${esc(ctx.siteName)}</a>
       <span aria-hidden="true">›</span>
-      <a href="./index.html">${esc(item.title)}</a>
+      <a href="/${esc(slug)}/">${esc(item.title)}</a>
       <span aria-hidden="true">›</span>
       <span>Video</span>
     </nav>
@@ -585,9 +591,10 @@ ${head}
         </a>
       </div>
       <div class="modal-media pv-page-media">
-        <video controls preload="metadata" playsinline autoplay muted loop
+        <video controls preload="metadata" playsinline muted loop
+               poster="${esc(posterHref)}"
                aria-label="${esc(item.title)} demonstration video">
-          <source src="${esc(PV.prefixUrl(rootPrefix, item.video))}" type="video/mp4" />
+          <source src="${esc(PV.prefixUrl(rootPrefix, mappedVideo || item.video))}" type="video/mp4" />
         </video>
       </div>
       <div class="modal-body">
@@ -596,11 +603,11 @@ ${head}
           <a class="entry-play is-large" href="${esc(playHref)}"${playTarget}>
             <span class="play-glyph" aria-hidden="true">▶</span> Play now
           </a>
-          <a class="pv-action-link" href="./index.html">
+          <a class="pv-action-link" href="/${esc(slug)}/">
             Full project page <span aria-hidden="true">→</span>
           </a>
           ${item.demoSeries
-      ? `<a class="pv-action-link" href="./index.html?tab=demo-series">
+      ? `<a class="pv-action-link" href="/${esc(slug)}/demos/">
                    Demo Series <span aria-hidden="true">→</span>
                  </a>`
       : ''
@@ -616,15 +623,18 @@ ${head}
 }
 
 function buildHubPage(items, ctx, PV) {
-  const canonical = `${ctx.base}/${ctx.out}/`;
-  const rootPrefix = '../';
-  const description = `Standalone landing pages for every project in ${ctx.siteName} — full overviews, narrated demo series, demonstration videos, and direct links to play.`;
+  const canonical = `${ctx.base}/directory/`;
+  const rootPrefix = '/';
+  const description = plainText(
+    `Standalone landing pages for every project in ${ctx.siteName} — overviews, narrated demo series, videos, and direct links to play.`,
+    155
+  );
   const title = `All Project Pages — ${ctx.siteName}`;
 
   const categories = [...new Set(items.map((i) => i.category || 'game'))];
   const singleCategory = categories.length <= 1;
 
-  const renderCard = (i) => `<a class="hub-card" href="${esc(i.slug)}/index.html">
+  const renderCard = (i) => `<a class="hub-card" href="/${esc(i.slug)}/">
           <div class="hub-card-top">
             <span class="entry-icon${i.thumbnail ? ' has-thumbnail' : ''}" aria-hidden="true">${PV.renderEntryIconHtml(i, { rootPrefix })}</span>
             <h3>${esc(i.title)}</h3>
@@ -684,10 +694,10 @@ ${head}
 </head>
 <body>
   ${backdropBlock()}
-  ${navBlock(rootPrefix, ctx, './index.html')}
+  ${navBlock(rootPrefix, ctx, './')}
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
-      <a href="${esc(rootPrefix)}index.html">${esc(ctx.siteName)}</a>
+      <a href="${esc(rootPrefix)}">${esc(ctx.siteName)}</a>
       <span aria-hidden="true">›</span>
       <span>All pages</span>
     </nav>
@@ -705,11 +715,11 @@ ${head}
 
 function buildSitemap(items, ctx) {
   const urls = [];
-  urls.push({ loc: `${ctx.base}/${ctx.out}/`, priority: '0.7' });
+  urls.push({ loc: `${ctx.base}/directory/`, priority: '0.7' });
   for (const i of items) {
-    urls.push({ loc: `${ctx.base}/${ctx.out}/${i.slug}/`, priority: '0.8' });
+    urls.push({ loc: `${ctx.base}/${i.slug}/`, priority: '0.8' });
     if (i.video) {
-      urls.push({ loc: `${ctx.base}/${ctx.out}/${i.slug}/video.html`, priority: '0.6' });
+      urls.push({ loc: `${ctx.base}/${i.slug}/video/`, priority: '0.6' });
     }
   }
   const body = urls
@@ -740,18 +750,27 @@ function loadAllItems(root, manifestFile, PV) {
       while (seen.has(slug)) slug = `${raw.id || slugify(raw.title)}-${n++}`;
       seen.add(slug);
 
+      const rawHref = raw.href ? PV.resolveRef(dir, raw.href) : '';
+      const mappedHref = rawHref && !PV.isExternal(rawHref) ? publicKeyToUrlPath(mapLocalPathToPublicKey(rawHref)) : rawHref;
+      const rawDemo = raw.demoSeries ? PV.resolveRef(dir, raw.demoSeries) : '';
+      const mappedDemo = rawDemo && !PV.isExternal(rawDemo) ? publicKeyToUrlPath(mapLocalPathToPublicKey(rawDemo)) : rawDemo;
+      const rawVideo = raw.video ? PV.resolveRef(dir, raw.video) : '';
+      const mappedVideo = rawVideo && !PV.isExternal(rawVideo) ? (mapLocalPathToPublicKey(rawVideo) || rawVideo) : rawVideo;
+      const rawThumb = raw.thumbnail ? PV.resolveRef(dir, raw.thumbnail) : '';
+      const mappedThumb = rawThumb && !PV.isExternal(rawThumb) ? (mapLocalPathToPublicKey(rawThumb) || rawThumb) : rawThumb;
+
       items.push({
         ...raw,
         id: raw.id || slug,
         slug,
         category: raw.category || 'game',
         dir,
-        href: raw.href ? PV.resolveRef(dir, raw.href) : '',
+        href: mappedHref,
         readme: raw.readme ? PV.resolveRef(dir, raw.readme) : '',
         paper: raw.paper ? PV.resolveRef(dir, raw.paper) : '',
-        demoSeries: raw.demoSeries ? PV.resolveRef(dir, raw.demoSeries) : '',
-        video: raw.video ? PV.resolveRef(dir, raw.video) : '',
-        thumbnail: raw.thumbnail ? PV.resolveRef(dir, raw.thumbnail) : '',
+        demoSeries: mappedDemo,
+        video: mappedVideo,
+        thumbnail: mappedThumb,
       });
     }
     return items;
@@ -866,8 +885,12 @@ async function main() {
     );
     pageCount++;
 
+    const legacyVideoFile = path.join(dir, 'video.html');
+    if (fs.existsSync(legacyVideoFile)) fs.unlinkSync(legacyVideoFile);
     if (item.video) {
-      fs.writeFileSync(path.join(dir, 'video.html'), buildVideoPage(item, ctx, PV), 'utf8');
+      const videoDir = path.join(dir, 'video');
+      ensureDir(videoDir);
+      fs.writeFileSync(path.join(videoDir, 'index.html'), buildVideoPage(item, ctx, PV), 'utf8');
       videoCount++;
     }
   }
