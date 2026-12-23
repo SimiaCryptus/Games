@@ -16,5 +16,12 @@
     "media-feature-range-notation": null,
     "color-function-alias-notation": null
   },
-  "ignoreFiles": ["node_modules/**", "dist/**", "lib/**", "games/**", "companion/**", "css/tokens.css"]
+  "ignoreFiles": [
+    "node_modules/**",
+    "dist/**",
+    "lib/**",
+    "games/**",
+    "companion/**",
+    "css/tokens.css"
+  ]
 }

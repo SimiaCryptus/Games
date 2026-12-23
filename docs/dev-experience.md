@@ -337,7 +337,6 @@ This repo is designed to be forked, customized, and self-hosted for free on GitH
 Ideas, bug reports, custom levels, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
 
 Licensed under the [MIT License](LICENSE).
-
 ````
 
 ### 3.3 Supporting Documentation & Repository Hygiene

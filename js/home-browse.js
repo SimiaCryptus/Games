@@ -159,9 +159,7 @@
       demoSeries: raw.demoSeries ? resolveRef(dir, raw.demoSeries) : '',
       video: raw.video ? resolveRef(dir, raw.video) : '',
       thumbnail: raw.thumbnail ? resolveRef(dir, raw.thumbnail) : '',
-      landingHref: PV
-        ? PV.landingPagePath({ id: raw.id }, SITE.companionDir)
-        : `/${raw.id}/`,
+      landingHref: PV ? PV.landingPagePath({ id: raw.id }, SITE.companionDir) : `/${raw.id}/`,
       dir,
       tags,
       repo: raw.repo || null,

@@ -84,6 +84,9 @@
              else if (dRest.charAt(dRest.length - 1) !== '/' && dRest.slice(dRest.lastIndexOf('/') + 1).indexOf('.') === -1) dRest += '/';
              return redirect('/' + gSlug + '/demos' + dRest + qs);
            }
+           if (gTail.indexOf('/demo/') === 0 && gTail.indexOf('/', '/demo/'.length) === -1) {
+             return redirect('/' + gSlug + '/' + gTail.slice('/demo/'.length) + qs);
+           }
            if (gTail.endsWith('/index.html')) gTail = gTail.slice(0, -'index.html'.length);
            return redirect('/' + gSlug + '/play' + gTail + qs);
          }

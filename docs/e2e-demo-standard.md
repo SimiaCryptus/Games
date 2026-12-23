@@ -43,6 +43,7 @@ Location: `packages/e2e-demo-kit/`
    ```
 
    All imports use the package name (`@cognotik/e2e-demo-kit`), so if the package is later published to npm or a git repository, zero game source files need to change.
+
 4. **Auto-build in `run-demo-series.sh`**: Running `./run-demo-series.sh` compiles `packages/e2e-demo-kit` via `npm run demo-kit:build` before running game suites.
 
 ### Exported Submodules

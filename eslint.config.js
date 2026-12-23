@@ -4,6 +4,8 @@ import globals from 'globals';
 export default [
   {
     ignores: [
+      '.unlighthouse/**',
+      '.themecad/**',
       'node_modules/**',
       'dist/**',
       'lib/**',
