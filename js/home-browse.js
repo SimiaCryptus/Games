@@ -87,6 +87,26 @@
     return (abs ? '/' : '') + out.join('/');
   }
 
+  const GAMES_DIR_TO_SLUG = { aol: 'arcade-of-life', vocal_parkour: 'vocal-parkour' };
+  function gamesCanonicalSlug(dir) {
+    const raw = String(dir || '').trim();
+    if (GAMES_DIR_TO_SLUG[raw]) return GAMES_DIR_TO_SLUG[raw];
+    return raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  }
+  function toCanonicalGameUrl(relPosix) {
+    if (typeof location !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')) {
+      return relPosix;
+    }
+    const p = String(relPosix || '').replace(/^\/+/, '');
+    let m = p.match(/^games\/([^/]+)\/demo\/series\/(.+)$/);
+    if (m) return `/${gamesCanonicalSlug(m[1])}/demos/${m[2]}`;
+    m = p.match(/^games\/([^/]+)\/demo\/([^/]+)$/);
+    if (m && m[2].toLowerCase() !== 'index.html') return `/${gamesCanonicalSlug(m[1])}/${m[2]}`;
+    m = p.match(/^games\/([^/]+)\/(.+)$/);
+    if (m) return `/${gamesCanonicalSlug(m[1])}/play/${m[2]}`;
+    return relPosix;
+  }
+
   /** Mirror of schema.ts `resolvePathRef`. */
   function resolveRef(dir, value) {
     if (!value) return '';
@@ -95,9 +115,9 @@
     const pathPart = m ? m[1] : value;
     const suffix = (m && m[2]) || '';
     if (pathPart.startsWith('/')) {
-      return normalizePosix(pathPart).replace(/^\/+/, '') + suffix;
+      return toCanonicalGameUrl(normalizePosix(pathPart).replace(/^\/+/, '')) + suffix;
     }
-    return normalizePosix(`${dir}/${pathPart}`) + suffix;
+    return toCanonicalGameUrl(normalizePosix(`${dir}/${pathPart}`)) + suffix;
   }
 
   const debounce = (fn, ms) => {
