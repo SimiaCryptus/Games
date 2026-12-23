@@ -1,0 +1,319 @@
+/* ============================================================
+   css/detail-nav.css — compact detail-page top navigation bar
+   with Settings (Audio, Difficulty, Theme) & About popouts
+   matching the main Cognotik Games catalog index.
+   ============================================================ */
+
+nav.detail-nav {
+  height: auto;
+  min-height: 56px;
+  padding: 0.5rem 1.25rem;
+  gap: 0.55rem;
+}
+
+nav.detail-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text, var(--text));
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  white-space: nowrap;
+}
+
+nav.detail-nav .brand:hover {
+  color: var(--color-text, var(--text));
+}
+
+nav.detail-nav .spacer {
+  flex: 1;
+  min-width: 0.5rem;
+}
+
+/* ── Nav Pills ─────────────────────────────────────────────── */
+
+nav.detail-nav .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 82%, transparent);
+  background: color-mix(in oklab, var(--color-surface-2) 68%, transparent);
+  color: var(--color-text);
+  font: 500 0.82rem / 1 var(--font-sans, Inter, system-ui, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+nav.detail-nav .nav-pill:hover,
+nav.detail-nav .nav-pill:focus-visible {
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-surface-2) 96%, transparent);
+  color: var(--color-text);
+  outline: none;
+}
+
+nav.detail-nav .nav-popout-toggle[aria-expanded='true'] {
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-2));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-brand) 22%, transparent);
+}
+
+nav.detail-nav .popout-arrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  opacity: 0.72;
+  transition: transform 0.16s ease;
+}
+
+nav.detail-nav .nav-popout-toggle[aria-expanded='true'] .popout-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Popout Panels ─────────────────────────────────────────── */
+
+.nav-popout {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-popout-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1200;
+  width: min(312px, calc(100vw - 24px));
+  max-height: min(76dvh, 580px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 90%, transparent);
+  background: color-mix(in oklab, var(--color-surface-1) 95%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 22px 54px -12px rgb(0 0 0 / 0.55);
+  color: var(--color-text);
+}
+
+.nav-popout-panel[hidden] {
+  display: none;
+}
+
+.nav-popout-settings {
+  width: min(396px, calc(100vw - 24px));
+}
+
+.popout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popout-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.popout-section-title {
+  margin: 0;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.popout-blurb {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--color-text-muted);
+}
+
+.popout-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.popout-divider {
+  height: 1px;
+  margin: 10px 0;
+  background: color-mix(in oklab, var(--color-border) 72%, transparent);
+}
+
+nav.detail-nav .popout-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 62%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-surface-2) 52%, transparent);
+  color: var(--color-text);
+  font: 500 0.84rem / 1.25 var(--font-sans, Inter, system-ui, sans-serif);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+nav.detail-nav .popout-action-row:hover,
+nav.detail-nav .popout-action-row:focus-visible {
+  background: color-mix(in oklab, var(--color-surface-2) 88%, transparent);
+  border-color: var(--color-brand);
+  color: var(--color-text);
+  outline: none;
+}
+
+.popout-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.popout-row-icon,
+.popout-action-row .audio-toggle-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-2));
+  color: var(--color-brand);
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.popout-row-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.popout-row-sub {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.popout-row-ext {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.audio-toggle-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 0.68rem / 1 var(--font-mono, 'JetBrains Mono', monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: color-mix(in oklab, var(--color-brand) 20%, transparent);
+  color: var(--color-brand);
+  border: 1px solid color-mix(in oklab, var(--color-brand) 48%, transparent);
+}
+
+.popout-action-row[aria-pressed='true'] .audio-toggle-status {
+  background: color-mix(in oklab, var(--color-surface-2) 72%, transparent);
+  color: var(--color-text-muted);
+  border-color: color-mix(in oklab, var(--color-border) 80%, transparent);
+}
+
+.popout-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 82%, transparent);
+  background: color-mix(in oklab, var(--color-surface-2) 75%, transparent);
+  color: var(--color-text);
+  font: 600 0.84rem / 1.25 var(--font-sans, Inter, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.popout-select:hover,
+.popout-select:focus-visible {
+  border-color: var(--color-brand);
+  outline: none;
+}
+
+.popout-select option,
+.popout-select optgroup {
+  background: var(--color-surface-1);
+  color: var(--color-text);
+}
+
+.popout-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+/* ── Inline Theme Picker inside Settings Popout ────────────── */
+
+.nav-popout-settings .theme-menu.theme-menu-inline {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.nav-popout-settings .theme-menu-title {
+  margin-bottom: 2px;
+}
+
+.nav-popout-settings .theme-menu-hint {
+  margin-top: 4px;
+}
+
+@media (width <= 640px) {
+  nav.detail-nav {
+    padding: 0.45rem 0.75rem;
+  }
+
+  nav.detail-nav .nav-pill {
+    padding: 0 0.62rem;
+  }
+
+  nav.detail-nav .hide-mobile {
+    display: none;
+  }
+
+  .nav-popout-panel {
+    position: fixed;
+    top: 62px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

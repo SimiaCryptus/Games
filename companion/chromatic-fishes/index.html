@@ -56,6 +56,7 @@
     <link rel="stylesheet" href="/css/browse.css" />
     <link rel="stylesheet" href="/css/theme-bridge.css" />
     <link rel="stylesheet" href="/css/theme-picker.css" />
+    <link rel="stylesheet" href="/css/detail-nav.css" />
     <link rel="stylesheet" href="/css/cognotik-ring.css" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Fishes","description":"Breed and evolve shimmering 3D aquarium fish in real time — catch wild fish from five ponds, mix real inherited traits for iridescent scales, flowing…","url":"https://games.cognotik.com/chromatic-fishes/","image":"https://games.cognotik.com/og-image.png","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/chromatic-fishes/","gamePlatform":"Web Browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://games.cognotik.com/chromatic-fishes/play/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"Chromatic Fishes","item":"https://games.cognotik.com/chromatic-fishes/"}]}]}</script>
     
@@ -67,34 +68,178 @@
       <div class="aurora-blob aurora-blob-3"></div>
     </div>
     <div class="grid-overlay" aria-hidden="true"></div>
-  <nav>
-      <a class="brand" href="/">
-        <span class="brand-glyph">⚄</span>
+  <nav class="detail-nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Cognotik Games Home">
+        <span class="brand-glyph" aria-hidden="true">⚄</span>
         <span class="brand-text">Cognotik Games</span>
       </a>
       <span class="spacer"></span>
-      <a class="nav-link" href="/">Arcade</a>
-      <a class="nav-link" href="/directory/">All pages</a>
-      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays <span class="arrow">↗</span></a>
-      <div class="theme-picker">
+      <a class="nav-pill" href="/directory/" title="Browse static directory of all game landing pages">
+        <span aria-hidden="true">☰</span>
+        <span class="hide-mobile">Directory</span>
+      </a>
+      <div class="nav-popout" id="settingsPopout">
         <button
           type="button"
-          class="theme-toggle"
-          id="themeToggle"
+          class="nav-pill nav-popout-toggle"
+          id="settingsToggle"
           aria-haspopup="true"
           aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
+          aria-controls="settingsMenu"
+          title="Audio, difficulty &amp; theme settings (T)"
         >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
         </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settingsMenu"
+          role="dialog"
+          aria-label="Arcade settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">Audio</p>
+            <button
+              type="button"
+              class="popout-action-row"
+              id="audioToggle"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="popout-row-left">
+                <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+                <span class="audio-toggle-label">Sound</span>
+              </span>
+              <span class="audio-toggle-status" aria-hidden="true">On</span>
+            </button>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <label class="popout-section-title" for="difficultySelect">Difficulty</label>
+            <select
+              class="popout-select"
+              id="difficultySelect"
+              aria-label="Site-wide difficulty level"
+              aria-describedby="difficultyHint"
+            ></select>
+            <p class="popout-hint" id="difficultyHint">Ages 15–16 · Standard difficulty</p>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <div
+              class="theme-menu theme-menu-inline"
+              id="themeMenu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
       </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      <div class="nav-popout" id="aboutPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="aboutToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="aboutMenu"
+          title="About Cognotik Games &amp; links"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel"
+          id="aboutMenu"
+          role="dialog"
+          aria-label="About Cognotik Games"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Cognotik Games</p>
+            <p class="popout-blurb">
+              Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+            </p>
+          </div>
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="shareSite" title="Share this page">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Page</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Mathematical Explorations</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Games"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub</span>
+                  <span class="popout-row-sub">SimiaCryptus/Games</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
   <main class="pv-page-shell">
     <nav class="pv-crumbs" aria-label="Breadcrumb">
@@ -252,7 +397,9 @@
       <p class="footer-mark">⚄</p>
     </footer>
   <script src="/js/project-view.js"></script>
+    <script src="/js/site-settings.js"></script>
     <script src="/js/theme-registry.js"></script>
     <script src="/js/themes.js"></script>
+    <script src="/js/detail-nav.js"></script>
 </body>
 </html>

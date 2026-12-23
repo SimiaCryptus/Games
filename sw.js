@@ -12,7 +12,7 @@
    Bump CACHE_VERSION to invalidate every cache on the next deploy.
    ───────────────────────────────────────────────────────────── */
 
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v9';
 const STATIC_CACHE = `cognotik-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cognotik-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = `cognotik-fonts-${CACHE_VERSION}`;

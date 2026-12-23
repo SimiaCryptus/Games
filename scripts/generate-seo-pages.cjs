@@ -252,6 +252,7 @@ function headBlock({
     <link rel="stylesheet" href="${esc(rootPrefix)}css/browse.css" />
     <link rel="stylesheet" href="${esc(rootPrefix)}css/theme-bridge.css" />
     <link rel="stylesheet" href="${esc(rootPrefix)}css/theme-picker.css" />
+    <link rel="stylesheet" href="${esc(rootPrefix)}css/detail-nav.css" />
     <link rel="stylesheet" href="${esc(rootPrefix)}css/cognotik-ring.css" />
     ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
     ${extraHead}`;
@@ -267,34 +268,185 @@ function backdropBlock() {
 }
 
 function navBlock(rootPrefix, ctx, hubHref) {
-  return `<nav>
-      <a class="brand" href="${esc(rootPrefix)}">
-        <span class="brand-glyph">${esc(ctx.brandGlyph)}</span>
+  const isHub = hubHref === './';
+  const switchLink = isHub
+    ? `<a class="nav-pill" href="${esc(rootPrefix)}" title="Open the interactive 3D Games Arcade">
+        <span aria-hidden="true">⌂</span>
+        <span class="hide-mobile">Arcade</span>
+      </a>`
+    : `<a class="nav-pill" href="${esc(hubHref)}" title="Browse static directory of all game landing pages">
+        <span aria-hidden="true">☰</span>
+        <span class="hide-mobile">Directory</span>
+      </a>`;
+  return `<nav class="detail-nav" aria-label="Primary">
+      <a class="brand" href="${esc(rootPrefix)}" aria-label="${esc(ctx.siteName)} Home">
+        <span class="brand-glyph" aria-hidden="true">${esc(ctx.brandGlyph)}</span>
         <span class="brand-text">${esc(ctx.siteName)}</span>
       </a>
       <span class="spacer"></span>
-      <a class="nav-link" href="${esc(rootPrefix)}">Arcade</a>
-      <a class="nav-link" href="${esc(hubHref)}">All pages</a>
-      <a class="nav-link" href="https://math.cognotik.com/" target="_blank" rel="noopener">Math <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools <span class="arrow">↗</span></a>
-      <a class="nav-link" href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays <span class="arrow">↗</span></a>
-      <div class="theme-picker">
+      ${switchLink}
+      <div class="nav-popout" id="settingsPopout">
         <button
           type="button"
-          class="theme-toggle"
-          id="themeToggle"
+          class="nav-pill nav-popout-toggle"
+          id="settingsToggle"
           aria-haspopup="true"
           aria-expanded="false"
-          aria-controls="themeMenu"
-          title="Colour theme"
+          aria-controls="settingsMenu"
+          title="Audio, difficulty &amp; theme settings (T)"
         >
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span class="theme-toggle-label">Theme</span>
-          <span class="arrow" aria-hidden="true">▾</span>
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
         </button>
-        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Colour theme" hidden></div>
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settingsMenu"
+          role="dialog"
+          aria-label="Arcade settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">Audio</p>
+            <button
+              type="button"
+              class="popout-action-row"
+              id="audioToggle"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="popout-row-left">
+                <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+                <span class="audio-toggle-label">Sound</span>
+              </span>
+              <span class="audio-toggle-status" aria-hidden="true">On</span>
+            </button>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <label class="popout-section-title" for="difficultySelect">Difficulty</label>
+            <select
+              class="popout-select"
+              id="difficultySelect"
+              aria-label="Site-wide difficulty level"
+              aria-describedby="difficultyHint"
+            ></select>
+            <p class="popout-hint" id="difficultyHint">Ages 15–16 · Standard difficulty</p>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <div
+              class="theme-menu theme-menu-inline"
+              id="themeMenu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
       </div>
-      <a class="nav-link" href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      <div class="nav-popout" id="aboutPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="aboutToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="aboutMenu"
+          title="About ${esc(ctx.siteName)} &amp; links"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel"
+          id="aboutMenu"
+          role="dialog"
+          aria-label="About ${esc(ctx.siteName)}"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">${esc(ctx.siteName)}</p>
+            <p class="popout-blurb">
+              Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+            </p>
+          </div>
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="shareSite" title="Share this page">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Page</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Mathematical Explorations</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Games"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub</span>
+                  <span class="popout-row-sub">SimiaCryptus/Games</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>`;
 }
 
@@ -328,7 +480,7 @@ function footerBlock(rootPrefix, ctx) {
 
 function scriptsBlock(rootPrefix, includeProjectView) {
   return `${includeProjectView ? `<script src="${esc(rootPrefix)}js/project-view.js"></script>\n    ` : ''
-    }<script src="${esc(rootPrefix)}js/theme-registry.js"></script>\n    <script src="${esc(rootPrefix)}js/themes.js"></script>`;
+    }<script src="${esc(rootPrefix)}js/site-settings.js"></script>\n    <script src="${esc(rootPrefix)}js/theme-registry.js"></script>\n    <script src="${esc(rootPrefix)}js/themes.js"></script>\n    <script src="${esc(rootPrefix)}js/detail-nav.js"></script>`;
 }
 
 /* ── Page builders ─────────────────────────────────────────── */

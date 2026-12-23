@@ -58,6 +58,11 @@ function gamesCanonicalSlug(dir) {
     .slice(0, 80);
 }
 
+function landingPageHref(game) {
+  const slug = gamesCanonicalSlug(game?.id || '');
+  return slug ? `/${slug}/` : '/directory/';
+}
+
 function toCanonicalGameUrl(relPosix) {
   if (
     typeof location !== 'undefined' &&
@@ -127,6 +132,7 @@ function cacheDom() {
   dom.hudTitle = $('#deckTitle');
   dom.hudPitch = $('#deckPitch');
   dom.hudPlay = $('#deckPlay');
+  dom.hudPage = $('#deckPage');
   dom.hudDetails = $('#deckDetails');
   dom.hudShots = $('#deckShots');
   dom.hudSeries = $('#deckSeries');
@@ -159,6 +165,7 @@ function cacheDom() {
   dom.modalTitle = $('#showcaseTitle');
   dom.modalGenre = $('#showcaseGenre');
   dom.modalPlay = $('#showcasePlay');
+  dom.modalPage = $('#showcasePage');
   dom.modalShare = $('#showcaseShare');
   dom.modalRepo = $('#showcaseRepo');
   dom.modalTabs = $('#showcaseTabs');
@@ -272,6 +279,7 @@ async function loadCatalog() {
       color: extra.color || fallbackColors[i % fallbackColors.length],
       launchLabel: raw.launchLabel || `Play ${raw.title || raw.id}`,
       href,
+      landingHref: landingPageHref(raw),
       external: isExternal(href),
       thumbnail,
       video,
@@ -302,7 +310,7 @@ function emitStructuredData(games) {
         position: idx + 1,
         name: g.title,
         description: g.pitch,
-        url: new URL(g.href, window.location.href).href,
+        url: new URL(g.landingHref || g.href, window.location.href).href,
       })),
     };
     const script = document.createElement('script');
@@ -345,6 +353,11 @@ function updateHUD(game, index, total) {
       dom.hudPlay.innerHTML = '<span aria-hidden="true">▶</span><span>PLAY NOW</span>';
       dom.hudPlay.setAttribute('aria-label', game.launchLabel);
     }
+  }
+
+  if (dom.hudPage) {
+    dom.hudPage.href = game.landingHref;
+    dom.hudPage.setAttribute('aria-label', `Standalone landing page for ${game.title}`);
   }
 
   if (dom.hudShots) {
@@ -629,13 +642,14 @@ function renderLibraryGrid() {
           </div>
           <div class="lib-card-body">
             <div class="lib-card-meta">${escapeHtml(g.genre)}${g.external ? ' · External Site' : ''}</div>
-            <h3 class="lib-card-title">${escapeHtml(g.title)}</h3>
+            <h3 class="lib-card-title"><a href="${escapeHtml(g.landingHref)}" title="Open standalone game landing page">${escapeHtml(g.title)}</a></h3>
             <p class="lib-card-pitch">${escapeHtml(g.pitch)}</p>
           </div>
           <div class="lib-card-actions">
-            <a class="lib-btn-play" href="${escapeHtml(launchHref)}"${extAttrs}>${g.external ? '↗ Open External' : '▶ Play'}</a>
+            <a class="lib-btn-play" href="${escapeHtml(launchHref)}"${extAttrs}>${g.external ? '↗ External' : '▶ Play'}</a>
+            <a class="lib-btn-page" href="${escapeHtml(g.landingHref)}" title="Open standalone game landing page">Page ↗</a>
             <button type="button" class="lib-btn-focus" data-action="focus">3D View</button>
-            <button type="button" class="lib-btn-info" data-action="showcase">Media &amp; Docs</button>
+            <button type="button" class="lib-btn-info" data-action="showcase" title="Media &amp; Docs">Docs</button>
           </div>
         </article>`;
     })
@@ -694,6 +708,11 @@ function openShowcaseModal(game, initialTab = 'auto', startShotIdx = 0) {
     dom.modalPlay.removeAttribute('target');
     dom.modalPlay.removeAttribute('rel');
     dom.modalPlay.textContent = '▶ Play';
+  }
+
+  if (dom.modalPage) {
+    dom.modalPage.href = game.landingHref;
+    dom.modalPage.setAttribute('aria-label', `Standalone landing page for ${game.title}`);
   }
 
   if (dom.modalRepo) {
