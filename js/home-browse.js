@@ -91,10 +91,21 @@
   function gamesCanonicalSlug(dir) {
     const raw = String(dir || '').trim();
     if (GAMES_DIR_TO_SLUG[raw]) return GAMES_DIR_TO_SLUG[raw];
-    return raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+    return raw
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80);
   }
   function toCanonicalGameUrl(relPosix) {
-    if (typeof location !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')) {
+    if (
+      typeof location !== 'undefined' &&
+      (location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.protocol === 'file:')
+    ) {
       return relPosix;
     }
     const p = String(relPosix || '').replace(/^\/+/, '');

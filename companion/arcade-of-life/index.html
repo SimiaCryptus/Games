@@ -57,7 +57,7 @@
     <link rel="stylesheet" href="/css/theme-bridge.css" />
     <link rel="stylesheet" href="/css/theme-picker.css" />
     <link rel="stylesheet" href="/css/cognotik-ring.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"The Arcade of Life","description":"Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes,…","url":"https://games.cognotik.com/arcade-of-life/","image":"https://games.cognotik.com/og-image.png","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/arcade-of-life/","gamePlatform":"Web Browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://aol.cognotik.com"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"The Arcade of Life","item":"https://games.cognotik.com/arcade-of-life/"}]},{"@type":"VideoObject","name":"The Arcade of Life — demonstration","description":"Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes,…","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/arcade-of-life/demo.mp4","uploadDate":"2026-12-22"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"The Arcade of Life","description":"Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes,…","url":"https://games.cognotik.com/arcade-of-life/","image":"https://games.cognotik.com/og-image.png","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/arcade-of-life/","gamePlatform":"Web Browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://aol.cognotik.com"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"The Arcade of Life","item":"https://games.cognotik.com/arcade-of-life/"}]},{"@type":"VideoObject","name":"The Arcade of Life — demonstration","description":"Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming missiles. Play classic arcade modes,…","thumbnailUrl":"https://games.cognotik.com/og-image.png","contentUrl":"https://games.cognotik.com/arcade-of-life/demo.mp4","uploadDate":"2026-12-23"}]}</script>
     
 </head>
 <body>
@@ -165,68 +165,7 @@
                   aria-labelledby="pv-arcade-of-life-tab-overview"
                   data-pv-panel="overview"
                   >
-                  <div class="pv-prose" data-pv-prose="overview" data-src="/games/aol/COGNOTIK.md"><h1>The Arcade of Life</h1>
-<p><strong>An arcade where every line you draw comes alive — growing into shields, shockwaves, and counterattacks against incoming missiles.</strong></p>
-<h2>What is this?</h2>
-<p>At its heart, The Arcade of Life is a collection of quick browser arcade games powered by one unusual twist: everything on screen is made of living pixels on a grid. Instead of hand-scripted enemies or preset physics, your defenses, the incoming attacks, and the sparks between them all follow the same simple neighbor-counting rules. You don&#39;t so much <em>command</em> your defenses as <em>plant</em> them, then watch what grows.</p>
-<p>There are several ways to play:</p>
-<ul>
-<li><strong>Missile Defender</strong> — Tiny crawling pixel formations descend toward your cities; you draw living shapes to intercept them. A simple horizontal line, it turns out, blooms into a spreading wave that can knock down several incoming missiles at once.</li>
-<li><strong>Space Invaders</strong> — Waves of attackers march down from the top of the screen while your cursor holds a ready-to-launch crawling shot. Fire upward into their path — when your shot meets an attacker, both burst apart on contact.</li>
-<li><strong>Tower Defense</strong> — A slower, puzzle-flavored mode where planning beats quick reflexes. Lay down solid walls and glowing hazard tiles, hit play, and watch whether your layout holds or crumbles.</li>
-<li><strong>Fire Line</strong> — Less of a contest and more of a spectacle: two rows of pattern launchers fire across a burning wall, turning the grid into a swirling battlefield you can simply sit back and watch.</li>
-</ul>
-<p><img src="/games/aol/screenshot/missile_defense.webp" alt="Missile Defense"></p>
-<hr>
-<h2>A little background</h2>
-<p>The spark behind the arcade is <strong>Conway&#39;s Game of Life</strong>, a famous 1970 grid toy devised by mathematician John Conway. On its own, it isn&#39;t a game in the usual sense — it has no players and no score. It&#39;s just a grid of squares, each on (alive) or off (empty), that updates one step at a time according to three simple rules:</p>
-<ul>
-<li>An empty square with exactly <strong>three</strong> living neighbors comes to life.</li>
-<li>A living square with <strong>two or three</strong> living neighbors stays alive.</li>
-<li>Everything else disappears, from loneliness or overcrowding.</li>
-</ul>
-<p>From those three rules springs an astonishing cast of shapes: sturdy blocks that sit still forever, blinkers that pulse in place, and — most famously — <strong>gliders</strong>, tiny five-pixel arrangements that march diagonally across the grid on their own.</p>
-<p>The Arcade of Life takes that living grid and gives it stakes. Those marching gliders become the missiles heading for your cities, and the shapes you sketch become your shields and artillery.</p>
-<pre><code>. ■ .        . . ■        . . .        . . .
-. . ■   →    ■ . ■   →    . ■ ■   →    ■ . ■   → (and on it travels, shifted)
-■ ■ ■        . ■ ■        ■ ■ .        . . ■
-                   The glider — your missile.
-</code></pre>
-<hr>
-<h2>Why it&#39;s interesting</h2>
-<ul>
-<li><strong>Living defenses you learn to aim.</strong> In most arcade games you react to fixed patterns. Here you&#39;re steering a living system that keeps evolving after you let go of the mouse. A wall that looks solid can dissolve a few beats later, while a quick scribble can bloom into the exact shockwave you needed.</li>
-<li><strong>Fifty-plus rule variations, one board.</strong> The classic three-rule setup is only the starting point. Switch to <strong>HighLife</strong> and shapes begin copying themselves; switch to <strong>Seeds</strong> and every stroke bursts outward like fireworks; switch to <strong>Life Without Death</strong> and your drawings harden into permanent fortifications. The exact same drawing behaves like a brand-new weapon under each rule set.</li>
-<li><strong>A playground as much as a game.</strong> Beyond the arcade modes, there&#39;s a <strong>Pattern Zoo</strong> — a searchable gallery of hundreds of classic living shapes, from simple blinkers to endless missile launchers — plus a <strong>Level Designer</strong> for building and sharing your own setups.</li>
-<li><strong>No installs, no accounts, no friction.</strong> It runs right in your browser, works offline once loaded, and lets you jump straight into playing or tinkering.</li>
-</ul>
-<p><img src="/games/aol/screenshot/pattern_zoo.webp" alt="Pattern Zoo"></p>
-<hr>
-<h2>The interface, briefly</h2>
-<p>You interact with the board mostly by drawing. A compact toolbox lets you sketch freehand, drag straight lines, draw rectangles and ovals, fill regions, or stamp ready-made shapes from the gallery. Different &quot;inks&quot; play different roles:</p>
-<ul>
-<li><strong>Defense</strong> and <strong>Enemy</strong> ink are living pixels that grow and collide under the active rules.</li>
-<li><strong>Barrier</strong> ink is a solid wall that never changes and blocks growth.</li>
-<li><strong>Fire</strong> ink stays permanently lit, acting as a lasting hazard that sparks anything touching it.</li>
-</ul>
-<p>You can pause, step forward one beat at a time to see how a collision unfolds, speed up or slow down the action, zoom, pan, and (on a phone or tablet) pinch and drag.</p>
-<p><img src="/games/aol/screenshot/level_designer.webp" alt="Level Designer"></p>
-<hr>
-<h2>Who might enjoy this</h2>
-<ul>
-<li><strong>Curious everyday players</strong> who like tactile, visual arcade games where a single mouse stroke can set off a surprising chain reaction.</li>
-<li><strong>Puzzle and sandbox fans</strong> who enjoy testing &quot;what happens if I put this here?&quot; across dozens of different rule sets and custom levels.</li>
-<li><strong>Students and educators</strong> looking for a hands-on way to explore how simple rules create complex, lifelike behavior — comparing the same sketch across classic, explosive, and fortress rules makes the difference click right away.</li>
-<li><strong>Longtime fans of Conway&#39;s Game of Life</strong> who want to pull classic shapes out of the Pattern Zoo, try unusual board grids, and finally put those iconic patterns to work in real matches.</li>
-</ul>
-<hr>
-<h2>Playing a game</h2>
-<p>Draw directly on the playfield with mouse or touch — switch between freehand (<code>F</code>), straight line (<code>L</code>), pattern stamp (<code>P</code>), and region fill (<code>B</code>), rotate or flip stamps (<code>R</code>, <code>X</code>, <code>Y</code>), pause or step one beat at a time (<code>Space</code>, <code>N</code>), and adjust speed (<code>0</code>–<code>7</code>, <code>[</code> / <code>]</code>). Open the in-game menu to browse the Pattern Zoo (<code>Z</code>), launch the Level Designer (<code>D</code>), or swap modes and rule sets.</p>
-<p>Your setup — including mode, ruleset, preset, grid size, speed, seed, and level — lives right in the URL so any configuration can be bookmarked or shared with a link. It runs natively in any modern browser with zero installs and works offline once loaded.</p>
-<hr>
-<h2>Have an idea? Make it real on GitHub</h2>
-<p>The Arcade of Life is open source on <a href="https://github.com/SimiaCryptus/Arcade_of_Life">GitHub</a>. Whether you spotted a bug, have feedback on a mode, want to pitch a wild new rule or level idea, or want to fork the project and build your own twist into a playable game, you&#39;re warmly invited to jump in — opening an issue with a rough idea (no coding required!) is just as welcome as a pull request.</p>
-</div>
+                  <div class="pv-prose" data-pv-prose="overview" data-src="/arcade-of-life/play/COGNOTIK.md"><p>Launch the project above to explore it interactively in your browser.</p></div>
                 </div><div class="pv-tabpanel" role="tabpanel"
                   id="pv-arcade-of-life-panel-demo-series"
                   aria-labelledby="pv-arcade-of-life-tab-demo-series"
