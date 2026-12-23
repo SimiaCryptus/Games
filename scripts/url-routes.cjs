@@ -53,6 +53,7 @@ function mapLocalPathToPublicKey(relPosix) {
 
   const demoRootFileMatch = p.match(/^games\/([^/]+)\/demo\/([^/]+)$/);
   if (demoRootFileMatch) {
+    if (demoRootFileMatch[2].toLowerCase() === 'index.html') return null;
     const slug = canonicalSlug(demoRootFileMatch[1]);
     return `${slug}/${demoRootFileMatch[2]}`;
   }
