@@ -39,30 +39,52 @@ function getLayout(
   cityInfo = null,
   biome = 'city',
   biomeParams = null,
-  propDensityMult = 1.0
+  propDensityMult = 1.0,
+  mazeTileInfo = null
 ) {
   const bpSig = biomeParams
     ? `${biomeParams.hueBucket}|${biomeParams.density}|${biomeParams.elevation}`
     : '';
-  const key = `${worldSeed}|${coord.id}|${cityInfo ? cityInfo.name : ''}|${biome}|${bpSig}|${propDensityMult}`;
+  const mzSig = mazeTileInfo
+    ? `${mazeTileInfo.openEdgesMask}|${mazeTileInfo.boundaryMask}|${mazeTileInfo.mazeLevel}|${mazeTileInfo.isExit ? 1 : 0}|${mazeTileInfo.isKeystone ? 1 : 0}`
+    : 'open';
+  const key = `${worldSeed}|${coord.id}|${cityInfo ? cityInfo.name : ''}|${biome}|${bpSig}|${propDensityMult}|${mzSig}`;
   if (!layoutCache.has(key)) {
     layoutCache.set(
       key,
-      generatePentLayout(coord, worldSeed, cityInfo, biome, biomeParams, propDensityMult)
+      generatePentLayout(
+        coord,
+        worldSeed,
+        cityInfo,
+        biome,
+        biomeParams,
+        propDensityMult,
+        mazeTileInfo
+      )
     );
   }
   return layoutCache.get(key);
+}
+
+function buildGenOpts(settings) {
+  return {
+    worldMode: settings.worldMode,
+    biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
+    dungeonWildWeight: settings.dungeonWildWeight,
+    initialCities: settings.initialCities,
+    mazeSize: settings.mazeSize,
+    mazeFullShell: settings.mazeFullShell,
+    mazeAlgorithm: settings.mazeAlgorithm,
+    mazeLoopChance: settings.mazeLoopChance,
+    mazeGoalType: settings.mazeGoalType,
+  };
 }
 
 async function boot() {
   const canvas = document.getElementById('game-canvas');
   let settings = loadSettings();
 
-  const worldStore = new WorldStore(settings.worldSeed, {
-    biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
-    dungeonWildWeight: settings.dungeonWildWeight,
-    initialCities: settings.initialCities,
-  });
+  const worldStore = new WorldStore(settings.worldSeed, buildGenOpts(settings));
   const savedHero = await worldStore.init();
 
   const hero = new Hero(savedHero);
@@ -93,6 +115,13 @@ async function boot() {
 
   function remountNeighborhood() {
     if (!currentLayout) return;
+    const aliveInRoom = enemies.filter((e) => e.alive).length;
+    const mazeVisual = worldStore.isMazeMode()
+      ? {
+          exitUnlocked: worldStore.isExitUnlocked(aliveInRoom),
+          keystoneActivated: worldStore.isKeystoneActivated(currentCoord.id),
+        }
+      : null;
     sceneManager.mountNeighborhood(
       currentLayout,
       currentPentState,
@@ -104,22 +133,20 @@ async function boot() {
           worldStore.getCity(c.id),
           b,
           worldStore.getBiomeParamsForTile(c, b),
-          settings.propDensityMult
+          settings.propDensityMult,
+          worldStore.getMazeTile(c.id)
         );
       },
       (id) => worldStore.getPentState(id),
-      hero.level
+      hero.level,
+      mazeVisual
     );
   }
 
   function updateSettings(patch, rebuildWorld = false) {
     settings = sanitizeSettings({ ...settings, ...patch });
     saveSettings(settings);
-    worldStore.setGenOpts({
-      biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
-      dungeonWildWeight: settings.dungeonWildWeight,
-      initialCities: settings.initialCities,
-    });
+    worldStore.setGenOpts(buildGenOpts(settings));
     sceneManager.applySettings(settings);
     hud.syncSettingsUI(settings);
     if (rebuildWorld) {
@@ -130,11 +157,50 @@ async function boot() {
           worldStore.getCity(currentCoord.id),
           currentLayout.biome,
           currentLayout.biomeParams,
-          settings.propDensityMult
+          settings.propDensityMult,
+          worldStore.getMazeTile(currentCoord.id)
         );
       }
       remountNeighborhood();
     }
+  }
+
+  async function switchWorldMode(nextMode, mazePatch = null) {
+    const patch = { ...(mazePatch || {}), worldMode: nextMode };
+    settings = sanitizeSettings({ ...settings, ...patch });
+    saveSettings(settings);
+    const restoredHero = await worldStore.switchMode(
+      settings.worldMode,
+      settings.worldSeed,
+      buildGenOpts(settings)
+    );
+    layoutCache.clear();
+    Object.assign(hero, new Hero(restoredHero));
+    hud.syncSettingsUI(settings);
+    const targetCoord = parseCoordId(hero.tileId || ORIGIN_COORD.id);
+    const safeCoord =
+      worldStore.isMazeMode() && !worldStore.getMazeTile(targetCoord.id)
+        ? ORIGIN_COORD
+        : targetCoord;
+    const label =
+      settings.worldMode === 'maze'
+        ? `Maze Mode (${worldStore.mazeData.totalRooms} rooms · ${settings.mazeSize})`
+        : 'Open World Mode';
+    enterPent(safeCoord, { spawnAtCenter: !restoredHero, announce: `Switched to ${label}` });
+  }
+
+  async function generateNewMazeRun(seedOverride = null) {
+    const nextSeed = seedOverride || settings.worldSeed || 'pent-crawler-v1';
+    settings = sanitizeSettings({ ...settings, worldMode: 'maze', worldSeed: nextSeed });
+    saveSettings(settings);
+    await worldStore.resetRun(nextSeed, buildGenOpts(settings));
+    layoutCache.clear();
+    Object.assign(hero, new Hero(null));
+    hud.syncSettingsUI(settings);
+    enterPent(ORIGIN_COORD, {
+      spawnAtCenter: true,
+      announce: `New Maze (${worldStore.mazeData.totalRooms} rooms · Seed: ${nextSeed})`,
+    });
   }
 
   function cycleCameraMode() {
@@ -163,14 +229,16 @@ async function boot() {
       enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: 'Returned to Home Sanctuary' }),
     onResetRun: async (seedOverride = null) => {
       const nextSeed = seedOverride || settings.worldSeed || 'pent-crawler-v1';
-      await worldStore.resetRun(nextSeed, {
-        biomeAdjacencyWeight: settings.biomeAdjacencyWeight,
-        dungeonWildWeight: settings.dungeonWildWeight,
-        initialCities: settings.initialCities,
-      });
+      await worldStore.resetRun(nextSeed, buildGenOpts(settings));
       layoutCache.clear();
       Object.assign(hero, new Hero(null));
       enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: `New Expedition (${nextSeed})` });
+    },
+    onWorldModeChange: (nextMode) => switchWorldMode(nextMode),
+    onGenerateNewMaze: (seedOverride) => generateNewMazeRun(seedOverride),
+    onNextMaze: () => {
+      const nextSeed = `maze-${Math.random().toString(36).slice(2, 7)}`;
+      generateNewMazeRun(nextSeed);
     },
     onToggleMute: () => {
       sfx.muted = !sfx.muted;
@@ -243,20 +311,29 @@ async function boot() {
       cityInfo,
       biome,
       biomeParams,
-      settings.propDensityMult
+      settings.propDensityMult,
+      worldStore.getMazeTile(currentCoord.id)
     );
     const wasVisited = !!worldStore.getPentState(currentCoord.id);
     const newlyDiscoveredCity = cityInfo ? worldStore.markCityDiscovered(currentCoord.id) : false;
     let newlyRevealedQuest = null;
     currentPentState = worldStore.ensurePentState(currentLayout, (layout, visitedMap) => {
       const q = layout.isCity
-        ? createCityQuest(layout, cityInfo, worldStore.getAllCities(), worldStore.worldSeed, visitedMap)
+        ? createCityQuest(
+            layout,
+            cityInfo,
+            worldStore.getAllCities(),
+            worldStore.worldSeed,
+            visitedMap,
+            worldStore.mazeData
+          )
         : maybeRollQuestGiver(
             layout,
             worldStore.worldSeed,
             visitedMap,
             false,
-            settings.questGiverChance
+            settings.questGiverChance,
+            worldStore.mazeData
           );
       newlyRevealedQuest = q;
       return q;
@@ -268,7 +345,8 @@ async function boot() {
         cityInfo,
         worldStore.getAllCities(),
         worldStore.worldSeed,
-        worldStore.pents
+        worldStore.pents,
+        worldStore.mazeData
       );
       if (q) {
         currentPentState.questGiverId = q.id;
@@ -332,6 +410,11 @@ async function boot() {
         `Met ${newlyRevealedQuest.npcName}! Press [E] nearby to talk`,
         '#34d399'
       );
+    } else if (currentLayout.isExit) {
+      hud.showToast(
+        `Exit Sanctum Discovered! · Level ${currentLayout.depth} (Defeat Warden to Unseal)`,
+        '#34d399'
+      );
     } else if (currentLayout.isHome) {
       hud.showToast('Origin Haven · City Sanctuary (Talk to Herald for Quests)', '#fbbf24');
     } else if (currentLayout.isCity) {
@@ -352,6 +435,31 @@ async function boot() {
   }
 
   function findNearbyInteract() {
+    // 0. Maze Exit Portal
+    if (currentLayout.isExit && currentLayout.exitPortal) {
+      const ep = currentLayout.exitPortal;
+      if (Math.hypot(hero.x - ep.x, hero.z - ep.z) < 3.4) {
+        const aliveCount = enemies.filter((e) => e.alive).length;
+        const remKeys = worldStore.getRemainingKeystones();
+        const unlocked = worldStore.isExitUnlocked(aliveCount);
+        const reason =
+          aliveCount > 0
+            ? `Defeat the Exit Warden & escorts (${aliveCount} left)`
+            : `Activate ${remKeys} remaining Keystone(s)`;
+        return { kind: 'exit', unlocked, reason };
+      }
+    }
+    // 0b. Maze Resonance Keystone
+    if (
+      currentLayout.isKeystone &&
+      currentLayout.keystoneAltar &&
+      !worldStore.isKeystoneActivated(currentCoord.id)
+    ) {
+      const ka = currentLayout.keystoneAltar;
+      if (Math.hypot(hero.x - ka.x, hero.z - ka.z) < 3.0) {
+        return { kind: 'keystone' };
+      }
+    }
     // 1. Quest Giver NPC in this pent
     const roomQuest = worldStore.getQuestAtTile(currentCoord.id);
     if (
@@ -409,9 +517,14 @@ async function boot() {
         hud.showToast(`Level Up! You reached Level ${hero.level}`, '#4ade80');
         remountNeighborhood();
       }
-      // Check if clearing this pent satisfies any active 'cull' quest
+      // Check if clearing this pent satisfies any active 'cull' quest or unseals Exit Portal
       const remaining = enemies.filter((e) => e.alive).length;
       if (remaining === 0) {
+        if (currentLayout.isExit && worldStore.isExitUnlocked(0)) {
+          sceneManager.setExitPortalUnlocked(true);
+          sfx.play('levelUp');
+          hud.showToast('Exit Portal Unsealed! Press [E] at center to finish the Maze', '#34d399');
+        }
         for (const q of worldStore.getActiveQuests()) {
           if (q.type === 'cull' && q.status === 'active' && q.targetTileId === currentCoord.id) {
             worldStore.updateQuest(q.id, { status: 'ready' });
@@ -436,7 +549,7 @@ async function boot() {
 
   const input = new InputManager(canvas, {
     onMelee: () => {
-      if (!hud.atlasOpen && !hud.dialogOpen) {
+      if (!hud.atlasOpen && !hud.dialogOpen && !hud.victoryOpen) {
         combat.tryMelee(hero, enemies, currentLayout, combatCallbacks);
       }
     },
@@ -444,12 +557,12 @@ async function boot() {
       if (!hud.atlasOpen && !hud.dialogOpen) combat.tryBolt(hero, combatCallbacks);
     },
     onNova: () => {
-      if (!hud.atlasOpen && !hud.dialogOpen) {
+      if (!hud.atlasOpen && !hud.dialogOpen && !hud.victoryOpen) {
         combat.tryNova(hero, enemies, combatCallbacks);
       }
     },
     onDash: () => {
-      if (!hud.atlasOpen && !hud.dialogOpen) {
+      if (!hud.atlasOpen && !hud.dialogOpen && !hud.victoryOpen) {
         const basis = sceneManager.getCameraBasisXZ();
         const isTurnMode =
           settings.cameraMode === 'turncentric' || settings.cameraMode === 'firstperson';
@@ -470,7 +583,27 @@ async function boot() {
       }
       const target = findNearbyInteract();
       if (!target) return;
-      if (target.kind === 'npc') {
+      if (target.kind === 'exit') {
+        if (target.unlocked) {
+          const stats = worldStore.markMazeCompleted();
+          sfx.play('levelUp');
+          hud.openVictoryModal(stats, hero);
+        } else {
+          hud.showToast(target.reason, '#fbbf24');
+        }
+      } else if (target.kind === 'keystone') {
+        if (worldStore.activateKeystone(currentCoord.id)) {
+          sceneManager.markKeystoneActivated();
+          sfx.play('chest');
+          const rem = worldStore.getRemainingKeystones();
+          hud.showToast(
+            rem === 0
+              ? 'All Keystones Activated! The Exit Portal can now be unsealed!'
+              : `Keystone Activated! (${rem} remaining)`,
+            '#22d3ee'
+          );
+        }
+      } else if (target.kind === 'npc') {
         hud.openQuestDialog(target.quest);
       } else if (target.kind === 'artifact') {
         worldStore.updateQuest(target.quest.id, {
@@ -524,7 +657,8 @@ async function boot() {
     onRecallHome: () =>
       enterPent(ORIGIN_COORD, { spawnAtCenter: true, announce: 'Returned to Home Sanctuary' }),
     onEscape: () => {
-      if (hud.dialogOpen) hud.closeDialog();
+      if (hud.victoryOpen) hud.closeVictoryModal();
+      else if (hud.dialogOpen) hud.closeDialog();
       else if (hud.atlasOpen) hud.setAtlasOpen(false);
       else if (hud.settingsOpen) hud.setSettingsOpen(false);
     },
@@ -534,11 +668,19 @@ async function boot() {
 
   window.__PENT_CRAWLER__ = {
     getState: () => ({
+      worldMode: worldStore.worldMode,
       tileId: currentCoord.id,
       depth: currentLayout.depth,
+      latticeDepth: currentLayout.latticeDepth,
+      mazeDist: currentLayout.mazeDist,
+      openEdges: currentLayout.openEdges,
+      boundaryEdges: currentLayout.boundaryEdges,
       sigma: currentCoord.sigma,
       isHome: currentLayout.isHome,
       isShrine: currentLayout.isShrine,
+      isExit: currentLayout.isExit,
+      isKeystone: currentLayout.isKeystone,
+      mazeStats: worldStore.getMazeStats(),
       hero: hero.snapshot(),
       settings,
       difficulty: difficultyCfg.id,
@@ -546,8 +688,14 @@ async function boot() {
       aliveEnemies: enemies.filter((e) => e.alive).length,
     }),
     setSettings: (patch, rebuild = true) => updateSettings(patch, rebuild),
+    setWorldMode: (mode, mazePatch = null) => switchWorldMode(mode, mazePatch),
+    generateNewMaze: (seedOverride = null) => generateNewMazeRun(seedOverride),
     teleportTo: (coordId) => enterPent(parseCoordId(coordId), { spawnAtCenter: true }),
-    stepEdge: (k) => enterPent(neighborOf(currentCoord, k), { spawnAtCenter: true }),
+    stepEdge: (k) => {
+      if (currentLayout.openEdges && !currentLayout.openEdges[k]) return false;
+      enterPent(neighborOf(currentCoord, k), { spawnAtCenter: true });
+      return true;
+    },
   };
 
   let lastTime = performance.now();
@@ -570,7 +718,7 @@ async function boot() {
 
     let healing = false;
     let isMoving = false;
-    if (!hud.atlasOpen && !hud.dialogOpen) {
+    if (!hud.atlasOpen && !hud.dialogOpen && !hud.victoryOpen) {
       let basis = sceneManager.getCameraBasisXZ();
       let mv;
       if (isWorldTurnMode) {
@@ -610,6 +758,7 @@ async function boot() {
         hero.z -= oz;
         sceneManager.shiftCameraBy(-ox, -oz);
         sfx.play(nextCoord.sigma === 0 ? 'edgeDay' : 'edgeNight');
+        worldStore.recordMazeStep();
         enterPent(nextCoord, { spawnAtCenter: false });
       } else {
         const enemyEvents = [];

@@ -2,10 +2,11 @@
 // Origin is always a City Tile; additional random frontier City Tiles are placed
 // N hops into the unknown when spawning a run (and can expand deeper as you explore).
 
-import { ORIGIN_COORD } from '../math/pentCoord.js';
+import { ORIGIN_COORD, parseCoordId } from '../math/pentCoord.js';
 import { neighborsOf, minWalkDistance } from '../math/pentGraph.js';
 import { isOriginShrine } from '../math/overlap.js';
 import { makeRng, hashString, pick, randInt } from '../math/prng.js';
+import { MAZE_SIZE_PRESETS } from './mazeGenerator.js';
 
 const CITY_NAMES = [
   'Pentapolis',
@@ -103,6 +104,72 @@ export function generateInitialCities(worldSeed = 'pent-crawler-v1', count = 5) 
       name,
       flavor: pick(rng, CITY_FLAVORS),
       depth: minWalkDistance(coord),
+      isOrigin: false,
+      discovered: false,
+    });
+  }
+
+  return cities;
+}
+
+/**
+ * Generate safe haven Waystations inside a bounded Maze:
+ * - Origin Haven is always the start city.
+ * - 0..2 mid-maze Waystations placed near intermediate maze-path depths.
+ */
+export function generateMazeWaystations(mazeData, worldSeed = 'pent-crawler-v1') {
+  const cities = [
+    {
+      tileId: ORIGIN_COORD.id,
+      name: 'Origin Haven',
+      flavor: 'Zero-Depth Citadel · Labyrinth Entrance',
+      depth: 0,
+      isOrigin: true,
+      discovered: true,
+    },
+  ];
+  if (!mazeData) return cities;
+
+  const preset = MAZE_SIZE_PRESETS[mazeData.config?.mazeSize] || MAZE_SIZE_PRESETS.medium;
+  const count = preset.waystations || 0;
+  if (count <= 0) return cities;
+
+  const rng = makeRng(hashString(`${worldSeed}|maze-waystations-v1|${mazeData.totalRooms}`));
+  const usedIds = new Set([ORIGIN_COORD.id, mazeData.exitTileId, ...(mazeData.keystoneTileIds || [])]);
+  const usedNames = new Set(['Origin Haven']);
+
+  const candidates = [];
+  for (const t of mazeData.tiles.values()) {
+    if (usedIds.has(t.id)) continue;
+    if (t.mazeDist < 3) continue;
+    const coord = parseCoordId(t.id);
+    if (isOriginShrine(coord)) continue;
+    candidates.push(t);
+  }
+
+  const maxD = Math.max(4, mazeData.shortestPathLength);
+  for (let i = 0; i < count && candidates.length > 0; i++) {
+    const targetFrac = (i + 1) / (count + 1);
+    const targetDist = Math.round(maxD * targetFrac);
+    candidates.sort(
+      (a, b) => Math.abs(a.mazeDist - targetDist) - Math.abs(b.mazeDist - targetDist)
+    );
+    const pool = candidates.slice(0, Math.min(5, candidates.length));
+    const chosen = pick(rng, pool);
+    if (!chosen || usedIds.has(chosen.id)) continue;
+    usedIds.add(chosen.id);
+    const idx = candidates.indexOf(chosen);
+    if (idx !== -1) candidates.splice(idx, 1);
+
+    const availNames = CITY_NAMES.filter((n) => !usedNames.has(n));
+    const name = availNames.length > 0 ? pick(rng, availNames) : `Waystation ${i + 1}`;
+    usedNames.add(name);
+
+    cities.push({
+      tileId: chosen.id,
+      name,
+      flavor: 'Safe Haven · Labyrinth Waystation',
+      depth: chosen.mazeLevel,
       isOrigin: false,
       discovered: false,
     });

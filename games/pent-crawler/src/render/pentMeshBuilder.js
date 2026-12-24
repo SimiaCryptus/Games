@@ -25,7 +25,8 @@ export function buildPentMesh(
   pentState,
   heroLevel,
   isPreview = false,
-  settings = {}
+  settings = {},
+  mazeVisual = null
 ) {
   const group = new THREE.Group();
   const themeId = settings.visualTheme || 'astral';
@@ -247,15 +248,149 @@ export function buildPentMesh(
     }
   }
 
-  // 4. Perimeter borders flanking each open archway
-  //    Brick masonry walls & gateposts ONLY in City/Dungeon biome;
-  //    organic hedges, fieldstone berms, or snowbanks in Forest / Plains / Snow.
+  // 4. Perimeter borders flanking open archways, or full-edge solid walls in Maze Mode
+  const boundaryWallMat =
+    layout.boundaryEdges && layout.boundaryEdges.some(Boolean)
+      ? new THREE.MeshStandardMaterial({
+          color: layout.coord.sigma === 0 ? 0x262936 : 0x111827,
+          roughness: 0.72,
+          metalness: 0.32,
+          transparent: isPreview,
+          opacity,
+        })
+      : null;
+  const boundaryCrestMat = boundaryWallMat
+    ? new THREE.MeshStandardMaterial({
+        color: layout.coord.sigma === 0 ? 0xf59e0b : 0x818cf8,
+        emissive: layout.coord.sigma === 0 ? 0xb45309 : 0x4f46e5,
+        emissiveIntensity: 0.65,
+        roughness: 0.35,
+        metalness: 0.5,
+        transparent: isPreview,
+        opacity,
+      })
+    : null;
+
   for (const e of layout.localEdgesXZ) {
     const dx = e.v1[0] - e.v0[0];
     const dz = e.v1[1] - e.v0[1];
     const edgeLen = Math.hypot(dx, dz);
-    const segLen = Math.max(0.5, (edgeLen - ARCHWAY_HALF_WIDTH * 2) * 0.5);
     const angle = Math.atan2(dz, dx);
+    const isOpen = !layout.openEdges || layout.openEdges[e.k];
+    const isBoundary = Boolean(layout.boundaryEdges && layout.boundaryEdges[e.k]);
+
+    if (!isOpen) {
+      // Continuous full-edge solid maze wall
+      if (isBoundary && boundaryWallMat) {
+        const bHeight = 4.1;
+        const bWall = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.3, bHeight, 1.45),
+          boundaryWallMat
+        );
+        bWall.position.set(e.mid[0], bHeight * 0.5, e.mid[1]);
+        bWall.rotation.y = -angle;
+        bWall.castShadow = !isPreview;
+        bWall.receiveShadow = !isPreview;
+        group.add(bWall);
+
+        const crest = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.35, 0.24, 1.62),
+          boundaryCrestMat
+        );
+        crest.position.set(e.mid[0], bHeight + 0.12, e.mid[1]);
+        crest.rotation.y = -angle;
+        group.add(crest);
+      } else if (biomeId === 'city') {
+        const mHeight = 3.15;
+        const wall = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.2, mHeight, 1.25),
+          wallMat
+        );
+        wall.position.set(e.mid[0], mHeight * 0.5, e.mid[1]);
+        wall.rotation.y = -angle;
+        wall.castShadow = !isPreview;
+        wall.receiveShadow = !isPreview;
+        group.add(wall);
+
+        const cap = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.3, 0.28, 1.48),
+          pillarMat
+        );
+        cap.position.set(e.mid[0], mHeight + 0.14, e.mid[1]);
+        cap.rotation.y = -angle;
+        group.add(cap);
+
+        // Central buttress relief
+        const buttress = new THREE.Mesh(
+          new THREE.BoxGeometry(2.0, mHeight + 0.35, 1.75),
+          pillarMat
+        );
+        buttress.position.set(e.mid[0], (mHeight + 0.35) * 0.5, e.mid[1]);
+        buttress.rotation.y = -angle;
+        group.add(buttress);
+      } else if (biomeId === 'forest') {
+        const hedge = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.2, 2.85, 1.6),
+          borderFoliageMat
+        );
+        hedge.position.set(e.mid[0], 1.42, e.mid[1]);
+        hedge.rotation.y = -angle;
+        hedge.castShadow = !isPreview;
+        hedge.receiveShadow = !isPreview;
+        group.add(hedge);
+
+        const ux = dx / edgeLen;
+        const uz = dz / edgeLen;
+        for (const off of [-4.5, 0, 4.5]) {
+          const stake = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.28, 0.42, 3.35, 6),
+            borderTrunkMat
+          );
+          stake.position.set(e.mid[0] + ux * off, 1.67, e.mid[1] + uz * off);
+          group.add(stake);
+        }
+      } else if (biomeId === 'plains') {
+        const ridge = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.2, 2.65, 1.55),
+          borderRockMat
+        );
+        ridge.position.set(e.mid[0], 1.32, e.mid[1]);
+        ridge.rotation.y = -angle;
+        ridge.castShadow = !isPreview;
+        ridge.receiveShadow = !isPreview;
+        group.add(ridge);
+
+        const capRock = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(1.45, 0),
+          borderRockMat
+        );
+        capRock.scale.set(1.3, 0.9, 1.0);
+        capRock.position.set(e.mid[0], 2.55, e.mid[1]);
+        group.add(capRock);
+      } else {
+        // Snow: sheer glacial ice wall
+        const iceWall = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.2, 3.05, 1.45),
+          borderSnowMat
+        );
+        iceWall.position.set(e.mid[0], 1.52, e.mid[1]);
+        iceWall.rotation.y = -angle;
+        iceWall.castShadow = !isPreview;
+        iceWall.receiveShadow = !isPreview;
+        group.add(iceWall);
+
+        const iceRidge = new THREE.Mesh(
+          new THREE.BoxGeometry(edgeLen + 0.1, 0.35, 1.1),
+          trimMat
+        );
+        iceRidge.position.set(e.mid[0], 3.18, e.mid[1]);
+        iceRidge.rotation.y = -angle;
+        group.add(iceRidge);
+      }
+      continue;
+    }
+
+    const segLen = Math.max(0.5, (edgeLen - ARCHWAY_HALF_WIDTH * 2) * 0.5);
     const ux = dx / edgeLen;
     const uz = dz / edgeLen;
 
@@ -739,7 +874,90 @@ export function buildPentMesh(
     group.add(chestMesh);
   }
 
+  // 8. Maze Exit Sanctum Portal
+  let exitPortalMesh = null;
+  if (layout.isExit && layout.exitPortal) {
+    const unlocked = Boolean(mazeVisual?.exitUnlocked);
+    exitPortalMesh = new THREE.Group();
+    exitPortalMesh.position.set(layout.exitPortal.x, 0, layout.exitPortal.z);
+
+    const dais = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 0.32, 5), wallMat);
+    dais.position.y = 0.16;
+    exitPortalMesh.add(dais);
+
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: unlocked ? 0x34d399 : 0xf59e0b,
+      emissive: unlocked ? 0x10b981 : 0x92400e,
+      emissiveIntensity: unlocked ? 1.25 : 0.45,
+      roughness: 0.25,
+      metalness: 0.6,
+      transparent: isPreview,
+      opacity,
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.18, 10, 5), ringMat);
+    ring.position.y = 2.45;
+    exitPortalMesh.add(ring);
+
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: unlocked ? 0x6ee7b7 : 0xfbbf24,
+      transparent: true,
+      opacity: unlocked ? 0.52 : 0.16,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const core = new THREE.Mesh(new THREE.CircleGeometry(1.9, 5), coreMat);
+    core.position.y = 2.45;
+    exitPortalMesh.add(core);
+
+    if (!isPreview) {
+      const portalLight = new THREE.PointLight(unlocked ? 0x34d399 : 0xf59e0b, unlocked ? 42 : 18, 26, 1.25);
+      portalLight.position.set(0, 3.2, 0);
+      exitPortalMesh.add(portalLight);
+      exitPortalMesh.userData.portalLight = portalLight;
+    }
+    exitPortalMesh.userData.ringMat = ringMat;
+    exitPortalMesh.userData.coreMat = coreMat;
+    group.add(exitPortalMesh);
+  }
+
+  // 9. Maze Keystone Obelisk (in shrines-and-exit goal mode)
+  let keystoneMesh = null;
+  if (layout.isKeystone && layout.keystoneAltar) {
+    const active = Boolean(mazeVisual?.keystoneActivated);
+    keystoneMesh = new THREE.Group();
+    keystoneMesh.position.set(layout.keystoneAltar.x, 0, layout.keystoneAltar.z);
+
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.38, 0.35, 5), wallMat);
+    plinth.position.y = 0.18;
+    keystoneMesh.add(plinth);
+
+    const crystalMat = new THREE.MeshStandardMaterial({
+      color: active ? 0x22d3ee : 0x6366f1,
+      emissive: active ? 0x06b6d4 : 0x312e81,
+      emissiveIntensity: active ? 1.35 : 0.35,
+      roughness: 0.2,
+      metalness: 0.45,
+      transparent: isPreview,
+      opacity,
+    });
+    const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), crystalMat);
+    crystal.scale.set(0.85, 1.65, 0.85);
+    crystal.position.y = 1.95;
+    keystoneMesh.add(crystal);
+
+    if (!isPreview) {
+      const keyLight = new THREE.PointLight(active ? 0x22d3ee : 0x6366f1, active ? 32 : 12, 18, 1.3);
+      keyLight.position.set(0, 2.5, 0);
+      keystoneMesh.add(keyLight);
+      keystoneMesh.userData.keyLight = keyLight;
+    }
+    keystoneMesh.userData.crystalMat = crystalMat;
+    group.add(keystoneMesh);
+  }
+
   group.userData.chestMesh = chestMesh;
+  group.userData.exitPortalMesh = exitPortalMesh;
+  group.userData.keystoneMesh = keystoneMesh;
   return group;
 }
 

@@ -8,6 +8,7 @@ import { neighborOf, neighborsOf, minWalkDistance } from '../math/pentGraph.js';
 import { tileRng, pick, randInt, randRange } from '../math/prng.js';
 import { generateItem } from './loot.js';
 import { enemyXpReward } from '../config.js';
+import { isEdgeOpen, mazeShortestNextEdge } from '../world/mazeGenerator.js';
 
 export const QUEST_GIVER_CHANCE = 0.2;
 
@@ -145,7 +146,7 @@ const DIALOGUES = {
  * Find an unvisited pent `hops` steps away from `startCoord` (falling back to any
  * non-Home pent at that hop count if all neighbors are already visited).
  */
-export function findTargetPent(startCoord, hops, visitedIds, rng) {
+export function findTargetPent(startCoord, hops, visitedIds, rng, mazeData = null) {
   let bestUnvisited = null;
   let bestFallback = null;
 
@@ -153,7 +154,13 @@ export function findTargetPent(startCoord, hops, visitedIds, rng) {
     let cur = startCoord;
     let prevId = null;
     for (let step = 0; step < hops; step++) {
-      const nbs = neighborsOf(cur).filter((n) => n.id !== prevId && n.id !== ORIGIN_COORD.id);
+      const allNbs = neighborsOf(cur);
+      const nbs = allNbs.filter(
+        (n, k) =>
+          n.id !== prevId &&
+          n.id !== ORIGIN_COORD.id &&
+          (!mazeData || (isEdgeOpen(mazeData, cur.id, k) && mazeData.tiles.has(n.id)))
+      );
       if (nbs.length === 0) break;
       prevId = cur.id;
       cur = pick(rng, nbs);
@@ -166,7 +173,14 @@ export function findTargetPent(startCoord, hops, visitedIds, rng) {
     bestFallback = cur;
   }
 
-  return bestUnvisited || bestFallback || neighborOf(startCoord, 0);
+  if (bestUnvisited || bestFallback) return bestUnvisited || bestFallback;
+  if (mazeData) {
+    const nbs = neighborsOf(startCoord).filter(
+      (n, k) => isEdgeOpen(mazeData, startCoord.id, k) && mazeData.tiles.has(n.id)
+    );
+    return nbs[0] || startCoord;
+  }
+  return neighborOf(startCoord, 0);
 }
 
 /**
@@ -194,7 +208,14 @@ function pickSafeSpot(layout, rng) {
  * Generate a guaranteed City Quest for any City Tile (Origin Haven or Frontier City).
  * Cities offer city-to-city Courier Deliveries, Escorts to another City, or Artifact Hunts.
  */
-export function createCityQuest(layout, cityInfo, allCities, worldSeed, visitedIds) {
+export function createCityQuest(
+  layout,
+  cityInfo,
+  allCities,
+  worldSeed,
+  visitedIds,
+  mazeData = null
+) {
   const rng = tileRng(worldSeed, layout.coord.id, 'city-quest-v1');
   const herald = pick(rng, HERALD_ROSTER);
   const otherCities = (allCities || []).filter((c) => c.tileId !== layout.coord.id);
@@ -296,7 +317,7 @@ export function createCityQuest(layout, cityInfo, allCities, worldSeed, visitedI
   }
 
   // Fallback: artifact hunt out into the unknown
-  return maybeRollQuestGiver(layout, worldSeed, visitedIds, true);
+  return maybeRollQuestGiver(layout, worldSeed, visitedIds, true, QUEST_GIVER_CHANCE, mazeData);
 }
 
 /**
@@ -308,9 +329,10 @@ export function maybeRollQuestGiver(
   worldSeed,
   visitedIds,
   forceRoll = false,
-  chance = QUEST_GIVER_CHANCE
+  chance = QUEST_GIVER_CHANCE,
+  mazeData = null
 ) {
-  if (layout.isHome || layout.isCity) return null;
+  if (layout.isHome || layout.isCity || layout.isExit) return null;
   const rng = tileRng(worldSeed, layout.coord.id, 'questgiver-v1');
   if (!forceRoll && rng() >= chance) return null;
 
@@ -328,11 +350,11 @@ export function maybeRollQuestGiver(
 
   if (qType === 'artifact') {
     hops = randInt(rng, 2, 4);
-    targetCoord = findTargetPent(layout.coord, hops, visitedIds, rng);
+    targetCoord = findTargetPent(layout.coord, hops, visitedIds, rng, mazeData);
     artifactName = pick(rng, ARTIFACT_NAMES);
   } else if (qType === 'cull') {
     hops = randInt(rng, 1, 2);
-    targetCoord = findTargetPent(layout.coord, hops, visitedIds, rng);
+    targetCoord = findTargetPent(layout.coord, hops, visitedIds, rng, mazeData);
   } else {
     // escort to Origin
     hops = layout.depth;
@@ -390,8 +412,11 @@ export function maybeRollQuestGiver(
  * Compute a greedy next-edge hint k in {0..4} from `fromCoord` toward `targetTileId`
  * (using exact minWalkDistance when target is Origin, or Euclidean centroid guidance otherwise).
  */
-export function questDirectionEdge(fromCoord, targetTileId) {
+export function questDirectionEdge(fromCoord, targetTileId, mazeData = null) {
   if (fromCoord.id === targetTileId) return -1;
+  if (mazeData) {
+    return mazeShortestNextEdge(mazeData, fromCoord.id, targetTileId);
+  }
   const targetCoord = parseCoordId(targetTileId);
   const isOrigin = targetTileId === ORIGIN_COORD.id;
   const [tx, ty] = coordToXY(targetCoord);

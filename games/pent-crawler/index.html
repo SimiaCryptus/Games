@@ -87,9 +87,11 @@
         <div class="plaque-row">
           <span id="phase-pill" class="phase-pill day">☀ DAY</span>
           <span id="diff-pill" class="diff-pill" title="Active Difficulty">Normal</span>
+          <button id="mode-pill" class="mode-pill open" title="Click to switch World Mode (Open World / Maze)">🌐 Open</button>
           <div id="pent-title">Home · Origin Pent</div>
         </div>
         <div id="pent-sub">Safe Sanctuary · Auto-Healing</div>
+        <div id="maze-progress" class="maze-progress hidden"></div>
         <div class="origin-row">
           <span id="origin-arrow" class="origin-arrow" title="Direction to Exact Origin (0,0)">➤</span>
           <span id="origin-dist" class="origin-dist">Origin (0,0) · 0.0m</span>
@@ -413,6 +415,58 @@
       <!-- Tab 4: World Generation -->
       <div class="tab-pane" data-pane="generation">
         <div class="ctrl-group">
+          <label class="ctrl-label">World Mode (Independent Saves)</label>
+          <div class="seg-row" id="world-mode-row">
+            <button class="seg-btn" data-world-mode="open">🌐 Open World</button>
+            <button class="seg-btn" data-world-mode="maze">🧱 Maze Mode</button>
+          </div>
+        </div>
+
+        <div id="maze-config-panel" class="maze-config-panel hidden">
+          <div class="ctrl-group">
+            <label class="ctrl-label">Maze Size</label>
+            <div class="seg-row" id="maze-size-row">
+              <button class="seg-btn" data-maze-size="small">Small</button>
+              <button class="seg-btn" data-maze-size="medium">Medium</button>
+              <button class="seg-btn" data-maze-size="large">Large</button>
+              <button class="seg-btn" data-maze-size="grand">Grand</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">Carving Style</label>
+            <div class="seg-row" id="maze-algo-row">
+              <button class="seg-btn" data-maze-algo="backtracker">Winding</button>
+              <button class="seg-btn" data-maze-algo="growing-tree">Balanced</button>
+              <button class="seg-btn" data-maze-algo="prims">Branching</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row-head">
+              <label for="opt-maze-loop">Loop / Braid Factor</label>
+              <span id="val-maze-loop" class="ctrl-val">0%</span>
+            </div>
+            <input id="opt-maze-loop" type="range" min="0" max="0.35" step="0.05" value="0" />
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">Victory Objective</label>
+            <div class="seg-row" id="maze-goal-row">
+              <button class="seg-btn" data-maze-goal="exit">Reach Exit</button>
+              <button class="seg-btn" data-maze-goal="shrines-and-exit">Keystones + Exit</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Full Depth Shell (Symmetric)</span>
+            <input id="opt-maze-full-shell" type="checkbox" />
+          </label>
+
+          <button id="btn-new-maze" class="hud-btn primary full-w">Generate New Maze</button>
+        </div>
+
+        <div class="ctrl-group">
           <label class="ctrl-label" for="opt-seed">World Seed (applies on New Run)</label>
           <div class="slider-inline">
             <input id="opt-seed" class="ctrl-input" type="text" value="pent-crawler-v1" maxlength="48" />
@@ -503,6 +557,25 @@
         </div>
         <canvas id="atlas-canvas" width="660" height="480"></canvas>
         <div id="atlas-stats"></div>
+      </div>
+    </div>
+
+    <!-- Maze Victory Modal -->
+    <div id="victory-modal" class="modal hidden">
+      <div class="dialog-card chrome-panel victory-card">
+        <div class="dialog-head">
+          <span class="dialog-glyph">🏆</span>
+          <div>
+            <h2>Labyrinth Conquered!</h2>
+            <div id="victory-sub" class="dialog-sub">Bounded Pentagonal Maze Complete</div>
+          </div>
+        </div>
+        <div id="victory-stats" class="victory-stats-grid"></div>
+        <div class="dialog-actions">
+          <button id="btn-victory-next" class="hud-btn primary">Next Maze (New Seed)</button>
+          <button id="btn-victory-explore" class="hud-btn">Keep Exploring</button>
+          <button id="btn-victory-open" class="hud-btn">Switch to Open World</button>
+        </div>
       </div>
     </div>
 

@@ -34,6 +34,11 @@ test('sanitizeSettings clamps bounds and falls back on invalid presets', () => {
     dungeonWildWeight: -2,
     initialCities: 99,
     propDensityMult: 0.01,
+    worldMode: 'bogus',
+    mazeSize: 'colossal',
+    mazeAlgorithm: 'random-walk',
+    mazeLoopChance: 0.99,
+    mazeGoalType: 'nope',
   });
 
   assert.equal(s.cameraMode, DEFAULT_SETTINGS.cameraMode);
@@ -59,6 +64,11 @@ test('sanitizeSettings clamps bounds and falls back on invalid presets', () => {
   assert.equal(s.dungeonWildWeight, 0);
   assert.equal(s.initialCities, 10);
   assert.equal(s.propDensityMult, 0.4);
+  assert.equal(s.worldMode, 'open');
+  assert.equal(s.mazeSize, 'medium');
+  assert.equal(s.mazeAlgorithm, 'backtracker');
+  assert.equal(s.mazeLoopChance, 0.35);
+  assert.equal(s.mazeGoalType, 'exit');
 });
 
 test('every visual theme provides complete Day and Night palettes', () => {

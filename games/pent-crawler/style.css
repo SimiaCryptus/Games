@@ -995,3 +995,87 @@ input[type='range'] {
   background: linear-gradient(180deg, rgba(217, 119, 6, 0.45), rgba(146, 64, 14, 0.55));
   color: #fef3c7;
 }
+
+/* =====================================================================
+   Bounded Maze Mode UI (Mode Pill, Progress Bar, Config Panel, Victory)
+   ===================================================================== */
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.78);
+  color: #e2e8f0;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.mode-pill.maze {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: rgba(6, 78, 59, 0.55);
+  color: #6ee7b7;
+}
+
+.mode-pill:hover {
+  border-color: #fbbf24;
+}
+
+.maze-progress {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6ee7b7;
+  letter-spacing: 0.02em;
+}
+
+.maze-config-panel {
+  margin: 8px 0 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+
+.hud-btn.full-w {
+  width: 100%;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+.victory-card {
+  max-width: 480px;
+}
+
+.victory-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.vstat-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.vstat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.vstat-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 2px;
+}

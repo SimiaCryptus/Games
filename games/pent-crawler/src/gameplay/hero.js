@@ -226,14 +226,15 @@ export class Hero {
         const tz = e.normal[0];
         const along = Math.abs(dx * tx + dz * tz);
 
-        if (along <= ARCHWAY_HALF_WIDTH) {
+        const edgeOpen = !layout.openEdges || layout.openEdges[e.k];
+        if (edgeOpen && along <= ARCHWAY_HALF_WIDTH) {
           // Inside open archway! Check if hero crossed threshold into neighbor
           if (proj > apothem + EDGE_CROSS_MARGIN) {
             crossedEdge = e.k;
             break;
           }
         } else {
-          // Solid wall segment flanking the archway: clamp inside pentagon
+          // Solid wall (flanking segment or closed maze wall): clamp inside pentagon
           const excess = proj - (apothem - HERO_RADIUS);
           this.x -= e.normal[0] * excess;
           this.z -= e.normal[1] * excess;

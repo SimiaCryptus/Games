@@ -36,12 +36,23 @@ export function generatePentLayout(
   cityInfo = null,
   biome = null,
   biomeParams = null,
-  propDensityMult = 1.0
+  propDensityMult = 1.0,
+  mazeTileInfo = null
 ) {
-  const depth = minWalkDistance(coord);
+  const latticeDepth = minWalkDistance(coord);
+  const depth = mazeTileInfo ? mazeTileInfo.mazeLevel : latticeDepth;
+  const mazeDist = mazeTileInfo ? mazeTileInfo.mazeDist : null;
+  const openEdges = mazeTileInfo
+    ? [0, 1, 2, 3, 4].map((k) => Boolean(mazeTileInfo.openEdgesMask & (1 << k)))
+    : [true, true, true, true, true];
+  const boundaryEdges = mazeTileInfo
+    ? [0, 1, 2, 3, 4].map((k) => Boolean(mazeTileInfo.boundaryMask & (1 << k)))
+    : [false, false, false, false, false];
   const isHome = coordEq(coord, ORIGIN_COORD);
   const isCity = isHome || !!cityInfo;
-  const resolvedBiome = isCity ? 'city' : biome || 'city';
+  const isExit = !isCity && Boolean(mazeTileInfo?.isExit);
+  const isKeystone = !isCity && !isExit && Boolean(mazeTileInfo?.isKeystone);
+  const resolvedBiome = isCity || isExit ? 'city' : biome || 'city';
   const bp = biomeParams || {
     elevation: 0.5,
     density: 0.5,
@@ -88,6 +99,19 @@ export function generatePentLayout(
     archetype = 'home';
   } else if (isCity) {
     archetype = 'city';
+  } else if (isExit) {
+    archetype = 'exit';
+    // 5 ceremonial pillars framing the Exit Sanctum
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 + (coord.sigma ? Math.PI / 3 : 0);
+      obstacles.push({
+        x: Math.cos(a) * 8.4,
+        z: Math.sin(a) * 8.4,
+        r: 1.2,
+        h: 3.6,
+        kind: 'obelisk',
+      });
+    }
   } else if (shrine) {
     archetype = 'shrine';
     // 3 gentle flanking obelisks around the shrine altar (keeping clear center)
@@ -128,10 +152,11 @@ export function generatePentLayout(
         // Keep center clear for floor sigil & spawns
         if (Math.hypot(x, z) < 2.8 + r) continue;
 
-        // Keep all 5 archway approaches clear
+        // Keep open archway approaches clear (closed walls need less clearance)
         let clear = true;
         for (const e of localEdgesXZ) {
-          if (Math.hypot(x - e.mid[0], z - e.mid[1]) < 5.2 + r) {
+          const minEdgeDist = openEdges[e.k] ? 5.2 + r : 2.6 + r;
+          if (Math.hypot(x - e.mid[0], z - e.mid[1]) < minEdgeDist) {
             clear = false;
             break;
           }
@@ -202,7 +227,30 @@ export function generatePentLayout(
   const enemySpawns = [];
   if (!isCity) {
     const enemyRng = tileRng(worldSeed, coord.id, 'enemies');
-    if (shrine) {
+    if (isExit) {
+      // Exit Sanctum: 1 Exit Warden (guardian) + 2 escorts
+      enemySpawns.push({
+        slot: 0,
+        type: 'guardian',
+        depth,
+        x: 0,
+        z: -3.6,
+        carriedItem: generateItem(enemyRng, depth + 1, `${coord.id}-warden`, {
+          minRarity: depth >= 6 ? 'relic' : 'rare',
+        }),
+      });
+      for (let i = 1; i <= 2; i++) {
+        const a = (i === 1 ? -1 : 1) * 0.95 + Math.PI / 2;
+        enemySpawns.push({
+          slot: i,
+          type: i === 1 ? 'caster' : 'brute',
+          depth,
+          x: Math.cos(a) * 6.4,
+          z: Math.sin(a) * 6.4,
+          carriedItem: generateItem(enemyRng, depth, `${coord.id}-e${i}`),
+        });
+      }
+    } else if (shrine) {
       // Origin Shrine: 1 Shrine Guardian + 2 escorts
       enemySpawns.push({
         slot: 0,
@@ -295,11 +343,23 @@ export function generatePentLayout(
     };
   }
 
+  // Exit Portal & Keystone Altar interactables (Maze Mode)
+  const exitPortal = isExit ? { x: 0, z: 0 } : null;
+  const keystoneAltar = isKeystone ? { x: 0, z: shrine ? 3.4 : 0 } : null;
+
   return {
     coord,
     depth,
+    latticeDepth,
+    mazeDist,
+    openEdges,
+    boundaryEdges,
     isHome,
     isCity,
+    isExit,
+    isKeystone,
+    exitPortal,
+    keystoneAltar,
     biome: resolvedBiome,
     biomeParams: bp,
     cityName,

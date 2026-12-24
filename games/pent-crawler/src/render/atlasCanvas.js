@@ -14,7 +14,27 @@ import {
 import { neighborsOf, minWalkDistance } from '../math/pentGraph.js';
 import { isOriginShrine } from '../math/overlap.js';
 import { questDirectionEdge } from '../gameplay/quests.js';
+import { getOpenEdges, getBoundaryEdges } from '../world/mazeGenerator.js';
 import { WORLD_SCALE, threatColor } from '../config.js';
+
+function drawMazeWalls(ctx, verts, openEdges, boundaryEdges, isMini, sameSheet = true) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let k = 0; k < 5; k++) {
+    if (openEdges[k]) continue;
+    const [x0, y0] = verts[k];
+    const [x1, y1] = verts[(k + 1) % 5];
+    const isBound = boundaryEdges[k];
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.strokeStyle = isBound ? '#f59e0b' : '#e2e8f0';
+    ctx.lineWidth = isMini ? (isBound ? 3.2 : 2.6) : isBound ? 2.6 : 2.0;
+    ctx.globalAlpha = sameSheet ? 0.96 : 0.35;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
 export function drawAtlas(canvas, {
   worldStore,
@@ -52,9 +72,12 @@ export function drawAtlas(canvas, {
       return [w * 0.5 + rx, h * 0.5 + ry];
     };
 
-    // Display ONLY the 5 immediate neighbors + the current tile (no Day/Night distinction)
+    const mazeData = worldStore?.isMazeMode() ? worldStore.mazeData : null;
     const nbs = neighborsOf(currentCoord);
-    const localTiles = [...nbs, currentCoord];
+    const curOpen = getOpenEdges(mazeData, currentCoord.id);
+    // In Maze Mode, only display neighbors reachable through OPEN edges (prevents wall-peeking)
+    const visibleNbs = mazeData ? nbs.filter((_, k) => curOpen[k]) : nbs;
+    const localTiles = [...visibleNbs, currentCoord];
 
     // Identify which neighbor/current tile leads toward any active quest objective
     const questHighlightIds = new Set();
@@ -64,8 +87,8 @@ export function drawAtlas(canvas, {
         if (goalId === currentCoord.id) {
           questHighlightIds.add(currentCoord.id);
         } else {
-          const edgeK = questDirectionEdge(currentCoord, goalId);
-          if (edgeK >= 0 && nbs[edgeK]) {
+          const edgeK = questDirectionEdge(currentCoord, goalId, mazeData);
+          if (edgeK >= 0 && nbs[edgeK] && (!mazeData || curOpen[edgeK])) {
             questHighlightIds.add(nbs[edgeK].id);
           }
         }
@@ -76,8 +99,11 @@ export function drawAtlas(canvas, {
       const isCurrent = coord.id === currentCoord.id;
       const isOrigin = coord.id === ORIGIN_COORD.id;
       const isCity = isOrigin || (worldStore ? worldStore.isCityTile(coord.id) : false);
-      const depth = minWalkDistance(coord);
-      const shrine = !isCity && isOriginShrine(coord);
+      const mazeRec = mazeData ? mazeData.tiles.get(coord.id) : null;
+      const depth = mazeRec ? mazeRec.mazeLevel : minWalkDistance(coord);
+      const isExit = Boolean(mazeRec?.isExit);
+      const isKeystone = Boolean(mazeRec?.isKeystone);
+      const shrine = !isCity && !isExit && isOriginShrine(coord);
       const isQuestHint = questHighlightIds.has(coord.id);
       const verts = tileVerticesXY(coord).map(toScreen);
 
@@ -88,29 +114,59 @@ export function drawAtlas(canvas, {
       });
       ctx.closePath();
 
-      const col = isCity
-        ? '#fbbf24'
-        : shrine
-          ? '#c084fc'
-          : threatColor(depth, heroLevel);
+      const col = isExit
+        ? '#34d399'
+        : isKeystone
+          ? '#22d3ee'
+          : isCity
+            ? '#fbbf24'
+            : shrine
+              ? '#c084fc'
+              : threatColor(depth, heroLevel);
 
       ctx.fillStyle = col;
-      ctx.globalAlpha = isCurrent ? 0.34 : isCity ? 0.28 : 0.18;
+      ctx.globalAlpha = isCurrent ? 0.34 : isCity || isExit ? 0.28 : 0.18;
       ctx.fill();
 
       ctx.strokeStyle = isCurrent ? '#38bdf8' : isQuestHint ? '#fbbf24' : col;
-      ctx.lineWidth = isCurrent ? 2.2 : isQuestHint || isCity ? 2.0 : 1.4;
-      ctx.globalAlpha = isCurrent || isQuestHint || isCity ? 1.0 : 0.82;
+      ctx.lineWidth = isCurrent ? 2.2 : isQuestHint || isCity || isExit ? 2.0 : 1.2;
+      ctx.globalAlpha = mazeData ? 0.45 : isCurrent || isQuestHint || isCity ? 1.0 : 0.82;
       ctx.stroke();
 
-      // Distance-to-origin label at tile centroid (+ gold quest diamond when applicable)
+      if (mazeData) {
+        drawMazeWalls(
+          ctx,
+          verts,
+          getOpenEdges(mazeData, coord.id),
+          getBoundaryEdges(mazeData, coord.id),
+          true,
+          true
+        );
+      }
+
+      // Distance/level label at tile centroid
       const [cx, cy] = toScreen(coordToXY(coord));
       ctx.globalAlpha = 0.96;
-      ctx.fillStyle = isQuestHint ? '#fde047' : isCity ? '#fef08a' : '#f8fafc';
+      ctx.fillStyle = isExit
+        ? '#6ee7b7'
+        : isKeystone
+          ? '#67e8f9'
+          : isQuestHint
+            ? '#fde047'
+            : isCity
+              ? '#fef08a'
+              : '#f8fafc';
       ctx.font = `700 ${Math.max(10, Math.round(w * 0.075))}px system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(isQuestHint ? `◆${depth}` : `${depth}`, cx, cy);
+      const label = isExit
+        ? '★'
+        : isKeystone
+          ? '❖'
+          : isQuestHint
+            ? `◆${depth}`
+            : `${depth}`;
+      ctx.fillText(label, cx, cy);
     }
 
     // Exact Origin Point (0, 0) marker on minimap (or golden rim arrow if off-map)
@@ -215,12 +271,16 @@ export function drawAtlas(canvas, {
     return a.state.depth - b.state.depth;
   });
 
+  const mazeData = worldStore?.isMazeMode() ? worldStore.mazeData : null;
   for (const { coord, state } of tiles) {
     const verts = tileVerticesXY(coord).map(toScreen);
     const sameSheet = coord.sigma === currentCoord.sigma;
     const isCurrent = coord.id === currentCoord.id;
     const isOrigin = coord.id === ORIGIN_COORD.id;
     const isCity = isOrigin || worldStore.isCityTile(coord.id);
+    const mazeRec = mazeData ? mazeData.tiles.get(coord.id) : null;
+    const isExit = Boolean(mazeRec?.isExit);
+    const isKeystone = Boolean(mazeRec?.isKeystone);
 
     ctx.beginPath();
     verts.forEach(([sx, sy], i) => {
@@ -229,35 +289,62 @@ export function drawAtlas(canvas, {
     });
     ctx.closePath();
 
-    const baseCol = isCity
-      ? '#f59e0b'
-      : state.isShrine
-        ? '#c084fc'
-        : threatColor(state.depth, heroLevel);
+    const baseCol = isExit
+      ? '#34d399'
+      : isKeystone
+        ? '#22d3ee'
+        : isCity
+          ? '#f59e0b'
+          : state.isShrine
+            ? '#c084fc'
+            : threatColor(state.depth, heroLevel);
 
     ctx.fillStyle = baseCol;
-    ctx.globalAlpha = isCurrent ? 0.55 : isCity ? 0.42 : sameSheet ? 0.28 : 0.11;
+    ctx.globalAlpha = isCurrent ? 0.55 : isCity || isExit ? 0.42 : sameSheet ? 0.28 : 0.11;
     ctx.fill();
 
     ctx.strokeStyle = isCurrent ? '#38bdf8' : baseCol;
-    ctx.lineWidth = isCurrent ? 2.5 : isCity ? 2.0 : sameSheet ? 1.3 : 0.7;
-    ctx.globalAlpha = isCurrent || isCity ? 1.0 : sameSheet ? 0.85 : 0.35;
+    ctx.lineWidth = isCurrent ? 2.5 : isCity || isExit ? 2.0 : sameSheet ? 1.1 : 0.6;
+    ctx.globalAlpha = mazeData
+      ? sameSheet
+        ? 0.35
+        : 0.15
+      : isCurrent || isCity
+        ? 1.0
+        : sameSheet
+          ? 0.85
+          : 0.35;
     ctx.stroke();
 
+    if (mazeData) {
+      drawMazeWalls(
+        ctx,
+        verts,
+        getOpenEdges(mazeData, coord.id),
+        getBoundaryEdges(mazeData, coord.id),
+        false,
+        sameSheet || isCurrent
+      );
+    }
+
     const [cx, cy] = toScreen(coordToXY(coord));
-    if (zoom >= 24 && (sameSheet || isCurrent || isCity || state.isShrine)) {
-      ctx.globalAlpha = isCurrent || isCity ? 1 : 0.85;
-      ctx.fillStyle = '#f8fafc';
+    if (zoom >= 24 && (sameSheet || isCurrent || isCity || isExit || isKeystone || state.isShrine)) {
+      ctx.globalAlpha = isCurrent || isCity || isExit ? 1 : 0.85;
+      ctx.fillStyle = isExit ? '#6ee7b7' : isKeystone ? '#67e8f9' : '#f8fafc';
       ctx.font = 'bold 12px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const label = isOrigin
         ? '★0'
-        : isCity
-          ? `⚑${state.depth}`
-          : state.isShrine
-            ? `✦${state.depth}`
-            : `${state.depth}`;
+        : isExit
+          ? '⬟EXIT'
+          : isKeystone
+            ? `❖${state.depth}`
+            : isCity
+              ? `⚑${state.depth}`
+              : state.isShrine
+                ? `✦${state.depth}`
+                : `${state.depth}`;
       ctx.fillText(label, cx, cy);
     }
   }

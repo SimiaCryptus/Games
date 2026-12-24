@@ -154,7 +154,14 @@ export class SceneManager {
     return { fwdX, fwdZ, rightX, rightZ };
   }
 
-  mountNeighborhood(activeLayout, activeState, getLayoutFn, getStateFn, heroLevel) {
+  mountNeighborhood(
+    activeLayout,
+    activeState,
+    getLayoutFn,
+    getStateFn,
+    heroLevel,
+    mazeVisual = null
+  ) {
     while (this.worldGroup.children.length > 0) {
       this.worldGroup.remove(this.worldGroup.children[0]);
     }
@@ -168,19 +175,55 @@ export class SceneManager {
       activeState,
       heroLevel,
       false,
-      this.settings
+      this.settings,
+      mazeVisual
     );
     this.worldGroup.add(this.activePentGroup);
 
-    // 5 direct edge neighbors at exact reflected XZ offsets
+    // Direct edge neighbors across OPEN edges only (prevents wall-peeking in Maze Mode)
     const nbs = neighborsOf(activeLayout.coord);
     for (let k = 0; k < 5; k++) {
+      if (activeLayout.openEdges && !activeLayout.openEdges[k]) continue;
       const nbLayout = getLayoutFn(nbs[k]);
       const nbState = getStateFn(nbs[k].id);
-      const nbMesh = buildPentMesh(nbLayout, nbState, heroLevel, true, this.settings);
+      const nbMesh = buildPentMesh(nbLayout, nbState, heroLevel, true, this.settings, null);
       const [ox, oz] = neighborOffsetXZ(activeLayout.coord.sigma, k);
       nbMesh.position.set(ox, -0.02, oz);
       this.worldGroup.add(nbMesh);
+    }
+  }
+
+  setExitPortalUnlocked(unlocked) {
+    const portal = this.activePentGroup?.userData?.exitPortalMesh;
+    if (!portal) return;
+    const { ringMat, coreMat, portalLight } = portal.userData;
+    if (ringMat) {
+      ringMat.color.setHex(unlocked ? 0x34d399 : 0xf59e0b);
+      ringMat.emissive.setHex(unlocked ? 0x10b981 : 0x92400e);
+      ringMat.emissiveIntensity = unlocked ? 1.25 : 0.45;
+    }
+    if (coreMat) {
+      coreMat.color.setHex(unlocked ? 0x6ee7b7 : 0xfbbf24);
+      coreMat.opacity = unlocked ? 0.52 : 0.16;
+    }
+    if (portalLight) {
+      portalLight.color.setHex(unlocked ? 0x34d399 : 0xf59e0b);
+      portalLight.intensity = unlocked ? 42 : 18;
+    }
+  }
+
+  markKeystoneActivated() {
+    const ks = this.activePentGroup?.userData?.keystoneMesh;
+    if (!ks) return;
+    const { crystalMat, keyLight } = ks.userData;
+    if (crystalMat) {
+      crystalMat.color.setHex(0x22d3ee);
+      crystalMat.emissive.setHex(0x06b6d4);
+      crystalMat.emissiveIntensity = 1.35;
+    }
+    if (keyLight) {
+      keyLight.color.setHex(0x22d3ee);
+      keyLight.intensity = 32;
     }
   }
 

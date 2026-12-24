@@ -268,12 +268,21 @@ export const DEFAULT_SETTINGS = Object.freeze({
   torchMode: 'night', // 'night' | 'always' | 'off'
 
   // World Generation
+  worldMode: 'open', // 'open' | 'maze'
   worldSeed: 'pent-crawler-v1',
   questGiverChance: 0.2, // 0 .. 0.6
   biomeAdjacencyWeight: 5.5, // 0 .. 12
   dungeonWildWeight: 0.85, // 0 .. 2.0
   initialCities: 5, // 1 .. 10
   propDensityMult: 1.0, // 0.4 .. 1.6
+
+  // Bounded Maze Mode Configuration
+  mazeSize: 'medium', // 'small' | 'medium' | 'large' | 'grand'
+  mazeFullShell: false, // true = use full B_G(R) shell
+  mazeAlgorithm: 'backtracker', // 'backtracker' | 'growing-tree' | 'prims'
+  mazeLoopChance: 0.0, // 0 .. 0.35 (braid factor)
+  mazeGoalType: 'exit', // 'exit' | 'shrines-and-exit'
+  mazeWayfinder: true, // show maze-BFS compass/quest hints
 });
 
 function clamp(v, min, max) {
@@ -328,6 +337,7 @@ export function sanitizeSettings(raw = {}) {
   if (!['night', 'always', 'off'].includes(s.torchMode)) s.torchMode = 'night';
 
   // World Generation
+  if (!['open', 'maze'].includes(s.worldMode)) s.worldMode = 'open';
   s.worldSeed =
     typeof s.worldSeed === 'string' && s.worldSeed.trim()
       ? s.worldSeed.trim().slice(0, 48)
@@ -345,6 +355,20 @@ export function sanitizeSettings(raw = {}) {
   );
   s.initialCities = Math.round(clamp(numOr(s.initialCities, DEFAULT_SETTINGS.initialCities), 1, 10));
   s.propDensityMult = clamp(numOr(s.propDensityMult, DEFAULT_SETTINGS.propDensityMult), 0.4, 1.6);
+
+  // Bounded Maze Mode Configuration
+  if (!['small', 'medium', 'large', 'grand'].includes(s.mazeSize)) {
+    s.mazeSize = DEFAULT_SETTINGS.mazeSize;
+  }
+  s.mazeFullShell = Boolean(s.mazeFullShell);
+  if (!['backtracker', 'growing-tree', 'prims'].includes(s.mazeAlgorithm)) {
+    s.mazeAlgorithm = DEFAULT_SETTINGS.mazeAlgorithm;
+  }
+  s.mazeLoopChance = Math.round(clamp(numOr(s.mazeLoopChance, 0), 0, 0.35) * 100) / 100;
+  if (!['exit', 'shrines-and-exit'].includes(s.mazeGoalType)) {
+    s.mazeGoalType = DEFAULT_SETTINGS.mazeGoalType;
+  }
+  s.mazeWayfinder = Boolean(s.mazeWayfinder);
 
   return s;
 }
@@ -372,6 +396,21 @@ export function loadSettings() {
       }
       if (p.has('theme') && VISUAL_THEMES[p.get('theme')]) {
         saved.visualTheme = p.get('theme');
+      }
+      if (p.has('mode') && ['open', 'maze'].includes(p.get('mode'))) {
+        saved.worldMode = p.get('mode');
+      }
+      if (p.has('mazeSize') && ['small', 'medium', 'large', 'grand'].includes(p.get('mazeSize'))) {
+        saved.mazeSize = p.get('mazeSize');
+      }
+      if (
+        p.has('mazeAlgo') &&
+        ['backtracker', 'growing-tree', 'prims'].includes(p.get('mazeAlgo'))
+      ) {
+        saved.mazeAlgorithm = p.get('mazeAlgo');
+      }
+      if (p.has('seed') && p.get('seed').trim()) {
+        saved.worldSeed = p.get('seed').trim().slice(0, 48);
       }
     }
   } catch (_) {

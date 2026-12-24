@@ -5,6 +5,7 @@
 
 import { neighborsOf } from '../math/pentGraph.js';
 import { tileRng, randRange, pick } from '../math/prng.js';
+import { isEdgeOpen } from './mazeGenerator.js';
 
 export const BIOME_IDS = Object.freeze(['city', 'forest', 'plains', 'snow']);
 
@@ -131,7 +132,14 @@ export const ADJACENCY_WEIGHT_CITY = 4.2;
  * Resolve a tile's biome when first uncovered, heavily weighted by any
  * already-resolved adjacent tiles in `pentsMap` (and known city tiles).
  */
-export function resolveBiomeForTile(coord, worldSeed, pentsMap, isCity = false, genOpts = null) {
+export function resolveBiomeForTile(
+  coord,
+  worldSeed,
+  pentsMap,
+  isCity = false,
+  genOpts = null,
+  mazeData = null
+) {
   if (isCity) return 'city';
 
   const wildAdj = genOpts?.biomeAdjacencyWeight ?? ADJACENCY_WEIGHT_WILD;
@@ -147,8 +155,10 @@ export function resolveBiomeForTile(coord, worldSeed, pentsMap, isCity = false, 
   };
 
   if (pentsMap) {
-    for (const nb of neighborsOf(coord)) {
-      const st = pentsMap.get(nb.id);
+    const nbs = neighborsOf(coord);
+    for (let k = 0; k < nbs.length; k++) {
+      if (mazeData && !isEdgeOpen(mazeData, coord.id, k)) continue;
+      const st = pentsMap.get(nbs[k].id);
       if (st && st.biome && weights[st.biome] !== undefined) {
         weights[st.biome] += st.biome === 'city' ? cityAdj : wildAdj;
       }
@@ -242,9 +252,12 @@ const PLAINS_FLOWER_COLORS = [0xfacc15, 0xf472b6, 0x60a5fa, 0xc084fc, 0xfb923c];
  * Resolve parametric visual/structural details for a tile when first revealed.
  * Neighbor-correlated parameters diffuse smoothly across adjacent resolved tiles.
  */
-export function resolveBiomeParams(coord, biomeId, worldSeed, pentsMap) {
+export function resolveBiomeParams(coord, biomeId, worldSeed, pentsMap, mazeData = null) {
   const rng = tileRng(worldSeed, coord.id, `bparams-${biomeId}-v1`);
-  const nbs = neighborsOf(coord);
+  const allNbs = neighborsOf(coord);
+  const nbs = mazeData
+    ? allNbs.filter((_, k) => isEdgeOpen(mazeData, coord.id, k))
+    : allNbs;
 
   // Universal smoothly-correlated environmental parameters
   const elevation = resolveCorrelatedScalar(nbs, pentsMap, biomeId, 'elevation', rng, 0.0, 1.0, 0.24);

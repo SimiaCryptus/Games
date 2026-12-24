@@ -29,6 +29,12 @@ export class Hud {
     this.el = {
       phasePill: document.getElementById('phase-pill'),
       diffPill: document.getElementById('diff-pill'),
+      modePill: document.getElementById('mode-pill'),
+      mazeProgress: document.getElementById('maze-progress'),
+      mazeConfigPanel: document.getElementById('maze-config-panel'),
+      victoryModal: document.getElementById('victory-modal'),
+      victorySub: document.getElementById('victory-sub'),
+      victoryStats: document.getElementById('victory-stats'),
       diffSelect: document.getElementById('opt-difficulty'),
       pentTitle: document.getElementById('pent-title'),
       pentSub: document.getElementById('pent-sub'),
@@ -78,6 +84,7 @@ export class Hud {
     this.atlasOpen = false;
     this.settingsOpen = false;
     this.dialogOpen = false;
+    this.victoryOpen = false;
     this.activeDialogQuest = null;
     this.sheetFilter = 'both';
     this._toastTimer = null;
@@ -85,7 +92,47 @@ export class Hud {
     this._bindToolbar();
     this._bindDrawer();
     this._bindDialog();
+    this._bindVictoryModal();
     this.syncSettingsUI(settings);
+  }
+
+  _bindVictoryModal() {
+    document.getElementById('btn-victory-next')?.addEventListener('click', () => {
+      this.closeVictoryModal();
+      this.callbacks.onNextMaze?.();
+    });
+    document.getElementById('btn-victory-explore')?.addEventListener('click', () => {
+      this.closeVictoryModal();
+    });
+    document.getElementById('btn-victory-open')?.addEventListener('click', () => {
+      this.closeVictoryModal();
+      this.callbacks.onWorldModeChange?.('open');
+    });
+  }
+
+  openVictoryModal(stats, hero) {
+    if (!this.el.victoryModal || !stats) return;
+    this.victoryOpen = true;
+    const mins = Math.floor(stats.elapsedSec / 60);
+    const secs = String(stats.elapsedSec % 60).padStart(2, '0');
+    const pct = Math.round((stats.visitedRooms / Math.max(1, stats.totalRooms)) * 100);
+    if (this.el.victorySub) {
+      this.el.victorySub.textContent = `Seed "${stats.seed}" · ${stats.config?.mazeSize || 'medium'} (${stats.config?.mazeAlgorithm || 'backtracker'})`;
+    }
+    if (this.el.victoryStats) {
+      this.el.victoryStats.innerHTML = `
+        <div class="vstat-box"><div class="vstat-label">Rooms Discovered</div><div class="vstat-val">${stats.visitedRooms} / ${stats.totalRooms} (${pct}%)</div></div>
+        <div class="vstat-box"><div class="vstat-label">Time Elapsed</div><div class="vstat-val">${mins}:${secs}</div></div>
+        <div class="vstat-box"><div class="vstat-label">Steps Taken</div><div class="vstat-val">${stats.stepsTaken} (Optimal: ${stats.shortestPathLength})</div></div>
+        <div class="vstat-box"><div class="vstat-label">Enemies Defeated</div><div class="vstat-val">${hero?.kills ?? 0}</div></div>
+      `;
+    }
+    this.el.victoryModal.classList.remove('hidden');
+  }
+
+  closeVictoryModal() {
+    this.victoryOpen = false;
+    this.el.victoryModal?.classList.add('hidden');
   }
 
   _bindDialog() {
@@ -143,6 +190,15 @@ export class Hud {
     document.getElementById('btn-atlas-close')?.addEventListener('click', () => this.setAtlasOpen(false));
     document.getElementById('btn-home')?.addEventListener('click', () => this.callbacks.onRecallHome?.());
     this.el.btnSettings?.addEventListener('click', () => this.toggleSettings());
+    this.el.modePill?.addEventListener('click', () => {
+      this.setSettingsOpen(true);
+      document.querySelectorAll('.tab-btn').forEach((b) =>
+        b.classList.toggle('active', b.dataset.tab === 'generation')
+      );
+      document.querySelectorAll('.tab-pane').forEach((p) =>
+        p.classList.toggle('active', p.dataset.pane === 'generation')
+      );
+    });
     document.getElementById('btn-settings-close')?.addEventListener('click', () => this.setSettingsOpen(false));
     document.getElementById('btn-reset')?.addEventListener('click', () => {
       if (confirm('Start a brand-new run? All permanent pent progress will be reset.')) {
@@ -221,6 +277,37 @@ export class Hud {
     bindRange('opt-dungeon-weight', 'dungeonWildWeight');
     bindRange('opt-init-cities', 'initialCities');
     bindRange('opt-prop-density', 'propDensityMult', true);
+    bindRange('opt-maze-loop', 'mazeLoopChance');
+
+    // World Mode & Maze Configuration buttons
+    document.querySelectorAll('[data-world-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.worldMode;
+        if (mode !== this.settings.worldMode) {
+          this.callbacks.onWorldModeChange?.(mode);
+        }
+      });
+    });
+    document.querySelectorAll('[data-maze-size]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.callbacks.onSettingChange?.({ mazeSize: btn.dataset.mazeSize });
+      });
+    });
+    document.querySelectorAll('[data-maze-algo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.callbacks.onSettingChange?.({ mazeAlgorithm: btn.dataset.mazeAlgo });
+      });
+    });
+    document.querySelectorAll('[data-maze-goal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.callbacks.onSettingChange?.({ mazeGoalType: btn.dataset.mazeGoal });
+      });
+    });
+    document.getElementById('btn-new-maze')?.addEventListener('click', () => {
+      const inp = document.getElementById('opt-seed');
+      const nextSeed = inp?.value?.trim() || this.settings.worldSeed;
+      this.callbacks.onGenerateNewMaze?.(nextSeed);
+    });
 
     document.getElementById('btn-snap-north')?.addEventListener('click', () => {
       this.callbacks.onSettingChange?.({ cameraYaw: 0 });
@@ -282,6 +369,7 @@ export class Hud {
     bindCheck('opt-coords', 'showCoords');
     bindCheck('opt-floaters', 'showFloaters');
     bindCheck('opt-shake', 'screenShake');
+    bindCheck('opt-maze-full-shell', 'mazeFullShell');
   }
 
   syncSettingsUI(s) {
@@ -348,12 +436,37 @@ export class Hud {
     setText('val-init-cities', `${s.initialCities}`);
     setVal('opt-prop-density', s.propDensityMult);
     setText('val-prop-density', `${s.propDensityMult.toFixed(2)}×`);
+    setVal('opt-maze-loop', s.mazeLoopChance);
+    setText('val-maze-loop', `${Math.round((s.mazeLoopChance || 0) * 100)}%`);
 
     setCheck('opt-shadows', s.shadows);
     setCheck('opt-particles', s.particles);
     setCheck('opt-coords', s.showCoords);
     setCheck('opt-floaters', s.showFloaters);
     setCheck('opt-shake', s.screenShake);
+    setCheck('opt-maze-full-shell', s.mazeFullShell);
+
+    document.querySelectorAll('[data-world-mode]').forEach((b) =>
+      b.classList.toggle('active', b.dataset.worldMode === s.worldMode)
+    );
+    document.querySelectorAll('[data-maze-size]').forEach((b) =>
+      b.classList.toggle('active', b.dataset.mazeSize === s.mazeSize)
+    );
+    document.querySelectorAll('[data-maze-algo]').forEach((b) =>
+      b.classList.toggle('active', b.dataset.mazeAlgorithm === s.mazeAlgorithm || b.dataset.mazeAlgo === s.mazeAlgorithm)
+    );
+    document.querySelectorAll('[data-maze-goal]').forEach((b) =>
+      b.classList.toggle('active', b.dataset.mazeGoal === s.mazeGoalType)
+    );
+
+    if (this.el.mazeConfigPanel) {
+      this.el.mazeConfigPanel.classList.toggle('hidden', s.worldMode !== 'maze');
+    }
+    if (this.el.modePill) {
+      const isMaze = s.worldMode === 'maze';
+      this.el.modePill.textContent = isMaze ? '🧱 Maze' : '🌐 Open';
+      this.el.modePill.className = `mode-pill ${isMaze ? 'maze' : 'open'}`;
+    }
 
     document.querySelectorAll('[data-cam-preset]').forEach((b) =>
       b.classList.toggle('active', b.dataset.camPreset === s.cameraMode)
@@ -472,8 +585,18 @@ export class Hud {
       this.el.pentTitle.textContent = `${layout.cityName || 'Origin Haven'} · 🏛 City`;
       this.el.pentTitle.style.color = '#fbbf24';
       this.el.pentSub.textContent = layout.cityFlavor || 'Safe Sanctuary · Auto-Healing Hearth';
+    } else if (layout.isExit) {
+      this.el.pentTitle.textContent = `Exit Sanctum · ★ Lvl ${d}`;
+      this.el.pentTitle.style.color = '#34d399';
+      const remKeys = worldStore.getRemainingKeystones();
+      this.el.pentSub.textContent =
+        aliveCount > 0
+          ? `Defeat Exit Warden (${aliveCount} left) to unseal portal`
+          : remKeys > 0
+            ? `Portal Sealed · ${remKeys} Keystone(s) remaining`
+            : 'Exit Portal Unsealed! Press [E] at center to complete';
     } else if (layout.isCity) {
-      this.el.pentTitle.textContent = `${layout.cityName} · 🏛 City (Depth ${d})`;
+      this.el.pentTitle.textContent = `${layout.cityName} · 🏛 City (Lvl ${d})`;
       this.el.pentTitle.style.color = '#fbbf24';
       this.el.pentSub.textContent = layout.cityFlavor || 'Safe Haven · Auto-Healing Plaza';
     } else if (layout.isShrine) {
@@ -483,12 +606,29 @@ export class Hud {
         aliveCount > 0 ? `${aliveCount} Guardians` : 'Sanctuary Cleared'
       }`;
     } else {
-      this.el.pentTitle.textContent = `Depth ${d} · ${biomeInfo.icon} ${biomeInfo.label}`;
-      this.el.pentTitle.style.color = threatColor(d, hero.level);
+      const prefix = layout.mazeDist != null ? `Lvl ${d}` : `Depth ${d}`;
+      const ksTag = layout.isKeystone ? ' · ❖ Keystone' : '';
+      this.el.pentTitle.textContent = `${prefix} · ${biomeInfo.icon} ${biomeInfo.label}${ksTag}`;
+      this.el.pentTitle.style.color = layout.isKeystone ? '#22d3ee' : threatColor(d, hero.level);
       this.el.pentSub.textContent =
         aliveCount > 0
           ? `${phase} · ${aliveCount} ${aliveCount === 1 ? 'Enemy' : 'Enemies'} Remaining`
           : `${phase} · Pent Cleared (Permanent)`;
+    }
+
+    if (this.el.mazeProgress) {
+      if (worldStore.isMazeMode()) {
+        const ms = worldStore.getMazeStats();
+        const keyTxt =
+          ms.keystonesTotal > 0
+            ? ` · ❖ ${ms.keystonesActivated}/${ms.keystonesTotal}`
+            : '';
+        const stepTxt = layout.mazeDist != null ? ` · Step ${layout.mazeDist}` : '';
+        this.el.mazeProgress.textContent = `🧱 Maze: ${ms.visitedRooms}/${ms.totalRooms} rooms${stepTxt}${keyTxt}`;
+        this.el.mazeProgress.classList.remove('hidden');
+      } else {
+        this.el.mazeProgress.classList.add('hidden');
+      }
     }
     if (this.settings.showCoords) {
       this.el.pentCoord.textContent = coordToLabel(layout.coord);
@@ -558,7 +698,24 @@ export class Hud {
     // 5. Interact prompt
     if (nearbyInteract) {
       this.el.interactPrompt.classList.remove('hidden');
-      if (nearbyInteract.kind === 'chest') {
+      if (nearbyInteract.kind === 'exit') {
+        if (nearbyInteract.unlocked) {
+          this.el.interactPrompt.innerHTML = `
+            <div class="prompt-title" style="color:#34d399">[E] Enter Exit Portal</div>
+            <div class="prompt-sub">Complete this Bounded Pentagonal Maze!</div>
+          `;
+        } else {
+          this.el.interactPrompt.innerHTML = `
+            <div class="prompt-title" style="color:#fbbf24">Exit Portal Sealed</div>
+            <div class="prompt-sub">${nearbyInteract.reason}</div>
+          `;
+        }
+      } else if (nearbyInteract.kind === 'keystone') {
+        this.el.interactPrompt.innerHTML = `
+          <div class="prompt-title" style="color:#22d3ee">[E] Activate Resonance Keystone</div>
+          <div class="prompt-sub">Helps unseal the Labyrinth Exit Portal</div>
+        `;
+      } else if (nearbyInteract.kind === 'chest') {
         this.el.interactPrompt.innerHTML = `
           <div class="prompt-title" style="color:#fbbf24">[E] Open Origin Shrine Chest</div>
           <div class="prompt-sub">One-time relic treasure (Tier ${layout.depth + 1})</div>
@@ -678,9 +835,17 @@ export class Hud {
         isMini: false,
       });
       if (this.el.atlasStats) {
-        const allCities = worldStore.getAllCities();
-        const foundCities = allCities.filter((c) => c.discovered).length;
-        this.el.atlasStats.textContent = `Visited: ${worldStore.pents.size} pents · Cities: ${foundCities}/${allCities.length} · Deepest: Depth ${hero.deepestDepth} · Kills: ${hero.kills} · Shrines: ${hero.shrinesFound}`;
+        if (worldStore.isMazeMode()) {
+          const ms = worldStore.getMazeStats();
+          const pct = Math.round((ms.visitedRooms / Math.max(1, ms.totalRooms)) * 100);
+          const keyTxt =
+            ms.keystonesTotal > 0 ? ` · Keystones: ${ms.keystonesActivated}/${ms.keystonesTotal}` : '';
+          this.el.atlasStats.textContent = `Maze Explored: ${ms.visitedRooms}/${ms.totalRooms} (${pct}%) · Optimal Path: ${ms.shortestPathLength} · Steps: ${ms.stepsTaken}${keyTxt} · Kills: ${hero.kills}`;
+        } else {
+          const allCities = worldStore.getAllCities();
+          const foundCities = allCities.filter((c) => c.discovered).length;
+          this.el.atlasStats.textContent = `Visited: ${worldStore.pents.size} pents · Cities: ${foundCities}/${allCities.length} · Deepest: Depth ${hero.deepestDepth} · Kills: ${hero.kills} · Shrines: ${hero.shrinesFound}`;
+        }
       }
     }
   }

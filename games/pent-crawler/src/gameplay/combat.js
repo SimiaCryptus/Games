@@ -190,10 +190,13 @@ export class CombatSystem {
 
       let hit = p.traveled >= p.maxRange;
 
-      // Pent boundary check
+      // Pent boundary & closed maze wall check
       if (!hit) {
         for (const edge of layout.localEdgesXZ) {
-          if (p.x * edge.normal[0] + p.z * edge.normal[1] > apothem + 0.2) {
+          const proj = p.x * edge.normal[0] + p.z * edge.normal[1];
+          const edgeOpen = !layout.openEdges || layout.openEdges[edge.k];
+          const limit = edgeOpen ? apothem + 0.2 : apothem - p.radius - 0.35;
+          if (proj > limit) {
             hit = true;
             break;
           }
