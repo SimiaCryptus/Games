@@ -134,7 +134,11 @@ pub async fn create_room_handler(
     }
 
     if state.rooms.len() >= state.config.max_rooms {
-        return (StatusCode::SERVICE_UNAVAILABLE, "Server room capacity reached").into_response();
+        return (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Server room capacity reached",
+        )
+            .into_response();
     }
 
     let game_id = req.game_id.trim().to_string();
@@ -184,7 +188,10 @@ pub async fn create_room_handler(
     });
 
     state.rooms.insert(room_id.clone(), room);
-    state.metrics.total_rooms_created.fetch_add(1, Ordering::Relaxed);
+    state
+        .metrics
+        .total_rooms_created
+        .fetch_add(1, Ordering::Relaxed);
 
     (
         StatusCode::CREATED,
@@ -212,8 +219,13 @@ pub async fn get_room_handler(
     if let Some((tag, _)) = room_id.split_once('-') {
         if tag != state.node_tag {
             if let Some(peer_ip) = decode_ip_tag(tag, &state.config.cluster_secret) {
-                return proxy_http_get(&state, peer_ip, &format!("/api/mp/rooms/{room_id}"), &headers)
-                    .await;
+                return proxy_http_get(
+                    &state,
+                    peer_ip,
+                    &format!("/api/mp/rooms/{room_id}"),
+                    &headers,
+                )
+                .await;
             }
             return StatusCode::NOT_FOUND.into_response();
         }
@@ -307,7 +319,14 @@ pub async fn ws_room_handler(
             return ws
                 .max_message_size(MAX_SNAPSHOT_BYTES)
                 .on_upgrade(move |socket| {
-                    proxy_websocket(socket, state, peer_ip, peer_path, cookie_header, origin_header)
+                    proxy_websocket(
+                        socket,
+                        state,
+                        peer_ip,
+                        peer_path,
+                        cookie_header,
+                        origin_header,
+                    )
                 });
         }
     }
@@ -422,13 +441,21 @@ async fn handle_room_socket(
 
     state.metrics.active_sockets.fetch_add(1, Ordering::Relaxed);
 
-    if ws_tx.send(Message::Text(welcome_json.into())).await.is_err() {
+    if ws_tx
+        .send(Message::Text(welcome_json.into()))
+        .await
+        .is_err()
+    {
         cleanup_player(&state, &room, &session.uid).await;
         return;
     }
 
     for frame in replay_frames {
-        if ws_tx.send(Message::Text((*frame).clone().into())).await.is_err() {
+        if ws_tx
+            .send(Message::Text((*frame).clone().into()))
+            .await
+            .is_err()
+        {
             cleanup_player(&state, &room, &session.uid).await;
             return;
         }

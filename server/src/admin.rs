@@ -44,7 +44,11 @@ async fn maybe_proxy_admin(
     headers: &HeaderMap,
     body: Option<Vec<u8>>,
 ) -> Option<Response> {
-    let tag = query.node.as_deref().map(str::trim).filter(|s| !s.is_empty())?;
+    let tag = query
+        .node
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())?;
     if tag == state.node_tag {
         return None;
     }
@@ -55,10 +59,7 @@ async fn maybe_proxy_admin(
 }
 
 /// `GET /api/mp/admin`
-pub async fn dashboard_handler(
-    State(state): State<Arc<AppState>>,
-    headers: HeaderMap,
-) -> Response {
+pub async fn dashboard_handler(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     if !is_admin(&state, &headers) {
         return (StatusCode::FORBIDDEN, "Admin access required").into_response();
     }
@@ -74,8 +75,15 @@ pub async fn stats_handler(
     if !is_admin(&state, &headers) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    if let Some(resp) =
-        maybe_proxy_admin(&state, &query, Method::GET, "/api/mp/admin/stats", &headers, None).await
+    if let Some(resp) = maybe_proxy_admin(
+        &state,
+        &query,
+        Method::GET,
+        "/api/mp/admin/stats",
+        &headers,
+        None,
+    )
+    .await
     {
         return resp;
     }
@@ -106,8 +114,15 @@ pub async fn list_rooms_handler(
     if !is_admin(&state, &headers) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    if let Some(resp) =
-        maybe_proxy_admin(&state, &query, Method::GET, "/api/mp/admin/rooms", &headers, None).await
+    if let Some(resp) = maybe_proxy_admin(
+        &state,
+        &query,
+        Method::GET,
+        "/api/mp/admin/rooms",
+        &headers,
+        None,
+    )
+    .await
     {
         return resp;
     }
@@ -189,8 +204,15 @@ pub async fn list_bans_handler(
     if !is_admin(&state, &headers) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    if let Some(resp) =
-        maybe_proxy_admin(&state, &query, Method::GET, "/api/mp/admin/bans", &headers, None).await
+    if let Some(resp) = maybe_proxy_admin(
+        &state,
+        &query,
+        Method::GET,
+        "/api/mp/admin/bans",
+        &headers,
+        None,
+    )
+    .await
     {
         return resp;
     }
@@ -222,14 +244,21 @@ pub async fn ban_user_handler(
     if !is_admin(&state, &headers) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    let ttl_secs = body.map(|b| b.ttl_secs).unwrap_or_else(default_ban_ttl).clamp(60, 30 * 86_400);
+    let ttl_secs = body
+        .map(|b| b.ttl_secs)
+        .unwrap_or_else(default_ban_ttl)
+        .clamp(60, 30 * 86_400);
     if let Some(resp) = maybe_proxy_admin(
         &state,
         &query,
         Method::POST,
         &format!("/api/mp/admin/bans/{uid}"),
         &headers,
-        Some(serde_json::json!({ "ttlSecs": ttl_secs }).to_string().into_bytes()),
+        Some(
+            serde_json::json!({ "ttlSecs": ttl_secs })
+                .to_string()
+                .into_bytes(),
+        ),
     )
     .await
     {
@@ -301,7 +330,11 @@ pub async fn drain_handler(
         Method::POST,
         "/api/mp/admin/drain",
         &headers,
-        Some(serde_json::json!({ "draining": req.draining }).to_string().into_bytes()),
+        Some(
+            serde_json::json!({ "draining": req.draining })
+                .to_string()
+                .into_bytes(),
+        ),
     )
     .await
     {

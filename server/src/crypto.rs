@@ -134,7 +134,10 @@ pub fn derive_uid(provider: &str, sub: &str, secret: &[u8; 32]) -> String {
 }
 
 /// Sign a JSON-serializable payload into `<base64url(json)>.<base64url(hmac)>`.
-pub fn sign_token<T: Serialize>(payload: &T, secret: &[u8; 32]) -> Result<String, serde_json::Error> {
+pub fn sign_token<T: Serialize>(
+    payload: &T,
+    secret: &[u8; 32],
+) -> Result<String, serde_json::Error> {
     let json = serde_json::to_vec(payload)?;
     let b64 = URL_SAFE_NO_PAD.encode(&json);
     let mut mac = HmacSha256::new_from_slice(secret).expect("HMAC accepts any key size");

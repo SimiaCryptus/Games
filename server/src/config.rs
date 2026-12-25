@@ -75,8 +75,14 @@ impl Config {
             .trim_end_matches('/')
             .to_string();
 
-        let google_oauth = load_oauth("GOOGLE", &format!("{public_base}/api/mp/auth/callback/google"));
-        let github_oauth = load_oauth("GITHUB", &format!("{public_base}/api/mp/auth/callback/github"));
+        let google_oauth = load_oauth(
+            "GOOGLE",
+            &format!("{public_base}/api/mp/auth/callback/google"),
+        );
+        let github_oauth = load_oauth(
+            "GITHUB",
+            &format!("{public_base}/api/mp/auth/callback/github"),
+        );
 
         let dev_auth_enabled = env_bool("DEV_AUTH_ENABLED", false);
 

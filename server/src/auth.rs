@@ -155,7 +155,11 @@ pub fn sanitize_display_name(raw: &str) -> String {
     }
 }
 
-pub fn make_session_cookie(state: &AppState, uid: String, name: String) -> Result<String, StatusCode> {
+pub fn make_session_cookie(
+    state: &AppState,
+    uid: String,
+    name: String,
+) -> Result<String, StatusCode> {
     let claims = SessionClaims {
         uid,
         name: sanitize_display_name(&name),
@@ -163,7 +167,12 @@ pub fn make_session_cookie(state: &AppState, uid: String, name: String) -> Resul
     };
     let tok = sign_token(&claims, &state.config.cluster_secret)
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-    Ok(format_cookie(state, SESSION_COOKIE, &tok, SESSION_TTL_SECS as i64))
+    Ok(format_cookie(
+        state,
+        SESSION_COOKIE,
+        &tok,
+        SESSION_TTL_SECS as i64,
+    ))
 }
 
 /// `GET /api/mp/auth/login/:provider`
@@ -176,12 +185,17 @@ pub async fn login_handler(
 
     // Local development / Playwright E2E shortcut when DEV_AUTH_ENABLED=true
     if provider == "dev" && state.config.dev_auth_enabled {
-        let name = query.name.unwrap_or_else(|| format!("Dev-{}", random_code(4)));
+        let name = query
+            .name
+            .unwrap_or_else(|| format!("Dev-{}", random_code(4)));
         let uid = derive_uid("dev", &name, &state.config.cluster_secret);
         let Ok(cookie) = make_session_cookie(&state, uid, name) else {
             return StatusCode::INTERNAL_SERVER_ERROR.into_response();
         };
-        state.metrics.total_oauth_logins.fetch_add(1, Ordering::Relaxed);
+        state
+            .metrics
+            .total_oauth_logins
+            .fetch_add(1, Ordering::Relaxed);
         let mut resp = Redirect::to(&return_to).into_response();
         if let Ok(hv) = HeaderValue::from_str(&cookie) {
             resp.headers_mut().append(SET_COOKIE, hv);
@@ -203,7 +217,8 @@ pub async fn login_handler(
     let auth_url = match provider.as_str() {
         "google" => {
             let Some(ref cfg) = state.config.google_oauth else {
-                return (StatusCode::NOT_IMPLEMENTED, "Google OAuth not configured").into_response();
+                return (StatusCode::NOT_IMPLEMENTED, "Google OAuth not configured")
+                    .into_response();
             };
             format!(
                 "https://accounts.google.com/o/oauth2/v2/auth?client_id={}&redirect_uri={}&response_type=code&scope=openid%20profile&state={}",
@@ -214,7 +229,8 @@ pub async fn login_handler(
         }
         "github" => {
             let Some(ref cfg) = state.config.github_oauth else {
-                return (StatusCode::NOT_IMPLEMENTED, "GitHub OAuth not configured").into_response();
+                return (StatusCode::NOT_IMPLEMENTED, "GitHub OAuth not configured")
+                    .into_response();
             };
             format!(
                 "https://github.com/login/oauth/authorize?client_id={}&redirect_uri={}&scope=read:user&state={}",
@@ -288,7 +304,10 @@ pub async fn callback_handler(
     };
     let clear_state = format_cookie(&state, OAUTH_STATE_COOKIE, "", 0);
 
-    state.metrics.total_oauth_logins.fetch_add(1, Ordering::Relaxed);
+    state
+        .metrics
+        .total_oauth_logins
+        .fetch_add(1, Ordering::Relaxed);
 
     let mut resp = Redirect::to(&state_claims.return_to).into_response();
     if let Ok(hv) = HeaderValue::from_str(&session_cookie) {
@@ -301,10 +320,7 @@ pub async fn callback_handler(
 }
 
 /// `GET /api/mp/auth/me`
-pub async fn me_handler(
-    State(state): State<Arc<AppState>>,
-    headers: HeaderMap,
-) -> Response {
+pub async fn me_handler(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     match extract_session(&state, &headers) {
         Some(session) => {
             let admin = state.config.admin_uids.contains(&session.uid);
@@ -333,11 +349,10 @@ async fn exchange_google(
     state: &AppState,
     code: &str,
 ) -> Result<(String, String), (StatusCode, String)> {
-    let cfg = state
-        .config
-        .google_oauth
-        .as_ref()
-        .ok_or((StatusCode::NOT_IMPLEMENTED, "Google OAuth not configured".into()))?;
+    let cfg = state.config.google_oauth.as_ref().ok_or((
+        StatusCode::NOT_IMPLEMENTED,
+        "Google OAuth not configured".into(),
+    ))?;
 
     #[derive(Deserialize)]
     struct TokenResp {
@@ -362,12 +377,27 @@ async fn exchange_google(
         ])
         .send()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google token request failed: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google token request failed: {e}"),
+            )
+        })?
         .error_for_status()
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google token status error: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google token status error: {e}"),
+            )
+        })?
         .json()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google token parse error: {e}")))?;
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google token parse error: {e}"),
+            )
+        })?;
 
     let info: UserInfo = state
         .http
@@ -375,14 +405,32 @@ async fn exchange_google(
         .bearer_auth(&token.access_token)
         .send()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google userinfo failed: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google userinfo failed: {e}"),
+            )
+        })?
         .error_for_status()
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google userinfo status: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google userinfo status: {e}"),
+            )
+        })?
         .json()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Google userinfo parse: {e}")))?;
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("Google userinfo parse: {e}"),
+            )
+        })?;
 
-    let name = info.given_name.or(info.name).unwrap_or_else(|| "Player".into());
+    let name = info
+        .given_name
+        .or(info.name)
+        .unwrap_or_else(|| "Player".into());
     Ok((info.sub, name))
 }
 
@@ -390,11 +438,10 @@ async fn exchange_github(
     state: &AppState,
     code: &str,
 ) -> Result<(String, String), (StatusCode, String)> {
-    let cfg = state
-        .config
-        .github_oauth
-        .as_ref()
-        .ok_or((StatusCode::NOT_IMPLEMENTED, "GitHub OAuth not configured".into()))?;
+    let cfg = state.config.github_oauth.as_ref().ok_or((
+        StatusCode::NOT_IMPLEMENTED,
+        "GitHub OAuth not configured".into(),
+    ))?;
 
     #[derive(Deserialize)]
     struct TokenResp {
@@ -418,12 +465,27 @@ async fn exchange_github(
         ])
         .send()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub token request failed: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub token request failed: {e}"),
+            )
+        })?
         .error_for_status()
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub token status error: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub token status error: {e}"),
+            )
+        })?
         .json()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub token parse error: {e}")))?;
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub token parse error: {e}"),
+            )
+        })?;
 
     let info: UserInfo = state
         .http
@@ -432,12 +494,27 @@ async fn exchange_github(
         .header("Accept", "application/vnd.github+json")
         .send()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub user request failed: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub user request failed: {e}"),
+            )
+        })?
         .error_for_status()
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub user status error: {e}")))?
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub user status error: {e}"),
+            )
+        })?
         .json()
         .await
-        .map_err(|e| (StatusCode::BAD_GATEWAY, format!("GitHub user parse error: {e}")))?;
+        .map_err(|e| {
+            (
+                StatusCode::BAD_GATEWAY,
+                format!("GitHub user parse error: {e}"),
+            )
+        })?;
 
     Ok((info.id.to_string(), info.login))
 }

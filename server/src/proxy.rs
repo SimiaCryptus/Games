@@ -31,7 +31,10 @@ pub async fn proxy_http(
     headers: &HeaderMap,
     body: Option<Vec<u8>>,
 ) -> Response {
-    let url = format!("http://{peer_ip}:{}{path_and_query}", state.config.internal_port);
+    let url = format!(
+        "http://{peer_ip}:{}{path_and_query}",
+        state.config.internal_port
+    );
     let mut req = state.http.request(method, &url);
 
     if let Some(cookie) = headers.get(COOKIE) {
@@ -74,7 +77,10 @@ pub async fn proxy_websocket(
     cookie_header: Option<String>,
     origin_header: Option<String>,
 ) {
-    let url = format!("ws://{peer_ip}:{}{path_and_query}", state.config.internal_port);
+    let url = format!(
+        "ws://{peer_ip}:{}{path_and_query}",
+        state.config.internal_port
+    );
     let Ok(mut req) = url.into_client_request() else {
         return;
     };

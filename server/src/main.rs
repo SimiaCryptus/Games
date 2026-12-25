@@ -23,7 +23,10 @@ pub fn build_router(state: Arc<AppState>) -> Router {
         .route("/healthz", get(healthz_handler))
         // Auth (stateless OAuth2 + HMAC cookies)
         .route("/api/mp/auth/login/{provider}", get(auth::login_handler))
-        .route("/api/mp/auth/callback/{provider}", get(auth::callback_handler))
+        .route(
+            "/api/mp/auth/callback/{provider}",
+            get(auth::callback_handler),
+        )
         .route("/api/mp/auth/me", get(auth::me_handler))
         .route("/api/mp/auth/logout", post(auth::logout_handler))
         // Rooms & WebSocket Event Bus
@@ -34,7 +37,10 @@ pub fn build_router(state: Arc<AppState>) -> Router {
         .route("/api/mp/admin", get(admin::dashboard_handler))
         .route("/api/mp/admin/stats", get(admin::stats_handler))
         .route("/api/mp/admin/rooms", get(admin::list_rooms_handler))
-        .route("/api/mp/admin/rooms/{room_id}", delete(admin::close_room_handler))
+        .route(
+            "/api/mp/admin/rooms/{room_id}",
+            delete(admin::close_room_handler),
+        )
         .route("/api/mp/admin/bans", get(admin::list_bans_handler))
         .route(
             "/api/mp/admin/bans/{uid}",
@@ -177,13 +183,11 @@ mod tests {
         room_id: &str,
         since: u64,
         cookie: &str,
-    ) -> tokio_tungstenite::WebSocketStream<
-        tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-    > {
+    ) -> tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>
+    {
         let url = format!("ws://{addr}/ws/mp/rooms/{room_id}?since={since}");
         let mut req = url.into_client_request().unwrap();
-        req.headers_mut()
-            .insert("cookie", cookie.parse().unwrap());
+        req.headers_mut().insert("cookie", cookie.parse().unwrap());
         let (ws, _) = tokio_tungstenite::connect_async(req).await.unwrap();
         ws
     }
@@ -394,7 +398,10 @@ mod tests {
                 }
             }
         }
-        assert!(saw_not_your_turn, "Seat 1 move should be rejected when activeSeat=0");
+        assert!(
+            saw_not_your_turn,
+            "Seat 1 move should be rejected when activeSeat=0"
+        );
 
         // Alice (seat 0) makes a move and ends her turn
         ws_a.send(TungMsg::Text(
@@ -566,7 +573,10 @@ mod tests {
                 }
             }
         }
-        assert!(saw_attack, "Alice on Node A should receive Bob's event proxied through Node B");
+        assert!(
+            saw_attack,
+            "Alice on Node A should receive Bob's event proxied through Node B"
+        );
         assert_eq!(state_b.metrics.total_proxied.load(Ordering::Relaxed), 1);
     }
 
