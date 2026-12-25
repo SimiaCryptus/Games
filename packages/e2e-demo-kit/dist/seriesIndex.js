@@ -194,7 +194,7 @@ export function buildSeriesIndex(options) {
         `    <div class="site-header-inner">`,
         `      <div class="site-header-top">`,
         hasOverview
-            ? `        <nav class="breadcrumbs"><a href="../index.html">Suite Overview</a> / Demo Series</nav>`
+            ? `        <nav class="breadcrumbs"><a href="../">Suite Overview</a> / Demo Series</nav>`
             : `        <nav class="breadcrumbs">Demo Series</nav>`,
         hasThemeJs
             ? `        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>`
@@ -205,7 +205,7 @@ export function buildSeriesIndex(options) {
         `        <li><strong>Generated:</strong> ${escapeHtml(now)}</li>`,
         `        <li><strong>Episodes:</strong> ${rows.length}</li>`,
         hasOverview
-            ? `        <li><strong>Suite Overview:</strong> <a href="../index.html">Overview Report</a> · <a href="../demo.mp4">demo.mp4</a></li>`
+            ? `        <li><strong>Suite Overview:</strong> <a href="../">Overview Report</a> · <a href="../demo.mp4">demo.mp4</a></li>`
             : "",
         `      </ul>`,
         `    </div>`,
