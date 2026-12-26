@@ -155,6 +155,7 @@ export function buildSeriesIndex(options: SeriesIndexOptions): string {
   const hasThemesCss = existsSync(path.join(demoRoot, "themes.css"));
   const hasThemeJs = existsSync(path.join(demoRoot, "theme.js"));
   const hasOverview = existsSync(path.join(demoRoot, "index.html"));
+  const hasPlaytest = existsSync(path.join(demoRoot, "playtest", "index.html"));
 
   const dirs = readdirSync(seriesDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -287,6 +288,9 @@ export function buildSeriesIndex(options: SeriesIndexOptions): string {
     `        <li><strong>Episodes:</strong> ${rows.length}</li>`,
     hasOverview
       ? `        <li><strong>Suite Overview:</strong> <a href="../">Overview Report</a> · <a href="../demo.mp4">demo.mp4</a></li>`
+      : "",
+    hasPlaytest
+      ? `        <li><strong>Difficulty Analysis:</strong> <a href="../playtest/">Playtest &amp; Calibration Report</a></li>`
       : "",
     `      </ul>`,
     `    </div>`,

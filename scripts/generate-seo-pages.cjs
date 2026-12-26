@@ -764,6 +764,12 @@ ${head}
                  </a>`
       : ''
     }
+          ${item.playtestReport
+      ? `<a class="pv-action-link" href="${esc(item.playtestReport)}">
+                   Playtest Analysis <span aria-hidden="true">→</span>
+                 </a>`
+      : ''
+    }
         </div>
       </div>
     </div>
@@ -911,6 +917,12 @@ function loadAllItems(root, manifestFile, PV) {
       const rawThumb = raw.thumbnail ? PV.resolveRef(dir, raw.thumbnail) : '';
       const mappedThumb = rawThumb && !PV.isExternal(rawThumb) ? (mapLocalPathToPublicKey(rawThumb) || rawThumb) : rawThumb;
 
+      const playtestAbs = dir ? path.join(root, dir, 'demo', 'playtest', 'index.html') : '';
+      const hasPlaytestReport = Boolean(playtestAbs && fs.existsSync(playtestAbs));
+      const mappedPlaytest = hasPlaytestReport
+        ? publicKeyToUrlPath(mapLocalPathToPublicKey(path.posix.join(dir, 'demo/playtest/index.html')))
+        : '';
+
       items.push({
         ...raw,
         id: raw.id || slug,
@@ -921,6 +933,7 @@ function loadAllItems(root, manifestFile, PV) {
         readme: raw.readme ? PV.resolveRef(dir, raw.readme) : '',
         paper: raw.paper ? PV.resolveRef(dir, raw.paper) : '',
         demoSeries: mappedDemo,
+        playtestReport: mappedPlaytest,
         video: mappedVideo,
         thumbnail: mappedThumb,
       });

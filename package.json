@@ -58,6 +58,10 @@
     "build": "npm run manifest:build && npm run seo:apply && npm run game-bar:apply && npm run assets",
     "demo-kit:build": "tsc -p packages/e2e-demo-kit/tsconfig.json",
     "demo-kit:test": "npm run demo-kit:build && node --test packages/e2e-demo-kit/dist/test/*.test.js",
+    "playtest:dashboard": "tsx scripts/build-playtest-dashboard.ts",
+    "playtest:smoke": "bash run-playtest-suite.sh --smoke",
+    "playtest:bench": "bash run-playtest-suite.sh --bench",
+    "playtest:report": "bash run-playtest-suite.sh --report",
     "build:seo": "node scripts/generate-seo-pages.cjs",
     "build:seo:prod": "node scripts/generate-seo-pages.cjs --out companion --base https://games.cognotik.com"
   },

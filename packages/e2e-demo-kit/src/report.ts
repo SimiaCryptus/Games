@@ -8,14 +8,29 @@ import {
 } from "node:fs";
 import path from "node:path";
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import {
+  readBrowserPlaytestConfig,
+  renderPlaytestSvgCharts,
+  type PlaytestSummary,
+} from "./playtest.js";
 import { getTimelineForPage, type DemoTimeline } from "./timeline.js";
 
+export interface ScreenshotConfigMeta {
+  configUrl?: string;
+  configLabel?: string;
+  difficultyId?: string;
+  levelOrMode?: string;
+  seed?: string;
+  params?: Record<string, unknown>;
+}
+
 export interface ReportEntry {
-  kind: "note" | "command" | "screenshot";
+  kind: "note" | "narration" | "command" | "screenshot";
   text: string;
   output?: string;
   imageRelPath?: string;
   alt?: string;
+  config?: ScreenshotConfigMeta;
 }
 
 export interface ReportSection {
@@ -51,6 +66,7 @@ export interface EpisodeManifest {
   };
   video: VideoMetadata | null;
   timelineRelPath?: string;
+  playtestSummary?: PlaytestSummary;
   sections: ReportSection[];
 }
 
@@ -203,6 +219,7 @@ export class DemoReport {
   private theme: string | undefined = undefined;
   private timelineRelPath: string | undefined = undefined;
   private timeline: DemoTimeline | null = null;
+  private playtestSummary: PlaytestSummary | null = null;
 
   constructor(options: DemoReportOptions) {
     this.timeline = options.timeline ?? null;
@@ -263,7 +280,14 @@ export class DemoReport {
     this.timelineRelPath = relPath;
   }
 
+  attachPlaytestSummary(summary: PlaytestSummary): void {
+    this.playtestSummary = summary;
+  }
+
   startSection(title: string): ReportSection {
+    if (this.activeSection && this.activeSection.status === "running") {
+      this.endSection("passed");
+    }
     const section: ReportSection = {
       title,
       status: "running",
@@ -290,6 +314,13 @@ export class DemoReport {
     this.activeSection!.entries.push({ kind: "note", text });
   }
 
+  logNarration(text: string): void {
+    if (!this.activeSection) {
+      this.startSection("General");
+    }
+    this.activeSection!.entries.push({ kind: "narration", text });
+  }
+
   logCommand(command: string, output?: string): void {
     if (!this.activeSection) {
       this.startSection("General");
@@ -305,7 +336,7 @@ export class DemoReport {
     page: Page,
     slug: string,
     narrative: string,
-    options?: { fullPage?: boolean },
+    options?: { fullPage?: boolean; config?: ScreenshotConfigMeta },
   ): Promise<string> {
     if (!this.activeSection) {
       this.startSection("General");
@@ -369,11 +400,26 @@ export class DemoReport {
       },
     });
 
+    let resolvedConfig: ScreenshotConfigMeta | undefined = options?.config;
+    if (!resolvedConfig) {
+      const liveCfg = await readBrowserPlaytestConfig(page);
+      if (liveCfg) {
+        resolvedConfig = {
+          configUrl: liveCfg.shareUrl,
+          difficultyId: liveCfg.difficultyId,
+          levelOrMode: liveCfg.levelOrMode,
+          seed: liveCfg.seed,
+          params: liveCfg.params,
+        };
+      }
+    }
+
     this.activeSection!.entries.push({
       kind: "screenshot",
       text: narrative,
       imageRelPath: relPath,
       alt: narrative,
+      ...(resolvedConfig ? { config: resolvedConfig } : {}),
     });
 
     return absPath;
@@ -386,6 +432,9 @@ export class DemoReport {
     const hasThemesCss = existsSync(path.join(this.demoRoot, "themes.css"));
     const hasThemeJs = existsSync(path.join(this.demoRoot, "theme.js"));
 
+    if (this.activeSection && this.activeSection.status === "running") {
+      this.endSection("passed");
+    }
     const now = new Date().toISOString();
     const total = this.sections.length;
     const passed = this.sections.filter((s) => s.status === "passed").length;
@@ -406,6 +455,7 @@ export class DemoReport {
       },
       video: this.video,
       ...(this.timelineRelPath ? { timelineRelPath: this.timelineRelPath } : {}),
+      ...(this.playtestSummary ? { playtestSummary: this.playtestSummary } : {}),
       sections: this.sections,
     };
     writeFileSync(
@@ -473,6 +523,117 @@ export class DemoReport {
         ].join("\n")
       : "";
 
+    const formatParamPills = (
+      params?: Record<string, unknown>,
+      extra?: { difficultyId?: string; levelOrMode?: string; seed?: string },
+    ): string => {
+      const pills: string[] = [];
+      if (extra?.difficultyId) {
+        pills.push(`<span class="param-pill">difficulty=${escapeHtml(extra.difficultyId)}</span>`);
+      }
+      if (extra?.levelOrMode && extra.levelOrMode !== "default") {
+        pills.push(`<span class="param-pill">level=${escapeHtml(extra.levelOrMode)}</span>`);
+      }
+      if (extra?.seed) {
+        pills.push(`<span class="param-pill">seed=${escapeHtml(extra.seed)}</span>`);
+      }
+      if (params) {
+        const keys = Object.keys(params).slice(0, 6);
+        for (const k of keys) {
+          const v = params[k];
+          if (v === undefined || v === null || typeof v === "object") continue;
+          pills.push(`<span class="param-pill">${escapeHtml(k)}=${escapeHtml(String(v))}</span>`);
+        }
+      }
+      return pills.join(" ");
+    };
+
+    const playtestSection = this.playtestSummary
+      ? (() => {
+          const s = this.playtestSummary!;
+          const verdictLabel =
+            s.verdict === "pass"
+              ? "CALIBRATED (PASS)"
+              : s.verdict === "needs-tuning"
+                ? "NEEDS TUNING"
+                : "CALIBRATION ISSUES (FAIL)";
+          const anomalyHtml = s.anomalies.length
+            ? [
+                `      <h3>Detected Calibration Anomalies (${s.anomalies.length})</h3>`,
+                `      <ul class="playtest-anomalies">`,
+                ...s.anomalies.map(
+                  (a) =>
+                    `        <li class="playtest-anomaly ${escapeHtml(a.severity)}"><strong>[${escapeHtml(a.code)}]</strong> ${escapeHtml(a.message)}${a.metric ? ` <code>${escapeHtml(a.metric)}</code>` : ""}</li>`,
+                ),
+                `      </ul>`,
+              ].join("\n")
+            : `      <p class="report-note">No monotonicity inversions, unwinnable cliffs, or softlocks detected across ${s.totalTrials} simulated trials.</p>`;
+
+          const tierRows = s.tiers
+            .map((t) => {
+              const wrPct = `${Math.round(t.winRate * 100)}%`;
+              const ciPct = `${Math.round(t.winRateCiLow * 100)}–${Math.round(t.winRateCiHigh * 100)}%`;
+              const playHref = t.sampleConfigUrl
+                ? `<a class="play-config-btn" href="${escapeHtml(t.sampleConfigUrl)}" target="_blank" rel="noopener">Play Config</a>`
+                : "—";
+              return [
+                `          <tr>`,
+                `            <td><strong>${escapeHtml(t.difficultyLabel)}</strong></td>`,
+                `            <td><code>${escapeHtml(t.skillProfile)}</code></td>`,
+                `            <td>${t.trials}</td>`,
+                `            <td>${wrPct} <small>(${ciPct})</small></td>`,
+                `            <td>${t.medianScore}</td>`,
+                `            <td>${(t.medianElapsedMs / 1000).toFixed(1)}s</td>`,
+                `            <td>${Math.round(t.meanProgress * 100)}%</td>`,
+                `            <td>${t.softlocks}</td>`,
+                `            <td>${playHref}</td>`,
+                `          </tr>`,
+              ].join("\n");
+            })
+            .join("\n");
+
+          const notesHtml = s.notes?.length
+            ? s.notes
+                .map((n) => `      <p class="report-note">${formatInlineCode(n)}</p>`)
+                .join("\n")
+            : "";
+
+          return [
+            `    <section class="playtest-summary">`,
+            `      <h2>Empirical Difficulty Analysis</h2>`,
+            `      <div class="playtest-verdict ${escapeHtml(s.verdict)}">`,
+            `        <strong>Verdict:</strong> <span class="status-badge ${s.verdict === "fail" ? "failed" : "passed"}">${verdictLabel}</span> · <strong>Archetype:</strong> ${escapeHtml(s.archetype)} · <strong>Total Trials:</strong> ${s.totalTrials}`,
+            `      </div>`,
+            notesHtml,
+            renderPlaytestSvgCharts(s),
+            anomalyHtml,
+            `      <h3>Difficulty Ladder Telemetry</h3>`,
+            `      <table class="episode-table">`,
+            `        <thead>`,
+            `          <tr>`,
+            `            <th>Difficulty</th>`,
+            `            <th>Bot Skill</th>`,
+            `            <th>Trials</th>`,
+            `            <th>Win Rate (95% CI)</th>`,
+            `            <th>Median Score</th>`,
+            `            <th>Median Time</th>`,
+            `            <th>Avg Progress</th>`,
+            `            <th>Softlocks</th>`,
+            `            <th>Live Config</th>`,
+            `          </tr>`,
+            `        </thead>`,
+            `        <tbody>`,
+            tierRows,
+            `        </tbody>`,
+            `      </table>`,
+            `    </section>`,
+          ]
+            .filter(Boolean)
+            .join("\n");
+        })()
+      : "";
+
+    let hasCopyBtn = false;
     const sectionBlocks = this.sections.map((section, idx) => {
       const badge =
         section.status === "passed"
@@ -488,6 +649,9 @@ export class DemoReport {
       const entryHtml = section.entries.map((entry) => {
         if (entry.kind === "note") {
           return `        <p class="report-note">${formatInlineCode(entry.text)}</p>`;
+        }
+        if (entry.kind === "narration") {
+          return `        <blockquote class="narration-quote">${formatInlineCode(entry.text)}</blockquote>`;
         }
         if (entry.kind === "command") {
           const snippet = entry.output
@@ -505,12 +669,37 @@ export class DemoReport {
             .join("\n");
         }
         if (entry.kind === "screenshot" && entry.imageRelPath) {
+          const cfg = entry.config;
+          let actionBar = "";
+          if (cfg && (cfg.configUrl || cfg.params || cfg.difficultyId)) {
+            hasCopyBtn = true;
+            const payload = JSON.stringify({
+              difficultyId: cfg.difficultyId,
+              levelOrMode: cfg.levelOrMode,
+              seed: cfg.seed,
+              url: cfg.configUrl,
+              params: cfg.params,
+            });
+            const playBtn = cfg.configUrl
+              ? `<a class="play-config-btn" href="${escapeHtml(cfg.configUrl)}" target="_blank" rel="noopener">${escapeHtml(cfg.configLabel ?? "Play This Config")}</a>`
+              : "";
+            const pills = formatParamPills(cfg.params, {
+              difficultyId: cfg.difficultyId,
+              levelOrMode: cfg.levelOrMode,
+              seed: cfg.seed,
+            });
+            const copyBtn = `<button type="button" class="copy-config-btn" data-config="${escapeHtml(payload)}">Copy Config</button>`;
+            actionBar = `          <div class="config-action-bar">${playBtn} ${copyBtn} ${pills}</div>`;
+          }
           return [
             `        <figure class="screenshot-card">`,
             `          <figcaption>${formatInlineCode(entry.text)}</figcaption>`,
             `          <img src="${escapeHtml(entry.imageRelPath)}" alt="${escapeHtml(entry.alt ?? entry.text)}" loading="lazy" />`,
+            actionBar,
             `        </figure>`,
-          ].join("\n");
+          ]
+            .filter(Boolean)
+            .join("\n");
         }
         return "";
       });
@@ -522,6 +711,10 @@ export class DemoReport {
         `    </section>`,
       ].join("\n");
     });
+
+    const copyScriptHtml = hasCopyBtn
+      ? `  <script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".copy-config-btn");if(!b)return;var d=b.getAttribute("data-config")||"";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d).then(function(){var o=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=o;},1400);});}});</script>`
+      : "";
 
     const themeAttr = this.theme
       ? ` data-theme="${escapeHtml(this.theme)}" data-default-theme="${escapeHtml(this.theme)}"`
@@ -562,9 +755,11 @@ export class DemoReport {
       `  </header>`,
       `  <main>`,
       videoSection,
+      playtestSection,
       ...sectionBlocks,
       `  </main>`,
       `  <footer class="site-footer">Generated by <code>${escapeHtml(this.projectName)}</code> Playwright demo suite.</footer>`,
+      copyScriptHtml,
       `</body>`,
       `</html>`,
       ``,

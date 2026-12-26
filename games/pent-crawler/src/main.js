@@ -83,9 +83,17 @@ function buildGenOpts(settings) {
 async function boot() {
   const canvas = document.getElementById('game-canvas');
   let settings = loadSettings();
+  const bootParams = new URLSearchParams(window.location.search);
+  const urlSeed = bootParams.get('seed');
+  if (urlSeed) {
+    settings = sanitizeSettings({ ...settings, worldSeed: urlSeed });
+  }
 
   const worldStore = new WorldStore(settings.worldSeed, buildGenOpts(settings));
-  const savedHero = await worldStore.init();
+  const savedHero = urlSeed ? null : await worldStore.init();
+  if (urlSeed) {
+    await worldStore.resetRun(urlSeed, buildGenOpts(settings));
+  }
 
   const hero = new Hero(savedHero);
   worldStore.bindHeroSnapshot(() => hero.snapshot());
@@ -100,6 +108,8 @@ async function boot() {
   let currentPentState = null;
   let enemies = [];
   let difficultyCfg = getDifficultyConfig(DEFAULT_DIFFICULTY);
+  let heroDeaths = 0;
+  let runElapsedSec = 0;
 
   function syncDifficultyUrl(id) {
     try {
@@ -538,6 +548,7 @@ async function boot() {
       sfx.play('heroHit');
       sceneManager.addScreenShake(0.5);
       if (hero.hp <= 0) {
+        heroDeaths += 1;
         hero.respawnAtHome();
         enterPent(ORIGIN_COORD, {
           spawnAtCenter: true,
@@ -698,11 +709,119 @@ async function boot() {
     },
   };
 
+  // Standardized read-only playtest observation adapter (visible state only; no cheating)
+  window.__cognotikPlaytest = Object.freeze({
+    version: 1,
+    gameId: 'pent-crawler',
+    getConfig() {
+      const diffId = difficultyCfg?.id || DEFAULT_DIFFICULTY;
+      const params = new URLSearchParams();
+      if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+      if (worldStore.worldSeed) params.set('seed', worldStore.worldSeed);
+      const qs = params.toString();
+      return {
+        difficultyId: diffId,
+        levelOrMode: worldStore.worldMode || 'open',
+        seed: worldStore.worldSeed,
+        params: {
+          enemyHpMult: difficultyCfg.enemyHpMult,
+          enemyDmgMult: difficultyCfg.enemyDmgMult,
+          enemySpeedMult: difficultyCfg.enemySpeedMult,
+          enemyWindupMult: difficultyCfg.enemyWindupMult,
+          heroInvulnTime: difficultyCfg.heroInvulnTime,
+          xpGainMult: difficultyCfg.xpGainMult,
+        },
+        shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+      };
+    },
+    getPhase() {
+      if (hud.victoryOpen) return 'won';
+      if (hud.atlasOpen || hud.dialogOpen || hud.settingsOpen) return 'paused';
+      return 'playing';
+    },
+    getMetrics() {
+      const visited = worldStore.pents.size;
+      const score =
+        hero.kills * 120 +
+        hero.xp +
+        (hero.level - 1) * 150 +
+        Math.max(0, visited - 1) * 45;
+      const progress = Math.min(1, Math.max(0, visited - 1) * 0.12 + hero.kills * 0.15);
+      return {
+        score: Math.round(score),
+        elapsedMs: Math.round(runElapsedSec * 1000),
+        lives: Math.max(0, Math.round(hero.hp)),
+        moves: visited,
+        progress,
+        mistakes: heroDeaths,
+        custom: {
+          hp: Math.round(hero.hp),
+          maxHp: hero.maxHp,
+          level: hero.level,
+          kills: hero.kills,
+          visitedPents: visited,
+          deepestDepth: hero.deepestDepth,
+          tileId: currentCoord.id,
+        },
+      };
+    },
+    getVisibleState() {
+      const openArchways = [];
+      const verts = currentLayout?.localVertsXZ || [];
+      const openEdges = currentLayout?.openEdges || [true, true, true, true, true];
+      for (let k = 0; k < 5; k += 1) {
+        if (!openEdges[k] || verts.length < 5) continue;
+        const a = verts[k];
+        const b = verts[(k + 1) % 5];
+        openArchways.push({
+          edge: k,
+          x: Number(((a[0] + b[0]) * 0.5).toFixed(2)),
+          z: Number(((a[1] + b[1]) * 0.5).toFixed(2)),
+        });
+      }
+      const basis = sceneManager.getCameraBasisXZ();
+      return {
+        tileId: currentCoord.id,
+        isHome: Boolean(currentLayout?.isHome),
+        depth: currentLayout?.depth ?? 0,
+        cameraBasis: {
+          fwdX: Number(basis.fwdX.toFixed(3)),
+          fwdZ: Number(basis.fwdZ.toFixed(3)),
+          rightX: Number(basis.rightX.toFixed(3)),
+          rightZ: Number(basis.rightZ.toFixed(3)),
+        },
+        hero: {
+          x: Number(hero.x.toFixed(2)),
+          z: Number(hero.z.toFixed(2)),
+          hp: Math.round(hero.hp),
+          maxHp: hero.maxHp,
+          mana: Math.round(hero.mana),
+          facingAngle: Number(hero.facingAngle.toFixed(2)),
+          dashCd: Number(hero.dashCd.toFixed(2)),
+          novaCd: Number(hero.novaCd.toFixed(2)),
+        },
+        enemies: enemies
+          .filter((e) => e.alive)
+          .map((e) => ({
+            x: Number(e.x.toFixed(2)),
+            z: Number(e.z.toFixed(2)),
+            hp: Math.round(e.hp),
+            maxHp: Math.round(e.maxHp),
+            state: e.state || 'idle',
+          })),
+        openArchways,
+      };
+    },
+  });
+
   let lastTime = performance.now();
   function tick(now) {
     requestAnimationFrame(tick);
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
     lastTime = now;
+    if (!hud.atlasOpen && !hud.dialogOpen && !hud.victoryOpen && !hud.settingsOpen) {
+      runElapsedSec += dt;
+    }
 
     const isTurnCentric = settings.cameraMode === 'turncentric';
     const isFirstPerson = settings.cameraMode === 'firstperson';

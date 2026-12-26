@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { DemoReport, DemoTimeline, buildSeriesIndex, buildSrt, buildVtt, computeTtsCacheKey, createPlaywrightConfig, startStaticServer, } from "../index.js";
+import { DemoReport, DemoTimeline, buildPlaytestConfigUrl, buildSeriesIndex, buildSrt, buildVtt, computeTtsCacheKey, createPlaywrightConfig, startStaticServer, summarizePlaytestTrials, wilsonInterval, writePlaytestArtifacts, } from "../index.js";
 describe("@cognotik/e2e-demo-kit", () => {
     it("preserves legacy v:1 TTS cache key format when no extra voice overrides are set", () => {
         const legacyPayload = JSON.stringify({
@@ -341,6 +341,87 @@ describe("@cognotik/e2e-demo-kit", () => {
             assert.match(html, /screenshots\/02-small-board\.webp/);
             const manifest = JSON.parse(readFileSync(report.manifestPath, "utf8"));
             assert.equal(manifest.sections[0]?.entries[0]?.imageRelPath, "screenshots/01-wide-board.webp");
+        }
+        finally {
+            rmSync(tmp, { recursive: true, force: true });
+        }
+    });
+    it("summarizes playtest trials, detects anomalies, and renders config-linked HTML report", () => {
+        const tmp = mkdtempSync(path.join(os.tmpdir(), "demo-kit-playtest-"));
+        try {
+            const ci = wilsonInterval(7, 10);
+            assert.ok(ci.low > 0.35 && ci.high < 0.95);
+            const url = buildPlaytestConfigUrl("../../index.html", {
+                difficultyId: "hard",
+                seed: "cal-01",
+                levelOrMode: "classic",
+            });
+            assert.equal(url, "../../index.html?difficulty=hard&level=classic&seed=cal-01");
+            const trials = [];
+            const mk = (difficultyId, difficultyRank, wins, total, baseScore, baseMs) => {
+                for (let i = 0; i < total; i += 1) {
+                    trials.push({
+                        gameId: "test-game",
+                        difficultyId,
+                        difficultyRank,
+                        levelOrMode: "default",
+                        seed: `s-${i}`,
+                        skillProfile: "average",
+                        outcome: i < wins ? "won" : "lost",
+                        score: baseScore + i * 10,
+                        elapsedMs: baseMs + i * 200,
+                        moves: 20 + i,
+                        progress: i < wins ? 1 : 0.6,
+                        mistakes: i < wins ? 1 : 3,
+                        configUrl: buildPlaytestConfigUrl("../../index.html", {
+                            difficultyId,
+                            seed: `s-${i}`,
+                        }),
+                        params: { speed: 1 + (difficultyRank - 10) * 0.1 },
+                        timestamp: new Date().toISOString(),
+                    });
+                }
+            };
+            mk("grade-3", 3, 10, 10, 1200, 14000);
+            mk("grade-10", 10, 7, 10, 900, 22000);
+            mk("hard", 11, 9, 10, 1100, 20000); // intentional inversion vs grade-10
+            const summary = summarizePlaytestTrials(trials, {
+                gameId: "test-game",
+                gameTitle: "Test Game",
+                archetype: "Arcade",
+                scoringMode: "win-rate",
+            });
+            assert.equal(summary.tiers.length, 3);
+            assert.equal(summary.verdict, "needs-tuning");
+            assert.ok(summary.anomalies.some((a) => a.code === "INVERSION"));
+            const outDir = path.join(tmp, "demo", "playtest");
+            const { resultsPath, summaryPath } = writePlaytestArtifacts(outDir, trials, summary);
+            assert.ok(existsSync(resultsPath));
+            assert.ok(existsSync(summaryPath));
+            const report = new DemoReport({
+                demoDir: outDir,
+                demoRoot: path.join(tmp, "demo"),
+                slug: "playtest",
+                title: "Test Game — Playtest Report",
+                projectName: "Test Game",
+            });
+            report.init();
+            report.attachPlaytestSummary(summary);
+            report.startSection("Overview");
+            report.logNarration("The fair bot evaluates each difficulty tier.");
+            report.startSection("Follow-up"); // verifies auto-closing prior section
+            report.log("Verified config links.");
+            const htmlPath = report.write();
+            const html = readFileSync(htmlPath, "utf8");
+            assert.match(html, /Empirical Difficulty Analysis/);
+            assert.match(html, /NEEDS TUNING/);
+            assert.match(html, /\[INVERSION\]/);
+            assert.match(html, /Play Config/);
+            assert.match(html, /playtest-svg/);
+            assert.match(html, /narration-quote/);
+            const manifest = JSON.parse(readFileSync(report.manifestPath, "utf8"));
+            assert.equal(manifest.stats.sectionsPassed, 2);
+            assert.equal(manifest.stats.sectionsFailed, 0);
         }
         finally {
             rmSync(tmp, { recursive: true, force: true });

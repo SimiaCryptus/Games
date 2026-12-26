@@ -805,3 +805,82 @@ window.__CHROMATIC_FISHES__ = {
     controls.update();
   },
 };
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'chromatic-fishes',
+  getConfig() {
+    const diffId = state.difficultyId || 'grade-10';
+    const cfg = state.difficultyConfig || getDifficultyConfig(diffId);
+    const params = new URLSearchParams();
+    if (diffId && diffId !== 'grade-10') params.set('difficulty', diffId);
+    if (state.mode !== 'expedition') params.set('mode', state.mode);
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: state.mode,
+      seed: seed || undefined,
+      params: {
+        clutchSize: cfg.clutchSize,
+        commissionTolerance: cfg.commissionTolerance,
+        inbreedingStart: cfg.inbreedingStart,
+        mutationRate: cfg.mutationRate,
+        recombinationRate: cfg.recombinationRate,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (state.completedCommissions.size >= COMMISSIONS.length) return 'won';
+    if (state.paused) return 'paused';
+    return 'playing';
+  },
+  getMetrics() {
+    const totalCommissions = Math.max(1, COMMISSIONS.length);
+    const completed = state.completedCommissions.size;
+    let bestScore = 0;
+    for (const c of COMMISSIONS) {
+      for (const f of state.fishes) {
+        const res = c.check(f, evaluatePhenotype(f), state.difficultyConfig.commissionTolerance);
+        if (res && typeof res.progress === 'number' && res.progress > bestScore) {
+          bestScore = res.progress;
+        }
+      }
+    }
+    const maxGen = state.fishes.reduce((m, f) => Math.max(m, f.generation || 0), 0);
+    const score =
+      completed * 250 + Math.round(bestScore * 100) + state.fishes.length * 10 + maxGen * 25;
+    return {
+      score,
+      elapsedMs: Math.round(elapsed * 1000),
+      lives: state.fishes.length,
+      moves: maxGen + state.clutchFry.length,
+      progress: Math.max(0, Math.min(1, (completed + bestScore * 0.5) / totalCommissions)),
+      mistakes: 0,
+      custom: {
+        fishCount: state.fishes.length,
+        clutchCount: state.clutchFry.length,
+        completedCommissions: completed,
+        bestCommissionMatch: Math.round(bestScore * 1000) / 1000,
+        maxGeneration: maxGen,
+      },
+    };
+  },
+  getVisibleState() {
+    const rect = renderer.domElement.getBoundingClientRect();
+    return {
+      canvasRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      station: state.activeStation,
+      mode: state.mode,
+      fishCount: state.fishes.length,
+      maxTankFish: MAX_TANK_FISH,
+      clutchCount: state.clutchFry.length,
+      hasCaughtFish: Boolean(state.caughtFish),
+      completedCommissions: state.completedCommissions.size,
+      totalCommissions: COMMISSIONS.length,
+    };
+  },
+});

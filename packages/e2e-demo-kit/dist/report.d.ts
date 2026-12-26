@@ -1,11 +1,21 @@
 import type { DemoPage as Page } from "./playwrightTypes.js";
+import { type PlaytestSummary } from "./playtest.js";
 import { type DemoTimeline } from "./timeline.js";
+export interface ScreenshotConfigMeta {
+    configUrl?: string;
+    configLabel?: string;
+    difficultyId?: string;
+    levelOrMode?: string;
+    seed?: string;
+    params?: Record<string, unknown>;
+}
 export interface ReportEntry {
-    kind: "note" | "command" | "screenshot";
+    kind: "note" | "narration" | "command" | "screenshot";
     text: string;
     output?: string;
     imageRelPath?: string;
     alt?: string;
+    config?: ScreenshotConfigMeta;
 }
 export interface ReportSection {
     title: string;
@@ -38,6 +48,7 @@ export interface EpisodeManifest {
     };
     video: VideoMetadata | null;
     timelineRelPath?: string;
+    playtestSummary?: PlaytestSummary;
     sections: ReportSection[];
 }
 export interface DemoReportOptions {
@@ -106,18 +117,22 @@ export declare class DemoReport {
     private theme;
     private timelineRelPath;
     private timeline;
+    private playtestSummary;
     constructor(options: DemoReportOptions);
     init(): void;
     setTheme(theme?: string): void;
     setVideo(video: VideoMetadata): void;
     setTimeline(timeline: DemoTimeline | null): void;
     setTimelineFile(relPath?: string): void;
+    attachPlaytestSummary(summary: PlaytestSummary): void;
     startSection(title: string): ReportSection;
     endSection(status: "passed" | "failed", durationMs?: number): void;
     log(text: string): void;
+    logNarration(text: string): void;
     logCommand(command: string, output?: string): void;
     capture(page: Page, slug: string, narrative: string, options?: {
         fullPage?: boolean;
+        config?: ScreenshotConfigMeta;
     }): Promise<string>;
     write(): string;
 }

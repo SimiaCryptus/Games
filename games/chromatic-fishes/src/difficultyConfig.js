@@ -138,6 +138,18 @@ const CONFIG_TABLE = {
     mutationRate: 0.002,
     recombinationRate: 0.5,
   },
+  'very-hard': {
+    id: 'very-hard',
+    label: 'Very Hard',
+    punnettMode: 'trends',
+    showCarriers: 'hidden',
+    clutchSize: 6,
+    inbreedingStart: 0.21,
+    commissionTolerance: 0.065,
+    challengeParBonus: -1,
+    mutationRate: 0.0015,
+    recombinationRate: 0.46,
+  },
   insane: {
     id: 'insane',
     label: 'Insane',

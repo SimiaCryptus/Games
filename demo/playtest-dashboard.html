@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cognotik Games — Difficulty Calibration &amp; Fair Playtest Dashboard</title>
+    <style>
+      :root {
+        --bg: #0f1219;
+        --card: #161b26;
+        --card2: #1f2636;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #2b3447;
+        --brand: #7dd3fc;
+        --warn: #fbbf24;
+        --fail: #f87171;
+        --ok: #4ade80;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.55 Inter,
+          system-ui,
+          sans-serif;
+      }
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 1.25rem;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.65rem;
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+      }
+      .stat {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.9rem;
+      }
+      .stat strong {
+        font-size: 1.15rem;
+        color: #fff;
+      }
+      main {
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 0.65rem 0.8rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        background: var(--card2);
+        font-weight: 600;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      small {
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .badge.pass {
+        background: rgba(74, 222, 128, 0.16);
+        color: var(--ok);
+        border: 1px solid rgba(74, 222, 128, 0.4);
+      }
+      .badge.warn {
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--warn);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+      }
+      .badge.fail {
+        background: rgba(248, 113, 113, 0.16);
+        color: var(--fail);
+        border: 1px solid rgba(248, 113, 113, 0.4);
+      }
+      .badge.pending {
+        background: var(--card2);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Cognotik Games — Fair Playtest &amp; Difficulty Calibration Dashboard</h1>
+        <p style="margin: 0; color: var(--muted)">
+          Generated 2026-12-26T19:53:16.799Z · Empirical statistics from non-cheating Playwright
+          simulated players across all 28 games.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>28 / 28</strong><br /><small>Games Tested</small></div>
+          <div class="stat"><strong>3</strong><br /><small>Calibrated (Pass)</small></div>
+          <div class="stat"><strong>24</strong><br /><small>Needs Tuning</small></div>
+          <div class="stat"><strong>1</strong><br /><small>Issues / Fail</small></div>
+          <div class="stat"><strong>392</strong><br /><small>Total Simulated Trials</small></div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Archetype</th>
+            <th>Verdict</th>
+            <th>Trials</th>
+            <th>Anomalies</th>
+            <th>Normal (Win% / Score)</th>
+            <th>Playtest Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="../games/0x800/index.html"><strong>0x800</strong></a
+              ><br /><small><code>0x800</code></small>
+            </td>
+            <td>Puzzle &amp; Math · Hexagonal 2048</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 69</td>
+            <td><a href="../games/0x800/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/3d-checkers/index.html"><strong>3D Checkers</strong></a
+              ><br /><small><code>3d-checkers</code></small>
+            </td>
+            <td>Turn-Based 3D Strategy</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/3d-checkers/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/angry-cannons/index.html"><strong>Angry Cannons</strong></a
+              ><br /><small><code>angry-cannons</code></small>
+            </td>
+            <td>Real-Time Arcade / Physics</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/angry-cannons/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/aol/index.html"><strong>The Arcade of Life</strong></a
+              ><br /><small><code>aol</code></small>
+            </td>
+            <td>Cellular Automaton Strategy Defense</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/aol/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/arithmatic-dynamics/index.html"
+                ><strong>Arithmetic Dynamics</strong></a
+              ><br /><small><code>arithmatic-dynamics</code></small>
+            </td>
+            <td>Puzzle &amp; Math · Algebraic Expression Reduction</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>3</td>
+            <td>100% / 112</td>
+            <td>
+              <a href="../games/arithmatic-dynamics/demo/playtest/index.html">Analysis Report</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/bridges/index.html"><strong>Bridges</strong></a
+              ><br /><small><code>bridges</code></small>
+            </td>
+            <td>Abstract Strategy / 3D Connection Board</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 120</td>
+            <td><a href="../games/bridges/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-balls/index.html"><strong>Chromatic Balls</strong></a
+              ><br /><small><code>chromatic-balls</code></small>
+            </td>
+            <td>Real-Time Arcade / Physics</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/chromatic-balls/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-breakout/index.html"
+                ><strong>Chromatic Breakout</strong></a
+              ><br /><small><code>chromatic-breakout</code></small>
+            </td>
+            <td>Real-Time Arcade / Physics</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>6</td>
+            <td>0% / 300</td>
+            <td>
+              <a href="../games/chromatic-breakout/demo/playtest/index.html">Analysis Report</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-dash/index.html"><strong>Chromatic Dash</strong></a
+              ><br /><small><code>chromatic-dash</code></small>
+            </td>
+            <td>Real-Time Arcade / Physics</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 65</td>
+            <td><a href="../games/chromatic-dash/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-fishes/index.html"><strong>Chromatic Fishes</strong></a
+              ><br /><small><code>chromatic-fishes</code></small>
+            </td>
+            <td>3D Genetics Sandbox / Commission Breeding</td>
+            <td><span class="badge pass">PASS</span></td>
+            <td>14</td>
+            <td>0</td>
+            <td>100% / 1285</td>
+            <td>
+              <a href="../games/chromatic-fishes/demo/playtest/index.html">Analysis Report</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-invaders/index.html"
+                ><strong>Chromatic Invaders</strong></a
+              ><br /><small><code>chromatic-invaders</code></small>
+            </td>
+            <td>Real-Time Arcade / Physics</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>6</td>
+            <td>0% / 360</td>
+            <td>
+              <a href="../games/chromatic-invaders/demo/playtest/index.html">Analysis Report</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/chromatic-tetris/index.html"><strong>Chromatic Tetris</strong></a
+              ><br /><small><code>chromatic-tetris</code></small>
+            </td>
+            <td>Puzzle &amp; Math · Falling-Block Arcade</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 109</td>
+            <td>
+              <a href="../games/chromatic-tetris/demo/playtest/index.html">Analysis Report</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/gemdoku/index.html"><strong>Gemdoku</strong></a
+              ><br /><small><code>gemdoku</code></small>
+            </td>
+            <td>Puzzle &amp; Math · 3D Sudoku Deduction</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>6</td>
+            <td>0% / 126.5</td>
+            <td><a href="../games/gemdoku/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/iso-match/index.html"><strong>IsoMatch</strong></a
+              ><br /><small><code>iso-match</code></small>
+            </td>
+            <td>Puzzle &amp; Math · 3D Spatial Rotation Matching</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>4</td>
+            <td>0% / 5902.5</td>
+            <td><a href="../games/iso-match/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/marching-orders/index.html"><strong>Marching Orders</strong></a
+              ><br /><small><code>marching-orders</code></small>
+            </td>
+            <td>Real-Time Tactical Lemmings / Siege</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 85</td>
+            <td><a href="../games/marching-orders/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/mineminer/index.html"><strong>MineMiner</strong></a
+              ><br /><small><code>mineminer</code></small>
+            </td>
+            <td>3D Grid Logic Puzzle</td>
+            <td><span class="badge fail">FAIL</span></td>
+            <td>14</td>
+            <td>3</td>
+            <td>0% / 4342.5</td>
+            <td><a href="../games/mineminer/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/number-crush/index.html"><strong>Number Crush</strong></a
+              ><br /><small><code>number-crush</code></small>
+            </td>
+            <td>Hex Arithmetic / Endless Score</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 150</td>
+            <td><a href="../games/number-crush/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/pent-crawler/index.html"><strong>Pent-Crawler</strong></a
+              ><br /><small><code>pent-crawler</code></small>
+            </td>
+            <td>3D Pentagonal Action RPG</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/pent-crawler/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/spacelike-knots/index.html"><strong>Knot Coaster</strong></a
+              ><br /><small><code>spacelike-knots</code></small>
+            </td>
+            <td>3D Relativistic Physics Sandbox</td>
+            <td><span class="badge pass">PASS</span></td>
+            <td>14</td>
+            <td>0</td>
+            <td>100% / 371</td>
+            <td><a href="../games/spacelike-knots/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/squirrely/index.html"><strong>Squirrely</strong></a
+              ><br /><small><code>squirrely</code></small>
+            </td>
+            <td>3D Highway Arcade</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 15</td>
+            <td><a href="../games/squirrely/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/stereo-arcade/index.html"><strong>Stereo Arcade</strong></a
+              ><br /><small><code>stereo-arcade</code></small>
+            </td>
+            <td>Autostereogram Arcade (Pong)</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 0</td>
+            <td><a href="../games/stereo-arcade/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/tic-tac-mole/index.html"><strong>Tic-Tac-Mole</strong></a
+              ><br /><small><code>tic-tac-mole</code></small>
+            </td>
+            <td>Multi-Board Speed Strategy</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 2753.5</td>
+            <td><a href="../games/tic-tac-mole/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/tomb-crawler/index.html"><strong>Tomb Crawler</strong></a
+              ><br /><small><code>tomb-crawler</code></small>
+            </td>
+            <td>3D Hexagonal Maze Arcade</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 80</td>
+            <td><a href="../games/tomb-crawler/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/troggle/index.html"><strong>Troggle</strong></a
+              ><br /><small><code>troggle</code></small>
+            </td>
+            <td>3D Boggle / Timed Word Score</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 13</td>
+            <td><a href="../games/troggle/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/vocal_parkour/index.html"><strong>Vocal Parkour</strong></a
+              ><br /><small><code>vocal_parkour</code></small>
+            </td>
+            <td>Voice-Driven Rhythm / Special-Input</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 263.5</td>
+            <td><a href="../games/vocal_parkour/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/wheres-wordy/index.html"><strong>Where's Wordo</strong></a
+              ><br /><small><code>wheres-wordy</code></small>
+            </td>
+            <td>Crowd Word Spotting / Visual Reflex</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 3534.5</td>
+            <td><a href="../games/wheres-wordy/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/wordsearch/index.html"
+                ><strong>Predictive Markov Wordsearch</strong></a
+              ><br /><small><code>wordsearch</code></small>
+            </td>
+            <td>Visual Word Search / Markov Camouflage</td>
+            <td><span class="badge warn">NEEDS TUNING</span></td>
+            <td>14</td>
+            <td>7</td>
+            <td>0% / 300</td>
+            <td><a href="../games/wordsearch/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+          <tr>
+            <td>
+              <a href="../games/xmas-cookies/index.html"><strong>Xmas Cookies</strong></a
+              ><br /><small><code>xmas-cookies</code></small>
+            </td>
+            <td>Creative Sandbox / Holiday Order Fulfillment</td>
+            <td><span class="badge pass">PASS</span></td>
+            <td>14</td>
+            <td>0</td>
+            <td>100% / 386.5</td>
+            <td><a href="../games/xmas-cookies/demo/playtest/index.html">Analysis Report</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
