@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-25T21:50:29.585Z",
+    "generatedAt": "2026-12-26T17:00:26.082Z",
     "counts": {
         "game": 28
     },
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "c2de81da6e7ea273bfc9de604959e954269c574b",
+                "commit": "f975d57855ee1edfd300cc9c11746c7b35b782b2",
                 "path": "games/aol",
                 "submodule": true
             },
