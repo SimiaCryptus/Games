@@ -115,3 +115,7 @@
 	path = games/iso-match
 	url = https://github.com/Simiacryptus/iso-match.git
 	branch = main
+[submodule "games/chromatic-chess"]
+	path = games/chromatic-chess
+	url = https://github.com/Simiacryptus/chromatic-chess.git
+	branch = main
