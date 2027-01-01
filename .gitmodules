@@ -119,3 +119,7 @@
 	path = games/chromatic-chess
 	url = https://github.com/Simiacryptus/chromatic-chess.git
 	branch = main
+[submodule "games/chromatic-earth"]
+	path = games/chromatic-earth
+	url = https://github.com/Simiacryptus/chromatic-earth.git
+	branch = main
