@@ -1,9 +1,0 @@
-[package]
-name = "chromatic-cli"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-chromatic-core = { path = "../chromatic-core" }
-chromatic-ai = { path = "../chromatic-ai" }
-chromatic-lab = { path = "../chromatic-lab" }

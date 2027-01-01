@@ -1,7 +1,0 @@
-[package]
-name = "chromatic-ai"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-chromatic-core = { path = "../chromatic-core" }
