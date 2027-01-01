@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-scenarios-difficulty-themes-audio",
+  "title": "Episode 5 — Scenarios, Difficulty, Themes & Synth",
+  "projectName": "Chromatic Earth",
+  "generatedAt": "2027-01-01T20:44:53.267Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 95.28,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Explore Steward's Guide, consolidated Settings, 11-level difficulty, themes, Synth, and Red Frontier",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "The Planetary Steward's Guide summarizes controls and key climate/civilization feedback loops.",
+          "imageRelPath": "screenshots/01-01-stewards-guide.webp",
+          "alt": "The Planetary Steward's Guide summarizes controls and key climate/civilization feedback loops."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Consolidated Game Settings collects Scenarios, Planet Seed, Hex Resolution, Difficulty, Themes, and Audio.",
+          "imageRelPath": "screenshots/02-02-settings-scenarios.webp",
+          "alt": "Consolidated Game Settings collects Scenarios, Planet Seed, Hex Resolution, Difficulty, Themes, and Audio."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Selecting Synthwave updates every glassmorphic surface and accent token instantaneously.",
+          "imageRelPath": "screenshots/03-03-synthwave-theme-and-difficulty.webp",
+          "alt": "Selecting Synthwave updates every glassmorphic surface and accent token instantaneously."
+        },
+        {
+          "kind": "screenshot",
+          "text": "The live Tartlet Synth drawer exposes the adaptive procedural soundtrack inside Game Settings.",
+          "imageRelPath": "screenshots/04-04-tartlet-synth-drawer.webp",
+          "alt": "The live Tartlet Synth drawer exposes the adaptive procedural soundtrack inside Game Settings."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Launching Red Frontier opens a cold, arid world ready to be warmed, hydrated, and seeded with life.",
+          "imageRelPath": "screenshots/05-05-red-frontier-launched.webp",
+          "alt": "Launching Red Frontier opens a cold, arid world ready to be warmed, hydrated, and seeded with life."
+        }
+      ],
+      "durationMs": 95892
+    }
+  ]
+}

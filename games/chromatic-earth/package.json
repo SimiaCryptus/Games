@@ -1,0 +1,22 @@
+{
+  "name": "chromatic-earth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "serve": "npx --yes http-server . -p ${PORT:-8080} -c-1",
+    "dev": "npm run serve",
+    "test": "node --test tests/*.test.js",
+    "test:rust": "cargo test --manifest-path engine/Cargo.toml --workspace",
+    "build:wasm": "cargo build --manifest-path engine/Cargo.toml -p earth-wasm --target wasm32-unknown-unknown --release && cp engine/target/wasm32-unknown-unknown/release/earth_wasm.wasm wasm/earth_wasm.wasm",
+    "build:cli": "cargo build --manifest-path engine/Cargo.toml -p earth-cli --release",
+    "calibrate": "cargo run --manifest-path engine/Cargo.toml -p earth-cli --release --offline -- report .",
+    "calibrate:sweep": "cargo run --manifest-path engine/Cargo.toml -p earth-cli --release --offline -- sweep",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
+    "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8",
+    "check": "./check"
+  }
+}

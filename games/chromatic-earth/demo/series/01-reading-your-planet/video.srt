@@ -1,0 +1,24 @@
+1
+00:00:04,552 --> 00:00:16,872
+Welcome to Chromatic Earth — a living planetary simulation built on thousands of sculpted hexagonal tiles with zero polar distortion. Let's learn how to read your world before making your first move.
+
+2
+00:00:19,853 --> 00:00:32,973
+Across the top bar, every vital is live: planetary age, mean temperature, carbon dioxide, oxygen, biodiversity, civilization population, and your regenerating Omega energy budget.
+
+3
+00:00:33,437 --> 00:00:45,597
+Hover anywhere on the globe to highlight a hex tile and preview its biome and temperature. Click with the Inspect tool to pin the full Cell Inspector for elevation, moisture, soil, and dominant life.
+
+4
+00:00:50,671 --> 00:01:00,511
+Drag freely to orbit the three-dimensional globe, or press V to switch to the crisp two-dimensional World Map with latitude lines and animated wind streamlines.
+
+5
+00:01:02,671 --> 00:01:13,791
+Press keys one through six — or click the overlay bar — to inspect tectonic plates, thermal heatmaps, rainfall and rivers, dominant life clades, and rival civilizations.
+
+6
+00:01:18,711 --> 00:01:28,071
+Now that you can read every layer of your planet, Episode Two shows how to sculpt continents, manage Omega energy, and thaw a frozen Snowball Earth.
+

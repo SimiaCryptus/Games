@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Use the bottom command dock to choose your simulation speed and Time Scale — Geologic for continental drift and volcanoes, Evolutionary for life, or Civilized for empires.",
+  "durationMs": 11360,
+  "createdAt": "2027-01-01T20:36:40.258Z"
+}

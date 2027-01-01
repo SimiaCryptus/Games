@@ -61,6 +61,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/chromatic-earth/play/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/chromatic-fishes/play/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -229,6 +235,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/chromatic-earth/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/chromatic-fishes/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -391,8 +403,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/chromatic-chess/demos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/chromatic-dash/demos/</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -739,6 +763,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://games.cognotik.com/chromatic-chess/demos/01-classic-2d-and-3d/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-chess/demos/02-exotic-pieces-and-boards/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-chess/demos/03-hexagonal-chess/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-chess/demos/04-speed-chess-ai-themes-audio/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://games.cognotik.com/chromatic-dash/demos/01-core-rhythm-platforming/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -759,6 +807,36 @@
   <url>
     <loc>https://games.cognotik.com/chromatic-dash/demos/04-themes-and-adaptive-audio/</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/01-reading-your-planet/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/02-sculpting-and-climate/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/03-daisyworld-and-life/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/04-civilization-and-collapse/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://games.cognotik.com/chromatic-earth/demos/05-scenarios-difficulty-themes-audio/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

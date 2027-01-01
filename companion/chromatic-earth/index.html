@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SimiaCryptus" />
+    <meta name="keywords" content="Strategy, 3D &amp; Voxel, Creative &amp; Sandbox, Educational" />
+    <meta name="description" content="Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in…" />
+    <title>Chromatic Earth — Cognotik Games</title>
+    <link rel="canonical" href="https://games.cognotik.com/chromatic-earth/" />
+    <meta name="theme-color" content="#0a0a14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Cognotik Games" />
+    <meta property="og:title" content="Chromatic Earth — Cognotik Games" />
+    <meta property="og:description" content="Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in…" />
+    <meta property="og:url" content="https://games.cognotik.com/chromatic-earth/" />
+    <meta property="og:image" content="https://games.cognotik.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chromatic Earth — Cognotik Games" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chromatic Earth — Cognotik Games" />
+    <meta name="twitter:description" content="Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in…" />
+    <meta name="twitter:image" content="https://games.cognotik.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Chromatic Earth — Cognotik Games" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'rainbowRoad', 'powerUp']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/videos.css" />
+    <link rel="stylesheet" href="/css/browse.css" />
+    <link rel="stylesheet" href="/css/theme-bridge.css" />
+    <link rel="stylesheet" href="/css/theme-picker.css" />
+    <link rel="stylesheet" href="/css/detail-nav.css" />
+    <link rel="stylesheet" href="/css/cognotik-ring.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Chromatic Earth","description":"Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in…","url":"https://games.cognotik.com/chromatic-earth/","image":"https://games.cognotik.com/og-image.png","inLanguage":"en","author":{"@type":"Person","name":"SimiaCryptus"},"publisher":{"@type":"Organization","name":"Cognotik Games","url":"https://games.cognotik.com/"},"mainEntityOfPage":"https://games.cognotik.com/chromatic-earth/","gamePlatform":"Web Browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://games.cognotik.com/chromatic-earth/play/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cognotik Games","item":"https://games.cognotik.com/"},{"@type":"ListItem","position":2,"name":"All Pages","item":"https://games.cognotik.com/companion/"},{"@type":"ListItem","position":3,"name":"Chromatic Earth","item":"https://games.cognotik.com/chromatic-earth/"}]}]}</script>
+    
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+  <nav class="detail-nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Cognotik Games Home">
+        <span class="brand-glyph" aria-hidden="true">⚄</span>
+        <span class="brand-text">Cognotik Games</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="nav-pill" href="/directory/" title="Browse static directory of all game landing pages">
+        <span aria-hidden="true">☰</span>
+        <span class="hide-mobile">Directory</span>
+      </a>
+      <div class="nav-popout" id="settingsPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="settingsToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="settingsMenu"
+          title="Audio, difficulty &amp; theme settings (T)"
+        >
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-mobile">Settings</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel nav-popout-settings"
+          id="settingsMenu"
+          role="dialog"
+          aria-label="Arcade settings"
+          hidden
+        >
+          <div class="popout-section">
+            <p class="popout-section-title">Audio</p>
+            <button
+              type="button"
+              class="popout-action-row"
+              id="audioToggle"
+              aria-pressed="false"
+              title="Mute site-wide game audio"
+            >
+              <span class="popout-row-left">
+                <span class="audio-toggle-icon" aria-hidden="true">🔊</span>
+                <span class="audio-toggle-label">Sound</span>
+              </span>
+              <span class="audio-toggle-status" aria-hidden="true">On</span>
+            </button>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <label class="popout-section-title" for="difficultySelect">Difficulty</label>
+            <select
+              class="popout-select"
+              id="difficultySelect"
+              aria-label="Site-wide difficulty level"
+              aria-describedby="difficultyHint"
+            ></select>
+            <p class="popout-hint" id="difficultyHint">Ages 15–16 · Standard difficulty</p>
+          </div>
+          <div class="popout-divider" aria-hidden="true"></div>
+          <div class="popout-section">
+            <div
+              class="theme-menu theme-menu-inline"
+              id="themeMenu"
+              data-inline="true"
+              role="menu"
+              aria-label="Colour theme"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-popout" id="aboutPopout">
+        <button
+          type="button"
+          class="nav-pill nav-popout-toggle"
+          id="aboutToggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="aboutMenu"
+          title="About Cognotik Games &amp; links"
+        >
+          <span aria-hidden="true">ⓘ</span>
+          <span class="hide-mobile">About</span>
+          <span class="popout-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="nav-popout-panel"
+          id="aboutMenu"
+          role="dialog"
+          aria-label="About Cognotik Games"
+          hidden
+        >
+          <div class="popout-header">
+            <p class="popout-section-title">Cognotik Games</p>
+            <p class="popout-blurb">
+              Original browser games — puzzles, strategy, and arcade toys. No installs, no accounts.
+            </p>
+          </div>
+          <div class="popout-links">
+            <button type="button" class="popout-action-row" id="shareSite" title="Share this page">
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⇪</span>
+                <span>
+                  <span class="popout-row-label">Share Page</span>
+                  <span class="popout-row-sub">Copy link or share</span>
+                </span>
+              </span>
+            </button>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://math.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">∑</span>
+                <span>
+                  <span class="popout-row-label">Mathematical Explorations</span>
+                  <span class="popout-row-sub">math.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://tools.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⬡</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Tools</span>
+                  <span class="popout-row-sub">tools.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="popout-action-row"
+              href="https://essays.cognotik.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">§</span>
+                <span>
+                  <span class="popout-row-label">Cognotik Essays</span>
+                  <span class="popout-row-sub">essays.cognotik.com</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+            <div class="popout-divider" aria-hidden="true"></div>
+            <a
+              class="popout-action-row"
+              href="https://github.com/SimiaCryptus/Games"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="popout-row-left">
+                <span class="popout-row-icon" aria-hidden="true">⌘</span>
+                <span>
+                  <span class="popout-row-label">GitHub</span>
+                  <span class="popout-row-sub">SimiaCryptus/Games</span>
+                </span>
+              </span>
+              <span class="popout-row-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  <main class="pv-page-shell">
+    <nav class="pv-crumbs" aria-label="Breadcrumb">
+      <a href="/">Cognotik Games</a>
+      <span aria-hidden="true">›</span>
+      <a href="/directory/">All pages</a>
+      <span aria-hidden="true">›</span>
+      <span>Chromatic Earth</span>
+    </nav>
+    
+      <div class="pv-page-card" data-entry-id="chromatic-earth"
+           data-entry-title="Chromatic Earth"
+           data-entry-href="/chromatic-earth/play/">
+        <div class="modal-header pv-page-header">
+          <div class="modal-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/chromatic-earth/play/logo.svg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="modal-heads">
+            <h1 class="modal-title">Chromatic Earth</h1>
+            
+          </div>
+          <a class="modal-launch" href="/chromatic-earth/play/"
+             aria-label="Play Chromatic Earth">
+            <span class="play-glyph" aria-hidden="true">▶</span> Play
+          </a>
+          <button type="button" class="modal-share" data-share="chromatic-earth"
+                  aria-label="Share Chromatic Earth" title="Share Chromatic Earth">
+            <span aria-hidden="true">⇪</span>
+          </button>
+        </div>
+        <div class="modal-meta"><span class="entry-badge is-cat-game">Games</span><span class="entry-badge is-series">▤ Demo Series</span><span class="entry-badge">Strategy</span><span class="entry-badge">3D &amp; Voxel</span><span class="entry-badge">Creative &amp; Sandbox</span><span class="entry-badge">Educational</span><a class="modal-source" href="https://github.com/SimiaCryptus/Games/tree/HEAD/games/chromatic-earth" target="_blank" rel="noopener">
+           SimiaCryptus/Games ↗
+         </a></div>
+        
+        <div class="modal-body">
+          
+      <div class="modal-pitch">Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in glory—then push their world to the brink of collapse.</div>
+      <div class="modal-actions"><a class="entry-play is-large" data-entry-launch href="/chromatic-earth/play/"
+          aria-label="Play Chromatic Earth">
+         <span class="play-glyph" aria-hidden="true">▶</span> Play now
+       </a><button type="button" class="entry-share is-wide" data-share="chromatic-earth">
+         <span aria-hidden="true">⇪</span> Share
+       </button></div>
+      <section class="pv-tabs" data-pv-root="chromatic-earth">
+      <div class="pv-tablist" role="tablist" aria-label="Chromatic Earth sections">
+          <button type="button" class="pv-tab" role="tab"
+                        id="pv-chromatic-earth-tab-overview"
+                        aria-controls="pv-chromatic-earth-panel-overview"
+                        aria-selected="true"
+                        data-pv-tab="overview">
+                        Overview
+                      </button><button type="button" class="pv-tab" role="tab"
+                        id="pv-chromatic-earth-tab-demo-series"
+                        aria-controls="pv-chromatic-earth-panel-demo-series"
+                        aria-selected="false"
+                        data-pv-tab="demo-series">
+                        Demo Series
+                      </button>
+        </div>
+      <div class="pv-panels"><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-chromatic-earth-panel-overview"
+                  aria-labelledby="pv-chromatic-earth-tab-overview"
+                  data-pv-panel="overview"
+                  >
+                  <div class="pv-prose" data-pv-prose="overview" data-src="/chromatic-earth/play/COGNOTIK.md"><p>Launch the project above to explore it interactively in your browser.</p></div>
+                </div><div class="pv-tabpanel" role="tabpanel"
+                  id="pv-chromatic-earth-panel-demo-series"
+                  aria-labelledby="pv-chromatic-earth-tab-demo-series"
+                  data-pv-panel="demo-series"
+                  hidden>
+                  
+            <div class="pv-embed-bar">
+              <span class="pv-embed-label">Demo Series</span>
+              <a class="pv-embed-external" href="/chromatic-earth/demos/" target="_blank" rel="noopener">
+                Open in new tab <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <iframe class="pv-embed-frame"
+              title="Chromatic Earth — Narrated Demo Series"
+              data-src="/chromatic-earth/demos/"
+              loading="lazy"></iframe>
+                </div></div>
+    </section>
+        </div>
+      </div>
+    <section class="pv-related">
+        <h2>More from Cognotik Games</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="/arcade-of-life/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/arcade-of-life/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>The Arcade of Life</h3>
+            </div>
+            <p>Draw living pixel patterns on a grid and watch them grow into shields and counterattacks against waves of incoming…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="/vocal-parkour/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/vocal-parkour/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Vocal Parkour</h3>
+            </div>
+            <p>A voice-powered rhythm game where you hiss, pop, hum, and trill along a scrolling track to hit incoming targets. It…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              
+              
+            </div>
+          </a>
+<a class="hub-card" href="/mineminer/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/mineminer/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>MineMiner</h3>
+            </div>
+            <p>Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="/wordsearch/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/wordsearch/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Wordsearch</h3>
+            </div>
+            <p>Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="/3d-checkers/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/3d-checkers/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>3D Checkers</h3>
+            </div>
+            <p>Move diagonally and leap over rival pieces to capture them across a stack of 3D boards. Spin, slice, or X-ray the…</p>
+            <div class="hub-card-badges">
+              <span class="entry-badge is-media">▶ demo</span>
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+<a class="hub-card" href="/arithmatic-dynamics/">
+            <div class="hub-card-top">
+              <span class="entry-icon has-thumbnail" aria-hidden="true"><img class="entry-icon-img" src="/arithmatic-dynamics/play/logo.svg" alt="" loading="lazy" decoding="async" /></span>
+              <h3>Arithmetic Dynamics</h3>
+            </div>
+            <p>Split, swap, group, and combine chunky number tiles until a whole math problem shrinks down to a single answer. Every…</p>
+            <div class="hub-card-badges">
+              
+              <span class="entry-badge is-series">▤ series</span>
+              
+            </div>
+          </a>
+        </div>
+      </section>
+  </main>
+  <footer>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <nav class="cognotik-ring-footer" aria-label="Cognotik Web Ring">
+        <a class="cognotik-ring-footer-nav" href="https://essays.cognotik.com/" title="Previous: Cognotik Essays">← Essays</a>
+        <span class="cognotik-ring-footer-label" aria-hidden="true">◎ Cognotik Ring</span>
+        <span class="cognotik-ring-footer-nodes">
+          <a class="cognotik-ring-footer-link is-current" href="https://games.cognotik.com/" aria-current="page"><span aria-hidden="true">⚄</span> Games</a>
+          <a class="cognotik-ring-footer-link" href="https://math.cognotik.com/"><span aria-hidden="true">∑</span> Math</a>
+          <a class="cognotik-ring-footer-link" href="https://tools.cognotik.com/"><span aria-hidden="true">⬡</span> Tools</a>
+          <a class="cognotik-ring-footer-link" href="https://essays.cognotik.com/"><span aria-hidden="true">§</span> Essays</a>
+        </span>
+        <a class="cognotik-ring-footer-nav" href="https://math.cognotik.com/" title="Next: Mathematical Explorations">Math →</a>
+      </nav>
+      <p>
+        Part of <a href="/">Cognotik Games</a> — original browser games and mathematical explorations.
+        <a href="https://math.cognotik.com/" target="_blank" rel="noopener">Math ↗</a>
+        &middot;
+        <a href="https://tools.cognotik.com/" target="_blank" rel="noopener">Tools ↗</a>
+        &middot;
+        <a href="https://essays.cognotik.com/" target="_blank" rel="noopener">Essays ↗</a>
+        &middot;
+        <a href="https://github.com/SimiaCryptus/Games" target="_blank" rel="noopener">View source on GitHub</a>.
+      </p>
+      <p class="footer-mark">⚄</p>
+    </footer>
+  <script src="/js/project-view.js"></script>
+    <script src="/js/site-settings.js"></script>
+    <script src="/js/theme-registry.js"></script>
+    <script src="/js/themes.js"></script>
+    <script src="/js/detail-nav.js"></script>
+</body>
+</html>

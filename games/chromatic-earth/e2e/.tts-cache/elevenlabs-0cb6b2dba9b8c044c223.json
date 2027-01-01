@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Press S or click Settings to open the consolidated Game Settings modal. Choose any of six worlds, set a custom planet seed, or pick Compact, Standard, or High Detail geodesic hex resolution.",
+  "durationMs": 12960,
+  "createdAt": "2027-01-01T20:42:52.454Z"
+}

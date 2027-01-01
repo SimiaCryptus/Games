@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Chromatic Earth — a living planetary simulation built on thousands of sculpted hexagonal tiles with zero polar distortion. Let's learn how to read your world before making your first move.",
+  "durationMs": 12320,
+  "createdAt": "2027-01-01T20:34:29.751Z"
+}

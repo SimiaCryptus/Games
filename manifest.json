@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2027-01-01T15:29:33.570Z",
+    "generatedAt": "2027-01-01T21:16:37.650Z",
     "counts": {
-        "game": 29
+        "game": 30
     },
     "entries": [
         {
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "f272211a90c9eb96f409fd509f078ffcdc156521",
+                "commit": "efdde1566c3d24a06a6da3c30423950f0ef03277",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -1013,7 +1013,16 @@
             "category": "game",
             "href": "index.html",
             "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
             "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-classic-2d-and-3d/screenshots/05-05-3d-cinematic-orbit.webp",
+                "demo/series/01-classic-2d-and-3d/screenshots/03-03-hint-arrow-2d.webp",
+                "demo/series/02-exotic-pieces-and-boards/screenshots/02-02-exotic-citadel-2d.webp",
+                "demo/series/03-hexagonal-chess/screenshots/01-01-hex-glinski-2d.webp",
+                "demo/series/03-hexagonal-chess/screenshots/04-04-hex-chromatic-exotic-3d.webp",
+                "demo/series/04-speed-chess-ai-themes-audio/screenshots/04-04-synthwave-and-tartlet.webp"
+            ],
             "order": 9007199254740991,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Games.git",
@@ -1023,7 +1032,41 @@
             "source": "games/chromatic-chess/entry.json",
             "icon": "CC",
             "launchLabel": "Play Chromatic Chess",
-            "pitch": "Play colorful customizable chess in crisp 2D or sculpted 3D with exotic fairy pieces, custom board sizes up to 16×16, and tunable Rust+WASM AI personalities.",
+            "pitch": "Play colorful customizable chess in crisp 2D or sculpted 3D with exotic fairy pieces, custom board sizes up to 16×16, 91-cell Gliński hexagonal boards, speed chess clocks, online multiplayer, and tunable AI personalities.",
+            "section": "game"
+        },
+        {
+            "id": "chromatic-earth",
+            "title": "Chromatic Earth",
+            "tags": [
+                "Strategy",
+                "3D & Voxel",
+                "Creative & Sandbox",
+                "Educational"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "demoSeries": "demo/series/index.html",
+            "thumbnail": "logo.svg",
+            "screenshots": [
+                "demo/series/01-reading-your-planet/screenshots/01-01-globe-and-vitals.webp",
+                "demo/series/01-reading-your-planet/screenshots/04-04-temp-wind-overlay.webp",
+                "demo/series/02-sculpting-and-climate/screenshots/04-04-observatory-warming-curve.webp",
+                "demo/series/03-daisyworld-and-life/screenshots/02-02-daisyworld-homeostasis.webp",
+                "demo/series/04-civilization-and-collapse/screenshots/03-03-overshoot-observatory.webp",
+                "demo/series/05-scenarios-difficulty-themes-audio/screenshots/04-04-tartlet-synth-drawer.webp"
+            ],
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-earth"
+            },
+            "dir": "games/chromatic-earth",
+            "source": "games/chromatic-earth/entry.json",
+            "icon": "CE",
+            "launchLabel": "Play Chromatic Earth",
+            "pitch": "Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in glory—then push their world to the brink of collapse.",
             "section": "game"
         },
         {

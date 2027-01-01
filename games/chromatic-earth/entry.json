@@ -1,0 +1,21 @@
+{
+  "id": "chromatic-earth",
+  "title": "Chromatic Earth",
+  "tags": ["Strategy", "3D & Voxel", "Creative & Sandbox", "Educational"],
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "demoSeries": "demo/series/index.html",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-reading-your-planet/screenshots/01-01-globe-and-vitals.webp",
+    "demo/series/01-reading-your-planet/screenshots/04-04-temp-wind-overlay.webp",
+    "demo/series/02-sculpting-and-climate/screenshots/04-04-observatory-warming-curve.webp",
+    "demo/series/03-daisyworld-and-life/screenshots/02-02-daisyworld-homeostasis.webp",
+    "demo/series/04-civilization-and-collapse/screenshots/03-03-overshoot-observatory.webp",
+    "demo/series/05-scenarios-difficulty-themes-audio/screenshots/04-04-tartlet-synth-drawer.webp"
+  ],
+  "icon": "CE",
+  "launchLabel": "Play Chromatic Earth",
+  "pitch": "Shape continents, balance oceans and climate, nurture evolving ecosystems from microbes to forests, and watch intelligent civilizations rise in glory—then push their world to the brink of collapse."
+}

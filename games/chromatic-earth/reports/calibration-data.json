@@ -1,0 +1,21 @@
+{
+  "seeds": [17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204],
+  "grid_compact_cells": 1442,
+  "grid_standard_cells": 5762,
+  "daisyworld": {
+    "alive_swing_c": 0.463,
+    "dead_swing_c": 18.396,
+    "alive_rmse_c": 0.392,
+    "gain_ratio": 39.73
+  },
+  "living_earth": {
+    "baseline_v0": {"mean_temp_c": 6.79, "mean_o2_pct": 28.00, "land_flora_rate_pct": 0.0, "mean_peak_div_pct": 27.3, "sapience_rate_pct": 0.0, "score": 24.85},
+    "calibrated_v1": {"mean_temp_c": 16.38, "mean_o2_pct": 20.57, "land_flora_rate_pct": 100.0, "mean_peak_div_pct": 100.0, "sapience_rate_pct": 100.0, "mean_sapience_tick": 268, "score": 97.34},
+    "calibrated_v1_standard_5762": {"mean_temp_c": 16.54, "mean_o2_pct": 21.45, "mean_peak_div_pct": 100.0, "sapience_rate_pct": 100.0, "score": 97.59}
+  },
+  "anthropocene": {
+    "baseline_v0": {"peak_pop_m": 2003.6, "ticks_to_peak": 106.8, "collapse_drop_pct": 92.6, "peak_co2": 1.667, "nukes": 237.0, "surviving_div_pct": 31.1, "score": 67.02},
+    "calibrated_v1": {"peak_pop_m": 6784.7, "ticks_to_peak": 169.3, "collapse_drop_pct": 85.2, "peak_co2": 1.110, "nukes": 16.2, "surviving_div_pct": 50.8, "score": 92.30},
+    "calibrated_v1_standard_5762": {"peak_pop_m": 4239.3, "ticks_to_peak": 370.5, "collapse_drop_pct": 78.0, "peak_co2": 0.908, "surviving_div_pct": 75.0, "score": 73.09}
+  }
+}

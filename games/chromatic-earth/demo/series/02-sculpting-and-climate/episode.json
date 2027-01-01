@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-sculpting-and-climate",
+  "title": "Episode 2 — Terraforming, Climate & Time Scales",
+  "projectName": "Chromatic Earth",
+  "generatedAt": "2027-01-01T20:38:35.768Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 85.76,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Thaw Snowball Earth with Terrain & Climate tools, Time Scales, and Observatory graphs",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Snowball Earth begins locked in reflective ice sheets at sub-zero global temperatures.",
+          "imageRelPath": "screenshots/01-01-snowball-earth-frozen.webp",
+          "alt": "Snowball Earth begins locked in reflective ice sheets at sub-zero global temperatures."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Triggering volcanoes uplifts 3D hex ridges, injects CO₂, and enriches surrounding soil.",
+          "imageRelPath": "screenshots/02-02-volcanoes-sculpted.webp",
+          "alt": "Triggering volcanoes uplifts 3D hex ridges, injects CO₂, and enriches surrounding soil."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Greenhouse warming breaks the ice-albedo trap, thawing dark oceans that accelerate planetary recovery.",
+          "imageRelPath": "screenshots/03-03-oceans-thawing.webp",
+          "alt": "Greenhouse warming breaks the ice-albedo trap, thawing dark oceans that accelerate planetary recovery."
+        },
+        {
+          "kind": "screenshot",
+          "text": "The Planetary Observatory plots temperature and CO₂ trends live alongside contextual Gaia Advisor tips.",
+          "imageRelPath": "screenshots/04-04-observatory-warming-curve.webp",
+          "alt": "The Planetary Observatory plots temperature and CO₂ trends live alongside contextual Gaia Advisor tips."
+        }
+      ],
+      "durationMs": 86444
+    }
+  ]
+}

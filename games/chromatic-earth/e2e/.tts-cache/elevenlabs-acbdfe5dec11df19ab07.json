@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Click the question mark button at any time to open the Planetary Steward's Guide for a quick reference of shortcuts and core ecological feedback loops.",
+  "durationMs": 8240,
+  "createdAt": "2027-01-01T20:42:49.023Z"
+}
