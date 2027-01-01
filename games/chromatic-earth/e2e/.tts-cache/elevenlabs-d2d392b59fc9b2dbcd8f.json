@@ -1,9 +1,0 @@
-{
-  "v": 1,
-  "provider": "elevenlabs",
-  "voice": "eVbXsk380msCd98VvvmQ",
-  "model": "eleven_v4",
-  "text": "Filter the toolbelt by Terrain, widen your hexagonal brush radius, and trigger volcanic eruptions. Every intervention spends Omega energy, which regenerates steadily over time.",
-  "durationMs": 11520,
-  "createdAt": "2027-01-01T20:36:43.204Z"
-}

@@ -1,9 +1,0 @@
-{
-  "v": 1,
-  "provider": "elevenlabs",
-  "voice": "eVbXsk380msCd98VvvmQ",
-  "model": "eleven_v4",
-  "text": "Open the Planetary Observatory with G at any time to plot temperature, carbon dioxide, and oxygen over time alongside plain-English Gaia Advisor tips.",
-  "durationMs": 10000,
-  "createdAt": "2027-01-01T20:36:49.479Z"
-}

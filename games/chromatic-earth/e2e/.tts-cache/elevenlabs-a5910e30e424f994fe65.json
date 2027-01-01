@@ -1,9 +1,0 @@
-{
-  "v": 1,
-  "provider": "elevenlabs",
-  "voice": "eVbXsk380msCd98VvvmQ",
-  "model": "eleven_v4",
-  "text": "Hover anywhere on the globe to highlight a hex tile and preview its biome and temperature. Click with the Inspect tool to pin the full Cell Inspector for elevation, moisture, soil, and dominant life.",
-  "durationMs": 12160,
-  "createdAt": "2027-01-01T20:34:37.011Z"
-}

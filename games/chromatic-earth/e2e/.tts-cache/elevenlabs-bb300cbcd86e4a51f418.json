@@ -1,9 +1,0 @@
-{
-  "v": 1,
-  "provider": "elevenlabs",
-  "voice": "eVbXsk380msCd98VvvmQ",
-  "model": "eleven_v4",
-  "text": "Drag freely to orbit the three-dimensional globe, or press V to switch to the crisp two-dimensional World Map with latitude lines and animated wind streamlines.",
-  "durationMs": 9840,
-  "createdAt": "2027-01-01T20:34:39.815Z"
-}
