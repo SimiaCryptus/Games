@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-classic-2d-and-3d",
+  "title": "Episode 1 — Classic Chess in 2D & 3D",
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:03.627Z",
+  "clockOriginEpochMs": 1798826810165,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 13462
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 13462,
+      "durationMs": 13462,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Classic 2D vector board, AI reply, Hint & Undo, and live 3D sculpted view",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 13406,
+        "durationMs": 13498
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "01-classic-2d-start",
+      "startMs": 626,
+      "endMs": 1907,
+      "data": {
+        "slug": "01-classic-2d-start",
+        "narrative": "Chromatic Chess boots cleanly into a high-contrast 2D vector board with evaluation bar and move log.",
+        "imageRelPath": "screenshots/01-01-classic-2d-start.webp",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 1281
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-opening-tactics-2d",
+      "startMs": 2379,
+      "endMs": 2889,
+      "data": {
+        "slug": "02-opening-tactics-2d",
+        "narrative": "Opening moves and AI replies appear live in the move history alongside the shifting evaluation bar.",
+        "imageRelPath": "screenshots/02-02-opening-tactics-2d.webp",
+        "index": 2
+      },
+      "id": 2,
+      "durationMs": 510
+    },
+    {
+      "kind": "click",
+      "label": "btn-hint",
+      "startMs": 2896,
+      "endMs": 3014,
+      "point": {
+        "x": 1255.4,
+        "y": 20,
+        "normX": 0.8718,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 1231.7,
+        "y": 6.5,
+        "width": 47.5,
+        "height": 27,
+        "normX": 0.8553,
+        "normY": 0.0065,
+        "normWidth": 0.033,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-hint",
+        "className": "hud-btn",
+        "text": "Hint"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 118
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-hint-arrow-2d",
+      "startMs": 3284,
+      "endMs": 3754,
+      "data": {
+        "slug": "03-hint-arrow-2d",
+        "narrative": "Requesting a Hint draws the engine's recommended move directly onto the board.",
+        "imageRelPath": "screenshots/03-03-hint-arrow-2d.webp",
+        "index": 3
+      },
+      "id": 4,
+      "durationMs": 470
+    },
+    {
+      "kind": "click",
+      "label": "btn-undo",
+      "startMs": 3762,
+      "endMs": 3834,
+      "point": {
+        "x": 1312.9,
+        "y": 20,
+        "normX": 0.9118,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 1285.2,
+        "y": 6.5,
+        "width": 55.5,
+        "height": 27,
+        "normX": 0.8925,
+        "normY": 0.0065,
+        "normWidth": 0.0385,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-undo",
+        "className": "hud-btn",
+        "text": "Undo"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 5,
+      "durationMs": 72
+    },
+    {
+      "kind": "click",
+      "label": "btn-view-toggle",
+      "startMs": 3861,
+      "endMs": 5386,
+      "point": {
+        "x": 48,
+        "y": 20,
+        "normX": 0.0333,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 12,
+        "y": 6.5,
+        "width": 72,
+        "height": 27,
+        "normX": 0.0083,
+        "normY": 0.0065,
+        "normWidth": 0.05,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-view-toggle",
+        "className": "hud-btn hud-btn-primary",
+        "text": "2D View"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 1525
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-sculpted-3d-player",
+      "startMs": 5594,
+      "endMs": 8089,
+      "data": {
+        "slug": "04-sculpted-3d-player",
+        "narrative": "Switching mid-game to 3D View reveals procedural clearcoat ivory and obsidian Staunton chessmen.",
+        "imageRelPath": "screenshots/04-04-sculpted-3d-player.webp",
+        "index": 4
+      },
+      "id": 7,
+      "durationMs": 2495
+    },
+    {
+      "kind": "click",
+      "label": "Low",
+      "startMs": 8106,
+      "endMs": 8889,
+      "point": {
+        "x": 1093.8,
+        "y": 965.5,
+        "normX": 0.7596,
+        "normY": 0.9655
+      },
+      "box": {
+        "x": 1069.7,
+        "y": 952,
+        "width": 48.2,
+        "height": 27,
+        "normX": 0.7429,
+        "normY": 0.952,
+        "normWidth": 0.0335,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "cam-btn",
+        "text": "Low"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 783
+    },
+    {
+      "kind": "drag",
+      "label": ".board-canvas-3d",
+      "startMs": 9279,
+      "endMs": 11472,
+      "from": {
+        "x": 607,
+        "y": 520.5,
+        "normX": 0.4215,
+        "normY": 0.5205
+      },
+      "to": {
+        "x": 744.3,
+        "y": 483,
+        "normX": 0.5169,
+        "normY": 0.483
+      },
+      "box": {
+        "x": 35,
+        "y": 52,
+        "width": 1144,
+        "height": 937,
+        "normX": 0.0243,
+        "normY": 0.052,
+        "normWidth": 0.7944,
+        "normHeight": 0.937
+      },
+      "target": {
+        "selector": ".board-canvas-3d",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.5,
+          0.5
+        ],
+        "toNorm": [
+          0.62,
+          0.46
+        ],
+        "glideStartMs": 8911
+      },
+      "id": 9,
+      "durationMs": 2193
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-3d-cinematic-orbit",
+      "startMs": 11615,
+      "endMs": 13395,
+      "data": {
+        "slug": "05-3d-cinematic-orbit",
+        "narrative": "Low cinematic camera preset and smooth orbit controls showcase the sculpted crowns, battlements, and warhorse knights.",
+        "imageRelPath": "screenshots/05-05-3d-cinematic-orbit.webp",
+        "index": 5
+      },
+      "id": 10,
+      "durationMs": 1780
+    }
+  ]
+}

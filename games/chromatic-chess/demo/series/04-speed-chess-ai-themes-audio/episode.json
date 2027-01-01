@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-speed-chess-ai-themes-audio",
+  "title": "Episode 4 — Speed Chess, AI Genomes, Themes & Synth",
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:28.437Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Blitz 3+2 clocks, configurable undos, AI Genome Tuner, ThemeCAD palettes, and Tartlet Synth",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Clock & Rules provides Bullet/Blitz/Rapid presets, custom base times, Fischer increments, move delays, and configurable Undo limits.",
+          "imageRelPath": "screenshots/01-01-clock-and-undo-settings.webp",
+          "alt": "Clock & Rules provides Bullet/Blitz/Rapid presets, custom base times, Fischer increments, move delays, and configurable Undo limits."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live dual digital clocks display active-turn highlight, Fischer increment, Pause/Resume, and remaining Undo count.",
+          "imageRelPath": "screenshots/02-02-blitz-clock-live.webp",
+          "alt": "Live dual digital clocks display active-turn highlight, Fischer increment, Pause/Resume, and remaining Undo count."
+        },
+        {
+          "kind": "screenshot",
+          "text": "The AI Personality & Genome Tuner exposes live evaluation sliders and JSON import/export for genomes evolved in chromatic-cli.",
+          "imageRelPath": "screenshots/03-03-ai-genome-tuner.webp",
+          "alt": "The AI Personality & Genome Tuner exposes live evaluation sliders and JSON import/export for genomes evolved in chromatic-cli."
+        },
+        {
+          "kind": "screenshot",
+          "text": "ThemeCAD Synthwave palette paired with the live Tartlet Adaptive Synth studio drawer.",
+          "imageRelPath": "screenshots/04-04-synthwave-and-tartlet.webp",
+          "alt": "ThemeCAD Synthwave palette paired with the live Tartlet Adaptive Synth studio drawer."
+        }
+      ],
+      "durationMs": 4309
+    }
+  ]
+}

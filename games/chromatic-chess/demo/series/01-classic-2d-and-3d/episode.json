@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-classic-2d-and-3d",
+  "title": "Episode 1 — Classic Chess in 2D & 3D",
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:03.628Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Classic 2D vector board, AI reply, Hint & Undo, and live 3D sculpted view",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Chromatic Chess boots cleanly into a high-contrast 2D vector board with evaluation bar and move log.",
+          "imageRelPath": "screenshots/01-01-classic-2d-start.webp",
+          "alt": "Chromatic Chess boots cleanly into a high-contrast 2D vector board with evaluation bar and move log."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Opening moves and AI replies appear live in the move history alongside the shifting evaluation bar.",
+          "imageRelPath": "screenshots/02-02-opening-tactics-2d.webp",
+          "alt": "Opening moves and AI replies appear live in the move history alongside the shifting evaluation bar."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Requesting a Hint draws the engine's recommended move directly onto the board.",
+          "imageRelPath": "screenshots/03-03-hint-arrow-2d.webp",
+          "alt": "Requesting a Hint draws the engine's recommended move directly onto the board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Switching mid-game to 3D View reveals procedural clearcoat ivory and obsidian Staunton chessmen.",
+          "imageRelPath": "screenshots/04-04-sculpted-3d-player.webp",
+          "alt": "Switching mid-game to 3D View reveals procedural clearcoat ivory and obsidian Staunton chessmen."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Low cinematic camera preset and smooth orbit controls showcase the sculpted crowns, battlements, and warhorse knights.",
+          "imageRelPath": "screenshots/05-05-3d-cinematic-orbit.webp",
+          "alt": "Low cinematic camera preset and smooth orbit controls showcase the sculpted crowns, battlements, and warhorse knights."
+        }
+      ],
+      "durationMs": 13498
+    }
+  ]
+}

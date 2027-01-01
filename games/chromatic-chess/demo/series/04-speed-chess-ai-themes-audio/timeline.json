@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-speed-chess-ai-themes-audio",
+  "title": "Episode 4 — Speed Chess, AI Genomes, Themes & Synth",
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:28.436Z",
+  "clockOriginEpochMs": 1798826844264,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 4172
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 4172,
+      "durationMs": 4172,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Blitz 3+2 clocks, configurable undos, AI Genome Tuner, ThemeCAD palettes, and Tartlet Synth",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 4150,
+        "durationMs": 4309
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "btn-settings",
+      "startMs": 401,
+      "endMs": 493,
+      "point": {
+        "x": 126.9,
+        "y": 20,
+        "normX": 0.0881,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 90,
+        "y": 6.5,
+        "width": 73.7,
+        "height": 27,
+        "normX": 0.0625,
+        "normY": 0.0065,
+        "normWidth": 0.0512,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-settings",
+        "className": "hud-btn",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 92
+    },
+    {
+      "kind": "click",
+      "label": "Clock & Rules",
+      "startMs": 493,
+      "endMs": 618,
+      "point": {
+        "x": 602.4,
+        "y": 303.2,
+        "normX": 0.4184,
+        "normY": 0.3032
+      },
+      "box": {
+        "x": 545.4,
+        "y": 288.2,
+        "width": 114.2,
+        "height": 30,
+        "normX": 0.3787,
+        "normY": 0.2882,
+        "normWidth": 0.0793,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "tab-btn",
+        "role": "tab",
+        "text": "Clock & Rules"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 125
+    },
+    {
+      "kind": "select",
+      "label": "sel-clock-preset",
+      "startMs": 618,
+      "endMs": 667,
+      "point": {
+        "x": 572.5,
+        "y": 406.7,
+        "normX": 0.3976,
+        "normY": 0.4067
+      },
+      "box": {
+        "x": 430,
+        "y": 391.2,
+        "width": 285,
+        "height": 31,
+        "normX": 0.2986,
+        "normY": 0.3912,
+        "normWidth": 0.1979,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "sel-clock-preset",
+        "text": "Untimed (Casual) Bullet 1+0 Bullet 2+1 Blitz 3+0 Blitz 3+2 Blitz 5+0 Blitz 5+3 R"
+      },
+      "data": {
+        "value": "3+2"
+      },
+      "id": 3,
+      "durationMs": 49
+    },
+    {
+      "kind": "select",
+      "label": "sel-undo-policy",
+      "startMs": 667,
+      "endMs": 712,
+      "point": {
+        "x": 572.5,
+        "y": 680.7,
+        "normX": 0.3976,
+        "normY": 0.6807
+      },
+      "box": {
+        "x": 430,
+        "y": 665.2,
+        "width": 285,
+        "height": 31,
+        "normX": 0.2986,
+        "normY": 0.6652,
+        "normWidth": 0.1979,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "sel-undo-policy",
+        "text": "Unlimited Disabled (0) 1 Undo 3 Undos 5 Undos 10 Undos Custom Limit…"
+      },
+      "data": {
+        "value": "3"
+      },
+      "id": 4,
+      "durationMs": 45
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-clock-and-undo-settings",
+      "startMs": 724,
+      "endMs": 1220,
+      "data": {
+        "slug": "01-clock-and-undo-settings",
+        "narrative": "Clock & Rules provides Bullet/Blitz/Rapid presets, custom base times, Fischer increments, move delays, and configurable Undo limits.",
+        "imageRelPath": "screenshots/01-01-clock-and-undo-settings.webp",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 496
+    },
+    {
+      "kind": "click",
+      "label": "btn-apply-clock",
+      "startMs": 1227,
+      "endMs": 1287,
+      "point": {
+        "x": 909.4,
+        "y": 567.7,
+        "normX": 0.6315,
+        "normY": 0.5677
+      },
+      "box": {
+        "x": 808.8,
+        "y": 554.2,
+        "width": 201.2,
+        "height": 27,
+        "normX": 0.5617,
+        "normY": 0.5542,
+        "normWidth": 0.1397,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-apply-clock",
+        "className": "hud-btn hud-btn-primary",
+        "text": "Apply Clock & Restart Match"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 60
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-blitz-clock-live",
+      "startMs": 1594,
+      "endMs": 2154,
+      "data": {
+        "slug": "02-blitz-clock-live",
+        "narrative": "Live dual digital clocks display active-turn highlight, Fischer increment, Pause/Resume, and remaining Undo count.",
+        "imageRelPath": "screenshots/02-02-blitz-clock-live.webp",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 560
+    },
+    {
+      "kind": "click",
+      "label": "btn-settings",
+      "startMs": 2173,
+      "endMs": 2234,
+      "point": {
+        "x": 126.9,
+        "y": 20,
+        "normX": 0.0881,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 90,
+        "y": 6.5,
+        "width": 73.7,
+        "height": 27,
+        "normX": 0.0625,
+        "normY": 0.0065,
+        "normWidth": 0.0512,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-settings",
+        "className": "hud-btn",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 61
+    },
+    {
+      "kind": "click",
+      "label": "AI, Theme & Sound",
+      "startMs": 2234,
+      "endMs": 2302,
+      "point": {
+        "x": 736.6,
+        "y": 299.2,
+        "normX": 0.5115,
+        "normY": 0.2992
+      },
+      "box": {
+        "x": 663.5,
+        "y": 284.2,
+        "width": 146.2,
+        "height": 30,
+        "normX": 0.4608,
+        "normY": 0.2842,
+        "normWidth": 0.1015,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "tab-btn",
+        "role": "tab",
+        "text": "AI, Theme & Sound"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 68
+    },
+    {
+      "kind": "select",
+      "label": "sel-personality",
+      "startMs": 2302,
+      "endMs": 2346,
+      "point": {
+        "x": 874,
+        "y": 410.7,
+        "normX": 0.6069,
+        "normY": 0.4107
+      },
+      "box": {
+        "x": 725,
+        "y": 395.2,
+        "width": 298,
+        "height": 31,
+        "normX": 0.5035,
+        "normY": 0.3952,
+        "normWidth": 0.2069,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "sel-personality",
+        "ariaLabel": "AI Personality",
+        "text": "Grandmaster Berserker Iron Fortress Chromatic Sniper Chaos Trickster"
+      },
+      "data": {
+        "value": "berserker"
+      },
+      "id": 10,
+      "durationMs": 44
+    },
+    {
+      "kind": "click",
+      "label": "btn-open-genome",
+      "startMs": 2346,
+      "endMs": 2423,
+      "point": {
+        "x": 954.1,
+        "y": 649.7,
+        "normX": 0.6626,
+        "normY": 0.6497
+      },
+      "box": {
+        "x": 885.2,
+        "y": 636.2,
+        "width": 137.8,
+        "height": 27,
+        "normX": 0.6147,
+        "normY": 0.6362,
+        "normWidth": 0.0957,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-open-genome",
+        "className": "hud-btn",
+        "text": "Tune AI Genome…"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 77
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-ai-genome-tuner",
+      "startMs": 2440,
+      "endMs": 2921,
+      "data": {
+        "slug": "03-ai-genome-tuner",
+        "narrative": "The AI Personality & Genome Tuner exposes live evaluation sliders and JSON import/export for genomes evolved in chromatic-cli.",
+        "imageRelPath": "screenshots/03-03-ai-genome-tuner.webp",
+        "index": 3
+      },
+      "id": 12,
+      "durationMs": 481
+    },
+    {
+      "kind": "click",
+      "label": "Close",
+      "startMs": 2927,
+      "endMs": 2999,
+      "point": {
+        "x": 1010.5,
+        "y": 263,
+        "normX": 0.7017,
+        "normY": 0.263
+      },
+      "box": {
+        "x": 997.9,
+        "y": 250.8,
+        "width": 25.1,
+        "height": 24.4,
+        "normX": 0.693,
+        "normY": 0.2508,
+        "normWidth": 0.0174,
+        "normHeight": 0.0244
+      },
+      "target": {
+        "tag": "button",
+        "className": "icon-close",
+        "ariaLabel": "Close",
+        "text": "×"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 13,
+      "durationMs": 72
+    },
+    {
+      "kind": "click",
+      "label": "btn-settings",
+      "startMs": 3010,
+      "endMs": 3084,
+      "point": {
+        "x": 126.9,
+        "y": 20,
+        "normX": 0.0881,
+        "normY": 0.02
+      },
+      "box": {
+        "x": 90,
+        "y": 6.5,
+        "width": 73.7,
+        "height": 27,
+        "normX": 0.0625,
+        "normY": 0.0065,
+        "normWidth": 0.0512,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-settings",
+        "className": "hud-btn",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 14,
+      "durationMs": 74
+    },
+    {
+      "kind": "click",
+      "label": "AI, Theme & Sound",
+      "startMs": 3084,
+      "endMs": 3150,
+      "point": {
+        "x": 736.6,
+        "y": 343.2,
+        "normX": 0.5115,
+        "normY": 0.3432
+      },
+      "box": {
+        "x": 663.5,
+        "y": 328.2,
+        "width": 146.2,
+        "height": 30,
+        "normX": 0.4608,
+        "normY": 0.3282,
+        "normWidth": 0.1015,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "tab-btn active",
+        "role": "tab",
+        "text": "AI, Theme & Sound"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 15,
+      "durationMs": 66
+    },
+    {
+      "kind": "select",
+      "label": "sel-palette",
+      "startMs": 3150,
+      "endMs": 3193,
+      "point": {
+        "x": 566,
+        "y": 473.7,
+        "normX": 0.3931,
+        "normY": 0.4737
+      },
+      "box": {
+        "x": 417,
+        "y": 458.2,
+        "width": 298,
+        "height": 31,
+        "normX": 0.2896,
+        "normY": 0.4582,
+        "normWidth": 0.2069,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "sel-palette",
+        "ariaLabel": "Color Theme",
+        "text": "Auto (System) Main Menu New Game Hardcore Mode Synthwave Hydro Zone Jungle Biome"
+      },
+      "data": {
+        "value": "synthwave"
+      },
+      "id": 16,
+      "durationMs": 43
+    },
+    {
+      "kind": "click",
+      "label": "btn-open-synth",
+      "startMs": 3193,
+      "endMs": 3378,
+      "point": {
+        "x": 948.8,
+        "y": 523.2,
+        "normX": 0.6589,
+        "normY": 0.5232
+      },
+      "box": {
+        "x": 887.5,
+        "y": 512.2,
+        "width": 122.5,
+        "height": 22,
+        "normX": 0.6164,
+        "normY": 0.5122,
+        "normWidth": 0.085,
+        "normHeight": 0.022
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-open-synth",
+        "className": "mini-btn",
+        "text": "Open Synth Studio"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 17,
+      "durationMs": 185
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-synthwave-and-tartlet",
+      "startMs": 3606,
+      "endMs": 4140,
+      "data": {
+        "slug": "04-synthwave-and-tartlet",
+        "narrative": "ThemeCAD Synthwave palette paired with the live Tartlet Adaptive Synth studio drawer.",
+        "imageRelPath": "screenshots/04-04-synthwave-and-tartlet.webp",
+        "index": 4
+      },
+      "id": 18,
+      "durationMs": 534
+    }
+  ]
+}

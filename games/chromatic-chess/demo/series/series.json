@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:28.626Z",
+  "episodes": [
+    {
+      "slug": "01-classic-2d-and-3d",
+      "title": "Episode 1 — Classic Chess in 2D & 3D",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-exotic-pieces-and-boards",
+      "title": "Episode 2 — Exotic Pieces & Custom Boards",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-hexagonal-chess",
+      "title": "Episode 3 — Hexagonal Chess (Gliński & Exotic)",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-speed-chess-ai-themes-audio",
+      "title": "Episode 4 — Speed Chess, AI Genomes, Themes & Synth",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

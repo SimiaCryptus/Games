@@ -1,8 +1,8 @@
 {
     "version": 1,
-    "generatedAt": "2026-12-26T20:16:48.346Z",
+    "generatedAt": "2027-01-01T15:29:33.570Z",
     "counts": {
-        "game": 28
+        "game": 29
     },
     "entries": [
         {
@@ -1001,6 +1001,30 @@
                 ],
                 "comfort": "comfortable"
             }
+        },
+        {
+            "id": "chromatic-chess",
+            "title": "Chromatic Chess",
+            "tags": [
+                "Strategy",
+                "3D & Voxel",
+                "Creative & Sandbox"
+            ],
+            "category": "game",
+            "href": "index.html",
+            "readme": "COGNOTIK.md",
+            "thumbnail": "logo.svg",
+            "order": 9007199254740991,
+            "repo": {
+                "url": "https://github.com/SimiaCryptus/Games.git",
+                "subpath": "games/chromatic-chess"
+            },
+            "dir": "games/chromatic-chess",
+            "source": "games/chromatic-chess/entry.json",
+            "icon": "CC",
+            "launchLabel": "Play Chromatic Chess",
+            "pitch": "Play colorful customizable chess in crisp 2D or sculpted 3D with exotic fairy pieces, custom board sizes up to 16×16, and tunable Rust+WASM AI personalities.",
+            "section": "game"
         },
         {
             "id": "iso-match",

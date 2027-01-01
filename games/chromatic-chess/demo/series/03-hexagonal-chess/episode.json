@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-hexagonal-chess",
+  "title": "Episode 3 — Hexagonal Chess (Gliński & Exotic)",
+  "projectName": "Chromatic Chess",
+  "generatedAt": "2027-01-01T18:07:24.044Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "91-cell Gliński Hexagonal Chess in 2D and 3D plus Hex Chromatic Exotic",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Gliński's 91-hex board renders with flat-topped three-color chromatic hexagons and crisp vector pieces.",
+          "imageRelPath": "screenshots/01-01-hex-glinski-2d.webp",
+          "alt": "Gliński's 91-hex board renders with flat-topped three-color chromatic hexagons and crisp vector pieces."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Opening moves on the hex grid update the evaluation bar and algebraic move log in real time.",
+          "imageRelPath": "screenshots/02-02-hex-opening-2d.webp",
+          "alt": "Opening moves on the hex grid update the evaluation bar and algebraic move log in real time."
+        },
+        {
+          "kind": "screenshot",
+          "text": "In 3D View, 91 beveled hexagonal prism tiles sit on an aligned hexagonal cabinet frame.",
+          "imageRelPath": "screenshots/03-03-hex-glinski-3d.webp",
+          "alt": "In 3D View, 91 beveled hexagonal prism tiles sit on an aligned hexagonal cabinet frame."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hex Chromatic Exotic combines Gliński's 91-hex board with sculpted exotic 3D chessmen.",
+          "imageRelPath": "screenshots/04-04-hex-chromatic-exotic-3d.webp",
+          "alt": "Hex Chromatic Exotic combines Gliński's 91-hex board with sculpted exotic 3D chessmen."
+        }
+      ],
+      "durationMs": 11865
+    }
+  ]
+}
