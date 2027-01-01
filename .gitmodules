@@ -127,3 +127,7 @@
 	path = games/chromatic-fishes
 	url = https://github.com/Simiacryptus/chromatic-fishes.git
 	branch = main
+[submodule "games/pent-crawler"]
+	path = games/pent-crawler
+	url = https://github.com/Simiacryptus/pent-crawler.git
+	branch = main
