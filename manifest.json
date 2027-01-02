@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2027-01-02T15:48:15.757Z",
+    "generatedAt": "2027-01-02T16:16:32.375Z",
     "counts": {
         "game": 30
     },
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "d73163fcc89decd1dec4f81849107a30c76bb9d6",
+                "commit": "072db109cb9b852dad100fbb4a7f305d9f85ac8d",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -1067,7 +1067,7 @@
             "repo": {
                 "url": "https://github.com/Simiacryptus/chromatic-earth.git",
                 "branch": "main",
-                "commit": "052f2b3139fb87c13d40dc1d5c3ffbbbd6cb685d",
+                "commit": "363dca444f684ccb66b04aa5898e15f1a9b34e31",
                 "path": "games/chromatic-earth",
                 "submodule": true
             },
