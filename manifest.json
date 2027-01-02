@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "generatedAt": "2027-01-01T21:16:37.650Z",
+    "generatedAt": "2027-01-02T15:48:15.757Z",
     "counts": {
         "game": 30
     },
@@ -32,7 +32,7 @@
             "order": 0,
             "repo": {
                 "url": "https://github.com/SimiaCryptus/Arcade_of_Life/",
-                "commit": "efdde1566c3d24a06a6da3c30423950f0ef03277",
+                "commit": "d73163fcc89decd1dec4f81849107a30c76bb9d6",
                 "path": "games/aol",
                 "submodule": true
             },
@@ -878,8 +878,11 @@
             "display": "catalog-display.js",
             "order": 18,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-fishes"
+                "url": "https://github.com/Simiacryptus/chromatic-fishes.git",
+                "branch": "main",
+                "commit": "0057d42779c05a6d7db336ab6303f1a141ed4537",
+                "path": "games/chromatic-fishes",
+                "submodule": true
             },
             "dir": "games/chromatic-fishes",
             "source": "games/chromatic-fishes/entry.json",
@@ -1025,8 +1028,11 @@
             ],
             "order": 9007199254740991,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-chess"
+                "url": "https://github.com/Simiacryptus/chromatic-chess.git",
+                "branch": "main",
+                "commit": "aa0423266a2e6e588192826204dc62a20a4d2973",
+                "path": "games/chromatic-chess",
+                "submodule": true
             },
             "dir": "games/chromatic-chess",
             "source": "games/chromatic-chess/entry.json",
@@ -1059,8 +1065,11 @@
             ],
             "order": 9007199254740991,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/chromatic-earth"
+                "url": "https://github.com/Simiacryptus/chromatic-earth.git",
+                "branch": "main",
+                "commit": "052f2b3139fb87c13d40dc1d5c3ffbbbd6cb685d",
+                "path": "games/chromatic-earth",
+                "submodule": true
             },
             "dir": "games/chromatic-earth",
             "source": "games/chromatic-earth/entry.json",
@@ -1111,8 +1120,11 @@
             "thumbnail": "favicon.svg",
             "order": 9007199254740991,
             "repo": {
-                "url": "https://github.com/SimiaCryptus/Games.git",
-                "subpath": "games/pent-crawler"
+                "url": "https://github.com/Simiacryptus/pent-crawler.git",
+                "branch": "main",
+                "commit": "9c81499c7a983a8ffc1726b05c4d5c1f51c89e59",
+                "path": "games/pent-crawler",
+                "submodule": true
             },
             "dir": "games/pent-crawler",
             "source": "games/pent-crawler/entry.json",
